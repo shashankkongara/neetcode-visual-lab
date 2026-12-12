@@ -364,8 +364,8 @@ footer.foot .wrap { display: flex; flex-wrap: wrap; gap: 8px 24px; justify-conte
 
 /* ---------- big monitors ----------
    Everything above is sized in px for a laptop. On a wide monitor that left a narrow column in the
-   middle of the screen. Scale the whole page up in steps so it fills a big screen the way it fills a laptop. */
-@media (min-width: 1700px) { html { zoom: 1.12; } }
-@media (min-width: 2000px) { html { zoom: 1.25; } }
-@media (min-width: 2400px) { html { zoom: 1.4; } }
-@media (min-width: 3000px) { html { zoom: 1.65; } }
+   middle of the screen. Widen the column and scale text up a little, so it fills a big screen without looking oversized. */
+@media (min-width: 1700px) { :root { --wrap: 1760px; } html { zoom: 1.05; } }
+@media (min-width: 2000px) { html { zoom: 1.1; } }
+@media (min-width: 2400px) { html { zoom: 1.15; } }
+@media (min-width: 3000px) { html { zoom: 1.25; } }
