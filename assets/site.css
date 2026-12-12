@@ -9,7 +9,7 @@
   --font: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   --mono: "JetBrains Mono", "SF Mono", Menlo, Consolas, monospace;
   --ease: cubic-bezier(.2,.8,.2,1);
-  --wrap: 1240px;
+  --wrap: 1360px;
 }
 [data-theme="dark"] {
   color-scheme: dark;
@@ -361,3 +361,11 @@ footer.foot .wrap { display: flex; flex-wrap: wrap; gap: 8px 24px; justify-conte
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }
+
+/* ---------- big monitors ----------
+   Everything above is sized in px for a laptop. On a wide monitor that left a narrow column in the
+   middle of the screen. Scale the whole page up in steps so it fills a big screen the way it fills a laptop. */
+@media (min-width: 1700px) { html { zoom: 1.12; } }
+@media (min-width: 2000px) { html { zoom: 1.25; } }
+@media (min-width: 2400px) { html { zoom: 1.4; } }
+@media (min-width: 3000px) { html { zoom: 1.65; } }
