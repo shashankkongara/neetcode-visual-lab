@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en" data-root="../" data-up="../#roadmap">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pattern cheat sheet · NeetCode Visual Lab</title>
+<meta name="description" content="All 18 NeetCode patterns on one page: the idea, how to recognise it, and the key move.">
+<meta property="og:title" content="Pattern cheat sheet · NeetCode Visual Lab">
+<meta property="og:description" content="All 18 NeetCode patterns on one page: the idea, how to recognise it, and the key move.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#0d0f14">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%236b6ef0'/%3E%3Cpath d='M16 9v6M16 15c0 4-7 3-7 8M16 15c0 4 7 3 7 8' fill='none' stroke='white' stroke-width='2.2' stroke-linecap='round'/%3E%3Ccircle cx='16' cy='8' r='2.6' fill='white'/%3E%3Ccircle cx='9' cy='24' r='2.6' fill='white'/%3E%3Ccircle cx='23' cy='24' r='2.6' fill='white'/%3E%3C/svg%3E">
+<link rel="preload" href="../assets/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/site.css">
+<script>(function(){var t;try{t=localStorage.getItem("lab-theme")}catch(e){}document.documentElement.dataset.theme=(t==="light"||t==="dark")?t:"dark";})();</script>
+</head>
+<body>
+<a class="sr" href="#main">Skip to content</a>
+<header class="nav"><div class="wrap">
+  <a class="brand" href="../"><svg width="26" height="26" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#6b6ef0"/><path d="M16 9v6M16 15c0 4-7 3-7 8M16 15c0 4 7 3 7 8" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/><circle cx="16" cy="8" r="2.6" fill="#fff"/><circle cx="9" cy="24" r="2.6" fill="#fff"/><circle cx="23" cy="24" r="2.6" fill="#fff"/></svg><span>NeetCode Visual Lab</span></a>
+  <nav class="nav-links" aria-label="Site">
+    <a href="../#roadmap">Roadmap</a>
+    <a href="../patterns/" aria-current="page">Patterns</a>
+    <a href="../lab/">Lab</a>
+  </nav>
+  <div class="nav-right">
+    <button class="search-btn" data-search aria-label="Search problems and patterns"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><span class="lbl">Search problems…</span><kbd>/</kbd></button>
+    <button class="icon-btn" data-theme-toggle aria-label="Switch between dark and light"><svg class="only-dark" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><svg class="only-light" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
+  </div>
+</div></header>
+<main id="main">
+
+<div class="wrap">
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="../#roadmap">Roadmap</a><span aria-hidden="true">›</span><span>Patterns</span></nav>
+  <header class="phero"><div><span class="eyebrow">Cheat sheet</span><h1>All 18 patterns on one page</h1>
+    <p class="lead">For each pattern: the idea in one line, how to spot it in a problem, and the one move to remember.</p></div></header>
+  <div class="sheet" style="margin-top:26px"><a class="scard" data-slug="arrays-hashing" href="../pattern/arrays-hashing/"><h2>Arrays &amp; Hashing<span>9 problems</span></h2>
+<p>Remember what you have already seen, so you never look twice.</p><div><span class="lbl">Spot it</span><ul><li>Words like duplicate, frequency, count, group, anagram, unique</li><li>You need to find a partner for each item (a matching value, a complement)</li><li>A slow answer compares every item with every other item</li></ul></div>
+<div><span class="lbl">Key move</span><p>Walk the array once. For each item, first ask the notebook your question, then write the item into it.</p></div></a><a class="scard" data-slug="two-pointers" href="../pattern/two-pointers/"><h2>Two Pointers<span>5 problems</span></h2>
+<p>Two fingers on the array, each move rules out many answers at once.</p><div><span class="lbl">Spot it</span><ul><li>The input is sorted, or sorting it first does no harm</li><li>You are looking for a pair or triple that meets a condition</li><li>Palindromes, reversing, or working from both ends toward the middle</li></ul></div>
+<div><span class="lbl">Key move</span><p>Start the fingers where the answer could be widest. After each comparison, move the finger that cannot be part of a better answer.</p></div></a><a class="scard" data-slug="sliding-window" href="../pattern/sliding-window/"><h2>Sliding Window<span>6 problems</span></h2>
+<p>A stretchy frame over the array that grows on the right and shrinks on the left.</p><div><span class="lbl">Spot it</span><ul><li>Longest, shortest or best substring or subarray</li><li>Contiguous: the items must be next to each other</li><li>A condition like &quot;at most k&quot;, &quot;no repeats&quot;, &quot;contains all of&quot;</li></ul></div>
+<div><span class="lbl">Key move</span><p>Grow the right edge one step at a time. While the window breaks the rule, shrink it from the left. Record the best window you see.</p></div></a><a class="scard" data-slug="stack" href="../pattern/stack/"><h2>Stack<span>7 problems</span></h2>
+<p>The most recent unfinished thing is always on top.</p><div><span class="lbl">Spot it</span><ul><li>Matching pairs: brackets, tags, open and close</li><li>&quot;Next greater&quot;, &quot;previous smaller&quot;, days until warmer</li><li>Undo, backtrack, or evaluate an expression</li></ul></div>
+<div><span class="lbl">Key move</span><p>Push items that are still waiting. When a new item resolves the one on top, pop it and record the answer.</p></div></a><a class="scard" data-slug="binary-search" href="../pattern/binary-search/"><h2>Binary Search<span>7 problems</span></h2>
+<p>Halve the search space with every question.</p><div><span class="lbl">Spot it</span><ul><li>Sorted input, or a rotated sorted input</li><li>&quot;Find the minimum X such that...&quot; where bigger X always works once some X works</li><li>The required time is O(log n): the work may only grow by one step each time the input doubles</li></ul></div>
+<div><span class="lbl">Key move</span><p>Keep a low and high boundary. Test the middle, then move the boundary that the test proves wrong.</p></div></a><a class="scard" data-slug="linked-list" href="../pattern/linked-list/"><h2>Linked List<span>11 problems</span></h2>
+<p>A chain of boxes where each box only knows the next one.</p><div><span class="lbl">Spot it</span><ul><li>The input is a ListNode with .next</li><li>Reverse, merge, reorder or remove nodes</li><li>Detect a cycle or find the middle</li></ul></div>
+<div><span class="lbl">Key move</span><p>Save the next arrow before you overwrite it. Use a dummy node in front of the head so the first node is not a special case.</p></div></a><a class="scard" data-slug="trees" href="../pattern/trees/"><h2>Trees<span>15 problems</span></h2>
+<p>Solve the small subtrees, then combine their answers.</p><div><span class="lbl">Spot it</span><ul><li>The input is a TreeNode with .left and .right</li><li>Depth, height, path, ancestor, level, or &quot;is it valid&quot;</li><li>A binary search tree: left side smaller, right side bigger</li></ul></div>
+<div><span class="lbl">Key move</span><p>Decide what one node must return to its parent. Write that for a single node and trust recursion for the rest.</p></div></a><a class="scard" data-slug="heap-priority-queue" href="../pattern/heap-priority-queue/"><h2>Heap / Priority Queue<span>7 problems</span></h2>
+<p>Always know the smallest (or largest) item without sorting everything.</p><div><span class="lbl">Spot it</span><ul><li>Top k, kth largest, k closest</li><li>&quot;Repeatedly take the largest/smallest and put something back&quot;</li><li>A stream of numbers with a running answer</li></ul></div>
+<div><span class="lbl">Key move</span><p>Ask what you keep needing over and over: the smallest, the largest, the earliest? Keep only the items that can still matter in the heap, and let it hand you the best one each time.</p></div></a><a class="scard" data-slug="backtracking" href="../pattern/backtracking/"><h2>Backtracking<span>9 problems</span></h2>
+<p>Try a choice, explore, undo it, try the next.</p><div><span class="lbl">Spot it</span><ul><li>&quot;Return all&quot; subsets, permutations, combinations or arrangements</li><li>Small input sizes (n up to about 20)</li><li>Place items under rules: queens, sudoku, words on a board</li></ul></div>
+<div><span class="lbl">Key move</span><p>Choose, recurse, un-choose. Stop a branch early the moment it cannot lead to a valid answer.</p></div></a><a class="scard" data-slug="tries" href="../pattern/tries/"><h2>Tries<span>3 problems</span></h2>
+<p>A tree of letters where shared beginnings are stored once.</p><div><span class="lbl">Spot it</span><ul><li>Prefix, starts with, autocomplete</li><li>Many words searched against the same dictionary</li><li>Wildcards that match any letter</li></ul></div>
+<div><span class="lbl">Key move</span><p>Picture each word as a path that starts at the root and takes one step per letter. Adding a word and looking one up walk the same path, so they cost the same: one step per letter.</p></div></a><a class="scard" data-slug="graphs" href="../pattern/graphs/"><h2>Graphs<span>13 problems</span></h2>
+<p>Things and the connections between them. Visit each one once.</p><div><span class="lbl">Spot it</span><ul><li>A grid of land and water, rooms, or oranges</li><li>Connected, reachable, islands, regions, components</li><li>Prerequisites, dependencies, ordering</li></ul></div>
+<div><span class="lbl">Key move</span><p>Mark a node visited when you first reach it. Use BFS (level by level) when you need the fewest steps; either one works when you just need to visit everything.</p></div></a><a class="scard" data-slug="advanced-graphs" href="../pattern/advanced-graphs/"><h2>Advanced Graphs<span>6 problems</span></h2>
+<p>Edges have costs now. Find the cheapest way through.</p><div><span class="lbl">Spot it</span><ul><li>Weighted edges: time, cost, distance, price</li><li>Cheapest, fastest, minimum total cost</li><li>Connect all points with the least wire</li></ul></div>
+<div><span class="lbl">Key move</span><p>Always grow from the cheapest thing you know about: a min-heap of (cost so far, node) hands it to you. Once a node comes out of the heap, its cost is final (as long as no cost is negative).</p></div></a><a class="scard" data-slug="1-d-dp" href="../pattern/1-d-dp/"><h2>1-D Dynamic Programming<span>12 problems</span></h2>
+<p>Solve each small question once, write it down, reuse it.</p><div><span class="lbl">Spot it</span><ul><li>Count the ways, or find the min/max cost to reach the end</li><li>Each step is a choice: take or skip, 1 step or 2</li><li>Brute force is a recursion tree with repeated calls</li></ul></div>
+<div><span class="lbl">Key move</span><p>Say in words what dp[i] means. Write how dp[i] comes from earlier entries. Fill the table from the smallest case up.</p></div></a><a class="scard" data-slug="2-d-dp" href="../pattern/2-d-dp/"><h2>2-D Dynamic Programming<span>11 problems</span></h2>
+<p>Two things change, so the table has rows and columns.</p><div><span class="lbl">Spot it</span><ul><li>Two strings compared: common subsequence, edit distance, interleaving</li><li>Paths through a grid</li><li>An index plus a budget, capacity or state</li></ul></div>
+<div><span class="lbl">Key move</span><p>Define dp[i][j] in words. Find which neighbours (left, up, diagonal) it depends on, and fill the grid in an order where those are ready.</p></div></a><a class="scard" data-slug="greedy" href="../pattern/greedy/"><h2>Greedy<span>8 problems</span></h2>
+<p>Take the best-looking step now, and prove it never hurts later.</p><div><span class="lbl">Spot it</span><ul><li>Maximum or minimum with a single pass</li><li>&quot;Can you reach the end&quot;, &quot;fewest jumps&quot;, &quot;largest sum&quot;</li><li>A DP solution exists but only the best state so far matters</li></ul></div>
+<div><span class="lbl">Key move</span><p>Find the one running value that sums up everything that matters so far. Update it with a simple rule at each step, then convince yourself, with a small counterexample hunt, that the rule never throws away a better answer.</p></div></a><a class="scard" data-slug="intervals" href="../pattern/intervals/"><h2>Intervals<span>6 problems</span></h2>
+<p>Sort them once, then sweep from left to right.</p><div><span class="lbl">Spot it</span><ul><li>Meetings, schedules, bookings, ranges</li><li>Overlap, merge, insert, conflict</li><li>&quot;Minimum number of rooms&quot; or &quot;remove the fewest&quot;</li></ul></div>
+<div><span class="lbl">Key move</span><p>Sort first, and choose the sort key on purpose. Two intervals overlap when the later one starts before the earlier one ends (decide whether touching ends count).</p></div></a><a class="scard" data-slug="math-geometry" href="../pattern/math-geometry/"><h2>Math &amp; Geometry<span>8 problems</span></h2>
+<p>Careful index work on grids and digits.</p><div><span class="lbl">Spot it</span><ul><li>Rotate, spiral or zero out a matrix</li><li>Digits handled one at a time: add, multiply, power</li><li>Detect a loop in a number sequence</li></ul></div>
+<div><span class="lbl">Key move</span><p>Draw a small example (a 3x3 grid, a 3-digit number) and write down the exact indexes you touch. Check the first, last and middle cases by hand before you code.</p></div></a><a class="scard" data-slug="bit-manipulation" href="../pattern/bit-manipulation/"><h2>Bit Manipulation<span>7 problems</span></h2>
+<p>Numbers are rows of 0s and 1s. Work on them directly.</p><div><span class="lbl">Spot it</span><ul><li>&quot;Without extra space&quot; on numbers</li><li>Count the 1 bits, reverse the bits, find the single one</li><li>Add or compare without + or -</li></ul></div>
+<div><span class="lbl">Key move</span><p>Write a few small numbers in binary on paper and apply the operator by hand. Most tricks become obvious once you can see the 0s and 1s.</p></div></a></div>
+</div>
+
+</main>
+<footer class="foot"><div class="wrap">
+  <span>NeetCode Visual Lab · 150 problems · 18 patterns · built from Shashank's study notes</span>
+  <span>Problems are from the <a href="https://neetcode.io/roadmap">NeetCode 150 roadmap</a>. Your progress is saved in this browser only.</span>
+</div></footer>
+<script src="../assets/site.js"></script>
+</body>
+</html>

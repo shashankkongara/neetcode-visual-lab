@@ -1,0 +1,1668 @@
+<!DOCTYPE html>
+<html lang="en" data-root="../../" data-up="../../#roadmap">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Trees · NeetCode Visual Lab</title>
+<meta name="description" content="Trees: Solve the small subtrees, then combine their answers. 15 NeetCode problems with step-by-step visual walkthroughs.">
+<meta property="og:title" content="Trees · NeetCode Visual Lab">
+<meta property="og:description" content="Trees: Solve the small subtrees, then combine their answers. 15 NeetCode problems with step-by-step visual walkthroughs.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#0d0f14">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%236b6ef0'/%3E%3Cpath d='M16 9v6M16 15c0 4-7 3-7 8M16 15c0 4 7 3 7 8' fill='none' stroke='white' stroke-width='2.2' stroke-linecap='round'/%3E%3Ccircle cx='16' cy='8' r='2.6' fill='white'/%3E%3Ccircle cx='9' cy='24' r='2.6' fill='white'/%3E%3Ccircle cx='23' cy='24' r='2.6' fill='white'/%3E%3C/svg%3E">
+<link rel="preload" href="../../assets/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/site.css">
+<script>(function(){var t;try{t=localStorage.getItem("lab-theme")}catch(e){}document.documentElement.dataset.theme=(t==="light"||t==="dark")?t:"dark";})();</script>
+</head>
+<body>
+<a class="sr" href="#main">Skip to content</a>
+<header class="nav"><div class="wrap">
+  <a class="brand" href="../../"><svg width="26" height="26" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#6b6ef0"/><path d="M16 9v6M16 15c0 4-7 3-7 8M16 15c0 4 7 3 7 8" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/><circle cx="16" cy="8" r="2.6" fill="#fff"/><circle cx="9" cy="24" r="2.6" fill="#fff"/><circle cx="23" cy="24" r="2.6" fill="#fff"/></svg><span>NeetCode Visual Lab</span></a>
+  <nav class="nav-links" aria-label="Site">
+    <a href="../../#roadmap">Roadmap</a>
+    <a href="../../patterns/">Patterns</a>
+    <a href="../../lab/">Lab</a>
+  </nav>
+  <div class="nav-right">
+    <button class="search-btn" data-search aria-label="Search problems and patterns"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><span class="lbl">Search problems…</span><kbd>/</kbd></button>
+    <button class="icon-btn" data-theme-toggle aria-label="Switch between dark and light"><svg class="only-dark" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><svg class="only-light" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
+  </div>
+</div></header>
+<main id="main">
+
+<div class="wrap">
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../#roadmap">Roadmap</a><span aria-hidden="true">›</span><span>Trees</span></nav>
+  <header class="phero">
+    <div><span class="eyebrow">Pattern 7 of 18 · problems #46–60</span>
+      <h1>Trees</h1><p class="lead">Solve the small subtrees, then combine their answers.</p></div>
+    <div class="ring" id="ring" role="img" aria-label="Your progress in this pattern"><div><b>0/15</b><span>solved</span></div></div>
+  </header>
+  <div class="tiles">
+    <section class="tile"><h2>What it is</h2><p>A binary tree is a node with up to two children, and each child is itself a tree. That makes recursion natural: ask the left subtree, ask the right subtree, combine. You can explore depth first (go deep, then back up) or breadth first (level by level with a queue).</p><p>Builds on <a href="../binary-search/">Binary Search</a> and <a href="../linked-list/">Linked List</a>. Opens the way to <a href="../heap-priority-queue/">Heap / Priority Queue</a>, <a href="../backtracking/">Backtracking</a>, <a href="../tries/">Tries</a>.</p></section>
+    <section class="tile"><h2>Spot it when you see</h2><ul><li>The input is a TreeNode with .left and .right</li><li>Depth, height, path, ancestor, level, or &quot;is it valid&quot;</li><li>A binary search tree: left side smaller, right side bigger</li><li>Words like &quot;for every node&quot; or &quot;each subtree&quot;</li></ul></section>
+    <section class="tile"><h2>The key move</h2><p>Decide what one node must return to its parent. Write that for a single node and trust recursion for the rest.</p></section>
+  </div>
+
+  <section class="block" id="problems" style="padding-top:44px">
+    <div class="block-head"><div><span class="eyebrow">Problems</span><h2>15 problems, in roadmap order</h2>
+      <p>Open a problem to read it, try it, and then step through every approach. Solutions stay locked until you type SHOW ME.</p></div></div>
+    <div class="plist"><div class="prow" data-id="46"><span class="dot" aria-hidden="true"></span><span class="num">#46</span>
+<a class="title" href="../../lab/#/p/46">Invert Binary Tree</a><span class="pill easy">Easy</span>
+<span class="apps">5 approaches</span>
+<span class="links"><a href="https://neetcode.io/problems/invert-a-binary-tree" target="_blank" rel="noopener">NeetCode ↗</a><a href="https://leetcode.com/problems/invert-binary-tree/" target="_blank" rel="noopener">LeetCode ↗</a></span></div><div class="prow" data-id="47"><span class="dot" aria-hidden="true"></span><span class="num">#47</span>
+<a class="title" href="../../lab/#/p/47">Maximum Depth of Binary Tree</a><span class="pill easy">Easy</span>
+<span class="apps">5 approaches</span>
+<span class="links"><a href="https://neetcode.io/problems/depth-of-binary-tree" target="_blank" rel="noopener">NeetCode ↗</a><a href="https://leetcode.com/problems/maximum-depth-of-binary-tree/" target="_blank" rel="noopener">LeetCode ↗</a></span></div><div class="prow" data-id="48"><span class="dot" aria-hidden="true"></span><span class="num">#48</span>
+<a class="title" href="../../lab/#/p/48">Diameter of Binary Tree</a><span class="pill easy">Easy</span>
+<span class="apps">6 approaches</span>
+<span class="links"><a href="https://neetcode.io/problems/binary-tree-diameter" target="_blank" rel="noopener">NeetCode ↗</a><a href="https://leetcode.com/problems/diameter-of-binary-tree/" target="_blank" rel="noopener">LeetCode ↗</a></span></div><div class="prow" data-id="49"><span class="dot" aria-hidden="true"></span><span class="num">#49</span>
+<a class="title" href="../../lab/#/p/49">Balanced Binary Tree</a><span class="pill easy">Easy</span>
+<span class="apps">5 approaches</span>
+<span class="links"><a href="https://neetcode.io/problems/balanced-binary-tree" target="_blank" rel="noopener">NeetCode ↗</a><a href="https://leetcode.com/problems/balanced-binary-tree/" target="_blank" rel="noopener">LeetCode ↗</a></span></div><div class="prow" data-id="50"><span class="dot" aria-hidden="true"></span><span class="num">#50</span>
+<a class="title" href="../../lab/#/p/50">Same Tree</a><span class="pill easy">Easy</span>
+<span class="apps">6 approaches</span>
+<span class="links"><a href="https://neetcode.io/problems/same-binary-tree" target="_blank" rel="noopener">NeetCode ↗</a><a href="https://leetcode.com/problems/same-tree/" target="_blank" rel="noopener">LeetCode ↗</a></span></div><div class="prow" data-id="51"><span class="dot" aria-hidden="true"></span><span class="num">#51</span>
+<a class="title" href="../../lab/#/p/51">Subtree of Another Tree</a><span class="pill easy">Easy</span>
+<span class="apps">7 approaches</span>
+<span class="links"><a href="https://neetcode.io/problems/subtree-of-a-binary-tree" target="_blank" rel="noopener">NeetCode ↗</a><a href="https://leetcode.com/problems/subtree-of-another-tree/" target="_blank" rel="noopener">LeetCode ↗</a></span></div><div class="prow" data-id="52"><span class="dot" aria-hidden="true"></span><span class="num">#52</span>
+<a class="title" href="../../lab/#/p/52">Lowest Common Ancestor of a Binary Search Tree</a><span class="pill medium">Medium</span>
+<span class="apps">7 approaches</span>
+<span class="links"><a href="https://neetcode.io/problems/lowest-common-ancestor-in-binary-search-tree" target="_blank" rel="noopener">NeetCode ↗</a><a href="https://leetcode.com/problems/lowest-common-ancestor-of-a-binary-search-tree/" target="_blank" rel="noopener">LeetCode ↗</a></span></div><div class="prow" data-id="53"><span class="dot" aria-hidden="true"></span><span class="num">#53</span>
+<a class="title" href="../../lab/#/p/53">Binary Tree Level Order Traversal</a><span class="pill medium">Medium</span>
+<span class="apps">7 approaches</span>
+<span class="links"><a href="https://neetcode.io/problems/level-order-traversal-of-binary-tree" target="_blank" rel="noopener">NeetCode ↗</a><a href="https://leetcode.com/problems/binary-tree-level-order-traversal/" target="_blank" rel="noopener">LeetCode ↗</a></span></div><div class="prow" data-id="54"><span class="dot" aria-hidden="true"></span><span class="num">#54</span>
+<a class="title" href="../../lab/#/p/54">Binary Tree Right Side View</a><span class="pill medium">Medium</span>
+<span class="apps">6 approaches</span>
+<span class="links"><a href="https://neetcode.io/problems/binary-tree-right-side-view" target="_blank" rel="noopener">NeetCode ↗</a><a href="https://leetcode.com/problems/binary-tree-right-side-view/" target="_blank" rel="noopener">LeetCode ↗</a></span></div><div class="prow" data-id="55"><span class="dot" aria-hidden="true"></span><span class="num">#55</span>
+<a class="title" href="../../lab/#/p/55">Count Good Nodes In Binary Tree</a><span class="pill medium">Medium</span>
+<span class="apps">4 approaches</span>
+<span class="links"><a href="https://neetcode.io/problems/count-good-nodes-in-binary-tree" target="_blank" rel="noopener">NeetCode ↗</a><a href="https://leetcode.com/problems/count-good-nodes-in-binary-tree/" target="_blank" rel="noopener">LeetCode ↗</a></span></div><div class="prow" data-id="56"><span class="dot" aria-hidden="true"></span><span class="num">#56</span>
+<a class="title" href="../../lab/#/p/56">Validate Binary Search Tree</a><span class="pill medium">Medium</span>
+<span class="apps">8 approaches</span>
+<span class="links"><a href="https://neetcode.io/problems/valid-binary-search-tree" target="_blank" rel="noopener">NeetCode ↗</a><a href="https://leetcode.com/problems/validate-binary-search-tree/" target="_blank" rel="noopener">LeetCode ↗</a></span></div><div class="prow" data-id="57"><span class="dot" aria-hidden="true"></span><span class="num">#57</span>
+<a class="title" href="../../lab/#/p/57">Kth Smallest Element In a Bst</a><span class="pill medium">Medium</span>
+<span class="apps">6 approaches</span>
+<span class="links"><a href="https://neetcode.io/problems/kth-smallest-integer-in-bst" target="_blank" rel="noopener">NeetCode ↗</a><a href="https://leetcode.com/problems/kth-smallest-element-in-a-bst/" target="_blank" rel="noopener">LeetCode ↗</a></span></div><div class="prow" data-id="58"><span class="dot" aria-hidden="true"></span><span class="num">#58</span>
+<a class="title" href="../../lab/#/p/58">Construct Binary Tree From Preorder And Inorder Traversal</a><span class="pill medium">Medium</span>
+<span class="apps">4 approaches</span>
+<span class="links"><a href="https://neetcode.io/problems/binary-tree-from-preorder-and-inorder-traversal" target="_blank" rel="noopener">NeetCode ↗</a><a href="https://leetcode.com/problems/construct-binary-tree-from-preorder-and-inorder-traversal/" target="_blank" rel="noopener">LeetCode ↗</a></span></div><div class="prow" data-id="59"><span class="dot" aria-hidden="true"></span><span class="num">#59</span>
+<a class="title" href="../../lab/#/p/59">Binary Tree Maximum Path Sum</a><span class="pill hard">Hard</span>
+<span class="apps">5 approaches</span>
+<span class="links"><a href="https://neetcode.io/problems/binary-tree-maximum-path-sum" target="_blank" rel="noopener">NeetCode ↗</a><a href="https://leetcode.com/problems/binary-tree-maximum-path-sum/" target="_blank" rel="noopener">LeetCode ↗</a></span></div><div class="prow" data-id="60"><span class="dot" aria-hidden="true"></span><span class="num">#60</span>
+<a class="title" href="../../lab/#/p/60">Serialize And Deserialize Binary Tree</a><span class="pill hard">Hard</span>
+<span class="apps">4 approaches</span>
+<span class="links"><a href="https://neetcode.io/problems/serialize-and-deserialize-binary-tree" target="_blank" rel="noopener">NeetCode ↗</a><a href="https://leetcode.com/problems/serialize-and-deserialize-binary-tree/" target="_blank" rel="noopener">LeetCode ↗</a></span></div></div>
+  </section>
+
+  <section class="block playbook" id="playbook" style="padding-top:44px">
+    <div class="block-head"><div><span class="eyebrow">From your notes</span><h2>Interview playbook</h2>
+      <p>The full pattern guide: how to recognise it, the core techniques with Python templates, trade-offs, and the questions interviewers ask. Each part opens when you click it.</p></div></div>
+    <div class="callout"><p>💡 This page has pattern-level ideas and generic templates. Tree problems are built from a few small routines, and some of the problems in this section ARE those routines. Every template that fully solves one of the 15 problems sits in its own collapsed toggle whose title starts with 🛑 and names the problem: tree height (#47), level-by-level BFS (#53), and preorder serialization plus the LeetCode-format build/convert helpers (#60). Key ideas of other problems (without their code) are also in 🛑 toggles that name the problem: the &quot;global answer&quot; trick behind #48 and #59 (technique 6, which also shows the #49 early-exit trick), what the BST facts give you for #52, #56 and #57 (inside technique 7 and Classic traps), and a few interviewer answers. Everything outside those toggles is generic. Nothing here walks through #46, #50, #54, #55 or #58.</p>
+</div>
+    <div class="prose"><details>
+<summary><b>🔍 How to recognize it (signals in the problem statement)</b></summary>
+
+<p><strong>Glossary (used on this page):</strong></p>
+<ul>
+<li><strong>Tree</strong>: nodes connected by edges with no cycles; one node is the <strong>root</strong>. Every other node has exactly one <strong>parent</strong>. A tree with <code>n</code> nodes has <code>n - 1</code> edges.</li>
+<li><strong>Binary tree</strong>: every node has at most two children, <code>left</code> and <code>right</code>. <strong>N-ary tree</strong>: any number of children (a list).</li>
+<li><strong>Leaf</strong>: a node with no children. <strong>Internal node</strong>: a node with at least one child. <strong>Siblings</strong>: nodes with the same parent.</li>
+<li><strong>Subtree</strong>: a node plus all of its descendants. Every subtree is itself a tree, which is why recursion fits so well.</li>
+<li><strong>Ancestor / descendant</strong>: nodes above you on the path to the root / nodes below you.</li>
+<li><strong>Depth of a node</strong>: number of edges from the root down to it (the root has depth 0). <strong>Level</strong>: all nodes with the same depth.</li>
+<li><strong>Height of a node</strong>: number of edges on the longest path from it down to a leaf (a leaf has height 0). <strong>Height of the tree</strong> = height of the root. More on the two conventions below.</li>
+<li><strong><code>h</code></strong>: the tree&#39;s height. <strong><code>w</code></strong>: the tree&#39;s maximum <strong>width</strong> (most nodes on one level). <strong><code>n</code></strong>: number of nodes.</li>
+<li><strong>Traversal</strong>: visiting every node once in some order (preorder, inorder, postorder, level order).</li>
+<li><strong>DFS (depth-first search)</strong>: go as deep as possible before backing up; uses recursion or a stack. <strong>BFS (breadth-first search)</strong>: visit level by level; uses a queue.</li>
+<li><strong>Call stack</strong>: the memory Python uses for function calls that haven&#39;t returned yet. Recursion depth = how many such calls are open at once.</li>
+<li><strong>BST (binary search tree)</strong>: for every node, every value in its left subtree is smaller and every value in its right subtree is larger.</li>
+<li><strong>Skewed (degenerate) tree</strong>: every node has at most one child, so the tree is really a linked list and <code>h = n - 1</code>.</li>
+<li><strong>Serialization</strong>: turning a tree into a string or list (and back) so it can be stored or sent.</li>
+<li><strong>Amortized</strong>: averaged over all operations; one step may cost more, but the total is bounded.</li>
+</ul>
+<p><strong>Signals that you&#39;re in tree territory:</strong></p>
+<ul>
+<li>The input is a <code>TreeNode</code> root (or two roots, or a root plus a target node/value). That&#39;s all 15 problems in this NeetCode section.</li>
+<li>&quot;<strong>Depth</strong>&quot;, &quot;<strong>height</strong>&quot;, &quot;<strong>diameter</strong>&quot;, &quot;<strong>path</strong>&quot;, &quot;<strong>ancestor</strong>&quot;, &quot;<strong>subtree</strong>&quot;, &quot;<strong>balanced</strong>&quot; → DFS that returns values up (bottom-up).</li>
+<li>&quot;<strong>Level</strong>&quot;, &quot;<strong>each row</strong>&quot;, &quot;<strong>left/right side view</strong>&quot;, &quot;<strong>zigzag</strong>&quot;, &quot;<strong>minimum depth</strong>&quot;, &quot;<strong>closest to the root</strong>&quot; → BFS with a queue, often level by level.</li>
+<li>&quot;Given a <strong>BST</strong>&quot;, &quot;<strong>sorted</strong>&quot;, &quot;<strong>successor</strong>&quot;, &quot;<strong>closest value</strong>&quot; → use the ordering before anything else (technique 7).</li>
+<li>&quot;Count nodes such that ... <strong>on the path from the root</strong>&quot;, &quot;with <strong>bounds</strong> inherited from ancestors&quot; → DFS that passes state down (top-down).</li>
+<li>&quot;<strong>Path between any two nodes</strong>&quot;, &quot;<strong>maximum path</strong>&quot;, &quot;<strong>longest path</strong>&quot; → bottom-up DFS with a twist (technique 6, a 🛑 spoiler for #48 and #59).</li>
+<li>&quot;<strong>Construct</strong> a tree from traversals&quot;, &quot;<strong>serialize / deserialize</strong>&quot;, &quot;<strong>encode</strong> a tree as a string&quot; → traversal order + null markers, plus an index or iterator that walks the input once.</li>
+<li>&quot;<strong>Same</strong> / <strong>mirror</strong> / <strong>contains</strong> another tree&quot; → simultaneous recursion on two trees.</li>
+</ul>
+<p><strong>Signals that it&#39;s probably a graph, not a tree:</strong> nodes can have several parents, there can be cycles, or edges are given as a list of pairs with no root. Then you need a <code>visited</code> set (Graphs section). A tree never needs one, because every node is reached exactly once from its parent.</p>
+<p><strong>The 10-second mental check:</strong> &quot;Can I answer for a node if I know the answer for its two children?&quot; → bottom-up DFS. &quot;Does a node need information from its ancestors?&quot; → top-down DFS. &quot;Is the answer about levels or the shortest distance from the root?&quot; → BFS. &quot;Is it a BST?&quot; → use the ordering before anything else.</p>
+</details>
+
+<details>
+<summary><b>🧰 Core techniques &amp; Python templates</b></summary>
+
+<p>Every template below is copied verbatim into <code>_pattern_test.py</code> and checked against simple reference implementations on thousands of random trees (and on deep, skewed trees where it matters).</p>
+<details>
+<summary>1. TreeNode in Python and LeetCode's level-order array format</summary>
+
+<p><strong>Idea:</strong> LeetCode gives you this class. A node is an ordinary Python object; a &quot;tree&quot; is just its root node, and an empty tree is <code>None</code>.</p>
+<pre><code><span class="hljs-keyword">from</span> typing <span class="hljs-keyword">import</span> <span class="hljs-type">Optional</span>
+<span class="hljs-keyword">from</span> collections <span class="hljs-keyword">import</span> deque
+
+<span class="hljs-keyword">class</span> <span class="hljs-title class_">TreeNode</span>:
+    <span class="hljs-string">&quot;&quot;&quot;LeetCode&#x27;s binary tree node.&quot;&quot;&quot;</span>
+    <span class="hljs-keyword">def</span> <span class="hljs-title function_">__init__</span>(<span class="hljs-params">self, val: <span class="hljs-built_in">int</span> = <span class="hljs-number">0</span>, left: <span class="hljs-type">Optional</span>[<span class="hljs-string">&quot;TreeNode&quot;</span>] = <span class="hljs-literal">None</span>,
+                 right: <span class="hljs-type">Optional</span>[<span class="hljs-string">&quot;TreeNode&quot;</span>] = <span class="hljs-literal">None</span></span>):
+        <span class="hljs-variable language_">self</span>.val = val
+        <span class="hljs-variable language_">self</span>.left = left
+        <span class="hljs-variable language_">self</span>.right = right</code></pre>
+<p><strong>How LeetCode writes a tree as an array.</strong> Example <code>root = [1, null, 2, 3]</code> (in Python: <code>[1, None, 2, 3]</code>). The array lists the tree <strong>level by level, left to right (BFS order)</strong>. Each real node &quot;uses up&quot; the next two entries for its left and right child; <code>null</code> means &quot;no child here&quot;. A <code>null</code> gets <strong>no</strong> children entries, and trailing <code>null</code>s are dropped.</p>
+<table>
+<thead>
+<tr>
+<th>Entry</th>
+<th>Value</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>0</td>
+<td>1</td>
+<td>root</td>
+</tr>
+<tr>
+<td>1</td>
+<td>null</td>
+<td>1 has no left child</td>
+</tr>
+<tr>
+<td>2</td>
+<td>2</td>
+<td>1&#39;s right child is 2</td>
+</tr>
+<tr>
+<td>3</td>
+<td>3</td>
+<td>2&#39;s left child is 3</td>
+</tr>
+<tr>
+<td>(end)</td>
+<td></td>
+<td>2&#39;s right child is null (trailing nulls dropped)</td>
+</tr>
+</tbody></table>
+<p>So the tree is <code>1</code> with right child <code>2</code>, and <code>2</code> has left child <code>3</code>.</p>
+<p><strong>Don&#39;t confuse it with the heap array format,</strong> where the children of index <code>i</code> are always at <code>2i + 1</code> and <code>2i + 2</code> and missing nodes still take up slots. The same tree in heap format would be <code>[1, None, 2, None, None, 3]</code>. LeetCode&#39;s format is more compact for sparse trees, so the index formula does <strong>not</strong> work on LeetCode arrays (except for complete trees, where the two formats are the same).</p>
+<p>To run tree code locally you need two helpers: build a tree from the LeetCode array, and convert a tree back. They&#39;re below in a spoiler toggle, because together they are a complete BFS-style answer to #60.</p>
+<details>
+<summary>🛑 Spoiler for #60 (Serialize and Deserialize Binary Tree): build_tree and to_level_list helpers</summary>
+
+<blockquote>
+<p>🛑 <b>These two helpers together are a full solution to #60 (the BFS approach). Solve #60 first if you want to find it yourself.</b> Until then, copy them into your local test files without reading them closely.</p>
+</blockquote>
+<pre><code><span class="hljs-keyword">def</span> <span class="hljs-title function_">build_tree</span>(<span class="hljs-params">values: <span class="hljs-built_in">list</span>[<span class="hljs-type">Optional</span>[<span class="hljs-built_in">int</span>]]</span>) -&gt; <span class="hljs-type">Optional</span>[TreeNode]:
+    <span class="hljs-string">&quot;&quot;&quot;Build a tree from LeetCode&#x27;s level-order list, e.g. [1, None, 2, 3].&quot;&quot;&quot;</span>
+    <span class="hljs-keyword">if</span> <span class="hljs-keyword">not</span> values <span class="hljs-keyword">or</span> values[<span class="hljs-number">0</span>] <span class="hljs-keyword">is</span> <span class="hljs-literal">None</span>:
+        <span class="hljs-keyword">return</span> <span class="hljs-literal">None</span>
+    root = TreeNode(values[<span class="hljs-number">0</span>])
+    queue = deque([root])              <span class="hljs-comment"># real nodes still waiting for their two children</span>
+    i = <span class="hljs-number">1</span>                              <span class="hljs-comment"># next unread entry</span>
+    <span class="hljs-keyword">while</span> queue <span class="hljs-keyword">and</span> i &lt; <span class="hljs-built_in">len</span>(values):
+        node = queue.popleft()
+        <span class="hljs-keyword">if</span> values[i] <span class="hljs-keyword">is</span> <span class="hljs-keyword">not</span> <span class="hljs-literal">None</span>:      <span class="hljs-comment"># left child entry</span>
+            node.left = TreeNode(values[i])
+            queue.append(node.left)
+        i += <span class="hljs-number">1</span>
+        <span class="hljs-keyword">if</span> i &lt; <span class="hljs-built_in">len</span>(values) <span class="hljs-keyword">and</span> values[i] <span class="hljs-keyword">is</span> <span class="hljs-keyword">not</span> <span class="hljs-literal">None</span>:   <span class="hljs-comment"># right child entry (may be past the end)</span>
+            node.right = TreeNode(values[i])
+            queue.append(node.right)
+        i += <span class="hljs-number">1</span>
+    <span class="hljs-keyword">return</span> root
+
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">to_level_list</span>(<span class="hljs-params">root: <span class="hljs-type">Optional</span>[TreeNode]</span>) -&gt; <span class="hljs-built_in">list</span>[<span class="hljs-type">Optional</span>[<span class="hljs-built_in">int</span>]]:
+    <span class="hljs-string">&quot;&quot;&quot;Inverse of build_tree: LeetCode&#x27;s level-order format with trailing Nones removed.&quot;&quot;&quot;</span>
+    out = []
+    queue = deque([root])
+    <span class="hljs-keyword">while</span> queue:
+        node = queue.popleft()
+        <span class="hljs-keyword">if</span> node <span class="hljs-keyword">is</span> <span class="hljs-literal">None</span>:
+            out.append(<span class="hljs-literal">None</span>)           <span class="hljs-comment"># a missing child is written as null...</span>
+            <span class="hljs-keyword">continue</span>                   <span class="hljs-comment"># ...and gets no children entries of its own</span>
+        out.append(node.val)
+        queue.append(node.left)
+        queue.append(node.right)
+    <span class="hljs-keyword">while</span> out <span class="hljs-keyword">and</span> out[-<span class="hljs-number">1</span>] <span class="hljs-keyword">is</span> <span class="hljs-literal">None</span>:     <span class="hljs-comment"># LeetCode trims trailing nulls</span>
+        out.pop()
+    <span class="hljs-keyword">return</span> out</code></pre>
+<p><strong>Check:</strong> <code>to_level_list(build_tree(a)) == a</code> for any valid LeetCode array <code>a</code> (tested on thousands of random trees).</p>
+</details>
+
+<p><strong>Tree shapes and counting facts (all tested):</strong></p>
+<table>
+<thead>
+<tr>
+<th>Shape</th>
+<th>Definition</th>
+<th>Example use</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Full</strong> (proper)</td>
+<td>every node has 0 or 2 children</td>
+<td>expression trees, Huffman trees</td>
+</tr>
+<tr>
+<td><strong>Complete</strong></td>
+<td>every level is full except maybe the last, which is filled from the left</td>
+<td>binary heaps; stored in an array with <code>2i + 1</code>, <code>2i + 2</code></td>
+</tr>
+<tr>
+<td><strong>Perfect</strong></td>
+<td>full AND all leaves on the same level</td>
+<td>has exactly <code>2^(h+1) - 1</code> nodes</td>
+</tr>
+<tr>
+<td><strong>Height-balanced</strong></td>
+<td>at every node, the heights of the left and right subtrees differ by at most 1</td>
+<td>AVL trees; guarantees <code>h = O(log n)</code></td>
+</tr>
+<tr>
+<td><strong>Skewed</strong></td>
+<td>every node has at most one child</td>
+<td>the worst case: <code>h = n - 1</code></td>
+</tr>
+<tr>
+<td><strong>BST</strong></td>
+<td>left subtree values are smaller, right subtree values are larger, at every node</td>
+<td>ordered sets/maps</td>
+</tr>
+</tbody></table>
+<p>Watch out: the names aren&#39;t universal. Some older books and courses say &quot;complete&quot; or even &quot;full&quot; when they mean <strong>perfect</strong>, and the &quot;height-balanced&quot; rule is sometimes stated only at the root (wrong: it must hold at <strong>every</strong> node). If an interviewer uses one of these words, confirm the definition. &quot;Balanced&quot; in general talk means &quot;height is <code>O(log n)</code>&quot; (red-black trees allow more slack than the strict &quot;differ by at most 1&quot; rule). When a problem says balanced, read its exact definition.</p>
+<pre><code><span class="hljs-keyword">def</span> <span class="hljs-title function_">size</span>(<span class="hljs-params">root: <span class="hljs-type">Optional</span>[TreeNode]</span>) -&gt; <span class="hljs-built_in">int</span>:
+    <span class="hljs-string">&quot;&quot;&quot;Number of nodes.&quot;&quot;&quot;</span>
+    <span class="hljs-keyword">return</span> <span class="hljs-number">0</span> <span class="hljs-keyword">if</span> root <span class="hljs-keyword">is</span> <span class="hljs-literal">None</span> <span class="hljs-keyword">else</span> <span class="hljs-number">1</span> + size(root.left) + size(root.right)
+
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">is_full</span>(<span class="hljs-params">root: <span class="hljs-type">Optional</span>[TreeNode]</span>) -&gt; <span class="hljs-built_in">bool</span>:
+    <span class="hljs-string">&quot;&quot;&quot;Every node has 0 or 2 children (the empty tree counts as full).&quot;&quot;&quot;</span>
+    <span class="hljs-keyword">if</span> root <span class="hljs-keyword">is</span> <span class="hljs-literal">None</span>:
+        <span class="hljs-keyword">return</span> <span class="hljs-literal">True</span>
+    <span class="hljs-keyword">if</span> (root.left <span class="hljs-keyword">is</span> <span class="hljs-literal">None</span>) != (root.right <span class="hljs-keyword">is</span> <span class="hljs-literal">None</span>):   <span class="hljs-comment"># exactly one child</span>
+        <span class="hljs-keyword">return</span> <span class="hljs-literal">False</span>
+    <span class="hljs-keyword">return</span> is_full(root.left) <span class="hljs-keyword">and</span> is_full(root.right)
+
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">is_complete</span>(<span class="hljs-params">root: <span class="hljs-type">Optional</span>[TreeNode]</span>) -&gt; <span class="hljs-built_in">bool</span>:
+    <span class="hljs-string">&quot;&quot;&quot;BFS that also enqueues None children: once we see a gap, no real node may follow.&quot;&quot;&quot;</span>
+    queue = deque([root])
+    seen_gap = <span class="hljs-literal">False</span>
+    <span class="hljs-keyword">while</span> queue:
+        node = queue.popleft()
+        <span class="hljs-keyword">if</span> node <span class="hljs-keyword">is</span> <span class="hljs-literal">None</span>:
+            seen_gap = <span class="hljs-literal">True</span>
+        <span class="hljs-keyword">else</span>:
+            <span class="hljs-keyword">if</span> seen_gap:
+                <span class="hljs-keyword">return</span> <span class="hljs-literal">False</span>
+            queue.append(node.left)
+            queue.append(node.right)
+    <span class="hljs-keyword">return</span> <span class="hljs-literal">True</span>
+
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">is_perfect</span>(<span class="hljs-params">root: <span class="hljs-type">Optional</span>[TreeNode]</span>) -&gt; <span class="hljs-built_in">bool</span>:
+    <span class="hljs-string">&quot;&quot;&quot;Complete AND n = 2^k - 1 nodes (n + 1 is a power of two).&quot;&quot;&quot;</span>
+    n = size(root)
+    <span class="hljs-keyword">return</span> is_complete(root) <span class="hljs-keyword">and</span> (n + <span class="hljs-number">1</span>) &amp; n == <span class="hljs-number">0</span></code></pre>
+<p><strong>Numbers worth knowing:</strong></p>
+<ul>
+<li>A binary tree with <code>n</code> nodes has <code>n - 1</code> edges and <code>n + 1</code> empty (<code>None</code>) child slots.</li>
+<li>Level <code>d</code> holds at most <code>2^d</code> nodes. A perfect tree of height <code>h</code> has <code>2^(h+1) - 1</code> nodes, and about half of them (<code>2^h</code>) are leaves.</li>
+<li>So the height of any binary tree with <code>n</code> nodes is between <code>floor(log2 n)</code> (complete) and <code>n - 1</code> (skewed).</li>
+<li>In a full binary tree, leaves = internal nodes + 1.</li>
+</ul>
+<p><strong>Height vs depth: the two conventions.</strong></p>
+<ul>
+<li>Textbooks count <strong>edges</strong>: a single node has height 0, the empty tree has height -1.</li>
+<li>LeetCode 104 &quot;maximum depth&quot; counts <strong>nodes</strong> on the longest root-to-leaf path: a single node has depth 1, the empty tree 0. That&#39;s the edge height plus 1.</li>
+<li>LeetCode isn&#39;t consistent either: 104 and 111 count nodes, 543 (&quot;diameter&quot;) counts edges, and problems like 863 (&quot;distance K&quot;) measure distance in edges. A &quot;level&quot; is sometimes numbered from 0, sometimes from 1. Always check the example output, and say which one you mean out loud.</li>
+<li>The two conventions differ by the same <code>+1</code> everywhere, so a <strong>difference</strong> of heights (the balanced check) is the same in both.</li>
+</ul>
+</details>
+
+<details>
+<summary>2. The four traversals, recursive</summary>
+
+<p><strong>Idea:</strong> every DFS traversal visits the left subtree before the right one; they differ only in <strong>when the node itself is visited</strong>:</p>
+<ul>
+<li><strong>Preorder</strong>: node, left, right. The node comes first. Use it to copy a tree, serialize it, or pass information down.</li>
+<li><strong>Inorder</strong>: left, node, right. In a BST this gives the values <strong>sorted</strong>.</li>
+<li><strong>Postorder</strong>: left, right, node. The node comes last, after both children are done. Use it whenever a node needs its children&#39;s answers (heights, sizes, deleting a tree).</li>
+<li><strong>Level order</strong> (BFS): level by level, left to right. Uses a queue (technique 4).</li>
+</ul>
+<pre><code><span class="hljs-keyword">def</span> <span class="hljs-title function_">preorder</span>(<span class="hljs-params">root: <span class="hljs-type">Optional</span>[TreeNode]</span>) -&gt; <span class="hljs-built_in">list</span>[<span class="hljs-built_in">int</span>]:
+    <span class="hljs-string">&quot;&quot;&quot;Node, Left, Right.&quot;&quot;&quot;</span>
+    out = []
+    <span class="hljs-keyword">def</span> <span class="hljs-title function_">visit</span>(<span class="hljs-params">node: <span class="hljs-type">Optional</span>[TreeNode]</span>) -&gt; <span class="hljs-literal">None</span>:
+        <span class="hljs-keyword">if</span> node <span class="hljs-keyword">is</span> <span class="hljs-literal">None</span>:
+            <span class="hljs-keyword">return</span>
+        out.append(node.val)           <span class="hljs-comment"># node BEFORE its subtrees</span>
+        visit(node.left)
+        visit(node.right)
+    visit(root)
+    <span class="hljs-keyword">return</span> out
+
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">inorder</span>(<span class="hljs-params">root: <span class="hljs-type">Optional</span>[TreeNode]</span>) -&gt; <span class="hljs-built_in">list</span>[<span class="hljs-built_in">int</span>]:
+    <span class="hljs-string">&quot;&quot;&quot;Left, Node, Right.&quot;&quot;&quot;</span>
+    out = []
+    <span class="hljs-keyword">def</span> <span class="hljs-title function_">visit</span>(<span class="hljs-params">node: <span class="hljs-type">Optional</span>[TreeNode]</span>) -&gt; <span class="hljs-literal">None</span>:
+        <span class="hljs-keyword">if</span> node <span class="hljs-keyword">is</span> <span class="hljs-literal">None</span>:
+            <span class="hljs-keyword">return</span>
+        visit(node.left)
+        out.append(node.val)           <span class="hljs-comment"># node BETWEEN its subtrees</span>
+        visit(node.right)
+    visit(root)
+    <span class="hljs-keyword">return</span> out
+
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">postorder</span>(<span class="hljs-params">root: <span class="hljs-type">Optional</span>[TreeNode]</span>) -&gt; <span class="hljs-built_in">list</span>[<span class="hljs-built_in">int</span>]:
+    <span class="hljs-string">&quot;&quot;&quot;Left, Right, Node.&quot;&quot;&quot;</span>
+    out = []
+    <span class="hljs-keyword">def</span> <span class="hljs-title function_">visit</span>(<span class="hljs-params">node: <span class="hljs-type">Optional</span>[TreeNode]</span>) -&gt; <span class="hljs-literal">None</span>:
+        <span class="hljs-keyword">if</span> node <span class="hljs-keyword">is</span> <span class="hljs-literal">None</span>:
+            <span class="hljs-keyword">return</span>
+        visit(node.left)
+        visit(node.right)
+        out.append(node.val)           <span class="hljs-comment"># node AFTER its subtrees</span>
+    visit(root)
+    <span class="hljs-keyword">return</span> out</code></pre>
+<p><strong>Example:</strong> the tree <code>[4, 2, 6, 1, 3, 5, 7]</code> (root 4; children 2 and 6; leaves 1, 3, 5, 7).</p>
+<table>
+<thead>
+<tr>
+<th>Traversal</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Preorder</td>
+<td>4 2 1 3 6 5 7</td>
+</tr>
+<tr>
+<td>Inorder</td>
+<td>1 2 3 4 5 6 7 (sorted: it&#39;s a BST)</td>
+</tr>
+<tr>
+<td>Postorder</td>
+<td>1 3 2 5 7 6 4</td>
+</tr>
+<tr>
+<td>Level order</td>
+<td>4 2 6 1 3 5 7</td>
+</tr>
+</tbody></table>
+<p><strong>Complexity:</strong> each node is visited once, <code>O(n)</code> time. Space <code>O(h)</code> for the call stack: <code>O(log n)</code> if the tree is balanced, <code>O(n)</code> if it&#39;s skewed. Plus <code>O(n)</code> for the output list.</p>
+<p><strong>Why <code>out</code> is defined outside <code>visit</code>:</strong> the inner function can call <code>out.append(...)</code> because it only <em>reads</em> the name <code>out</code> and mutates the list. If it <em>assigned</em> to an outer variable (<code>count += 1</code>), you&#39;d need <code>nonlocal count</code> (technique 6).</p>
+<p><strong>A memory trick:</strong> the prefix tells you where the node goes: <em>pre</em> = before the children, <em>in</em> = in between, <em>post</em> = after.</p>
+</details>
+
+<details>
+<summary>3. Iterative traversals with an explicit stack, and Morris traversal</summary>
+
+<p><strong>Why learn these:</strong> interviewers often ask &quot;now do it without recursion&quot; right after the recursive version, and in Python iteration is the safe choice for deep trees (technique 8). The explicit stack holds exactly what the call stack would have held.</p>
+<pre><code><span class="hljs-keyword">def</span> <span class="hljs-title function_">preorder_iter</span>(<span class="hljs-params">root: <span class="hljs-type">Optional</span>[TreeNode]</span>) -&gt; <span class="hljs-built_in">list</span>[<span class="hljs-built_in">int</span>]:
+    out = []
+    stack = [root] <span class="hljs-keyword">if</span> root <span class="hljs-keyword">else</span> []
+    <span class="hljs-keyword">while</span> stack:
+        node = stack.pop()
+        out.append(node.val)
+        <span class="hljs-keyword">if</span> node.right:                 <span class="hljs-comment"># push right FIRST so left is popped (visited) first</span>
+            stack.append(node.right)
+        <span class="hljs-keyword">if</span> node.left:
+            stack.append(node.left)
+    <span class="hljs-keyword">return</span> out
+
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">inorder_iter</span>(<span class="hljs-params">root: <span class="hljs-type">Optional</span>[TreeNode]</span>) -&gt; <span class="hljs-built_in">list</span>[<span class="hljs-built_in">int</span>]:
+    out, stack, cur = [], [], root
+    <span class="hljs-keyword">while</span> cur <span class="hljs-keyword">or</span> stack:
+        <span class="hljs-keyword">while</span> cur:                     <span class="hljs-comment"># walk as far left as possible, remembering the path</span>
+            stack.append(cur)
+            cur = cur.left
+        cur = stack.pop()              <span class="hljs-comment"># the leftmost node not yet visited</span>
+        out.append(cur.val)
+        cur = cur.right                <span class="hljs-comment"># then do the same for its right subtree</span>
+    <span class="hljs-keyword">return</span> out
+
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">postorder_iter_reversed</span>(<span class="hljs-params">root: <span class="hljs-type">Optional</span>[TreeNode]</span>) -&gt; <span class="hljs-built_in">list</span>[<span class="hljs-built_in">int</span>]:
+    <span class="hljs-string">&quot;&quot;&quot;Trick: preorder with the children swapped (node, right, left), then reverse.&quot;&quot;&quot;</span>
+    out = []
+    stack = [root] <span class="hljs-keyword">if</span> root <span class="hljs-keyword">else</span> []
+    <span class="hljs-keyword">while</span> stack:
+        node = stack.pop()
+        out.append(node.val)
+        <span class="hljs-keyword">if</span> node.left:
+            stack.append(node.left)
+        <span class="hljs-keyword">if</span> node.right:
+            stack.append(node.right)
+    <span class="hljs-keyword">return</span> out[::-<span class="hljs-number">1</span>]                   <span class="hljs-comment"># (node, right, left) reversed = (left, right, node)</span>
+
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">postorder_iter</span>(<span class="hljs-params">root: <span class="hljs-type">Optional</span>[TreeNode]</span>) -&gt; <span class="hljs-built_in">list</span>[<span class="hljs-built_in">int</span>]:
+    <span class="hljs-string">&quot;&quot;&quot;True one-stack postorder: each node is emitted only after both subtrees are done.&quot;&quot;&quot;</span>
+    out, stack = [], []
+    cur, last = root, <span class="hljs-literal">None</span>             <span class="hljs-comment"># last = the node emitted most recently</span>
+    <span class="hljs-keyword">while</span> cur <span class="hljs-keyword">or</span> stack:
+        <span class="hljs-keyword">while</span> cur:
+            stack.append(cur)
+            cur = cur.left
+        top = stack[-<span class="hljs-number">1</span>]
+        <span class="hljs-keyword">if</span> top.right <span class="hljs-keyword">and</span> top.right <span class="hljs-keyword">is</span> <span class="hljs-keyword">not</span> last:
+            cur = top.right            <span class="hljs-comment"># right subtree not done yet: go there first</span>
+        <span class="hljs-keyword">else</span>:
+            out.append(top.val)        <span class="hljs-comment"># both subtrees done: emit the node</span>
+            last = stack.pop()
+    <span class="hljs-keyword">return</span> out</code></pre>
+<p><strong>Walkthrough of <code>inorder_iter</code></strong> on <code>[4, 2, 6]</code>:</p>
+<table>
+<thead>
+<tr>
+<th>step</th>
+<th>action</th>
+<th>stack (bottom → top)</th>
+<th>out</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>1</td>
+<td>go left from 4</td>
+<td>4, 2</td>
+<td></td>
+</tr>
+<tr>
+<td>2</td>
+<td>pop 2, visit, go to 2.right (None)</td>
+<td>4</td>
+<td>2</td>
+</tr>
+<tr>
+<td>3</td>
+<td>pop 4, visit, go to 4.right = 6</td>
+<td></td>
+<td>2 4</td>
+</tr>
+<tr>
+<td>4</td>
+<td>go left from 6</td>
+<td>6</td>
+<td>2 4</td>
+</tr>
+<tr>
+<td>5</td>
+<td>pop 6, visit</td>
+<td></td>
+<td>2 4 6</td>
+</tr>
+</tbody></table>
+<p><strong>Which postorder to use:</strong> the reversed trick is short and fine when you only need the <em>list</em> of values. It is not a real postorder walk (the values come out at the end), so when a node must be processed after its children <em>during</em> the walk (e.g. combining child results), use <code>postorder_iter</code> or the flag version below.</p>
+<p><strong>One template for all three (the &quot;visited flag&quot; method):</strong> push <code>(node, False)</code> meaning &quot;expand me later&quot;; when popped, push the node back as <code>(node, True)</code> (&quot;ready to visit&quot;) together with its children, <strong>in reverse of the order you want</strong>, because a stack pops the last push first.</p>
+<pre><code><span class="hljs-keyword">def</span> <span class="hljs-title function_">traverse_with_flags</span>(<span class="hljs-params">root: <span class="hljs-type">Optional</span>[TreeNode], order: <span class="hljs-built_in">str</span></span>) -&gt; <span class="hljs-built_in">list</span>[<span class="hljs-built_in">int</span>]:
+    <span class="hljs-string">&quot;&quot;&quot;order is &#x27;pre&#x27;, &#x27;in&#x27; or &#x27;post&#x27;. One loop, only the push order changes.&quot;&quot;&quot;</span>
+    out = []
+    stack = [(root, <span class="hljs-literal">False</span>)]
+    <span class="hljs-keyword">while</span> stack:
+        node, ready = stack.pop()
+        <span class="hljs-keyword">if</span> node <span class="hljs-keyword">is</span> <span class="hljs-literal">None</span>:
+            <span class="hljs-keyword">continue</span>
+        <span class="hljs-keyword">if</span> ready:
+            out.append(node.val)
+        <span class="hljs-keyword">elif</span> order == <span class="hljs-string">&quot;pre&quot;</span>:           <span class="hljs-comment"># want node, left, right -&gt; push right, left, node</span>
+            stack += [(node.right, <span class="hljs-literal">False</span>), (node.left, <span class="hljs-literal">False</span>), (node, <span class="hljs-literal">True</span>)]
+        <span class="hljs-keyword">elif</span> order == <span class="hljs-string">&quot;in&quot;</span>:            <span class="hljs-comment"># want left, node, right -&gt; push right, node, left</span>
+            stack += [(node.right, <span class="hljs-literal">False</span>), (node, <span class="hljs-literal">True</span>), (node.left, <span class="hljs-literal">False</span>)]
+        <span class="hljs-keyword">else</span>:                          <span class="hljs-comment"># want left, right, node -&gt; push node, right, left</span>
+            stack += [(node, <span class="hljs-literal">True</span>), (node.right, <span class="hljs-literal">False</span>), (node.left, <span class="hljs-literal">False</span>)]
+    <span class="hljs-keyword">return</span> out</code></pre>
+<p><strong>Morris traversal: <code>O(1)</code> extra space.</strong> The stack exists only to find the way back up. Morris temporarily writes that way back <em>into the tree</em>: before going into a node&#39;s left subtree, it points the <code>right</code> pointer of the left subtree&#39;s last inorder node (the node&#39;s <strong>inorder predecessor</strong>) back to the node. This temporary link is called a <strong>thread</strong>. When we come back through the thread, we remove it, so the tree ends up unchanged.</p>
+<pre><code><span class="hljs-keyword">def</span> <span class="hljs-title function_">morris_inorder</span>(<span class="hljs-params">root: <span class="hljs-type">Optional</span>[TreeNode]</span>) -&gt; <span class="hljs-built_in">list</span>[<span class="hljs-built_in">int</span>]:
+    <span class="hljs-string">&quot;&quot;&quot;Inorder in O(n) time and O(1) extra space. Temporarily modifies the tree, then restores it.&quot;&quot;&quot;</span>
+    out, cur = [], root
+    <span class="hljs-keyword">while</span> cur:
+        <span class="hljs-keyword">if</span> cur.left <span class="hljs-keyword">is</span> <span class="hljs-literal">None</span>:
+            out.append(cur.val)        <span class="hljs-comment"># no left subtree: visit, then go right</span>
+            cur = cur.right            <span class="hljs-comment"># (this may follow a thread back up)</span>
+        <span class="hljs-keyword">else</span>:
+            pred = cur.left            <span class="hljs-comment"># predecessor = rightmost node of the left subtree</span>
+            <span class="hljs-keyword">while</span> pred.right <span class="hljs-keyword">and</span> pred.right <span class="hljs-keyword">is</span> <span class="hljs-keyword">not</span> cur:
+                pred = pred.right
+            <span class="hljs-keyword">if</span> pred.right <span class="hljs-keyword">is</span> <span class="hljs-literal">None</span>:     <span class="hljs-comment"># first arrival: leave a thread back to cur, go left</span>
+                pred.right = cur
+                cur = cur.left
+            <span class="hljs-keyword">else</span>:                      <span class="hljs-comment"># second arrival (came back via the thread)</span>
+                pred.right = <span class="hljs-literal">None</span>      <span class="hljs-comment"># remove the thread: the tree is restored</span>
+                out.append(cur.val)
+                cur = cur.right
+    <span class="hljs-keyword">return</span> out
+
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">morris_preorder</span>(<span class="hljs-params">root: <span class="hljs-type">Optional</span>[TreeNode]</span>) -&gt; <span class="hljs-built_in">list</span>[<span class="hljs-built_in">int</span>]:
+    <span class="hljs-string">&quot;&quot;&quot;Same walk; the only change is visiting a node on its FIRST arrival.&quot;&quot;&quot;</span>
+    out, cur = [], root
+    <span class="hljs-keyword">while</span> cur:
+        <span class="hljs-keyword">if</span> cur.left <span class="hljs-keyword">is</span> <span class="hljs-literal">None</span>:
+            out.append(cur.val)
+            cur = cur.right
+        <span class="hljs-keyword">else</span>:
+            pred = cur.left
+            <span class="hljs-keyword">while</span> pred.right <span class="hljs-keyword">and</span> pred.right <span class="hljs-keyword">is</span> <span class="hljs-keyword">not</span> cur:
+                pred = pred.right
+            <span class="hljs-keyword">if</span> pred.right <span class="hljs-keyword">is</span> <span class="hljs-literal">None</span>:
+                out.append(cur.val)    <span class="hljs-comment"># visit before going left</span>
+                pred.right = cur
+                cur = cur.left
+            <span class="hljs-keyword">else</span>:
+                pred.right = <span class="hljs-literal">None</span>
+                cur = cur.right
+    <span class="hljs-keyword">return</span> out</code></pre>
+<p><strong>Why Morris is still <code>O(n)</code> time:</strong> the inner <code>while</code> walks down the right edge of a left subtree. Each edge of the tree lies on such a right edge for at most one node, and it gets walked at most twice (once to create the thread, once to remove it). So the total work is at most a small constant times <code>n</code>.</p>
+<p><strong>When to mention Morris:</strong> when the interviewer asks for <code>O(1)</code> space traversal (e.g. &quot;inorder without recursion or a stack&quot;). Caveats to say out loud: it <strong>modifies the tree during the walk</strong> (not safe if other threads read the tree concurrently, or if the tree is read-only), and if you stop early (break out of the loop) you must still remove the threads you created, or the tree is left corrupted.</p>
+</details>
+
+<details>
+<summary>4. BFS with deque, and level by level</summary>
+
+<p><strong>Idea:</strong> a queue (first in, first out) visits nodes in order of distance from the root. Use <code>collections.deque</code>: <code>popleft()</code> is <code>O(1)</code>, while <code>list.pop(0)</code> is <code>O(n)</code> because it shifts every element.</p>
+<pre><code><span class="hljs-keyword">def</span> <span class="hljs-title function_">bfs_order</span>(<span class="hljs-params">root: <span class="hljs-type">Optional</span>[TreeNode]</span>) -&gt; <span class="hljs-built_in">list</span>[<span class="hljs-built_in">int</span>]:
+    <span class="hljs-string">&quot;&quot;&quot;Level order as one flat list.&quot;&quot;&quot;</span>
+    out = []
+    queue = deque([root] <span class="hljs-keyword">if</span> root <span class="hljs-keyword">else</span> [])
+    <span class="hljs-keyword">while</span> queue:
+        node = queue.popleft()
+        out.append(node.val)
+        <span class="hljs-keyword">if</span> node.left:
+            queue.append(node.left)
+        <span class="hljs-keyword">if</span> node.right:
+            queue.append(node.right)
+    <span class="hljs-keyword">return</span> out</code></pre>
+<p><strong>BFS finds the closest thing first.</strong> Example (LeetCode 111, Minimum Depth, not in the 150): the number of nodes on the shortest root-to-leaf path. BFS can stop at the <strong>first leaf</strong> it meets, without exploring the rest of a huge tree. Carry the depth along with each node:</p>
+<pre><code><span class="hljs-keyword">def</span> <span class="hljs-title function_">min_depth</span>(<span class="hljs-params">root: <span class="hljs-type">Optional</span>[TreeNode]</span>) -&gt; <span class="hljs-built_in">int</span>:
+    <span class="hljs-string">&quot;&quot;&quot;Nodes on the shortest root-to-leaf path. BFS stops at the first leaf.&quot;&quot;&quot;</span>
+    <span class="hljs-keyword">if</span> root <span class="hljs-keyword">is</span> <span class="hljs-literal">None</span>:
+        <span class="hljs-keyword">return</span> <span class="hljs-number">0</span>
+    queue = deque([(root, <span class="hljs-number">1</span>)])         <span class="hljs-comment"># (node, its depth counted in nodes)</span>
+    <span class="hljs-keyword">while</span> queue:
+        node, depth = queue.popleft()
+        <span class="hljs-keyword">if</span> node.left <span class="hljs-keyword">is</span> <span class="hljs-literal">None</span> <span class="hljs-keyword">and</span> node.right <span class="hljs-keyword">is</span> <span class="hljs-literal">None</span>:
+            <span class="hljs-keyword">return</span> depth               <span class="hljs-comment"># first leaf in BFS order is the shallowest one</span>
+        <span class="hljs-keyword">if</span> node.left:
+            queue.append((node.left, depth + <span class="hljs-number">1</span>))
+        <span class="hljs-keyword">if</span> node.right:
+            queue.append((node.right, depth + <span class="hljs-number">1</span>))</code></pre>
+<p><strong>Level by level:</strong> many problems need to know where one level ends and the next begins. The standard trick: at the start of each round, <code>len(queue)</code> is exactly the number of nodes on the current level, so process exactly that many. That template is a complete answer to #53, so it&#39;s in a spoiler toggle:</p>
+<details>
+<summary>🛑 Spoiler for #53 (Binary Tree Level Order Traversal): the level-by-level template</summary>
+
+<blockquote>
+<p>🛑 <b>This template is the full solution to #53. Solve it first.</b> #54 (Right Side View) and many &quot;per level&quot; problems are small changes to it, so you may want to try #54 before opening this too.</p>
+</blockquote>
+<pre><code><span class="hljs-keyword">def</span> <span class="hljs-title function_">levels</span>(<span class="hljs-params">root: <span class="hljs-type">Optional</span>[TreeNode]</span>) -&gt; <span class="hljs-built_in">list</span>[<span class="hljs-built_in">list</span>[<span class="hljs-built_in">int</span>]]:
+    <span class="hljs-string">&quot;&quot;&quot;Values grouped by level, top to bottom, left to right.&quot;&quot;&quot;</span>
+    <span class="hljs-keyword">if</span> root <span class="hljs-keyword">is</span> <span class="hljs-literal">None</span>:
+        <span class="hljs-keyword">return</span> []
+    out = []
+    queue = deque([root])
+    <span class="hljs-keyword">while</span> queue:
+        level = []
+        <span class="hljs-keyword">for</span> _ <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(<span class="hljs-built_in">len</span>(queue)):    <span class="hljs-comment"># len(queue) is evaluated ONCE: this level&#x27;s size</span>
+            node = queue.popleft()
+            level.append(node.val)
+            <span class="hljs-keyword">if</span> node.left:              <span class="hljs-comment"># children go to the back: they&#x27;re the next level</span>
+                queue.append(node.left)
+            <span class="hljs-keyword">if</span> node.right:
+                queue.append(node.right)
+        out.append(level)
+    <span class="hljs-keyword">return</span> out</code></pre>
+<p><strong>Why <code>range(len(queue))</code> works even though we append inside the loop:</strong> <code>range(...)</code> is computed once when the <code>for</code> starts, so the children appended during this round don&#39;t extend it.</p>
+<p><strong>Alternative:</strong> carry <code>(node, depth)</code> pairs and append to <code>out[depth]</code> (creating a new list when <code>depth == len(out)</code>). This also works with DFS, as long as you visit left before right.</p>
+</details>
+
+<p><strong>Complexity:</strong> <code>O(n)</code> time. Space <code>O(w)</code>, the maximum width. In a perfect tree the last level holds about <code>n / 2</code> nodes, so BFS can need <code>O(n)</code> memory on a balanced tree, where DFS needs only <code>O(log n)</code>. On a skewed tree it&#39;s the opposite: BFS holds 1 node, DFS holds <code>n</code> frames.</p>
+</details>
+
+<details>
+<summary>5. Top-down DFS (pass state down) vs bottom-up DFS (return values up)</summary>
+
+<blockquote>
+<p>🛑 <b>Hint level, no solutions:</b> top-down DFS is the main idea of #55 and one way to do #56; bottom-up DFS is the main idea of #47, #48, #49 and #59. The examples below are other problems. The height function at the end is in its own spoiler toggle because it IS #47.</p>
+</blockquote>
+<p><strong>Every recursive tree function answers three questions.</strong> Write them down before coding:</p>
+<ol>
+<li><strong>What does <code>f(node)</code> mean?</strong> One precise sentence, e.g. &quot;the sum of all values in the subtree rooted at <code>node</code>&quot;.</li>
+<li><strong>Base case:</strong> what is <code>f(None)</code>? (Sometimes also: what is <code>f(leaf)</code>?)</li>
+<li><strong>Combine:</strong> how do I get <code>f(node)</code> from <code>node.val</code>, <code>f(node.left)</code> and <code>f(node.right)</code>? Then <strong>trust the recursive calls</strong>: assume they return the right answer for the children and don&#39;t trace them in your head.</li>
+</ol>
+<p><strong>Top-down: the parent passes information to the children as parameters.</strong> Think &quot;preorder&quot;: the node uses what its ancestors told it, then tells its children. Use it when the answer at a node depends on the <strong>path from the root</strong> (sum so far, max so far, the digits so far, allowed value bounds).</p>
+<p>Example (LeetCode 129, Sum Root to Leaf Numbers): each root-to-leaf path spells a number (<code>1 → 2 → 3</code> is 123); return the sum of all those numbers.</p>
+<pre><code><span class="hljs-keyword">def</span> <span class="hljs-title function_">sum_root_to_leaf_numbers</span>(<span class="hljs-params">root: <span class="hljs-type">Optional</span>[TreeNode]</span>) -&gt; <span class="hljs-built_in">int</span>:
+    <span class="hljs-string">&quot;&quot;&quot;Top-down: `prefix` carries the number spelled by the path ABOVE `node`.&quot;&quot;&quot;</span>
+    <span class="hljs-keyword">def</span> <span class="hljs-title function_">dfs</span>(<span class="hljs-params">node: <span class="hljs-type">Optional</span>[TreeNode], prefix: <span class="hljs-built_in">int</span></span>) -&gt; <span class="hljs-built_in">int</span>:
+        <span class="hljs-keyword">if</span> node <span class="hljs-keyword">is</span> <span class="hljs-literal">None</span>:
+            <span class="hljs-keyword">return</span> <span class="hljs-number">0</span>
+        cur = prefix * <span class="hljs-number">10</span> + node.val   <span class="hljs-comment"># extend the path&#x27;s number with this digit</span>
+        <span class="hljs-keyword">if</span> node.left <span class="hljs-keyword">is</span> <span class="hljs-literal">None</span> <span class="hljs-keyword">and</span> node.right <span class="hljs-keyword">is</span> <span class="hljs-literal">None</span>:
+            <span class="hljs-keyword">return</span> cur                 <span class="hljs-comment"># a leaf: the path is complete</span>
+        <span class="hljs-keyword">return</span> dfs(node.left, cur) + dfs(node.right, cur)
+    <span class="hljs-keyword">return</span> dfs(root, <span class="hljs-number">0</span>)</code></pre>
+<p>When the state is a mutable object (a list holding the current path), you must <strong>undo</strong> your change before returning, exactly like backtracking. Example (LeetCode 257, Binary Tree Paths):</p>
+<pre><code><span class="hljs-keyword">def</span> <span class="hljs-title function_">binary_tree_paths</span>(<span class="hljs-params">root: <span class="hljs-type">Optional</span>[TreeNode]</span>) -&gt; <span class="hljs-built_in">list</span>[<span class="hljs-built_in">str</span>]:
+    <span class="hljs-string">&quot;&quot;&quot;All root-to-leaf paths as &#x27;a-&gt;b-&gt;c&#x27;. Shared path list: append on the way down, pop on the way up.&quot;&quot;&quot;</span>
+    out, path = [], []
+    <span class="hljs-keyword">def</span> <span class="hljs-title function_">dfs</span>(<span class="hljs-params">node: <span class="hljs-type">Optional</span>[TreeNode]</span>) -&gt; <span class="hljs-literal">None</span>:
+        <span class="hljs-keyword">if</span> node <span class="hljs-keyword">is</span> <span class="hljs-literal">None</span>:
+            <span class="hljs-keyword">return</span>
+        path.append(<span class="hljs-built_in">str</span>(node.val))
+        <span class="hljs-keyword">if</span> node.left <span class="hljs-keyword">is</span> <span class="hljs-literal">None</span> <span class="hljs-keyword">and</span> node.right <span class="hljs-keyword">is</span> <span class="hljs-literal">None</span>:
+            out.append(<span class="hljs-string">&quot;-&gt;&quot;</span>.join(path))  <span class="hljs-comment"># copy the path NOW (join builds a new string)</span>
+        <span class="hljs-keyword">else</span>:
+            dfs(node.left)
+            dfs(node.right)
+        path.pop()                       <span class="hljs-comment"># undo: the parent&#x27;s path must not include this node</span>
+    dfs(root)
+    <span class="hljs-keyword">return</span> out</code></pre>
+<p>An immutable parameter (an <code>int</code>, a tuple, a string) needs no undo: each call has its own value. A shared list is faster (no copying per call) but needs the <code>pop()</code>.</p>
+<p><strong>Bottom-up: the children return answers, the parent combines them.</strong> Think &quot;postorder&quot;: the node waits for both children, then computes its own result. Use it when the answer for a subtree can be built from the answers of its two sub-subtrees (size, sum, height, &quot;is it X&quot;, best path inside).</p>
+<pre><code><span class="hljs-keyword">def</span> <span class="hljs-title function_">tree_sum</span>(<span class="hljs-params">root: <span class="hljs-type">Optional</span>[TreeNode]</span>) -&gt; <span class="hljs-built_in">int</span>:
+    <span class="hljs-string">&quot;&quot;&quot;Bottom-up: the sum of a subtree = its value + the sums of its two subtrees.&quot;&quot;&quot;</span>
+    <span class="hljs-keyword">if</span> root <span class="hljs-keyword">is</span> <span class="hljs-literal">None</span>:
+        <span class="hljs-keyword">return</span> <span class="hljs-number">0</span>
+    <span class="hljs-keyword">return</span> root.val + tree_sum(root.left) + tree_sum(root.right)</code></pre>
+<p><strong>Returning more than one value.</strong> Sometimes the parent needs two facts from each child. Return a tuple. Example (LeetCode 337, House Robber III): pick nodes with the largest total, never picking a node and its direct child.</p>
+<pre><code><span class="hljs-keyword">def</span> <span class="hljs-title function_">rob_tree</span>(<span class="hljs-params">root: <span class="hljs-type">Optional</span>[TreeNode]</span>) -&gt; <span class="hljs-built_in">int</span>:
+    <span class="hljs-string">&quot;&quot;&quot;Bottom-up with a pair: (best if this node is taken, best if it is skipped).&quot;&quot;&quot;</span>
+    <span class="hljs-keyword">def</span> <span class="hljs-title function_">dfs</span>(<span class="hljs-params">node: <span class="hljs-type">Optional</span>[TreeNode]</span>) -&gt; <span class="hljs-built_in">tuple</span>[<span class="hljs-built_in">int</span>, <span class="hljs-built_in">int</span>]:
+        <span class="hljs-keyword">if</span> node <span class="hljs-keyword">is</span> <span class="hljs-literal">None</span>:
+            <span class="hljs-keyword">return</span> (<span class="hljs-number">0</span>, <span class="hljs-number">0</span>)
+        take_l, skip_l = dfs(node.left)
+        take_r, skip_r = dfs(node.right)
+        take = node.val + skip_l + skip_r            <span class="hljs-comment"># taking node forbids taking its children</span>
+        skip = <span class="hljs-built_in">max</span>(take_l, skip_l) + <span class="hljs-built_in">max</span>(take_r, skip_r)   <span class="hljs-comment"># skipping node: children are free</span>
+        <span class="hljs-keyword">return</span> (take, skip)
+    <span class="hljs-keyword">return</span> <span class="hljs-built_in">max</span>(dfs(root))</code></pre>
+<p>This is &quot;dynamic programming on trees&quot;: each subtree is solved once, <code>O(n)</code> total.</p>
+<details>
+<summary>🛑 Spoiler for #47 (Maximum Depth of Binary Tree): height, recursive and iterative</summary>
+
+<blockquote>
+<p>🛑 <b>These functions are full solutions to #47. Solve it first.</b> Height is also a building block that later problems (#48, #49) reuse, so learn it well.</p>
+</blockquote>
+<pre><code><span class="hljs-keyword">def</span> <span class="hljs-title function_">height_edges</span>(<span class="hljs-params">root: <span class="hljs-type">Optional</span>[TreeNode]</span>) -&gt; <span class="hljs-built_in">int</span>:
+    <span class="hljs-string">&quot;&quot;&quot;Textbook height in EDGES: empty tree -1, single node 0.&quot;&quot;&quot;</span>
+    <span class="hljs-keyword">if</span> root <span class="hljs-keyword">is</span> <span class="hljs-literal">None</span>:
+        <span class="hljs-keyword">return</span> -<span class="hljs-number">1</span>
+    <span class="hljs-keyword">return</span> <span class="hljs-number">1</span> + <span class="hljs-built_in">max</span>(height_edges(root.left), height_edges(root.right))
+
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">max_depth_nodes</span>(<span class="hljs-params">root: <span class="hljs-type">Optional</span>[TreeNode]</span>) -&gt; <span class="hljs-built_in">int</span>:
+    <span class="hljs-string">&quot;&quot;&quot;LeetCode 104 &#x27;maximum depth&#x27; in NODES: empty tree 0, single node 1.&quot;&quot;&quot;</span>
+    <span class="hljs-keyword">if</span> root <span class="hljs-keyword">is</span> <span class="hljs-literal">None</span>:
+        <span class="hljs-keyword">return</span> <span class="hljs-number">0</span>
+    <span class="hljs-keyword">return</span> <span class="hljs-number">1</span> + <span class="hljs-built_in">max</span>(max_depth_nodes(root.left), max_depth_nodes(root.right))
+
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">max_depth_bfs</span>(<span class="hljs-params">root: <span class="hljs-type">Optional</span>[TreeNode]</span>) -&gt; <span class="hljs-built_in">int</span>:
+    <span class="hljs-string">&quot;&quot;&quot;Count the levels with BFS (no recursion).&quot;&quot;&quot;</span>
+    depth = <span class="hljs-number">0</span>
+    queue = deque([root] <span class="hljs-keyword">if</span> root <span class="hljs-keyword">else</span> [])
+    <span class="hljs-keyword">while</span> queue:
+        depth += <span class="hljs-number">1</span>
+        <span class="hljs-keyword">for</span> _ <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(<span class="hljs-built_in">len</span>(queue)):
+            node = queue.popleft()
+            <span class="hljs-keyword">if</span> node.left:
+                queue.append(node.left)
+            <span class="hljs-keyword">if</span> node.right:
+                queue.append(node.right)
+    <span class="hljs-keyword">return</span> depth
+
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">max_depth_stack</span>(<span class="hljs-params">root: <span class="hljs-type">Optional</span>[TreeNode]</span>) -&gt; <span class="hljs-built_in">int</span>:
+    <span class="hljs-string">&quot;&quot;&quot;Iterative DFS: carry each node&#x27;s depth on the stack (top-down style).&quot;&quot;&quot;</span>
+    best = <span class="hljs-number">0</span>
+    stack = [(root, <span class="hljs-number">1</span>)] <span class="hljs-keyword">if</span> root <span class="hljs-keyword">else</span> []
+    <span class="hljs-keyword">while</span> stack:
+        node, depth = stack.pop()
+        best = <span class="hljs-built_in">max</span>(best, depth)
+        <span class="hljs-keyword">if</span> node.left:
+            stack.append((node.left, depth + <span class="hljs-number">1</span>))
+        <span class="hljs-keyword">if</span> node.right:
+            stack.append((node.right, depth + <span class="hljs-number">1</span>))
+    <span class="hljs-keyword">return</span> best</code></pre>
+</details>
+
+<p><strong>How to choose between top-down and bottom-up:</strong></p>
+<table>
+<thead>
+<tr>
+<th>Ask yourself</th>
+<th>If yes</th>
+<th>Typical problems</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Does a node need to know something about its <strong>ancestors</strong> (the path from the root)?</td>
+<td>top-down: pass it as a parameter</td>
+<td>path sums from the root, &quot;max so far on the path&quot;, value bounds</td>
+</tr>
+<tr>
+<td>Can a subtree&#39;s answer be <strong>built from its children&#39;s answers</strong>?</td>
+<td>bottom-up: return it</td>
+<td>size, sum, height, balanced, best path inside a subtree</td>
+</tr>
+<tr>
+<td>Is the final answer <strong>not</strong> simply what the root&#39;s call returns?</td>
+<td>see technique 6 (🛑 spoiler for #48 and #59)</td>
+<td>technique 6&#39;s example</td>
+</tr>
+<tr>
+<td>Do I need <strong>both</strong>?</td>
+<td>pass state down AND return values up in the same function</td>
+<td>e.g. &quot;count paths with sum k&quot; (437) passes a prefix-sum map down</td>
+</tr>
+</tbody></table>
+<p><strong>Rule of thumb:</strong> if your top-down solution recomputes something for every node (for example calls a height function inside the recursion), switch to bottom-up so each subtree is computed once. A recursion that does <code>O(size of subtree)</code> work at every node costs <code>O(n log n)</code> on a balanced tree and <code>O(n²)</code> on a skewed one.</p>
+</details>
+
+<details>
+<summary>6. 🛑 Spoiler for #48 (Diameter), #59 (Maximum Path Sum) and #49 (Balanced): the "global answer" trick</summary>
+
+<blockquote>
+<p>🛑 <b>Key idea of #48 (Diameter of Binary Tree) and #59 (Binary Tree Maximum Path Sum), shown on a different problem, plus the early-exit trick of #49 (Balanced Binary Tree) at the end.</b> This is the single most important trick in the hard tree problems. If you want to discover it on your own, solve #48, #49 and #59 before opening this toggle.</p>
+</blockquote>
+<p><strong>The problem it solves:</strong> sometimes the value a parent needs from a child is <strong>not</strong> the value the question asks for. Example: a path <em>through</em> a node can use both of its children, but the parent can only extend a path that goes down <em>one</em> side. So the function <strong>returns</strong> what the parent needs, and <strong>records</strong> the real answer in a variable outside the recursion.</p>
+<p>Example (LeetCode 563, Binary Tree Tilt, not in the 150): a node&#39;s tilt is <code>abs(sum of left subtree - sum of right subtree)</code>. Return the sum of all tilts. The parent needs subtree <strong>sums</strong>; the question asks for <strong>tilts</strong>.</p>
+<pre><code><span class="hljs-keyword">def</span> <span class="hljs-title function_">find_tilt</span>(<span class="hljs-params">root: <span class="hljs-type">Optional</span>[TreeNode]</span>) -&gt; <span class="hljs-built_in">int</span>:
+    <span class="hljs-string">&quot;&quot;&quot;Returns the total tilt. dfs RETURNS a subtree sum but RECORDS tilts in `total`.&quot;&quot;&quot;</span>
+    total = <span class="hljs-number">0</span>
+    <span class="hljs-keyword">def</span> <span class="hljs-title function_">dfs</span>(<span class="hljs-params">node: <span class="hljs-type">Optional</span>[TreeNode]</span>) -&gt; <span class="hljs-built_in">int</span>:
+        <span class="hljs-keyword">nonlocal</span> total                 <span class="hljs-comment"># we ASSIGN to total, so nonlocal is required</span>
+        <span class="hljs-keyword">if</span> node <span class="hljs-keyword">is</span> <span class="hljs-literal">None</span>:
+            <span class="hljs-keyword">return</span> <span class="hljs-number">0</span>
+        left_sum = dfs(node.left)
+        right_sum = dfs(node.right)
+        total += <span class="hljs-built_in">abs</span>(left_sum - right_sum)     <span class="hljs-comment"># record the answer for THIS node</span>
+        <span class="hljs-keyword">return</span> node.val + left_sum + right_sum <span class="hljs-comment"># return what the PARENT needs</span>
+    dfs(root)
+    <span class="hljs-keyword">return</span> total</code></pre>
+<p><strong>Three ways to keep the global answer in Python:</strong></p>
+<ul>
+<li><code>nonlocal total</code> in a nested function (above). Without <code>nonlocal</code>, <code>total += ...</code> raises <code>UnboundLocalError</code>, because assigning makes <code>total</code> a new local variable.</li>
+<li>An attribute on the object in LeetCode&#39;s class style: <code>self.total = 0</code> before the call, <code>self.total += ...</code> inside.</li>
+<li>A one-element list <code>best = [0]</code> and <code>best[0] = ...</code> (works because you mutate the list, not rebind the name; it&#39;s an older idiom, <code>nonlocal</code> is clearer).</li>
+</ul>
+<p><strong>Or avoid globals: return a tuple</strong> <code>(value for the parent, best answer inside this subtree)</code> and combine the bests. Same complexity, purer, slightly more code:</p>
+<pre><code><span class="hljs-keyword">def</span> <span class="hljs-title function_">find_tilt_pure</span>(<span class="hljs-params">root: <span class="hljs-type">Optional</span>[TreeNode]</span>) -&gt; <span class="hljs-built_in">int</span>:
+    <span class="hljs-string">&quot;&quot;&quot;Same answer with no outer variable: dfs returns (subtree sum, total tilt inside the subtree).&quot;&quot;&quot;</span>
+    <span class="hljs-keyword">def</span> <span class="hljs-title function_">dfs</span>(<span class="hljs-params">node: <span class="hljs-type">Optional</span>[TreeNode]</span>) -&gt; <span class="hljs-built_in">tuple</span>[<span class="hljs-built_in">int</span>, <span class="hljs-built_in">int</span>]:
+        <span class="hljs-keyword">if</span> node <span class="hljs-keyword">is</span> <span class="hljs-literal">None</span>:
+            <span class="hljs-keyword">return</span> (<span class="hljs-number">0</span>, <span class="hljs-number">0</span>)
+        ls, lt = dfs(node.left)
+        rs, rt = dfs(node.right)
+        <span class="hljs-keyword">return</span> (node.val + ls + rs, lt + rt + <span class="hljs-built_in">abs</span>(ls - rs))
+    <span class="hljs-keyword">return</span> dfs(root)[<span class="hljs-number">1</span>]</code></pre>
+<p><strong>How to spot it:</strong> you write the natural recursion and notice &quot;the answer for this node uses BOTH children, but my parent can only use ONE of them&quot; (paths), or &quot;the answer is a max/sum over all nodes, not the root&#39;s value&quot;. Then split into <em>return value</em> vs <em>recorded answer</em>, and write both definitions down before coding.</p>
+<p><strong>A cousin trick (this is the key idea of #49&#39;s one-pass solution):</strong> return a special sentinel (like <code>-1</code>) to mean &quot;this subtree already failed&quot;, so a single return value carries both a number and a yes/no. Parents check for it and pass it straight up (early exit).</p>
+</details>
+
+<details>
+<summary>7. BST operations, and inorder = sorted</summary>
+
+<p><strong>The BST property:</strong> for every node, values in its left subtree are smaller and values in its right subtree are larger (glossary). Duplicates: LeetCode BSTs usually have distinct values; when they don&#39;t, the problem picks a side (e.g. &quot;less than or equal goes left&quot;). Ask.</p>
+<p><strong>Search discards half:</strong> compare with the current node and go left or right. Time <code>O(h)</code>: <code>O(log n)</code> when balanced, <code>O(n)</code> when skewed (e.g. values inserted in sorted order).</p>
+<p><strong>Inorder is sorted</strong> (technique 2). The generic operations below use only these two facts. What they buy you in #52, #56 and #57 is in the 🛑 toggle at the end of this technique.</p>
+<pre><code><span class="hljs-keyword">def</span> <span class="hljs-title function_">bst_search</span>(<span class="hljs-params">root: <span class="hljs-type">Optional</span>[TreeNode], target: <span class="hljs-built_in">int</span></span>) -&gt; <span class="hljs-type">Optional</span>[TreeNode]:
+    <span class="hljs-string">&quot;&quot;&quot;The node holding target, or None. O(h) time, O(1) space.&quot;&quot;&quot;</span>
+    cur = root
+    <span class="hljs-keyword">while</span> cur <span class="hljs-keyword">and</span> cur.val != target:
+        cur = cur.left <span class="hljs-keyword">if</span> target &lt; cur.val <span class="hljs-keyword">else</span> cur.right   <span class="hljs-comment"># throw away the other side</span>
+    <span class="hljs-keyword">return</span> cur
+
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">bst_insert</span>(<span class="hljs-params">root: <span class="hljs-type">Optional</span>[TreeNode], val: <span class="hljs-built_in">int</span></span>) -&gt; TreeNode:
+    <span class="hljs-string">&quot;&quot;&quot;Insert val as a new leaf (ignore duplicates). Returns the root, which is new if the tree was empty.&quot;&quot;&quot;</span>
+    <span class="hljs-keyword">if</span> root <span class="hljs-keyword">is</span> <span class="hljs-literal">None</span>:
+        <span class="hljs-keyword">return</span> TreeNode(val)
+    cur = root
+    <span class="hljs-keyword">while</span> <span class="hljs-literal">True</span>:
+        <span class="hljs-keyword">if</span> val &lt; cur.val:
+            <span class="hljs-keyword">if</span> cur.left <span class="hljs-keyword">is</span> <span class="hljs-literal">None</span>:
+                cur.left = TreeNode(val)
+                <span class="hljs-keyword">break</span>
+            cur = cur.left
+        <span class="hljs-keyword">elif</span> val &gt; cur.val:
+            <span class="hljs-keyword">if</span> cur.right <span class="hljs-keyword">is</span> <span class="hljs-literal">None</span>:
+                cur.right = TreeNode(val)
+                <span class="hljs-keyword">break</span>
+            cur = cur.right
+        <span class="hljs-keyword">else</span>:
+            <span class="hljs-keyword">break</span>                      <span class="hljs-comment"># already present</span>
+    <span class="hljs-keyword">return</span> root
+
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">bst_min</span>(<span class="hljs-params">root: TreeNode</span>) -&gt; TreeNode:
+    <span class="hljs-string">&quot;&quot;&quot;Smallest value = leftmost node.&quot;&quot;&quot;</span>
+    <span class="hljs-keyword">while</span> root.left:
+        root = root.left
+    <span class="hljs-keyword">return</span> root
+
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">bst_delete</span>(<span class="hljs-params">root: <span class="hljs-type">Optional</span>[TreeNode], key: <span class="hljs-built_in">int</span></span>) -&gt; <span class="hljs-type">Optional</span>[TreeNode]:
+    <span class="hljs-string">&quot;&quot;&quot;Delete key if present; returns the new root of this subtree. O(h).&quot;&quot;&quot;</span>
+    <span class="hljs-keyword">if</span> root <span class="hljs-keyword">is</span> <span class="hljs-literal">None</span>:
+        <span class="hljs-keyword">return</span> <span class="hljs-literal">None</span>
+    <span class="hljs-keyword">if</span> key &lt; root.val:
+        root.left = bst_delete(root.left, key)     <span class="hljs-comment"># reattach whatever the call returns</span>
+    <span class="hljs-keyword">elif</span> key &gt; root.val:
+        root.right = bst_delete(root.right, key)
+    <span class="hljs-keyword">else</span>:
+        <span class="hljs-keyword">if</span> root.left <span class="hljs-keyword">is</span> <span class="hljs-literal">None</span>:          <span class="hljs-comment"># 0 or 1 child: the child takes this node&#x27;s place</span>
+            <span class="hljs-keyword">return</span> root.right
+        <span class="hljs-keyword">if</span> root.right <span class="hljs-keyword">is</span> <span class="hljs-literal">None</span>:
+            <span class="hljs-keyword">return</span> root.left
+        succ = bst_min(root.right)     <span class="hljs-comment"># 2 children: copy the inorder successor&#x27;s value here...</span>
+        root.val = succ.val
+        root.right = bst_delete(root.right, succ.val)   <span class="hljs-comment"># ...then delete the successor (it has no left child)</span>
+    <span class="hljs-keyword">return</span> root
+
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">bst_successor</span>(<span class="hljs-params">root: <span class="hljs-type">Optional</span>[TreeNode], target: <span class="hljs-built_in">int</span></span>) -&gt; <span class="hljs-type">Optional</span>[TreeNode]:
+    <span class="hljs-string">&quot;&quot;&quot;Node with the smallest value &gt; target (target need not be in the tree), or None.&quot;&quot;&quot;</span>
+    cur, best = root, <span class="hljs-literal">None</span>
+    <span class="hljs-keyword">while</span> cur:
+        <span class="hljs-keyword">if</span> cur.val &gt; target:
+            best = cur                 <span class="hljs-comment"># a candidate; a smaller one can only be on the left</span>
+            cur = cur.left
+        <span class="hljs-keyword">else</span>:
+            cur = cur.right
+    <span class="hljs-keyword">return</span> best
+
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">sorted_to_bst</span>(<span class="hljs-params">vals: <span class="hljs-built_in">list</span>[<span class="hljs-built_in">int</span>]</span>) -&gt; <span class="hljs-type">Optional</span>[TreeNode]:
+    <span class="hljs-string">&quot;&quot;&quot;Height-balanced BST from a sorted list (LeetCode 108): the middle value becomes the root.&quot;&quot;&quot;</span>
+    <span class="hljs-keyword">def</span> <span class="hljs-title function_">build</span>(<span class="hljs-params">lo: <span class="hljs-built_in">int</span>, hi: <span class="hljs-built_in">int</span></span>) -&gt; <span class="hljs-type">Optional</span>[TreeNode]:
+        <span class="hljs-keyword">if</span> lo &gt; hi:
+            <span class="hljs-keyword">return</span> <span class="hljs-literal">None</span>
+        mid = (lo + hi) // <span class="hljs-number">2</span>
+        <span class="hljs-keyword">return</span> TreeNode(vals[mid], build(lo, mid - <span class="hljs-number">1</span>), build(mid + <span class="hljs-number">1</span>, hi))
+    <span class="hljs-keyword">return</span> build(<span class="hljs-number">0</span>, <span class="hljs-built_in">len</span>(vals) - <span class="hljs-number">1</span>)</code></pre>
+<p><strong>The &quot;return the new subtree root&quot; pattern</strong> in <code>bst_delete</code> (<code>root.left = f(root.left, ...)</code>) is how you write any recursive function that may replace, add or remove nodes: the parent reattaches whatever comes back, so no special case for the root and no parent pointers.</p>
+<p><strong>Delete caveat to mention:</strong> the two-children case copies the successor&#39;s <em>value</em> into the node. That&#39;s what interviewers expect, but if other code holds references to nodes (or nodes carry extra data), you would instead relink the successor node into the deleted node&#39;s position.</p>
+<table>
+<thead>
+<tr>
+<th>BST operation</th>
+<th>Balanced (<code>h ≈ log n</code>)</th>
+<th>Skewed (<code>h = n - 1</code>)</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>search / insert / delete / min / max / successor</td>
+<td><code>O(log n)</code></td>
+<td><code>O(n)</code></td>
+</tr>
+<tr>
+<td>inorder (sorted output)</td>
+<td><code>O(n)</code></td>
+<td><code>O(n)</code></td>
+</tr>
+<tr>
+<td>build from a sorted list (<code>sorted_to_bst</code>)</td>
+<td><code>O(n)</code></td>
+<td></td>
+</tr>
+</tbody></table>
+<p><strong>Self-balancing search trees</strong> keep <code>h = O(log n)</code>: AVL and red-black trees are BSTs that rotate after inserts and deletes; B-trees are not binary (each node holds many keys) and stay balanced by splitting and merging nodes. You won&#39;t be asked to code them in an interview, but know they exist and why: a plain BST built from sorted input becomes a linked list. Python&#39;s stdlib has <strong>no</strong> balanced BST (no <code>TreeMap</code>); see the toolkit section for what to use instead.</p>
+<details>
+<summary>🛑 Spoiler for #52 (LCA of a BST), #56 (Validate BST) and #57 (Kth Smallest in a BST): what the BST facts give you</summary>
+
+<blockquote>
+<p>🛑 <b>These are the key insights of #52, #56 and #57 (no code). Solve those three first if you want to find them yourself.</b></p>
+</blockquote>
+<ul>
+<li><strong>The property is about whole subtrees</strong> (this is #56&#39;s main trap): <strong>all</strong> values in the left subtree are smaller than the node, <strong>all</strong> values in the right subtree larger, so every node is bounded by its ancestors, not just its parent. Example: <code>[5, 1, 6, None, None, 3, 7]</code> is correct at every parent/child pair but is not a BST (3 sits in 5&#39;s right subtree).</li>
+<li><strong>Why inorder is sorted, and the converse:</strong> inorder emits the whole left subtree (all smaller), then the node, then the right subtree (all larger), so by induction the output is increasing. Conversely, if a binary tree&#39;s inorder sequence is strictly increasing, it is a BST (so &quot;compare each value with the previous one&quot; is a validity test).</li>
+<li><strong>Stopping early:</strong> the iterative inorder can stop after the k-th pop, <code>O(h + k)</code> time instead of <code>O(n)</code>. With each node&#39;s subtree size stored, the k-th smallest is <code>O(h)</code>.</li>
+<li><strong>Choosing a direction:</strong> if two target values are both smaller than the current node, everything you need is on the left; both larger, on the right. Think about what it means when they are not on the same side.</li>
+</ul>
+</details>
+
+</details>
+
+<details>
+<summary>8. Recursion depth: O(h) stack, Python's recursion limit, and iterative conversions</summary>
+
+<p><strong>Space of recursive tree code = <code>O(h)</code>,</strong> the deepest chain of open calls. That&#39;s <code>O(log n)</code> for balanced trees but <code>O(n)</code> for skewed ones. Always state both, e.g. &quot;<code>O(h)</code> space, which is <code>O(n)</code> in the worst case&quot;.</p>
+<p><strong>Python&#39;s limit.</strong> CPython stops recursion at <code>sys.getrecursionlimit()</code> frames, <strong>1000 by default</strong>, with a <code>RecursionError</code>. Python does <strong>not</strong> do tail-call optimization. A skewed tree of a few thousand nodes (LeetCode tree problems often allow up to 10^4 or 10^5 nodes) is enough to fail.</p>
+<pre><code><span class="hljs-keyword">import</span> sys
+
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">tree_sum_iter</span>(<span class="hljs-params">root: <span class="hljs-type">Optional</span>[TreeNode]</span>) -&gt; <span class="hljs-built_in">int</span>:
+    <span class="hljs-string">&quot;&quot;&quot;Any-order DFS with an explicit stack: no recursion, works at any depth.&quot;&quot;&quot;</span>
+    total, stack = <span class="hljs-number">0</span>, [root]
+    <span class="hljs-keyword">while</span> stack:
+        node = stack.pop()
+        <span class="hljs-keyword">if</span> node:                       <span class="hljs-comment"># pushing None children and skipping them keeps the code short</span>
+            total += node.val
+            stack.append(node.left)
+            stack.append(node.right)
+    <span class="hljs-keyword">return</span> total
+
+vine = <span class="hljs-literal">None</span>
+<span class="hljs-keyword">for</span> v <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(<span class="hljs-number">5000</span>):
+    vine = TreeNode(v, vine)           <span class="hljs-comment"># each new node&#x27;s LEFT child is the previous one: height 4999</span>
+
+<span class="hljs-keyword">try</span>:
+    tree_sum(vine)                     <span class="hljs-comment"># recursive version: one frame per level</span>
+    hit_limit = <span class="hljs-literal">False</span>
+<span class="hljs-keyword">except</span> RecursionError:
+    hit_limit = <span class="hljs-literal">True</span>
+<span class="hljs-keyword">assert</span> hit_limit                       <span class="hljs-comment"># default limit 1000 &lt; 5000 levels</span>
+<span class="hljs-keyword">assert</span> tree_sum_iter(vine) == <span class="hljs-built_in">sum</span>(<span class="hljs-built_in">range</span>(<span class="hljs-number">5000</span>))   <span class="hljs-comment"># the explicit stack lives on the heap: no limit</span>
+
+old = sys.getrecursionlimit()
+sys.setrecursionlimit(<span class="hljs-number">10_000</span>)          <span class="hljs-comment"># enough for 5000 levels plus slack</span>
+<span class="hljs-keyword">try</span>:
+    <span class="hljs-keyword">assert</span> tree_sum(vine) == <span class="hljs-built_in">sum</span>(<span class="hljs-built_in">range</span>(<span class="hljs-number">5000</span>))
+<span class="hljs-keyword">finally</span>:
+    sys.setrecursionlimit(old)         <span class="hljs-comment"># always restore a process-wide setting</span></code></pre>
+<p><strong>Risks of <code>sys.setrecursionlimit</code>:</strong></p>
+<ul>
+<li>The limit protects the interpreter, and how much depends on the version:<ul>
+<li><strong>3.10 and earlier:</strong> every Python call also uses the C stack, and the limit is the only guard. A high limit can turn a clean <code>RecursionError</code> into a <strong>segmentation fault</strong> that kills the process with no traceback.</li>
+<li><strong>3.11:</strong> ordinary Python-to-Python calls mostly stop using the C stack (frames are heap objects), so a raised limit usually just costs memory. But recursion that passes through C code (a recursive <code>__repr__</code> or <code>__eq__</code>, <code>copy.deepcopy</code>, <code>pickle</code>, <code>json</code> on deeply nested data) still uses the C stack and still counts against the same limit, so a huge limit can still crash there.</li>
+<li><strong>3.12 and later:</strong> the limit &quot;now applies only to Python code&quot;; C code and builtins are protected by a separate mechanism that <code>setrecursionlimit</code> doesn&#39;t change. So raising it is safer, but deep pure-Python recursion still costs memory per frame, and it&#39;s still a process-wide change.</li>
+</ul>
+</li>
+<li>It&#39;s a global setting for the whole process (and for every thread), so library code is affected too.</li>
+<li>Online judges differ in Python version and stack size. Code that passes locally can crash on the judge.</li>
+<li>A common contest workaround runs the recursion in a <code>threading.Thread</code> after <code>threading.stack_size(...)</code> raises its C stack size. It works, but it&#39;s a hack: don&#39;t lead with it in an interview.</li>
+</ul>
+<p><strong>What to say in an interview:</strong> &quot;Recursion is <code>O(h)</code> stack. For a balanced tree that&#39;s tiny. If the tree can be skewed with 10^5 nodes, Python&#39;s limit is a problem, so I&#39;d use an explicit stack.&quot; Then be ready to convert.</p>
+<p><strong>How to convert recursion to iteration:</strong></p>
+<ul>
+<li><strong>Order doesn&#39;t matter</strong> (sum, count, search, top-down state): push <code>(node, state)</code> pairs on a stack (<code>tree_sum_iter</code>, and <code>max_depth_stack</code> in the #47 spoiler).</li>
+<li><strong>Level order is fine:</strong> use BFS, no stack at all.</li>
+<li><strong>Bottom-up (a node needs its children&#39;s results):</strong> do a postorder walk and store each finished child&#39;s result in a dict until the parent is processed. A generic version:</li>
+</ul>
+<pre><code><span class="hljs-keyword">def</span> <span class="hljs-title function_">bottom_up_iter</span>(<span class="hljs-params">root: <span class="hljs-type">Optional</span>[TreeNode], base, combine</span>):
+    <span class="hljs-string">&quot;&quot;&quot;Iterative version of: f(None) = base; f(node) = combine(node, f(node.left), f(node.right)).&quot;&quot;&quot;</span>
+    <span class="hljs-keyword">if</span> root <span class="hljs-keyword">is</span> <span class="hljs-literal">None</span>:
+        <span class="hljs-keyword">return</span> base
+    result = {}                        <span class="hljs-comment"># finished node -&gt; f(node); nodes hash by identity</span>
+    stack = [(root, <span class="hljs-literal">False</span>)]
+    <span class="hljs-keyword">while</span> stack:
+        node, children_done = stack.pop()
+        <span class="hljs-keyword">if</span> children_done:
+            left = result.pop(node.left) <span class="hljs-keyword">if</span> node.left <span class="hljs-keyword">else</span> base     <span class="hljs-comment"># pop: free memory as we go</span>
+            right = result.pop(node.right) <span class="hljs-keyword">if</span> node.right <span class="hljs-keyword">else</span> base
+            result[node] = combine(node, left, right)
+        <span class="hljs-keyword">else</span>:
+            stack.append((node, <span class="hljs-literal">True</span>)) <span class="hljs-comment"># come back after both children are finished</span>
+            <span class="hljs-keyword">if</span> node.right:
+                stack.append((node.right, <span class="hljs-literal">False</span>))
+            <span class="hljs-keyword">if</span> node.left:
+                stack.append((node.left, <span class="hljs-literal">False</span>))
+    <span class="hljs-keyword">return</span> result[root]
+
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">size_iter</span>(<span class="hljs-params">root: <span class="hljs-type">Optional</span>[TreeNode]</span>) -&gt; <span class="hljs-built_in">int</span>:
+    <span class="hljs-keyword">return</span> bottom_up_iter(root, <span class="hljs-number">0</span>, <span class="hljs-keyword">lambda</span> node, l, r: <span class="hljs-number">1</span> + l + r)</code></pre>
+<p>Any bottom-up function from technique 5 fits this shape, including the tuple-returning ones (<code>base = (0, 0)</code>). The &quot;global answer&quot; trick works too: update an outer variable inside <code>combine</code>.</p>
+</details>
+
+<details>
+<summary>9. Serialization basics, and which traversals determine a tree</summary>
+
+<p><strong>The core fact:</strong> a single traversal list without <code>null</code> markers does <strong>not</strong> determine the tree. <code>[1, 2]</code> in preorder could be &quot;2 is the left child&quot; or &quot;2 is the right child&quot;. You fix that either by recording <code>null</code>s or by using two traversals.</p>
+<table>
+<thead>
+<tr>
+<th>What you have (distinct values)</th>
+<th>Determines the tree uniquely?</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>preorder alone, or postorder alone, or inorder alone (no nulls)</td>
+<td>No</td>
+</tr>
+<tr>
+<td>preorder + inorder</td>
+<td>Yes (LeetCode 105)</td>
+</tr>
+<tr>
+<td>postorder + inorder</td>
+<td>Yes (LeetCode 106)</td>
+</tr>
+<tr>
+<td>preorder + postorder</td>
+<td>No in general (e.g. a root with one child: left or right?). Yes if the tree is full (LeetCode 889 returns any valid answer)</td>
+</tr>
+<tr>
+<td>level order + inorder</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>preorder <strong>with null markers</strong> (or postorder with null markers)</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>level order <strong>with null markers</strong> (LeetCode&#39;s format)</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>inorder <strong>with null markers</strong></td>
+<td>No: the root&#39;s position is unknown</td>
+</tr>
+<tr>
+<td>preorder of a <strong>BST</strong> (no nulls needed)</td>
+<td>Yes: the BST ordering tells you where the left subtree ends (LeetCode 1008, 449)</td>
+</tr>
+</tbody></table>
+<p>All the &quot;Yes&quot; rows above assume <strong>distinct values</strong>. With duplicates, &quot;find the root in the inorder list&quot; becomes ambiguous; null-marker formats still work.</p>
+<p><strong>Why inorder fails even with nulls:</strong> in preorder the first token is always the root, and in postorder the last. In inorder the root can be anywhere. For example, a root <code>1</code> with left child <code>1</code>, and a root <code>1</code> with right child <code>1</code>, both give <code>#, 1, #, 1, #</code>.</p>
+<p><strong>Design choices for a serializer (worth saying out loud):</strong></p>
+<ul>
+<li><strong>Delimiter</strong>: values can be negative or multi-digit, so join with a separator (<code>&quot;,&quot;</code>) and split later; never rely on one character per value.</li>
+<li><strong>Null marker</strong>: a token that can&#39;t be a value (<code>&quot;#&quot;</code> or <code>&quot;N&quot;</code>).</li>
+<li><strong>Size</strong>: with null markers, a tree of <code>n</code> nodes produces <code>2n + 1</code> tokens (n values + n + 1 nulls), so <code>O(n)</code>.</li>
+<li><strong>Recursion</strong>: preorder serialization is recursive (watch the depth); BFS format is naturally iterative.</li>
+<li><strong>Compactness</strong>: LeetCode&#39;s BFS format drops trailing nulls; a binary encoding can be smaller than text.</li>
+</ul>
+<details>
+<summary>🛑 Spoiler for #60 (Serialize and Deserialize Binary Tree): preorder with null markers</summary>
+
+<blockquote>
+<p>🛑 <b>This is a full solution to #60 (the DFS approach). Solve it first.</b> The BFS approach is the build_tree / to_level_list pair in technique 1.</p>
+</blockquote>
+<pre><code><span class="hljs-keyword">def</span> <span class="hljs-title function_">serialize</span>(<span class="hljs-params">root: <span class="hljs-type">Optional</span>[TreeNode]</span>) -&gt; <span class="hljs-built_in">str</span>:
+    <span class="hljs-string">&quot;&quot;&quot;Preorder with &#x27;#&#x27; for every empty child, joined by commas.&quot;&quot;&quot;</span>
+    out = []
+    <span class="hljs-keyword">def</span> <span class="hljs-title function_">walk</span>(<span class="hljs-params">node: <span class="hljs-type">Optional</span>[TreeNode]</span>) -&gt; <span class="hljs-literal">None</span>:
+        <span class="hljs-keyword">if</span> node <span class="hljs-keyword">is</span> <span class="hljs-literal">None</span>:
+            out.append(<span class="hljs-string">&quot;#&quot;</span>)
+            <span class="hljs-keyword">return</span>
+        out.append(<span class="hljs-built_in">str</span>(node.val))
+        walk(node.left)
+        walk(node.right)
+    walk(root)
+    <span class="hljs-keyword">return</span> <span class="hljs-string">&quot;,&quot;</span>.join(out)               <span class="hljs-comment"># build a list, join once: O(n), not O(n²) string +=</span>
+
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">deserialize</span>(<span class="hljs-params">data: <span class="hljs-built_in">str</span></span>) -&gt; <span class="hljs-type">Optional</span>[TreeNode]:
+    <span class="hljs-string">&quot;&quot;&quot;Read the tokens in the same preorder; &#x27;#&#x27; ends a branch.&quot;&quot;&quot;</span>
+    tokens = <span class="hljs-built_in">iter</span>(data.split(<span class="hljs-string">&quot;,&quot;</span>))     <span class="hljs-comment"># an iterator: each next() consumes one token</span>
+    <span class="hljs-keyword">def</span> <span class="hljs-title function_">build</span>() -&gt; <span class="hljs-type">Optional</span>[TreeNode]:
+        tok = <span class="hljs-built_in">next</span>(tokens)
+        <span class="hljs-keyword">if</span> tok == <span class="hljs-string">&quot;#&quot;</span>:
+            <span class="hljs-keyword">return</span> <span class="hljs-literal">None</span>
+        node = TreeNode(<span class="hljs-built_in">int</span>(tok))
+        node.left = build()            <span class="hljs-comment"># the left subtree&#x27;s tokens come first...</span>
+        node.right = build()           <span class="hljs-comment"># ...then the right subtree&#x27;s</span>
+        <span class="hljs-keyword">return</span> node
+    <span class="hljs-keyword">return</span> build()</code></pre>
+<p><strong>Why it works:</strong> preorder writes the root, then the entire left subtree, then the entire right subtree. Because every branch ends in an explicit <code>#</code>, the reader always knows when a subtree is finished, so reading in the same order rebuilds exactly the same shape. Example: the tree <code>[1, 2, 3, None, None, 4, 5]</code> becomes <code>1,2,#,#,3,4,#,#,5,#,#</code>.</p>
+</details>
+
+</details>
+
+</details>
+
+<details>
+<summary><b>🐍 Python toolkit for this pattern</b></summary>
+
+<p>Python has <strong>no</strong> built-in tree type. You build trees from node objects and use these tools around them.</p>
+<table>
+<thead>
+<tr>
+<th>Tool</th>
+<th>Used for</th>
+<th>Costs</th>
+<th>Gotchas</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>TreeNode</code> (your class)</td>
+<td>the tree itself</td>
+<td>attribute access <code>O(1)</code></td>
+<td>hashable by identity, so nodes can be dict keys / set members; <code>print(node)</code> shows only an address</td>
+</tr>
+<tr>
+<td><code>list</code> as a stack</td>
+<td>iterative DFS</td>
+<td><code>append</code> / <code>pop()</code> amortized <code>O(1)</code></td>
+<td><code>pop(0)</code> is <code>O(n)</code>: never use a list as a queue</td>
+</tr>
+<tr>
+<td><code>collections.deque</code></td>
+<td>BFS queue</td>
+<td><code>append</code>, <code>popleft</code> <code>O(1)</code>; <code>d[i]</code> <code>O(n)</code> in the middle</td>
+<td><code>deque([root])</code> with <code>root = None</code> puts <code>None</code> in the queue: guard it</td>
+</tr>
+<tr>
+<td><code>sys.getrecursionlimit()</code> / <code>setrecursionlimit(n)</code></td>
+<td>deep recursion</td>
+<td></td>
+<td>default 1000; raising it can crash the process on 3.11 and earlier (technique 8)</td>
+</tr>
+<tr>
+<td><code>nonlocal</code></td>
+<td>updating a &quot;global answer&quot; from a nested function</td>
+<td></td>
+<td>needed only when you ASSIGN (<code>x += 1</code>); mutating a list or dict doesn&#39;t need it</td>
+</tr>
+<tr>
+<td><code>math.inf</code>, <code>float(&quot;-inf&quot;)</code></td>
+<td>starting values for max/min, open BST bounds</td>
+<td></td>
+<td><code>max()</code> of an empty sequence raises: start from <code>-inf</code> or pass <code>default=</code></td>
+</tr>
+<tr>
+<td><code>iter()</code> + <code>next()</code></td>
+<td>consuming tokens once while deserializing / constructing</td>
+<td><code>O(1)</code> per token</td>
+<td>a shared iterator avoids passing an index around</td>
+</tr>
+<tr>
+<td><code>str.join</code> / <code>str.split</code></td>
+<td>serialization</td>
+<td><code>O(total length)</code></td>
+<td><code>s += token</code> in a loop can be <code>O(n²)</code></td>
+</tr>
+<tr>
+<td><code>dict</code></td>
+<td>value → index map (e.g. positions in an inorder list), node → result</td>
+<td><code>O(1)</code> average</td>
+<td>build the map once, outside the recursion</td>
+</tr>
+<tr>
+<td><code>collections.defaultdict(list)</code></td>
+<td>grouping nodes by level, column, or depth</td>
+<td><code>O(1)</code> average</td>
+<td></td>
+</tr>
+<tr>
+<td><code>heapq</code></td>
+<td>&quot;k closest / k largest values&quot; in a tree</td>
+<td>push/pop <code>O(log k)</code></td>
+<td>min-heap only: negate for a max-heap; put a tie-breaker before a node in tuples</td>
+</tr>
+<tr>
+<td><code>bisect</code></td>
+<td>binary search on a sorted list (e.g. a BST&#39;s inorder output)</td>
+<td><code>O(log n)</code> search, <code>O(n)</code> insert</td>
+<td>a sorted list is not a balanced BST: inserts are <code>O(n)</code></td>
+</tr>
+<tr>
+<td><code>functools.cache</code></td>
+<td>memoizing a function of a node</td>
+<td><code>O(1)</code> per lookup</td>
+<td>keys are nodes by identity; usually a bottom-up tuple return is cleaner</td>
+</tr>
+<tr>
+<td><code>sortedcontainers.SortedList</code></td>
+<td>an ordered set with <code>O(log n)</code> operations (a stand-in for a balanced BST)</td>
+<td>add/remove about <code>O(log n)</code>, index <code>O(log n)</code></td>
+<td>third party, <strong>not</strong> stdlib; available on LeetCode, ask before using it in an interview</td>
+</tr>
+</tbody></table>
+<p><strong>Handy idioms:</strong></p>
+<ul>
+<li><code>if node.left is None and node.right is None:</code> is the leaf test. <code>if not node.left and not node.right:</code> also works because nodes are always truthy.</li>
+<li><code>return root.val + f(root.left) + f(root.right)</code> with <code>f(None) = 0</code>: handle <code>None</code> once in the base case instead of checking both children everywhere.</li>
+<li><code>deque([root] if root else [])</code> starts a BFS safely for an empty tree.</li>
+<li><code>left, right = dfs(node.left), dfs(node.right)</code> then combine: the standard bottom-up shape.</li>
+<li><code>TreeNode(v, build(...), build(...))</code> builds a subtree in one expression.</li>
+<li>Compare nodes with <code>is</code> when you mean &quot;the same node&quot; (e.g. &quot;is this the target node?&quot;), and compare <code>.val</code> only when you mean &quot;same value&quot;. Values can repeat.</li>
+</ul>
+</details>
+
+<details>
+<summary><b>⚖️ Trade-offs &amp; complexity cheat sheet</b></summary>
+
+<table>
+<thead>
+<tr>
+<th>Technique</th>
+<th>Time</th>
+<th>Extra space</th>
+<th>Use when</th>
+<th>Watch out</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Recursive DFS (pre/in/post)</td>
+<td><code>O(n)</code></td>
+<td><code>O(h)</code> stack</td>
+<td>the default for almost every tree problem</td>
+<td><code>RecursionError</code> on deep trees in Python</td>
+</tr>
+<tr>
+<td>Iterative DFS with a stack</td>
+<td><code>O(n)</code></td>
+<td><code>O(h)</code></td>
+<td>deep trees, interviewer asks for no recursion</td>
+<td>right child pushed first for preorder</td>
+</tr>
+<tr>
+<td>Morris traversal</td>
+<td><code>O(n)</code></td>
+<td><code>O(1)</code></td>
+<td><code>O(1)</code> space traversal asked for</td>
+<td>modifies the tree temporarily; remove threads if stopping early</td>
+</tr>
+<tr>
+<td>BFS with deque</td>
+<td><code>O(n)</code></td>
+<td><code>O(w)</code>, up to about <code>n/2</code></td>
+<td>levels, shortest depth, closest node</td>
+<td><code>list.pop(0)</code> is <code>O(n)</code></td>
+</tr>
+<tr>
+<td>Top-down DFS</td>
+<td><code>O(n)</code></td>
+<td><code>O(h)</code></td>
+<td>answer depends on the root-to-node path</td>
+<td>undo changes to shared mutable state</td>
+</tr>
+<tr>
+<td>Bottom-up DFS</td>
+<td><code>O(n)</code></td>
+<td><code>O(h)</code></td>
+<td>answer built from children&#39;s answers</td>
+<td>define exactly what you return</td>
+</tr>
+<tr>
+<td>Global answer + different return value</td>
+<td><code>O(n)</code></td>
+<td><code>O(h)</code></td>
+<td>technique 6 (🛑 spoiler for #48, #59)</td>
+<td><code>nonlocal</code>; the initial value</td>
+</tr>
+<tr>
+<td>Calling an <code>O(n)</code> helper at every node</td>
+<td><code>O(n log n)</code> balanced, <code>O(n²)</code> skewed</td>
+<td><code>O(h)</code></td>
+<td>brute force only</td>
+<td>turn it into one bottom-up pass</td>
+</tr>
+<tr>
+<td>BST search / insert / delete</td>
+<td><code>O(h)</code></td>
+<td><code>O(1)</code> iterative, <code>O(h)</code> recursive</td>
+<td>BST given</td>
+<td><code>h = n</code> if unbalanced</td>
+</tr>
+<tr>
+<td>BST inorder (sorted values)</td>
+<td><code>O(n)</code></td>
+<td><code>O(h)</code></td>
+<td>you need the values in sorted order</td>
+<td>recursion depth on skewed trees</td>
+</tr>
+<tr>
+<td>Build balanced BST from sorted list</td>
+<td><code>O(n)</code></td>
+<td><code>O(log n)</code></td>
+<td>create a test BST, LeetCode 108</td>
+<td>slicing lists costs <code>O(n)</code> each: pass indices</td>
+</tr>
+<tr>
+<td>Serialize / deserialize (nulls)</td>
+<td><code>O(n)</code></td>
+<td><code>O(n)</code></td>
+<td>store or send a tree</td>
+<td>delimiter, negative numbers, recursion depth</td>
+</tr>
+<tr>
+<td>Two-tree simultaneous recursion</td>
+<td><code>O(min(n, m))</code> to compare, <code>O(n · m)</code> naive &quot;contains&quot;</td>
+<td><code>O(h)</code></td>
+<td>same / mirror / subtree checks</td>
+<td>hashing or serialization can make &quot;contains&quot; <code>O(n + m)</code></td>
+</tr>
+</tbody></table>
+<p><strong>Space summary:</strong> DFS is <code>O(h)</code>, BFS is <code>O(w)</code>. For a balanced tree <code>h = O(log n)</code> but <code>w = O(n)</code>; for a skewed tree <code>h = O(n)</code> but <code>w = 1</code>. Neither is always better; say which shape you expect.</p>
+<p><strong>Recursion vs iteration (say this out loud):</strong> recursion is shorter and usually what interviewers expect first. Mention its <code>O(h)</code> stack and Python&#39;s 1000-frame limit, and offer the iterative version for deep trees. Iterative bottom-up code is the hardest conversion (technique 8).</p>
+</details>
+
+<details>
+<summary><b>🎤 Pattern-level interviewer questions</b></summary>
+
+<blockquote>
+<p>🛑 A few answers touch the ideas of specific problems; each of those starts with its own red warning naming the problem. None gives full code for any of the 15.</p>
+</blockquote>
+<details>
+<summary>Q: What do you ask before writing any tree code?</summary>
+
+<p>Is it a <strong>BST</strong> or a general binary tree (the biggest difference in approach)? Can the tree be <strong>empty</strong>? How many nodes, and can it be very <strong>deep / skewed</strong> (decides recursion vs iteration in Python)? Are values <strong>distinct</strong>, and can they be <strong>negative</strong> (matters for path sums and for starting a max at 0)? May I <strong>modify</strong> the tree? Do nodes have <strong>parent pointers</strong>? For a path question: must the path start at the root, end at a leaf, or can it be between any two nodes? Can a path be a single node?</p>
+</details>
+
+<details>
+<summary>Q: Why is the space of your recursive solution O(h) and not O(1) or O(n)?</summary>
+
+<p>Each open call keeps a stack frame until it returns, and at any moment the open calls form one root-to-node path. The longest such path has <code>h + 1</code> nodes, so the stack peaks at <code>O(h)</code>. That&#39;s <code>O(log n)</code> for a balanced tree and <code>O(n)</code> for a skewed one, so the worst case is <code>O(n)</code>. It&#39;s never <code>O(1)</code>: the call stack is real memory (and in Python it&#39;s capped at 1000 frames by default). Only Morris traversal gets to true <code>O(1)</code> extra space.</p>
+</details>
+
+<details>
+<summary>Q: BFS or DFS? Which uses less memory?</summary>
+
+<p>DFS uses <code>O(h)</code>, BFS uses <code>O(w)</code> (the widest level). Balanced trees are wide at the bottom (the last level has about <code>n/2</code> nodes), so DFS wins there; skewed trees are deep and narrow, so BFS wins there. Choose by the question first: anything about levels, or the closest / shallowest node, is BFS (it can stop early at the first match); anything about subtrees, paths or sorted order is DFS.</p>
+</details>
+
+<details>
+<summary>Q: How do you decide between passing values down and returning values up?</summary>
+
+<blockquote>
+<p>🛑 <b>Hint-level spoiler for #55 (Count Good Nodes) and #48 (Diameter) / #59 (Maximum Path Sum).</b></p>
+</blockquote>
+<p>If a node needs information from its ancestors (the path from the root: a running sum, a max so far, allowed bounds), pass it down as a parameter (top-down). If a node&#39;s answer can be computed from its children&#39;s answers (size, height, &quot;is it valid&quot;, best path inside), return it up (bottom-up). If the final answer isn&#39;t what the parent needs, use bottom-up plus a recorded global answer. Many hard problems combine them. (This is the main idea behind #55 and #47 to #49, #59.)</p>
+</details>
+
+<details>
+<summary>Q: Your recursion calls a helper that walks the whole subtree, at every node. What's the complexity, and how do you fix it?</summary>
+
+<blockquote>
+<p>🛑 <b>Spoiler for #49 (Balanced Binary Tree): this is its brute-force-to-optimal step.</b></p>
+</blockquote>
+<p>Each node is walked once for every ancestor (plus itself), so the total is the sum of all depths: <code>O(n log n)</code> for a balanced tree, <code>O(n²)</code> for a skewed tree (<code>1 + 2 + ... + n</code>). Fix: compute the helper&#39;s value in the same bottom-up pass and return it (or a tuple of what you need), so each node is processed once: <code>O(n)</code>. This is the standard &quot;brute force to optimal&quot; step in several Easy tree problems, e.g. the balanced-tree check (#49).</p>
+</details>
+
+<details>
+<summary>Q: Now write it without recursion.</summary>
+
+<p>Say the approach first: &quot;I&#39;ll simulate the call stack with a list.&quot; For order-independent work, push <code>(node, state)</code> pairs and pop. For inorder, use the go-left-then-pop loop. For bottom-up, use a postorder walk with a &quot;children done&quot; flag and store each child&#39;s result in a dict until its parent is processed (technique 8). For level questions, BFS needs no stack at all. Mention that the explicit stack lives on the heap, so the 1000-frame limit doesn&#39;t apply.</p>
+</details>
+
+<details>
+<summary>Q: The tree has 10^5 nodes and may be skewed. Is your recursive solution OK in Python?</summary>
+
+<p>Not reliably. Depth can reach 10^5 frames, the default limit is 1000, and Python has no tail-call optimization, so it raises <code>RecursionError</code>. <code>sys.setrecursionlimit(10**6)</code> often works on CPython 3.11+ for pure Python recursion, but it&#39;s process-wide, costs memory per frame, and on 3.10 and earlier (or on 3.11 when the recursion goes through C code) it can crash the interpreter with a segfault instead of a clean error. You also don&#39;t know which version the interviewer&#39;s or judge&#39;s environment runs. The robust answer is an iterative version with an explicit stack or BFS.</p>
+</details>
+
+<details>
+<summary>Q: How can you traverse a tree in O(1) extra space?</summary>
+
+<p>Morris traversal (technique 3): before descending into a left subtree, make its rightmost node point back to the current node (a thread), and remove the thread when you come back. <code>O(n)</code> time because each edge is walked a constant number of times. Trade-offs: it modifies the tree during the walk (not thread-safe, not for read-only data) and you must clean up threads if you exit early. With parent pointers you can also do an <code>O(1)</code>-space walk by moving up via <code>parent</code> instead.</p>
+</details>
+
+<details>
+<summary>Q: Which traversals let you rebuild a tree?</summary>
+
+<blockquote>
+<p>🛑 <b>Hint-level for #58 (Construct Binary Tree from Preorder and Inorder) and #60 (Serialize and Deserialize).</b></p>
+</blockquote>
+<p>With distinct values and no null markers, you need inorder plus one of preorder, postorder or level order; preorder + postorder is ambiguous unless the tree is full. With null markers, preorder alone (or postorder alone, or level order alone) is enough, but inorder alone is not, since it doesn&#39;t reveal the root. A BST&#39;s preorder alone is enough because the ordering tells you where the left subtree ends. (Knowing the fact is not the same as the algorithm: #58 asks you to build it efficiently.)</p>
+</details>
+
+<details>
+<summary>Q: Inorder of a BST is sorted. Why, and how do interviewers use that?</summary>
+
+<blockquote>
+<p>🛑 <b>Spoiler for #56 (Validate BST) and #57 (Kth Smallest in a BST): the uses below are their key ideas.</b></p>
+</blockquote>
+<p>Inorder emits the left subtree (all smaller), the node, then the right subtree (all larger), so by induction the output is increasing; conversely a strictly increasing inorder means the tree is a BST. Uses: k-th smallest (stop the iterative inorder after k pops), validating a BST (compare each value with the previous one), finding two swapped nodes (LeetCode 99), converting a BST to a sorted list or doubly linked list, and the BST iterator (LeetCode 173, <code>O(h)</code> memory with a stack).</p>
+</details>
+
+<details>
+<summary>Q: What happens to BST operations if the tree becomes unbalanced? How would you prevent it?</summary>
+
+<p>All of search, insert and delete are <code>O(h)</code>, so on a skewed BST (e.g. sorted inserts) they degrade to <code>O(n)</code>. Prevent it with a self-balancing tree: AVL (strict height balance, faster lookups) or red-black (looser balance, fewer rotations on updates; used by C++ <code>std::map</code> and Java <code>TreeMap</code>). For data on disk, B-trees / B+ trees (databases, file systems) keep the height tiny by storing many keys per node. If all data is known upfront, build a balanced BST from the sorted list in <code>O(n)</code>. In Python, without a stdlib balanced BST, use <code>bisect</code> on a sorted list (fine for mostly-read workloads), <code>heapq</code> if you only need the min, or <code>sortedcontainers</code> if allowed.</p>
+</details>
+
+<details>
+<summary>Q: How would you implement k-th smallest if the BST is modified often and queried often?</summary>
+
+<blockquote>
+<p>🛑 <b>Spoiler for #57 (Kth Smallest in a BST): this is its follow-up. Solve #57 first.</b></p>
+</blockquote>
+<p>Store in every node the size of its subtree. Then compare <code>k</code> with <code>size(left) + 1</code>: equal means this node, smaller means go left, larger means go right with <code>k - size(left) - 1</code>. That&#39;s <code>O(h)</code> per query, and insert/delete update the sizes along the path in <code>O(h)</code>. With a balanced BST that&#39;s <code>O(log n)</code> for everything. (This is the well-known follow-up of #57.)</p>
+</details>
+
+<details>
+<summary>Q: How do you check if two trees are equal, or if one contains the other, efficiently?</summary>
+
+<blockquote>
+<p>🛑 <b>Spoiler for #50 (Same Tree) and #51 (Subtree of Another Tree): the first two sentences are their standard approaches.</b></p>
+</blockquote>
+<p>Equality: simultaneous recursion, <code>O(min(n, m))</code>, stop at the first difference. Containment (&quot;is T a subtree of S&quot;): naive is <code>O(n · m)</code> (compare at every node of S). Faster ideas: serialize both with null markers and delimiters and do a substring search (KMP gives <code>O(n + m)</code>), or hash every subtree bottom-up (a <strong>Merkle</strong> hash: combine the node&#39;s value with its children&#39;s hashes) and compare hashes, verifying on a match to rule out collisions. These are the follow-ups of #50 and #51.</p>
+</details>
+
+<details>
+<summary>Q: The tree is too big for one machine's memory, or is streamed. What changes?</summary>
+
+<p>Recursion over the whole tree isn&#39;t possible in memory, so traverse in a streaming way: a preorder serialization with null markers can be processed token by token while keeping only <code>O(h)</code> state (a stack of open nodes), which is how a parser handles nested data like JSON or XML. Bottom-up aggregates (sum, height, size) can be computed by splitting the tree at subtrees, processing each subtree on a different machine, and combining the results at the parent, which is exactly how the recursion combines children. Real systems store huge ordered data in B-trees on disk, reading one node (a disk page) at a time.</p>
+</details>
+
+<details>
+<summary>Q: What if nodes have parent pointers?</summary>
+
+<p>You can walk up as well as down, so a tree behaves like an undirected graph. Upward walks make some problems easy: the lowest common ancestor of two nodes becomes &quot;the first node where the two upward paths meet&quot;, like the intersection of two linked lists, in <code>O(h)</code> time and <code>O(1)</code> space. Distance-K problems (LeetCode 863) often build parent pointers first with a DFS, then run a BFS from the target with a <code>visited</code> set.</p>
+</details>
+
+<details>
+<summary>Q: What's the difference between a binary heap and a BST? When would you use each?</summary>
+
+<p>Both are binary trees with an ordering rule, but different rules. A <strong>heap</strong> only requires each parent to be smaller than (min-heap) or larger than (max-heap) its children, and it is always a <strong>complete</strong> tree, so it lives in an array with no pointers (<code>heapq</code>). It gives the min in <code>O(1)</code> and push/pop in <code>O(log n)</code> <strong>guaranteed</strong>, but searching for an arbitrary value is <code>O(n)</code> and it has no sorted order. A <strong>BST</strong> orders whole subtrees (left &lt; node &lt; right), so it supports search, successor, range queries and sorted iteration in <code>O(h)</code>, but its height is only <code>O(log n)</code> if it is balanced. Use a heap for &quot;repeatedly take the smallest / k largest&quot; (priority queues, Dijkstra); use a balanced BST for &quot;find, delete arbitrary items, and keep them in order&quot;.</p>
+</details>
+
+<details>
+<summary>Q: How many different binary trees (shapes) with n nodes are there?</summary>
+
+<p>The <strong>Catalan number</strong> <code>C(n) = (2n)! / ((n + 1)! n!)</code>: 1, 1, 2, 5, 14, 42, ... for <code>n = 0, 1, 2, ...</code>. Reason: pick how many nodes go into the left subtree (<code>i</code> from 0 to <code>n - 1</code>); the right gets <code>n - 1 - i</code>, so <code>C(n) = sum of C(i) · C(n - 1 - i)</code>. The same number counts the BSTs on the values <code>1..n</code> (each shape has exactly one valid labeling), which is LeetCode 96. It grows like <code>4^n</code>, which is why &quot;try every tree&quot; brute force is hopeless.</p>
+</details>
+
+<details>
+<summary>Q: How do these ideas change for an N-ary tree?</summary>
+
+<p>Very little. Replace &quot;left and right&quot; with a loop over <code>node.children</code>. Preorder and postorder still exist; inorder doesn&#39;t have a natural meaning. Height becomes <code>1 + max(child heights, default=-1)</code>, BFS is identical, and serialization needs either a child count per node or an end-of-children marker. Tries (Tries section) are N-ary trees keyed by characters.</p>
+</details>
+
+</details>
+
+<details>
+<summary><b>🪤 Classic traps</b></summary>
+
+<ul>
+<li><strong>Forgetting the empty tree</strong> → <code>root.val</code> on <code>None</code> crashes. Make <code>None</code> the base case of every recursion, and guard BFS with <code>deque([root] if root else [])</code>.</li>
+<li><strong>Mixing up depth conventions</strong> → edges vs nodes. Check the example output (a single node: is the answer 0 or 1?).</li>
+<li><strong>Assuming a binary tree is a BST</strong> (or the other way round) → read the problem statement twice.</li>
+<li><strong>Leaf vs <code>None</code> confusion</strong> → &quot;root-to-leaf&quot; paths must end at a node with no children. Treating a <code>None</code> child of a one-child node as the end of a path counts paths that end at an internal node (classic in min depth and path sum problems).</li>
+<li><strong>Starting a maximum at 0</strong> → wrong when all values are negative. Start at <code>-inf</code> or at the root&#39;s value.</li>
+<li><strong><code>UnboundLocalError</code> in a nested function</strong> → assigning to an outer variable needs <code>nonlocal</code>; using <code>self.x</code> or a list cell avoids it.</li>
+<li><strong>Not undoing shared state</strong> → appending to a shared <code>path</code> list and forgetting <code>path.pop()</code> (or saving <code>path</code> itself instead of a copy: later changes alter the saved list).</li>
+<li><strong>Calling an <code>O(n)</code> helper at every node</strong> → <code>O(n²)</code> on skewed trees. Return everything you need from one bottom-up pass.</li>
+<li><strong>Using <code>list.pop(0)</code> as a queue</strong> → <code>O(n)</code> per pop, so BFS becomes <code>O(n²)</code>. Use <code>deque.popleft()</code>.</li>
+<li><strong>Reading <code>len(queue)</code> inside the loop condition</strong> → <code>while i &lt; len(queue)</code> changes as you append. Freeze the level size with <code>for _ in range(len(queue))</code>.</li>
+<li><strong>Iterative preorder pushing left first</strong> → you get node, right, left. Push right first.</li>
+<li><strong>Deep recursion in Python</strong> → <code>RecursionError</code> beyond about 1000 levels. Use an explicit stack or BFS, or raise the limit knowing the risks.</li>
+<li><strong>Comparing nodes by value when you mean identity</strong> → &quot;is this node p?&quot; should be <code>node is p</code>; values can repeat.</li>
+<li><strong>Forgetting to reattach after a recursive modify</strong> → write <code>root.left = delete(root.left, key)</code>, not just <code>delete(root.left, key)</code>, so a replaced child is linked back in.</li>
+<li><strong>Leaving Morris threads in place</strong> → breaking out of a Morris loop early leaves cycles in the tree.</li>
+<li><strong>Serializing without delimiters or null markers</strong> → <code>&quot;12&quot;</code> could be 12 or 1 then 2; missing nulls make the shape ambiguous.</li>
+<li><strong>Slicing lists in recursive construction</strong> → <code>arr[1:mid]</code> copies <code>O(n)</code> each time, giving <code>O(n²)</code> total. Pass index ranges instead.</li>
+<li><strong>Building a string with <code>+=</code> in recursion</strong> → can be <code>O(n²)</code>. Collect tokens in a list and <code>join</code> once.</li>
+<li><strong>Mutating the input tree when the caller still needs it</strong> → ask first (inverting, deleting, or Morris all modify it).</li>
+<li><strong>Testing a value for truthiness</strong> → <code>if node.val:</code> or <code>if not values[i]:</code> treats a real value <code>0</code> as missing. Test nodes with <code>is None</code> / <code>is not None</code>, and never use a value&#39;s truthiness to mean &quot;present&quot;.</li>
+<li><strong>Keeping the answer in a class attribute or module-level variable</strong> → <code>class Solution: ans = []</code> (or a global list) is shared by every test case LeetCode runs in the same process, so results from earlier tests leak into later ones. Create the state inside the method (<code>self.ans = []</code> or a local plus <code>nonlocal</code>).</li>
+<li><strong>Mutable default arguments</strong> → <code>def dfs(node, path=[])</code> creates the list once, when the function is defined, and every call that omits <code>path</code> shares it. Use <code>path=None</code> and create the list inside, or pass it explicitly.</li>
+<li><strong>Putting nodes in a heap with ties</strong> → <code>heapq.heappush(h, (node.val, node))</code> raises <code>TypeError</code> when two values are equal, because Python then compares the <code>TreeNode</code>s, which don&#39;t support <code>&lt;</code>. Push <code>(val, counter, node)</code> with a running counter (or <code>id(node)</code>) as the tie-breaker.</li>
+</ul>
+<details>
+<summary>🛑 Spoiler for #56 (Validate Binary Search Tree): the classic BST trap</summary>
+
+<blockquote>
+<p>🛑 <b>This trap is the whole point of #56. Solve it first.</b></p>
+</blockquote>
+<p><strong>Checking a node only against its children</strong> → a BST requires the ordering against <strong>all</strong> ancestors, not just the parent: in <code>[5, 1, 6, None, None, 3, 7]</code> every node is correct relative to its children, but 3 is in 5&#39;s right subtree, so it&#39;s not a BST.</p>
+</details>
+
+</details>
+
+<details>
+<summary><b>🗺️ Problems in this pattern (NeetCode 150) and what each one teaches</b></summary>
+
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Problem</th>
+<th>Difficulty</th>
+<th>What it teaches (no solution)</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>46</td>
+<td><a href="https://leetcode.com/problems/invert-binary-tree/">Invert Binary Tree (226)</a></td>
+<td>Easy</td>
+<td>Visiting every node and changing the structure; recursion vs BFS vs stack.</td>
+</tr>
+<tr>
+<td>47</td>
+<td><a href="https://leetcode.com/problems/maximum-depth-of-binary-tree/">Maximum Depth of Binary Tree (104)</a></td>
+<td>Easy</td>
+<td>The simplest bottom-up recursion; three ways to traverse.</td>
+</tr>
+<tr>
+<td>48</td>
+<td><a href="https://leetcode.com/problems/diameter-of-binary-tree/">Diameter of Binary Tree (543)</a></td>
+<td>Easy</td>
+<td>Paths that may bend through any node; deciding exactly what the recursion returns.</td>
+</tr>
+<tr>
+<td>49</td>
+<td><a href="https://leetcode.com/problems/balanced-binary-tree/">Balanced Binary Tree (110)</a></td>
+<td>Easy</td>
+<td>A precise definition of &quot;balanced&quot;; avoiding repeated work (<code>O(n²)</code> vs <code>O(n)</code>).</td>
+</tr>
+<tr>
+<td>50</td>
+<td><a href="https://leetcode.com/problems/same-tree/">Same Tree (100)</a></td>
+<td>Easy</td>
+<td>Recursing on two trees at once.</td>
+</tr>
+<tr>
+<td>51</td>
+<td><a href="https://leetcode.com/problems/subtree-of-another-tree/">Subtree of Another Tree (572)</a></td>
+<td>Easy</td>
+<td>Checking for a pattern tree inside a bigger tree; hashing/serialization follow-ups.</td>
+</tr>
+<tr>
+<td>52</td>
+<td><a href="https://leetcode.com/problems/lowest-common-ancestor-of-a-binary-search-tree/">Lowest Common Ancestor of a BST (235)</a></td>
+<td>Medium</td>
+<td>Using the BST ordering instead of a general-tree search.</td>
+</tr>
+<tr>
+<td>53</td>
+<td><a href="https://leetcode.com/problems/binary-tree-level-order-traversal/">Binary Tree Level Order Traversal (102)</a></td>
+<td>Medium</td>
+<td>BFS that knows where each level ends.</td>
+</tr>
+<tr>
+<td>54</td>
+<td><a href="https://leetcode.com/problems/binary-tree-right-side-view/">Binary Tree Right Side View (199)</a></td>
+<td>Medium</td>
+<td>A per-level question; BFS or DFS with depth.</td>
+</tr>
+<tr>
+<td>55</td>
+<td><a href="https://leetcode.com/problems/count-good-nodes-in-binary-tree/">Count Good Nodes In Binary Tree (1448)</a></td>
+<td>Medium</td>
+<td>Passing path information down (top-down).</td>
+</tr>
+<tr>
+<td>56</td>
+<td><a href="https://leetcode.com/problems/validate-binary-search-tree/">Validate Binary Search Tree (98)</a></td>
+<td>Medium</td>
+<td>The exact BST definition and its edge cases.</td>
+</tr>
+<tr>
+<td>57</td>
+<td><a href="https://leetcode.com/problems/kth-smallest-element-in-a-bst/">Kth Smallest Element In a BST (230)</a></td>
+<td>Medium</td>
+<td>Using BST order; the frequent-updates follow-up.</td>
+</tr>
+<tr>
+<td>58</td>
+<td><a href="https://leetcode.com/problems/construct-binary-tree-from-preorder-and-inorder-traversal/">Construct Binary Tree From Preorder And Inorder Traversal (105)</a></td>
+<td>Medium</td>
+<td>What each traversal tells you; getting from <code>O(n²)</code> to <code>O(n)</code>.</td>
+</tr>
+<tr>
+<td>59</td>
+<td><a href="https://leetcode.com/problems/binary-tree-maximum-path-sum/">Binary Tree Maximum Path Sum (124)</a></td>
+<td>Hard</td>
+<td>Best path anywhere in the tree, with negative values.</td>
+</tr>
+<tr>
+<td>60</td>
+<td><a href="https://leetcode.com/problems/serialize-and-deserialize-binary-tree/">Serialize And Deserialize Binary Tree (297)</a></td>
+<td>Hard</td>
+<td>Designing a format; null markers; reading tokens back in order.</td>
+</tr>
+</tbody></table>
+<p><strong>Suggested order:</strong> 47, 46, 50 (basic recursion), 53, 54 (BFS), 49, 48 (bottom-up and the global answer), 51, 55 (helpers and top-down), 52, 57, 56 (BST), then 58, 60 and 59.</p>
+</details>
+
+<details>
+<summary><b>➕ Beyond the 150: other problems in this pattern worth knowing</b></summary>
+
+<p><strong>Traversal drills</strong></p>
+<ul>
+<li><a href="https://leetcode.com/problems/binary-tree-inorder-traversal/">Binary Tree Inorder (94)</a>, <a href="https://leetcode.com/problems/binary-tree-preorder-traversal/">Preorder (144)</a>, <a href="https://leetcode.com/problems/binary-tree-postorder-traversal/">Postorder (145)</a>: write each recursively, iteratively and with Morris.</li>
+<li><a href="https://leetcode.com/problems/n-ary-tree-level-order-traversal/">N-ary Tree Level Order Traversal (429)</a>: the same ideas with a children list.</li>
+</ul>
+<p><strong>BFS and levels</strong></p>
+<ul>
+<li><a href="https://leetcode.com/problems/minimum-depth-of-binary-tree/">Minimum Depth of Binary Tree (111)</a>: BFS early exit (technique 4); the leaf-vs-None trap.</li>
+<li><a href="https://leetcode.com/problems/binary-tree-zigzag-level-order-traversal/">Binary Tree Zigzag Level Order Traversal (103)</a>, <a href="https://leetcode.com/problems/average-of-levels-in-binary-tree/">Average of Levels (637)</a>, <a href="https://leetcode.com/problems/find-largest-value-in-each-tree-row/">Find Largest Value in Each Tree Row (515)</a>.</li>
+<li><a href="https://leetcode.com/problems/populating-next-right-pointers-in-each-node/">Populating Next Right Pointers (116)</a> and <a href="https://leetcode.com/problems/populating-next-right-pointers-in-each-node-ii/">II (117)</a>: <code>O(1)</code>-space level linking.</li>
+<li><a href="https://leetcode.com/problems/maximum-width-of-binary-tree/">Maximum Width of Binary Tree (662)</a>: heap-style indices <code>2i + 1</code>, <code>2i + 2</code> per level.</li>
+<li><a href="https://leetcode.com/problems/check-completeness-of-a-binary-tree/">Check Completeness of a Binary Tree (958)</a>: the <code>is_complete</code> BFS above.</li>
+<li><a href="https://leetcode.com/problems/vertical-order-traversal-of-a-binary-tree/">Vertical Order Traversal (987)</a>: BFS/DFS with column numbers and sorting. Meta favourite (premium variant 314).</li>
+<li><a href="https://leetcode.com/problems/all-nodes-distance-k-in-binary-tree/">All Nodes Distance K in Binary Tree (863)</a>: parent pointers + BFS.</li>
+</ul>
+<p><strong>Top-down and path problems</strong></p>
+<ul>
+<li><a href="https://leetcode.com/problems/path-sum/">Path Sum (112)</a>, <a href="https://leetcode.com/problems/path-sum-ii/">Path Sum II (113)</a> (backtracking with a path list), <a href="https://leetcode.com/problems/path-sum-iii/">Path Sum III (437)</a> (prefix sums passed down).</li>
+<li><a href="https://leetcode.com/problems/sum-root-to-leaf-numbers/">Sum Root to Leaf Numbers (129)</a>, <a href="https://leetcode.com/problems/binary-tree-paths/">Binary Tree Paths (257)</a>: technique 5&#39;s examples.</li>
+<li><a href="https://leetcode.com/problems/symmetric-tree/">Symmetric Tree (101)</a>: two-pointer recursion on one tree.</li>
+</ul>
+<p><strong>Bottom-up, global answer, tree DP</strong></p>
+<ul>
+<li><a href="https://leetcode.com/problems/binary-tree-tilt/">Binary Tree Tilt (563)</a>: technique 6&#39;s example.</li>
+<li><a href="https://leetcode.com/problems/longest-univalue-path/">Longest Univalue Path (687)</a>: same shape as the diameter.</li>
+<li><a href="https://leetcode.com/problems/lowest-common-ancestor-of-a-binary-tree/">Lowest Common Ancestor of a Binary Tree (236)</a>: the general-tree version of #52; one of the most asked tree questions at big tech.</li>
+<li><a href="https://leetcode.com/problems/house-robber-iii/">House Robber III (337)</a>: returning a pair (technique 5).</li>
+<li><a href="https://leetcode.com/problems/binary-tree-cameras/">Binary Tree Cameras (968)</a> (Hard): greedy bottom-up with three states.</li>
+<li><a href="https://leetcode.com/problems/count-complete-tree-nodes/">Count Complete Tree Nodes (222)</a>: faster than <code>O(n)</code> by using the complete shape.</li>
+<li><a href="https://leetcode.com/problems/flatten-binary-tree-to-linked-list/">Flatten Binary Tree to Linked List (114)</a>: preorder rewiring; has a Morris-like <code>O(1)</code> solution.</li>
+<li><a href="https://leetcode.com/problems/delete-nodes-and-return-forest/">Delete Nodes And Return Forest (1110)</a>: the &quot;return the new subtree root&quot; pattern.</li>
+</ul>
+<p><strong>BST</strong></p>
+<ul>
+<li><a href="https://leetcode.com/problems/search-in-a-binary-search-tree/">Search in a BST (700)</a>, <a href="https://leetcode.com/problems/insert-into-a-binary-search-tree/">Insert into a BST (701)</a>, <a href="https://leetcode.com/problems/delete-node-in-a-bst/">Delete Node in a BST (450)</a>: technique 7.</li>
+<li><a href="https://leetcode.com/problems/convert-sorted-array-to-binary-search-tree/">Convert Sorted Array to BST (108)</a>, <a href="https://leetcode.com/problems/balance-a-binary-search-tree/">Balance a BST (1382)</a>.</li>
+<li><a href="https://leetcode.com/problems/binary-search-tree-iterator/">Binary Search Tree Iterator (173)</a>: iterative inorder paused between calls, <code>O(h)</code> memory.</li>
+<li><a href="https://leetcode.com/problems/inorder-successor-in-bst/">Inorder Successor in BST (285)</a> (premium): <code>bst_successor</code> above.</li>
+<li><a href="https://leetcode.com/problems/recover-binary-search-tree/">Recover Binary Search Tree (99)</a>: two swapped nodes; Morris for <code>O(1)</code> space.</li>
+<li><a href="https://leetcode.com/problems/two-sum-iv-input-is-a-bst/">Two Sum IV - Input is a BST (653)</a>, <a href="https://leetcode.com/problems/closest-binary-search-tree-value/">Closest BST Value (270)</a> (premium), <a href="https://leetcode.com/problems/convert-bst-to-greater-tree/">Convert BST to Greater Tree (538)</a> (reverse inorder).</li>
+<li><a href="https://leetcode.com/problems/convert-binary-search-tree-to-sorted-doubly-linked-list/">Convert BST to Sorted Doubly Linked List (426)</a> (premium): a Meta favourite.</li>
+</ul>
+<p><strong>Construction and serialization</strong></p>
+<ul>
+<li><a href="https://leetcode.com/problems/construct-binary-tree-from-inorder-and-postorder-traversal/">Construct from Inorder and Postorder (106)</a>, <a href="https://leetcode.com/problems/construct-binary-tree-from-preorder-and-postorder-traversal/">from Preorder and Postorder (889)</a>, <a href="https://leetcode.com/problems/construct-binary-search-tree-from-preorder-traversal/">BST from Preorder (1008)</a>.</li>
+<li><a href="https://leetcode.com/problems/serialize-and-deserialize-bst/">Serialize and Deserialize BST (449)</a>: no null markers needed.</li>
+<li><a href="https://leetcode.com/problems/find-duplicate-subtrees/">Find Duplicate Subtrees (652)</a>: serialize or hash every subtree.</li>
+</ul>
+<p><strong>Sources:</strong></p>
+<ul>
+<li><a href="https://techinterviewhandbook.org/algorithms/tree/">Tech Interview Handbook: Tree cheatsheet</a></li>
+<li><a href="https://interviewing.io/binary-trees-interview-questions">interviewing.io: Binary trees interview questions and tips</a></li>
+<li><a href="https://labuladong.online/algo/en/data-structure/serialize-and-deserialize-binary-tree/">labuladong: Binary tree serialization (which traversals determine a tree)</a></li>
+<li><a href="https://discuss.python.org/t/is-the-sys-recursion-limit-now-bad-obsolete/49140">discuss.python.org: Is the sys recursion limit now obsolete? (3.11/3.12 recursion changes)</a></li>
+<li><a href="https://docs.python.org/whatsnew/3.12.html">What&#39;s New in Python 3.12 (sys.setrecursionlimit now applies only to Python code)</a></li>
+<li><a href="https://poanchen.github.io/blog/2019/09/13/why-using-a-global-variable-to-solve-Leetcode-problem-can-be-a-bad-idea">Why using a global variable to solve a LeetCode problem can be a bad idea (state shared across test cases)</a></li>
+</ul>
+</details></div>
+  </section>
+
+  <nav class="pager" aria-label="Other patterns">
+    <a href="../linked-list/"><small>← Previous pattern</small>Linked List</a>
+    <a class="nx" href="../heap-priority-queue/"><small>Next pattern →</small>Heap / Priority Queue</a>
+  </nav>
+</div>
+
+</main>
+<footer class="foot"><div class="wrap">
+  <span>NeetCode Visual Lab · 150 problems · 18 patterns · built from Shashank's study notes</span>
+  <span>Problems are from the <a href="https://neetcode.io/roadmap">NeetCode 150 roadmap</a>. Your progress is saved in this browser only.</span>
+</div></footer>
+<script src="../../assets/site.js"></script>
+</body>
+</html>

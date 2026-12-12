@@ -1,0 +1,27 @@
+/* Website skin for the stepper app: same fonts, background and accents as the landing and pattern pages.
+   Only colours and a breadcrumb: nothing here changes sizes inside the step-through. */
+@font-face { font-family: "Inter"; font-style: normal; font-weight: 100 900; font-display: swap; src: url("../assets/inter-latin-wght-normal.woff2") format("woff2"); }
+@font-face { font-family: "JetBrains Mono"; font-style: normal; font-weight: 100 800; font-display: swap; src: url("../assets/jetbrains-mono-latin-wght-normal.woff2") format("woff2"); }
+[data-theme="dark"] { --bg: #0d0f14; --surface: #161922; --surface2: #1e2230; --line: #292e3c; --code-bg: #12141b; }
+[data-theme="light"] { --bg: #f7f6f2; --surface2: #f1f0ea; --line: #dedbd1; }
+body { -webkit-font-smoothing: antialiased; }
+body::before { content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none; background-image: radial-gradient(rgba(255,255,255,.05) 1px, transparent 1.2px); background-size: 26px 26px; }
+[data-theme="light"] body::before { background-image: radial-gradient(rgba(20,25,40,.06) 1px, transparent 1.2px); }
+.brand { color: var(--ink); text-decoration: none; display: inline-flex; align-items: center; gap: 9px; }
+.brand:hover .brand-name { text-decoration: underline; }
+.crumbs { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; font-size: .88rem; color: var(--muted); margin: -4px 0 8px; }
+.crumbs a { color: var(--muted); text-decoration: none; } .crumbs a:hover { color: var(--ink); text-decoration: underline; }
+.solvebtn { border: 1px solid var(--line); background: var(--surface); border-radius: 8px; padding: 5px 12px; font-weight: 600; white-space: nowrap; color: var(--muted); }
+.solvebtn:hover { border-color: var(--yes); color: var(--yes); }
+.solvebtn.on { background: var(--yes-bg); border-color: var(--yes); color: var(--yes); }
+.pyload { color: var(--muted); }
+/* solved problems in the list: a tick takes the place of the difficulty dot */
+.sitem.solved .dd { width: auto; height: auto; background: none; border-radius: 0; line-height: 1; }
+.sitem.solved .dd::before { content: "✓"; color: var(--yes); font-size: .8rem; font-weight: 800; }
+.sitem.solved .st { color: var(--muted); }
+/* phone: "Mark as solved" on its own row, the two links side by side under it */
+@media (max-width: 640px) {
+  .plinks { display: grid; grid-template-columns: 1fr 1fr; width: 100%; }
+  .plinks .solvebtn { grid-column: 1 / -1; padding: 7px 12px; }
+  .plinks .linkbtn { text-align: center; }
+}

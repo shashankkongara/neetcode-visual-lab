@@ -1,0 +1,1112 @@
+<!DOCTYPE html>
+<html lang="en" data-root="../../" data-up="../../#roadmap">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sliding Window · NeetCode Visual Lab</title>
+<meta name="description" content="Sliding Window: A stretchy frame over the array that grows on the right and shrinks on the left. 6 NeetCode problems with step-by-step visual walkthroughs.">
+<meta property="og:title" content="Sliding Window · NeetCode Visual Lab">
+<meta property="og:description" content="Sliding Window: A stretchy frame over the array that grows on the right and shrinks on the left. 6 NeetCode problems with step-by-step visual walkthroughs.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#0d0f14">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%236b6ef0'/%3E%3Cpath d='M16 9v6M16 15c0 4-7 3-7 8M16 15c0 4 7 3 7 8' fill='none' stroke='white' stroke-width='2.2' stroke-linecap='round'/%3E%3Ccircle cx='16' cy='8' r='2.6' fill='white'/%3E%3Ccircle cx='9' cy='24' r='2.6' fill='white'/%3E%3Ccircle cx='23' cy='24' r='2.6' fill='white'/%3E%3C/svg%3E">
+<link rel="preload" href="../../assets/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/site.css">
+<script>(function(){var t;try{t=localStorage.getItem("lab-theme")}catch(e){}document.documentElement.dataset.theme=(t==="light"||t==="dark")?t:"dark";})();</script>
+</head>
+<body>
+<a class="sr" href="#main">Skip to content</a>
+<header class="nav"><div class="wrap">
+  <a class="brand" href="../../"><svg width="26" height="26" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#6b6ef0"/><path d="M16 9v6M16 15c0 4-7 3-7 8M16 15c0 4 7 3 7 8" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/><circle cx="16" cy="8" r="2.6" fill="#fff"/><circle cx="9" cy="24" r="2.6" fill="#fff"/><circle cx="23" cy="24" r="2.6" fill="#fff"/></svg><span>NeetCode Visual Lab</span></a>
+  <nav class="nav-links" aria-label="Site">
+    <a href="../../#roadmap">Roadmap</a>
+    <a href="../../patterns/">Patterns</a>
+    <a href="../../lab/">Lab</a>
+  </nav>
+  <div class="nav-right">
+    <button class="search-btn" data-search aria-label="Search problems and patterns"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><span class="lbl">Search problems…</span><kbd>/</kbd></button>
+    <button class="icon-btn" data-theme-toggle aria-label="Switch between dark and light"><svg class="only-dark" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><svg class="only-light" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
+  </div>
+</div></header>
+<main id="main">
+
+<div class="wrap">
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../#roadmap">Roadmap</a><span aria-hidden="true">›</span><span>Sliding Window</span></nav>
+  <header class="phero">
+    <div><span class="eyebrow">Pattern 3 of 18 · problems #15–20</span>
+      <h1>Sliding Window</h1><p class="lead">A stretchy frame over the array that grows on the right and shrinks on the left.</p></div>
+    <div class="ring" id="ring" role="img" aria-label="Your progress in this pattern"><div><b>0/6</b><span>solved</span></div></div>
+  </header>
+  <div class="tiles">
+    <section class="tile"><h2>What it is</h2><p>A window is a stretch of neighbouring items between a left and a right pointer. Instead of recomputing everything for each stretch, you add the item entering on the right and remove the item leaving on the left. Each item enters once and leaves once, so the whole walk is fast.</p><p>Builds on <a href="../two-pointers/">Two Pointers</a>.</p></section>
+    <section class="tile"><h2>Spot it when you see</h2><ul><li>Longest, shortest or best substring or subarray</li><li>Contiguous: the items must be next to each other</li><li>A condition like &quot;at most k&quot;, &quot;no repeats&quot;, &quot;contains all of&quot;</li><li>A slow answer checks every start and every end</li></ul></section>
+    <section class="tile"><h2>The key move</h2><p>Grow the right edge one step at a time. While the window breaks the rule, shrink it from the left. Record the best window you see.</p></section>
+  </div>
+
+  <section class="block" id="problems" style="padding-top:44px">
+    <div class="block-head"><div><span class="eyebrow">Problems</span><h2>6 problems, in roadmap order</h2>
+      <p>Open a problem to read it, try it, and then step through every approach. Solutions stay locked until you type SHOW ME.</p></div></div>
+    <div class="plist"><div class="prow" data-id="15"><span class="dot" aria-hidden="true"></span><span class="num">#15</span>
+<a class="title" href="../../lab/#/p/15">Best Time to Buy And Sell Stock</a><span class="pill easy">Easy</span>
+<span class="apps">6 approaches</span>
+<span class="links"><a href="https://neetcode.io/problems/buy-and-sell-crypto" target="_blank" rel="noopener">NeetCode ↗</a><a href="https://leetcode.com/problems/best-time-to-buy-and-sell-stock/" target="_blank" rel="noopener">LeetCode ↗</a></span></div><div class="prow" data-id="16"><span class="dot" aria-hidden="true"></span><span class="num">#16</span>
+<a class="title" href="../../lab/#/p/16">Longest Substring Without Repeating Characters</a><span class="pill medium">Medium</span>
+<span class="apps">6 approaches</span>
+<span class="links"><a href="https://neetcode.io/problems/longest-substring-without-duplicates" target="_blank" rel="noopener">NeetCode ↗</a><a href="https://leetcode.com/problems/longest-substring-without-repeating-characters/" target="_blank" rel="noopener">LeetCode ↗</a></span></div><div class="prow" data-id="17"><span class="dot" aria-hidden="true"></span><span class="num">#17</span>
+<a class="title" href="../../lab/#/p/17">Longest Repeating Character Replacement</a><span class="pill medium">Medium</span>
+<span class="apps">6 approaches</span>
+<span class="links"><a href="https://neetcode.io/problems/longest-repeating-substring-with-replacement" target="_blank" rel="noopener">NeetCode ↗</a><a href="https://leetcode.com/problems/longest-repeating-character-replacement/" target="_blank" rel="noopener">LeetCode ↗</a></span></div><div class="prow" data-id="18"><span class="dot" aria-hidden="true"></span><span class="num">#18</span>
+<a class="title" href="../../lab/#/p/18">Permutation In String</a><span class="pill medium">Medium</span>
+<span class="apps">6 approaches</span>
+<span class="links"><a href="https://neetcode.io/problems/permutation-string" target="_blank" rel="noopener">NeetCode ↗</a><a href="https://leetcode.com/problems/permutation-in-string/" target="_blank" rel="noopener">LeetCode ↗</a></span></div><div class="prow" data-id="19"><span class="dot" aria-hidden="true"></span><span class="num">#19</span>
+<a class="title" href="../../lab/#/p/19">Minimum Window Substring</a><span class="pill hard">Hard</span>
+<span class="apps">5 approaches</span>
+<span class="links"><a href="https://neetcode.io/problems/minimum-window-with-characters" target="_blank" rel="noopener">NeetCode ↗</a><a href="https://leetcode.com/problems/minimum-window-substring/" target="_blank" rel="noopener">LeetCode ↗</a></span></div><div class="prow" data-id="20"><span class="dot" aria-hidden="true"></span><span class="num">#20</span>
+<a class="title" href="../../lab/#/p/20">Sliding Window Maximum</a><span class="pill hard">Hard</span>
+<span class="apps">7 approaches</span>
+<span class="links"><a href="https://neetcode.io/problems/sliding-window-maximum" target="_blank" rel="noopener">NeetCode ↗</a><a href="https://leetcode.com/problems/sliding-window-maximum/" target="_blank" rel="noopener">LeetCode ↗</a></span></div></div>
+  </section>
+
+  <section class="block playbook" id="playbook" style="padding-top:44px">
+    <div class="block-head"><div><span class="eyebrow">From your notes</span><h2>Interview playbook</h2>
+      <p>The full pattern guide: how to recognise it, the core techniques with Python templates, trade-offs, and the questions interviewers ask. Each part opens when you click it.</p></div></div>
+    <div class="callout"><p>💡 This page has pattern-level ideas and generic templates only. It does not solve any of the 6 NeetCode problems below, so it is safe to read before you start them. One exception is flagged in its title: technique 9 is the key idea of problem 20, so skip that toggle until you have tried that problem if you want to find the idea yourself.</p>
+</div>
+    <div class="prose"><details>
+<summary><b>🔍 How to recognize it (signals in the problem statement)</b></summary>
+
+<p><strong>Glossary (used on this page):</strong></p>
+<ul>
+<li><strong>Subarray / substring</strong>: a <em>contiguous</em> piece of an array / string (no gaps). <code>[2, 3]</code> is a subarray of <code>[1, 2, 3]</code>; <code>[1, 3]</code> is not.</li>
+<li><strong>Subsequence</strong>: keeps order but may skip elements. Sliding window does <strong>not</strong> apply to subsequences.</li>
+<li><strong>Window</strong>: the current subarray <code>nums[left..right]</code> (both ends inclusive). Its length is <code>right - left + 1</code>.</li>
+<li><strong>Expand</strong>: move <code>right</code> one step to add an element. <strong>Shrink</strong>: move <code>left</code> one step to remove one.</li>
+<li><strong>Window state</strong>: the small summary you keep about the window so you never re-scan it: a running sum, a count dict, the number of zeros, etc.</li>
+<li><strong>Valid / invalid window</strong>: whether the window satisfies the problem&#39;s condition (&quot;at most k distinct&quot;, &quot;sum ≥ target&quot;).</li>
+<li><strong>Fixed-size window</strong>: the length is always <code>k</code>. <strong>Variable-size window</strong>: the length grows and shrinks.</li>
+<li><strong>Monotone condition</strong>: a condition that behaves predictably as the window changes. &quot;At most k distinct&quot; only gets <em>harder</em> to satisfy as the window grows; &quot;sum ≥ target&quot; (positive numbers) only gets <em>easier</em>. Sliding window needs this.</li>
+<li><strong>Amortized O(1)</strong>: averaged over the whole run, each step costs <code>O(1)</code>, even if one step does a lot of work.</li>
+<li><strong>Prefix sum</strong>: <code>prefix[i]</code> = sum of the first <code>i</code> elements; any subarray sum is a difference of two prefix sums.</li>
+<li><strong>Deque</strong> (<code>collections.deque</code>): a double-ended queue, <code>O(1)</code> add/remove at both ends.</li>
+<li><strong>Monotonic deque</strong>: a deque whose values are kept sorted (increasing or decreasing) by popping from the back before each push. Used in techniques 8 and 9.</li>
+</ul>
+<p><strong>Signals that sliding window is the tool:</strong></p>
+<ul>
+<li>&quot;<strong>Contiguous</strong> subarray / substring&quot; + &quot;longest / shortest / maximum / minimum / count&quot;.</li>
+<li>&quot;<strong>Of size k</strong>&quot;, &quot;every window of length k&quot;, &quot;k consecutive&quot;, &quot;average of each k&quot; → <strong>fixed-size window</strong>.</li>
+<li>&quot;Longest substring <strong>with at most</strong> k distinct / without repeats / with at most k changes&quot; → <strong>variable window, shrink while invalid</strong>.</li>
+<li>&quot;Shortest / minimum-length subarray <strong>with sum ≥ target</strong>&quot; or &quot;<strong>containing all</strong> of ...&quot; → <strong>variable window, shrink while valid</strong>.</li>
+<li>&quot;<strong>Number of</strong> subarrays with at most / fewer than / exactly k ...&quot; → <strong>counting windows</strong> (add <code>right - left + 1</code> per step; exactly = atMost(k) − atMost(k−1)).</li>
+<li>&quot;Maximum / minimum <strong>of every window</strong>&quot; → an aggregate you can&#39;t &quot;subtract&quot; when an element leaves, so a running sum or count is not enough (see technique 9, 🛑 spoiler for problem 20).</li>
+<li>&quot;You may pick <strong>any</strong> k elements / change elements / the order doesn&#39;t matter&quot; (e.g. &quot;make k elements equal with at most <code>budget</code> increments&quot;) → <strong>sort first</strong>, then the best choice is a contiguous window of the sorted array.</li>
+<li>&quot;Find all positions where a <strong>permutation / anagram</strong> of p appears&quot;, &quot;substring of fixed length that matches&quot; → fixed window + frequency counts (or a rolling hash).</li>
+<li>Brute force is &quot;check every subarray&quot; (<code>O(n²)</code> or <code>O(n³)</code>) and neighbouring windows share almost all their elements → you can update the window state instead of recomputing it.</li>
+</ul>
+<p><strong>Signals that it&#39;s probably NOT sliding window:</strong></p>
+<ul>
+<li>The answer can <strong>skip elements</strong> (subsequence, subset) → DP, greedy or backtracking.</li>
+<li>Sum conditions with <strong>negative numbers</strong> (or zeros with &quot;product&quot;) → the window has no rule for when to shrink. Use <strong>prefix sums + hash map</strong> (or a monotonic deque on prefix sums).</li>
+<li><strong>Exact</strong> condition (&quot;sum equals k&quot;) where values can be negative → prefix sums + hash map. With non-negative values, &quot;exactly&quot; can become <code>atMost(k) - atMost(k-1)</code>.</li>
+<li>Pairs from a <strong>sorted</strong> array that need not be adjacent (&quot;two values that sum to t&quot;) → opposite-ends two pointers, not a window.</li>
+<li>The condition is not monotone in window length (e.g. &quot;every character appears at least k times&quot;) → needs a trick (fix the number of distinct characters) or divide and conquer.</li>
+</ul>
+<p><strong>The 10-second mental check:</strong> &quot;If I know the answer for window <code>[left..right]</code>, can I get the state of <code>[left..right+1]</code> and <code>[left+1..right]</code> in <code>O(1)</code>, and do I know <em>which</em> end to move?&quot; If both are yes, it&#39;s a sliding window.</p>
+</details>
+
+<details>
+<summary><b>🧰 Core techniques &amp; Python templates</b></summary>
+
+<p>Every template below is tested in <code>_pattern_test.py</code>. They are generic patterns on problems outside the NeetCode 150, not solutions to the 6 problems.</p>
+<p><strong>The universal skeleton</strong> (all variable windows are this):</p>
+<ol>
+<li><strong>Expand</strong>: <code>for right in range(n)</code>: add <code>nums[right]</code> to the window state.</li>
+<li><strong>Fix</strong>: move <code>left</code> forward (<code>while</code> or <code>if</code>) until the window is in the state you need, updating the state for each removed element.</li>
+<li><strong>Record</strong>: update the answer (max length, min length, count) at the point where the window is known to be valid.</li>
+</ol>
+<p>The three questions to answer before coding: <em>What is the window state? When do I shrink? Where do I record the answer?</em></p>
+<details>
+<summary>1. Fixed-size window: running sum</summary>
+
+<p><strong>Idea:</strong> the window always has <code>k</code> elements. Moving it one step adds <code>nums[right]</code> and removes <code>nums[right - k]</code>. So the new sum costs <code>O(1)</code> instead of <code>O(k)</code>.</p>
+<p>Generic example (LeetCode 643-style): the largest sum of <code>k</code> consecutive elements.</p>
+<pre><code><span class="hljs-keyword">def</span> <span class="hljs-title function_">max_window_sum</span>(<span class="hljs-params">nums: <span class="hljs-built_in">list</span>[<span class="hljs-built_in">int</span>], k: <span class="hljs-built_in">int</span></span>) -&gt; <span class="hljs-built_in">int</span>:
+    <span class="hljs-string">&quot;&quot;&quot;Largest sum of any k consecutive elements (assumes 1 &lt;= k &lt;= len(nums)).&quot;&quot;&quot;</span>
+    window = <span class="hljs-built_in">sum</span>(nums[:k])                  <span class="hljs-comment"># the first window, nums[0..k-1]</span>
+    best = window
+    <span class="hljs-keyword">for</span> right <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(k, <span class="hljs-built_in">len</span>(nums)):
+        window += nums[right] - nums[right - k]   <span class="hljs-comment"># add incoming, drop outgoing</span>
+        best = <span class="hljs-built_in">max</span>(best, window)
+    <span class="hljs-keyword">return</span> best</code></pre>
+<p><strong>Walkthrough</strong> on <code>nums = [2, 1, 5, 1, 3, 2]</code>, <code>k = 3</code>:</p>
+<table>
+<thead>
+<tr>
+<th>right</th>
+<th>incoming</th>
+<th>outgoing</th>
+<th>window</th>
+<th>best</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>(start)</td>
+<td></td>
+<td></td>
+<td>2+1+5 = 8</td>
+<td>8</td>
+</tr>
+<tr>
+<td>3</td>
+<td>1</td>
+<td>2</td>
+<td>7</td>
+<td>8</td>
+</tr>
+<tr>
+<td>4</td>
+<td>3</td>
+<td>1</td>
+<td>9</td>
+<td>9</td>
+</tr>
+<tr>
+<td>5</td>
+<td>2</td>
+<td>5</td>
+<td>6</td>
+<td>9</td>
+</tr>
+</tbody></table>
+<p><strong>Complexity:</strong> <code>O(n)</code> time, <code>O(1)</code> space. Works with negative numbers too, because the window size is fixed: nothing has to decide when to shrink.</p>
+</details>
+
+<details>
+<summary>2. Fixed-size window: frequency map</summary>
+
+<p><strong>Idea:</strong> same sliding, but the state is a count dict. When an element&#39;s count drops to 0, <strong>delete the key</strong>, so <code>len(counts)</code> is the number of distinct values in the window.</p>
+<p>Generic example: number of distinct values in every window of size <code>k</code>.</p>
+<pre><code><span class="hljs-keyword">def</span> <span class="hljs-title function_">distinct_per_window</span>(<span class="hljs-params">nums: <span class="hljs-built_in">list</span>[<span class="hljs-built_in">int</span>], k: <span class="hljs-built_in">int</span></span>) -&gt; <span class="hljs-built_in">list</span>[<span class="hljs-built_in">int</span>]:
+    <span class="hljs-string">&quot;&quot;&quot;out[i] = number of distinct values in nums[i..i+k-1].&quot;&quot;&quot;</span>
+    counts = {}
+    out = []
+    <span class="hljs-keyword">for</span> right, x <span class="hljs-keyword">in</span> <span class="hljs-built_in">enumerate</span>(nums):
+        counts[x] = counts.get(x, <span class="hljs-number">0</span>) + <span class="hljs-number">1</span>          <span class="hljs-comment"># add incoming</span>
+        <span class="hljs-keyword">if</span> right &gt;= k:                             <span class="hljs-comment"># window is too big by one: drop outgoing</span>
+            old = nums[right - k]
+            counts[old] -= <span class="hljs-number">1</span>
+            <span class="hljs-keyword">if</span> counts[old] == <span class="hljs-number">0</span>:
+                <span class="hljs-keyword">del</span> counts[old]                    <span class="hljs-comment"># keep len(counts) == distinct count</span>
+        <span class="hljs-keyword">if</span> right &gt;= k - <span class="hljs-number">1</span>:                         <span class="hljs-comment"># window has exactly k elements</span>
+            out.append(<span class="hljs-built_in">len</span>(counts))
+    <span class="hljs-keyword">return</span> out</code></pre>
+<p><strong>Walkthrough</strong> on <code>nums = [1, 2, 1, 3, 3]</code>, <code>k = 3</code>: windows <code>[1,2,1]</code> → 2, <code>[2,1,3]</code> → 3, <code>[1,3,3]</code> → 2. Output <code>[2, 3, 2]</code>.</p>
+<p><strong>Comparing two count maps per window</strong> (anagram-style problems): comparing two dicts is <code>O(alphabet)</code>, so <code>n</code> comparisons cost <code>O(n · alphabet)</code> = <code>O(n)</code> for 26 letters. A faster idea exists; it is worth discovering on your own.</p>
+<p><strong>Complexity:</strong> <code>O(n)</code> time average, <code>O(min(n, k))</code> space (at most <code>k</code> keys).</p>
+</details>
+
+<details>
+<summary>3. Variable window, "shrink while invalid" (longest valid window)</summary>
+
+<p><strong>When:</strong> you want the <strong>longest</strong> window, and the condition is &quot;at most ...&quot; style: if a window is valid, every smaller window inside it is valid too. Then: grow right; if the window breaks the rule, shrink from the left <strong>until it&#39;s valid again</strong>; record.</p>
+<p>Generic example (LeetCode 340): longest substring with at most <code>k</code> distinct characters.</p>
+<pre><code><span class="hljs-keyword">def</span> <span class="hljs-title function_">longest_at_most_k_distinct</span>(<span class="hljs-params">s: <span class="hljs-built_in">str</span>, k: <span class="hljs-built_in">int</span></span>) -&gt; <span class="hljs-built_in">int</span>:
+    <span class="hljs-string">&quot;&quot;&quot;Length of the longest substring with at most k distinct characters.&quot;&quot;&quot;</span>
+    counts = {}          <span class="hljs-comment"># char -&gt; count inside s[left..right]</span>
+    left = <span class="hljs-number">0</span>
+    best = <span class="hljs-number">0</span>
+    <span class="hljs-keyword">for</span> right, ch <span class="hljs-keyword">in</span> <span class="hljs-built_in">enumerate</span>(s):
+        counts[ch] = counts.get(ch, <span class="hljs-number">0</span>) + <span class="hljs-number">1</span>         <span class="hljs-comment"># 1. expand</span>
+        <span class="hljs-keyword">while</span> <span class="hljs-built_in">len</span>(counts) &gt; k:                      <span class="hljs-comment"># 2. shrink while invalid</span>
+            out = s[left]
+            counts[out] -= <span class="hljs-number">1</span>
+            <span class="hljs-keyword">if</span> counts[out] == <span class="hljs-number">0</span>:
+                <span class="hljs-keyword">del</span> counts[out]
+            left += <span class="hljs-number">1</span>
+        best = <span class="hljs-built_in">max</span>(best, right - left + <span class="hljs-number">1</span>)          <span class="hljs-comment"># 3. window is valid here: record</span>
+    <span class="hljs-keyword">return</span> best</code></pre>
+<p><strong>Walkthrough</strong> on <code>s = &quot;eceba&quot;</code>, <code>k = 2</code>:</p>
+<table>
+<thead>
+<tr>
+<th>right</th>
+<th>ch</th>
+<th>counts after expand</th>
+<th>shrink?</th>
+<th>window</th>
+<th>best</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>0</td>
+<td>e</td>
+<td>{e:1}</td>
+<td>no</td>
+<td>&quot;e&quot;</td>
+<td>1</td>
+</tr>
+<tr>
+<td>1</td>
+<td>c</td>
+<td>{e:1, c:1}</td>
+<td>no</td>
+<td>&quot;ec&quot;</td>
+<td>2</td>
+</tr>
+<tr>
+<td>2</td>
+<td>e</td>
+<td>{e:2, c:1}</td>
+<td>no</td>
+<td>&quot;ece&quot;</td>
+<td>3</td>
+</tr>
+<tr>
+<td>3</td>
+<td>b</td>
+<td>{e:2, c:1, b:1}</td>
+<td>yes: drop e, c → {e:1, b:1}, left = 2</td>
+<td>&quot;eb&quot;</td>
+<td>3</td>
+</tr>
+<tr>
+<td>4</td>
+<td>a</td>
+<td>{e:1, b:1, a:1}</td>
+<td>yes: drop e → {b:1, a:1}, left = 3</td>
+<td>&quot;ba&quot;</td>
+<td>3</td>
+</tr>
+</tbody></table>
+<p><strong>Why it&#39;s <code>O(n)</code> despite the inner <code>while</code>:</strong> <code>left</code> only moves forward and never passes <code>right + 1</code>. So across the <em>whole</em> run the <code>while</code> body executes at most <code>n</code> times in total. Total work = <code>n</code> expands + at most <code>n</code> shrinks = <code>O(n)</code>.</p>
+<p><strong>Complexity:</strong> <code>O(n)</code> time average, <code>O(k)</code> space for the dict (<code>O(1)</code> for a fixed alphabet).</p>
+</details>
+
+<details>
+<summary>4. Variable window, "shrink while valid" (shortest valid window)</summary>
+
+<p><strong>When:</strong> you want the <strong>shortest</strong> window, and the condition is &quot;at least ...&quot; style: if a window is valid, every bigger window containing it is valid too. Then: grow right until valid; <strong>while it&#39;s still valid</strong>, record and shrink to try for a shorter one.</p>
+<p>Generic example (LeetCode 209): shortest subarray with sum ≥ target, all numbers <strong>positive</strong>.</p>
+<pre><code><span class="hljs-keyword">def</span> <span class="hljs-title function_">shortest_sum_at_least</span>(<span class="hljs-params">nums: <span class="hljs-built_in">list</span>[<span class="hljs-built_in">int</span>], target: <span class="hljs-built_in">int</span></span>) -&gt; <span class="hljs-built_in">int</span>:
+    <span class="hljs-string">&quot;&quot;&quot;nums are all positive. Length of the shortest subarray with sum &gt;= target, or 0 if none.&quot;&quot;&quot;</span>
+    left = <span class="hljs-number">0</span>
+    total = <span class="hljs-number">0</span>
+    best = <span class="hljs-built_in">float</span>(<span class="hljs-string">&#x27;inf&#x27;</span>)
+    <span class="hljs-keyword">for</span> right, x <span class="hljs-keyword">in</span> <span class="hljs-built_in">enumerate</span>(nums):
+        total += x                                  <span class="hljs-comment"># 1. expand</span>
+        <span class="hljs-keyword">while</span> total &gt;= target:                      <span class="hljs-comment"># 2. while valid...</span>
+            best = <span class="hljs-built_in">min</span>(best, right - left + <span class="hljs-number">1</span>)      <span class="hljs-comment"># 3. ...record (BEFORE shrinking)</span>
+            total -= nums[left]
+            left += <span class="hljs-number">1</span>
+    <span class="hljs-keyword">return</span> <span class="hljs-number">0</span> <span class="hljs-keyword">if</span> best == <span class="hljs-built_in">float</span>(<span class="hljs-string">&#x27;inf&#x27;</span>) <span class="hljs-keyword">else</span> best</code></pre>
+<p><strong>Walkthrough</strong> on <code>nums = [2, 3, 1, 2, 4, 3]</code>, <code>target = 7</code>: the window first reaches 8 at <code>[2,3,1,2]</code> (len 4) → shrink to <code>[3,1,2]</code> = 6. Add 4: <code>[3,1,2,4]</code> = 10 (len 4) → <code>[1,2,4]</code> = 7 (len 3) → <code>[2,4]</code> = 6. Add 3: <code>[2,4,3]</code> = 9 (len 3) → <code>[4,3]</code> = 7 (<strong>len 2</strong>) → <code>[3]</code>. Answer 2.</p>
+<p><strong>Key difference from technique 3:</strong> the answer is recorded <em>inside</em> the <code>while</code> (window is valid there), not after it.</p>
+<p><strong>Complexity:</strong> <code>O(n)</code> time, <code>O(1)</code> space. <strong>Breaks with negative numbers</strong>: see technique 7 and 8.</p>
+</details>
+
+<details>
+<summary>5. The non-shrinking window (max length with <code>if</code> instead of <code>while</code>)</summary>
+
+<p><strong>Idea:</strong> when you only need the <strong>maximum length</strong>, the window never needs to get smaller than the best size found so far. So replace <code>while invalid</code> with <code>if invalid</code>: move <code>left</code> by <strong>one</strong> step only. The window then either grows (valid) or slides right with the same size (invalid). Its size at the end is the answer.</p>
+<p>Why that&#39;s correct: a window that is invalid at size <code>L</code> could only beat the record by becoming <em>bigger</em> later, so keeping its size and sliding loses nothing. The window may be temporarily invalid while it slides, which is fine because we never record from it.</p>
+<p>Generic example (LeetCode 1004): longest run of 1s if you may flip at most <code>k</code> zeros. Shrinking and non-shrinking versions side by side:</p>
+<pre><code><span class="hljs-keyword">def</span> <span class="hljs-title function_">longest_ones_shrinking</span>(<span class="hljs-params">nums: <span class="hljs-built_in">list</span>[<span class="hljs-built_in">int</span>], k: <span class="hljs-built_in">int</span></span>) -&gt; <span class="hljs-built_in">int</span>:
+    <span class="hljs-string">&quot;&quot;&quot;Classic: keep the window valid (at most k zeros) at all times.&quot;&quot;&quot;</span>
+    left = zeros = best = <span class="hljs-number">0</span>
+    <span class="hljs-keyword">for</span> right, x <span class="hljs-keyword">in</span> <span class="hljs-built_in">enumerate</span>(nums):
+        zeros += (x == <span class="hljs-number">0</span>)
+        <span class="hljs-keyword">while</span> zeros &gt; k:                  <span class="hljs-comment"># shrink until valid</span>
+            zeros -= (nums[left] == <span class="hljs-number">0</span>)
+            left += <span class="hljs-number">1</span>
+        best = <span class="hljs-built_in">max</span>(best, right - left + <span class="hljs-number">1</span>)
+    <span class="hljs-keyword">return</span> best
+
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">longest_ones_non_shrinking</span>(<span class="hljs-params">nums: <span class="hljs-built_in">list</span>[<span class="hljs-built_in">int</span>], k: <span class="hljs-built_in">int</span></span>) -&gt; <span class="hljs-built_in">int</span>:
+    <span class="hljs-string">&quot;&quot;&quot;Non-shrinking: the window size never decreases, so its final size is the answer.&quot;&quot;&quot;</span>
+    left = zeros = <span class="hljs-number">0</span>
+    <span class="hljs-keyword">for</span> right, x <span class="hljs-keyword">in</span> <span class="hljs-built_in">enumerate</span>(nums):
+        zeros += (x == <span class="hljs-number">0</span>)
+        <span class="hljs-keyword">if</span> zeros &gt; k:                     <span class="hljs-comment"># &#x27;if&#x27;, not &#x27;while&#x27;: slide the window right by one</span>
+            zeros -= (nums[left] == <span class="hljs-number">0</span>)
+            left += <span class="hljs-number">1</span>
+    <span class="hljs-keyword">return</span> <span class="hljs-built_in">len</span>(nums) - left               <span class="hljs-comment"># final window is nums[left..n-1]</span></code></pre>
+<p><strong>Walkthrough</strong> (non-shrinking) on <code>nums = [1, 0, 0, 1, 1]</code>, <code>k = 1</code>:</p>
+<table>
+<thead>
+<tr>
+<th>right</th>
+<th>x</th>
+<th>zeros</th>
+<th>invalid?</th>
+<th>left after</th>
+<th>window size</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>0</td>
+<td>1</td>
+<td>0</td>
+<td>no</td>
+<td>0</td>
+<td>1</td>
+</tr>
+<tr>
+<td>1</td>
+<td>0</td>
+<td>1</td>
+<td>no</td>
+<td>0</td>
+<td>2</td>
+</tr>
+<tr>
+<td>2</td>
+<td>0</td>
+<td>2</td>
+<td>yes → drop nums[0]=1</td>
+<td>1</td>
+<td>2</td>
+</tr>
+<tr>
+<td>3</td>
+<td>1</td>
+<td>2</td>
+<td>yes → drop nums[1]=0, zeros=1</td>
+<td>2</td>
+<td>2</td>
+</tr>
+<tr>
+<td>4</td>
+<td>1</td>
+<td>1</td>
+<td>no</td>
+<td>2</td>
+<td><strong>3</strong></td>
+</tr>
+</tbody></table>
+<p><strong>When to use which:</strong> the shrinking version is easier to explain and also works for &quot;shortest&quot; and &quot;count&quot; problems. The non-shrinking one is shorter. Only use it for max-length questions, and be ready to explain why it&#39;s correct.</p>
+<p><strong>Complexity:</strong> both <code>O(n)</code> time, <code>O(1)</code> space.</p>
+</details>
+
+<details>
+<summary>6. Counting subarrays: "+ (right − left + 1)" and exactly(K) = atMost(K) − atMost(K−1)</summary>
+
+<p><strong>Counting with &quot;at most&quot;:</strong> after the shrink step in technique 3, the window <code>[left..right]</code> is the <em>longest</em> valid window ending at <code>right</code>. Every subarray that ends at <code>right</code> and starts anywhere in <code>left..right</code> is also valid (sub-windows of a valid window are valid). That&#39;s <code>right - left + 1</code> subarrays. Sum this over all <code>right</code>.</p>
+<p><strong>Exactly K:</strong> a single window can&#39;t count &quot;exactly K&quot; directly: when you have exactly K, you don&#39;t know whether to shrink (you might lose valid starts) or not. But every subarray with at most <code>K−1</code> is also one with at most <code>K</code>, so:</p>
+<p><code>exactly(K) = atMost(K) − atMost(K − 1)</code>.</p>
+<p>Generic example (LeetCode 992): number of subarrays with exactly <code>k</code> distinct values.</p>
+<pre><code><span class="hljs-keyword">def</span> <span class="hljs-title function_">count_at_most_k_distinct</span>(<span class="hljs-params">nums: <span class="hljs-built_in">list</span>[<span class="hljs-built_in">int</span>], k: <span class="hljs-built_in">int</span></span>) -&gt; <span class="hljs-built_in">int</span>:
+    <span class="hljs-string">&quot;&quot;&quot;Number of subarrays with at most k distinct values.&quot;&quot;&quot;</span>
+    <span class="hljs-keyword">if</span> k &lt; <span class="hljs-number">0</span>:
+        <span class="hljs-keyword">return</span> <span class="hljs-number">0</span>
+    counts = {}
+    left = <span class="hljs-number">0</span>
+    total = <span class="hljs-number">0</span>
+    <span class="hljs-keyword">for</span> right, x <span class="hljs-keyword">in</span> <span class="hljs-built_in">enumerate</span>(nums):
+        counts[x] = counts.get(x, <span class="hljs-number">0</span>) + <span class="hljs-number">1</span>
+        <span class="hljs-keyword">while</span> <span class="hljs-built_in">len</span>(counts) &gt; k:
+            old = nums[left]
+            counts[old] -= <span class="hljs-number">1</span>
+            <span class="hljs-keyword">if</span> counts[old] == <span class="hljs-number">0</span>:
+                <span class="hljs-keyword">del</span> counts[old]
+            left += <span class="hljs-number">1</span>
+        total += right - left + <span class="hljs-number">1</span>        <span class="hljs-comment"># all valid subarrays that END at right</span>
+    <span class="hljs-keyword">return</span> total
+
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">count_exactly_k_distinct</span>(<span class="hljs-params">nums: <span class="hljs-built_in">list</span>[<span class="hljs-built_in">int</span>], k: <span class="hljs-built_in">int</span></span>) -&gt; <span class="hljs-built_in">int</span>:
+    <span class="hljs-keyword">return</span> count_at_most_k_distinct(nums, k) - count_at_most_k_distinct(nums, k - <span class="hljs-number">1</span>)</code></pre>
+<p><strong>Walkthrough</strong> on <code>nums = [1, 2, 1, 2, 3]</code>, <code>k = 2</code>: <code>atMost(2)</code> adds <code>1, 2, 3, 4, 2</code> = 12; <code>atMost(1)</code> adds <code>1, 1, 1, 1, 1</code> = 5. Exactly 2 = <strong>7</strong> (<code>[1,2]</code>, <code>[2,1]</code>, <code>[1,2]</code>, <code>[2,3]</code>, <code>[1,2,1]</code>, <code>[2,1,2]</code>, <code>[1,2,1,2]</code>).</p>
+<p><strong>Counting with &quot;at least&quot; (the mirror trick):</strong> for a condition that stays true when the window grows (positives, &quot;sum ≥ target&quot;), shrink <em>while valid</em>; afterwards every start in <code>0..left-1</code> worked, so add <code>left</code>.</p>
+<pre><code><span class="hljs-keyword">def</span> <span class="hljs-title function_">count_sum_at_least</span>(<span class="hljs-params">nums: <span class="hljs-built_in">list</span>[<span class="hljs-built_in">int</span>], target: <span class="hljs-built_in">int</span></span>) -&gt; <span class="hljs-built_in">int</span>:
+    <span class="hljs-string">&quot;&quot;&quot;nums all positive, target &gt; 0. Number of subarrays with sum &gt;= target.&quot;&quot;&quot;</span>
+    left = total = count = <span class="hljs-number">0</span>
+    <span class="hljs-keyword">for</span> right, x <span class="hljs-keyword">in</span> <span class="hljs-built_in">enumerate</span>(nums):
+        total += x
+        <span class="hljs-keyword">while</span> total &gt;= target:           <span class="hljs-comment"># shrink while valid</span>
+            total -= nums[left]
+            left += <span class="hljs-number">1</span>
+        count += left                    <span class="hljs-comment"># starts 0..left-1 all give sum &gt;= target</span>
+    <span class="hljs-keyword">return</span> count</code></pre>
+<p><strong>Other uses of the same trick:</strong> &quot;exactly k odd numbers&quot; (1248), &quot;binary subarrays with sum = goal&quot; (930), &quot;count vowel substrings&quot; (2062). The trick needs the &quot;at most&quot; count to be computable by a window, i.e. the condition must be monotone (non-negative values for sums).</p>
+<p><strong>Complexity:</strong> <code>O(n)</code> per <code>atMost</code> call, so <code>O(n)</code> total (two passes). Space <code>O(k)</code>.</p>
+</details>
+
+<details>
+<summary>7. When sliding window fails: negative numbers → prefix sums + hash map</summary>
+
+<p><strong>Why it fails:</strong> with only positive numbers, adding an element always raises the sum and removing always lowers it, so &quot;too big → shrink, too small → grow&quot; is always the right move. With negatives, removing the left element can <em>raise</em> the sum, and a window that is too big now may become just right after adding a negative later. The window has no safe rule for when to move <code>left</code>.</p>
+<p>Counterexample: <code>nums = [1, -1, 5, -2, 3]</code>, find the longest subarray with sum <code>3</code>. The answer is <code>[1, -1, 5, -2]</code> (length 4). A &quot;shrink while sum &gt; 3&quot; window hits sum <code>5</code> at the <code>5</code> and starts dropping from the left (the <code>1</code> first), so it can never see that subarray again, even though the later <code>-2</code> would have brought the sum back to 3.</p>
+<p><strong>Fix:</strong> a subarray <code>nums[i+1..j]</code> has sum <code>k</code> exactly when <code>prefix[j] − prefix[i] == k</code>. Walk once with a running sum and a hash map of earlier prefix sums (same complement-lookup idea as Arrays &amp; Hashing). For the <strong>longest</strong>, store the <strong>first</strong> index where each prefix value appears; for the <strong>count</strong>, store how many times (see LeetCode 560 on the Arrays &amp; Hashing page).</p>
+<p>Generic example (LeetCode 325): longest subarray with sum exactly <code>k</code>, negatives allowed.</p>
+<pre><code><span class="hljs-keyword">def</span> <span class="hljs-title function_">longest_subarray_sum_k</span>(<span class="hljs-params">nums: <span class="hljs-built_in">list</span>[<span class="hljs-built_in">int</span>], k: <span class="hljs-built_in">int</span></span>) -&gt; <span class="hljs-built_in">int</span>:
+    <span class="hljs-string">&quot;&quot;&quot;Length of the longest subarray with sum exactly k (works with negative numbers).&quot;&quot;&quot;</span>
+    first_index = {<span class="hljs-number">0</span>: -<span class="hljs-number">1</span>}     <span class="hljs-comment"># prefix value -&gt; FIRST index where it appeared; empty prefix at -1</span>
+    running = <span class="hljs-number">0</span>
+    best = <span class="hljs-number">0</span>
+    <span class="hljs-keyword">for</span> i, x <span class="hljs-keyword">in</span> <span class="hljs-built_in">enumerate</span>(nums):
+        running += x
+        <span class="hljs-keyword">if</span> running - k <span class="hljs-keyword">in</span> first_index:              <span class="hljs-comment"># an earlier prefix P with running - P == k</span>
+            best = <span class="hljs-built_in">max</span>(best, i - first_index[running - k])
+        <span class="hljs-keyword">if</span> running <span class="hljs-keyword">not</span> <span class="hljs-keyword">in</span> first_index:              <span class="hljs-comment"># keep the earliest index only (longest window)</span>
+            first_index[running] = i
+    <span class="hljs-keyword">return</span> best</code></pre>
+<p><strong>Complexity:</strong> <code>O(n)</code> time average, <code>O(n)</code> space (the window was <code>O(1)</code> space; this is the price of negatives).</p>
+</details>
+
+<details>
+<summary>8. Negatives + "at least": monotonic deque on prefix sums</summary>
+
+<p><strong>Problem shape</strong> (LeetCode 862): shortest subarray with sum ≥ <code>k</code>, values can be negative. A hash map can&#39;t do &quot;≥&quot; lookups, and the plain window fails. Idea: over prefix sums, keep a deque of candidate start indices with <strong>strictly increasing</strong> prefix values.</p>
+<ul>
+<li><strong>Front:</strong> while <code>prefix[j] − prefix[front] ≥ k</code>, record <code>j − front</code> and pop the front. A later <code>j</code> would only give a longer subarray from that start, so it&#39;s done.</li>
+<li><strong>Back:</strong> before pushing <code>j</code>, pop starts whose prefix is <code>≥ prefix[j]</code>: <code>j</code> is a later start with a smaller-or-equal prefix, so it is always at least as good.</li>
+</ul>
+<pre><code><span class="hljs-keyword">from</span> collections <span class="hljs-keyword">import</span> deque
+
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">shortest_sum_at_least_k</span>(<span class="hljs-params">nums: <span class="hljs-built_in">list</span>[<span class="hljs-built_in">int</span>], k: <span class="hljs-built_in">int</span></span>) -&gt; <span class="hljs-built_in">int</span>:
+    <span class="hljs-string">&quot;&quot;&quot;Shortest subarray with sum &gt;= k, negatives allowed. Returns -1 if none. O(n).&quot;&quot;&quot;</span>
+    prefix = [<span class="hljs-number">0</span>]
+    <span class="hljs-keyword">for</span> x <span class="hljs-keyword">in</span> nums:
+        prefix.append(prefix[-<span class="hljs-number">1</span>] + x)
+    best = <span class="hljs-built_in">len</span>(nums) + <span class="hljs-number">1</span>
+    starts = deque()                  <span class="hljs-comment"># indices into prefix; their prefix values strictly increase</span>
+    <span class="hljs-keyword">for</span> j, p <span class="hljs-keyword">in</span> <span class="hljs-built_in">enumerate</span>(prefix):
+        <span class="hljs-keyword">while</span> starts <span class="hljs-keyword">and</span> p - prefix[starts[<span class="hljs-number">0</span>]] &gt;= k:
+            best = <span class="hljs-built_in">min</span>(best, j - starts.popleft())  <span class="hljs-comment"># best possible end for this start: done with it</span>
+        <span class="hljs-keyword">while</span> starts <span class="hljs-keyword">and</span> prefix[starts[-<span class="hljs-number">1</span>]] &gt;= p:
+            starts.pop()              <span class="hljs-comment"># j is later AND not larger: dominates that start</span>
+        starts.append(j)
+    <span class="hljs-keyword">return</span> best <span class="hljs-keyword">if</span> best &lt;= <span class="hljs-built_in">len</span>(nums) <span class="hljs-keyword">else</span> -<span class="hljs-number">1</span></code></pre>
+<p><strong>Complexity:</strong> <code>O(n)</code> time (each index is pushed and popped at most once), <code>O(n)</code> space.</p>
+</details>
+
+<details>
+<summary>9. Window max / min in O(1) amortized (🛑 spoiler for problem 20)</summary>
+
+<blockquote>
+<p>🛑 Heads-up: this toggle shows the core idea of Sliding Window Maximum (problem 20 below). Skip it until you have tried that problem if you want to discover it yourself.</p>
+</blockquote>
+<p><strong>Idea:</strong> to know the max of the current window as it slides, keep a deque of <strong>indices</strong> whose values are <strong>decreasing</strong> from front to back. Before pushing a new index, pop every smaller-or-equal value from the back: they are older <em>and</em> not bigger, so they can never be a window max again. The front is the max; drop it when its index leaves the window. Mirror it (increasing deque) for the min.</p>
+<p>Generic example (LeetCode 1438): longest subarray where <code>max − min ≤ limit</code>. It needs both a max-deque and a min-deque inside a variable window.</p>
+<pre><code><span class="hljs-keyword">from</span> collections <span class="hljs-keyword">import</span> deque
+
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">longest_within_limit</span>(<span class="hljs-params">nums: <span class="hljs-built_in">list</span>[<span class="hljs-built_in">int</span>], limit: <span class="hljs-built_in">int</span></span>) -&gt; <span class="hljs-built_in">int</span>:
+    <span class="hljs-string">&quot;&quot;&quot;Longest subarray whose max - min &lt;= limit.&quot;&quot;&quot;</span>
+    maxq = deque()      <span class="hljs-comment"># indices; values decreasing -&gt; nums[maxq[0]] is the window max</span>
+    minq = deque()      <span class="hljs-comment"># indices; values increasing -&gt; nums[minq[0]] is the window min</span>
+    left = best = <span class="hljs-number">0</span>
+    <span class="hljs-keyword">for</span> right, x <span class="hljs-keyword">in</span> <span class="hljs-built_in">enumerate</span>(nums):
+        <span class="hljs-keyword">while</span> maxq <span class="hljs-keyword">and</span> nums[maxq[-<span class="hljs-number">1</span>]] &lt;= x:
+            maxq.pop()                  <span class="hljs-comment"># older and not bigger: can never be the max again</span>
+        maxq.append(right)
+        <span class="hljs-keyword">while</span> minq <span class="hljs-keyword">and</span> nums[minq[-<span class="hljs-number">1</span>]] &gt;= x:
+            minq.pop()
+        minq.append(right)
+        <span class="hljs-keyword">while</span> nums[maxq[<span class="hljs-number">0</span>]] - nums[minq[<span class="hljs-number">0</span>]] &gt; limit:   <span class="hljs-comment"># shrink while invalid</span>
+            left += <span class="hljs-number">1</span>
+            <span class="hljs-keyword">if</span> maxq[<span class="hljs-number">0</span>] &lt; left:
+                maxq.popleft()          <span class="hljs-comment"># the max&#x27;s index left the window</span>
+            <span class="hljs-keyword">if</span> minq[<span class="hljs-number">0</span>] &lt; left:
+                minq.popleft()
+        best = <span class="hljs-built_in">max</span>(best, right - left + <span class="hljs-number">1</span>)
+    <span class="hljs-keyword">return</span> best</code></pre>
+<p><strong>Walkthrough</strong> on <code>nums = [8, 2, 4, 7]</code>, <code>limit = 4</code>:</p>
+<table>
+<thead>
+<tr>
+<th>right</th>
+<th>x</th>
+<th>maxq (values)</th>
+<th>minq (values)</th>
+<th>max − min</th>
+<th>left</th>
+<th>best</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>0</td>
+<td>8</td>
+<td>[8]</td>
+<td>[8]</td>
+<td>0</td>
+<td>0</td>
+<td>1</td>
+</tr>
+<tr>
+<td>1</td>
+<td>2</td>
+<td>[8, 2]</td>
+<td>[2]</td>
+<td>6 → shrink: left=1, pop 8</td>
+<td>1</td>
+<td>1</td>
+</tr>
+<tr>
+<td>2</td>
+<td>4</td>
+<td>[4]</td>
+<td>[2, 4]</td>
+<td>2</td>
+<td>1</td>
+<td>2</td>
+</tr>
+<tr>
+<td>3</td>
+<td>7</td>
+<td>[7]</td>
+<td>[2, 4, 7]</td>
+<td>5 → shrink: left=2, pop 2 → 3</td>
+<td>2</td>
+<td>2</td>
+</tr>
+</tbody></table>
+<p><strong>Complexity:</strong> <code>O(n)</code> time: each index enters and leaves each deque at most once (amortized <code>O(1)</code> per step). <code>O(n)</code> space worst case (e.g. a sorted input keeps everything in one deque).</p>
+<p><strong>Alternatives:</strong> a heap of <code>(value, index)</code> with <em>lazy deletion</em> (pop the top while its index is outside the window) gives <code>O(n log n)</code>; a sorted container gives <code>O(n log k)</code>. Both are fine to mention as the first idea. A block trick (prefix max and suffix max inside blocks of size <code>k</code>; any window spans at most two blocks) also gives <code>O(n)</code> without a deque.</p>
+<p><strong>Why indices, not values?</strong> You must know when the front element has <strong>left the window</strong>, which needs its position. Values alone also break with duplicates (which copy to remove?). Indices give both: <code>nums[i]</code> for the value, <code>i</code> for expiry.</p>
+<p><strong><code>&lt;</code> vs <code>&lt;=</code> when popping the back:</strong> for a max-deque, popping equal values (<code>&lt;=</code>) is fine and keeps the deque smaller; with <code>&lt;</code> duplicates stay, which is also correct. Either way, expire the front by <strong>index</strong> (<code>dq[0] &lt; left</code>, or <code>dq[0] &lt;= right - k</code> for a fixed window), never by comparing values.</p>
+</details>
+
+<details>
+<summary>10. Fixed window over strings: rolling hash (Rabin–Karp)</summary>
+
+<p><strong>Idea:</strong> treat a length-<code>m</code> window as a number in base <code>B</code>, modulo a big prime <code>M</code>. Sliding one character: subtract the outgoing char times <code>B^(m−1)</code>, multiply by <code>B</code>, add the incoming char. Each update is <code>O(1)</code>, so you compare windows by hash instead of character by character. Confirm real matches with a slice compare to rule out collisions.</p>
+<pre><code><span class="hljs-keyword">def</span> <span class="hljs-title function_">rabin_karp</span>(<span class="hljs-params">text: <span class="hljs-built_in">str</span>, pattern: <span class="hljs-built_in">str</span></span>) -&gt; <span class="hljs-built_in">list</span>[<span class="hljs-built_in">int</span>]:
+    <span class="hljs-string">&quot;&quot;&quot;All start indices where pattern occurs in text (pattern must be non-empty).&quot;&quot;&quot;</span>
+    m = <span class="hljs-built_in">len</span>(pattern)
+    <span class="hljs-keyword">if</span> m &gt; <span class="hljs-built_in">len</span>(text):
+        <span class="hljs-keyword">return</span> []
+    BASE, MOD = <span class="hljs-number">131</span>, (<span class="hljs-number">1</span> &lt;&lt; <span class="hljs-number">61</span>) - <span class="hljs-number">1</span>          <span class="hljs-comment"># big prime modulus -&gt; collisions are very rare</span>
+    high = <span class="hljs-built_in">pow</span>(BASE, m - <span class="hljs-number">1</span>, MOD)            <span class="hljs-comment"># weight of the character that leaves the window</span>
+
+    <span class="hljs-keyword">def</span> <span class="hljs-title function_">h</span>(<span class="hljs-params">s: <span class="hljs-built_in">str</span></span>) -&gt; <span class="hljs-built_in">int</span>:
+        v = <span class="hljs-number">0</span>
+        <span class="hljs-keyword">for</span> ch <span class="hljs-keyword">in</span> s:
+            v = (v * BASE + <span class="hljs-built_in">ord</span>(ch)) % MOD
+        <span class="hljs-keyword">return</span> v
+
+    target = h(pattern)
+    window = h(text[:m])
+    out = []
+    <span class="hljs-keyword">for</span> start <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(<span class="hljs-built_in">len</span>(text) - m + <span class="hljs-number">1</span>):
+        <span class="hljs-keyword">if</span> start &gt; <span class="hljs-number">0</span>:
+            window = (window - <span class="hljs-built_in">ord</span>(text[start - <span class="hljs-number">1</span>]) * high) % MOD       <span class="hljs-comment"># drop outgoing</span>
+            window = (window * BASE + <span class="hljs-built_in">ord</span>(text[start + m - <span class="hljs-number">1</span>])) % MOD   <span class="hljs-comment"># add incoming</span>
+        <span class="hljs-keyword">if</span> window == target <span class="hljs-keyword">and</span> text[start:start + m] == pattern:      <span class="hljs-comment"># verify: no false positives</span>
+            out.append(start)
+    <span class="hljs-keyword">return</span> out</code></pre>
+<p><strong>Complexity:</strong> <code>O(n + m)</code> expected; <code>O(n·m)</code> worst case if many hash hits need verifying. Python&#39;s <code>%</code> always returns a non-negative result for a positive modulus, so the subtraction can&#39;t go negative (in Java/C++ you must add <code>MOD</code> back). Used for &quot;longest duplicate substring&quot; (1044, with binary search) and &quot;repeated DNA sequences&quot; (187).</p>
+</details>
+
+</details>
+
+<details>
+<summary><b>🐍 Python toolkit for this pattern</b></summary>
+
+<table>
+<thead>
+<tr>
+<th>Tool</th>
+<th>Operation</th>
+<th>Cost</th>
+<th>Notes / gotchas</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>dict</code> as counter</td>
+<td><code>d[x] = d.get(x, 0) + 1</code>, <code>del d[x]</code></td>
+<td><code>O(1)</code> avg</td>
+<td>delete keys at count 0 so <code>len(d)</code> = distinct count</td>
+</tr>
+<tr>
+<td><code>collections.Counter</code></td>
+<td><code>c[x] += 1</code>, <code>c[x] -= 1</code></td>
+<td><code>O(1)</code> avg</td>
+<td>missing key reads as <code>0</code>; <strong>zero entries stay</strong> after <code>-=</code>, so <code>len(c)</code> counts them. <code>c1 == c2</code> ignores zeros only on Python 3.10+</td>
+</tr>
+<tr>
+<td><code>Counter</code> comparison</td>
+<td><code>c1 == c2</code></td>
+<td><code>O(distinct keys)</code></td>
+<td><code>O(26)</code> per window for lowercase letters</td>
+</tr>
+<tr>
+<td>list of 26 ints</td>
+<td><code>cnt[ord(ch) - 97] += 1</code>, <code>cnt1 == cnt2</code></td>
+<td><code>O(1)</code>, <code>O(26)</code></td>
+<td>fastest for a known small alphabet; breaks on uppercase/Unicode</td>
+</tr>
+<tr>
+<td><code>collections.deque</code></td>
+<td><code>append</code>, <code>appendleft</code>, <code>pop</code>, <code>popleft</code>, <code>d[0]</code>, <code>d[-1]</code></td>
+<td><code>O(1)</code></td>
+<td><code>d[i]</code> in the middle is <code>O(n)</code>; <code>remove(x)</code> is <code>O(n)</code></td>
+</tr>
+<tr>
+<td><code>deque(maxlen=k)</code></td>
+<td><code>append</code> when full</td>
+<td><code>O(1)</code></td>
+<td>silently drops the item at the other end: a ready-made fixed window</td>
+</tr>
+<tr>
+<td><code>list</code></td>
+<td><code>append</code>, <code>pop()</code>, <code>a[-1]</code></td>
+<td><code>O(1)</code></td>
+<td><code>pop(0)</code> / <code>insert(0, x)</code> are <code>O(n)</code>: never use a list as a queue</td>
+</tr>
+<tr>
+<td><code>heapq</code></td>
+<td><code>heappush</code>, <code>heappop</code>; <code>h[0]</code></td>
+<td><code>O(log n)</code>; <code>O(1)</code></td>
+<td>min-heap only (push <code>-x</code> for max); can&#39;t delete from the middle, so expired items are skipped when they reach the top (&quot;lazy deletion&quot;)</td>
+</tr>
+<tr>
+<td><code>collections.defaultdict(int)</code></td>
+<td><code>d[x] += 1</code></td>
+<td><code>O(1)</code> avg</td>
+<td><strong>reading</strong> a missing key (<code>if d[x] == 0</code>) inserts it with 0, so <code>len(d)</code> grows; use <code>d.get(x, 0)</code> or <code>x in d</code> to check</td>
+</tr>
+<tr>
+<td>slicing</td>
+<td><code>s[l:r]</code>, <code>sum(nums[l:r])</code></td>
+<td><code>O(r − l)</code></td>
+<td>building or summing a slice <strong>every step</strong> turns <code>O(n)</code> into <code>O(n·k)</code></td>
+</tr>
+<tr>
+<td><code>sum(nums[:k])</code></td>
+<td>first window only</td>
+<td><code>O(k)</code></td>
+<td>fine once at the start</td>
+</tr>
+<tr>
+<td><code>enumerate(s)</code></td>
+<td><code>for right, ch in enumerate(s)</code></td>
+<td></td>
+<td>the idiomatic way to drive <code>right</code></td>
+</tr>
+<tr>
+<td><code>float(&#39;inf&#39;)</code> / <code>math.inf</code></td>
+<td>initial value for &quot;min length&quot;</td>
+<td></td>
+<td>return <code>0</code> or <code>-1</code> if it was never updated</td>
+</tr>
+<tr>
+<td><code>set</code></td>
+<td><code>add</code>, <code>remove</code>, <code>in</code></td>
+<td><code>O(1)</code> avg</td>
+<td>&quot;no repeats&quot; windows; remove the left char while it&#39;s a duplicate</td>
+</tr>
+</tbody></table>
+<p><strong>Tested demo of the three gotchas:</strong></p>
+<pre><code><span class="hljs-keyword">from</span> collections <span class="hljs-keyword">import</span> Counter, deque
+
+c = Counter(<span class="hljs-string">&quot;aab&quot;</span>)
+c[<span class="hljs-string">&quot;b&quot;</span>] -= <span class="hljs-number">1</span>                        <span class="hljs-comment"># count drops to 0 but the key stays</span>
+<span class="hljs-keyword">assert</span> <span class="hljs-built_in">len</span>(c) == <span class="hljs-number">2</span>                 <span class="hljs-comment"># len still counts &#x27;b&#x27;</span>
+<span class="hljs-keyword">assert</span> c == Counter(<span class="hljs-string">&quot;aa&quot;</span>)          <span class="hljs-comment"># Python 3.10+: == ignores zero counts</span>
+<span class="hljs-keyword">del</span> c[<span class="hljs-string">&quot;b&quot;</span>]                         <span class="hljs-comment"># delete to keep len(c) == number of distinct chars</span>
+<span class="hljs-keyword">assert</span> <span class="hljs-built_in">len</span>(c) == <span class="hljs-number">1</span>
+
+last3 = deque(maxlen=<span class="hljs-number">3</span>)            <span class="hljs-comment"># a fixed-size window for free</span>
+<span class="hljs-keyword">for</span> x <span class="hljs-keyword">in</span> [<span class="hljs-number">1</span>, <span class="hljs-number">2</span>, <span class="hljs-number">3</span>, <span class="hljs-number">4</span>, <span class="hljs-number">5</span>]:
+    last3.append(x)                <span class="hljs-comment"># when full, the oldest item falls off the left</span>
+<span class="hljs-keyword">assert</span> <span class="hljs-built_in">list</span>(last3) == [<span class="hljs-number">3</span>, <span class="hljs-number">4</span>, <span class="hljs-number">5</span>]
+
+<span class="hljs-keyword">from</span> collections <span class="hljs-keyword">import</span> defaultdict
+
+seen = defaultdict(<span class="hljs-built_in">int</span>)
+<span class="hljs-keyword">if</span> seen[<span class="hljs-string">&quot;z&quot;</span>] == <span class="hljs-number">0</span>:                 <span class="hljs-comment"># just READING a missing key inserts it</span>
+    <span class="hljs-keyword">pass</span>
+<span class="hljs-keyword">assert</span> <span class="hljs-built_in">len</span>(seen) == <span class="hljs-number">1</span>              <span class="hljs-comment"># &#x27;z&#x27; is now a key with value 0</span></code></pre>
+</details>
+
+<details>
+<summary><b>⚖️ Trade-offs &amp; complexity cheat sheet</b></summary>
+
+<table>
+<thead>
+<tr>
+<th>Situation</th>
+<th>Technique</th>
+<th>Time</th>
+<th>Space</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Every window of size <code>k</code> (sum, average, counts)</td>
+<td>Fixed window</td>
+<td><code>O(n)</code></td>
+<td><code>O(1)</code> or <code>O(k)</code></td>
+</tr>
+<tr>
+<td>Longest window, &quot;at most&quot; condition</td>
+<td>Shrink while invalid (or non-shrinking <code>if</code>)</td>
+<td><code>O(n)</code></td>
+<td><code>O(alphabet)</code></td>
+</tr>
+<tr>
+<td>Shortest window, &quot;at least&quot; condition, non-negative values</td>
+<td>Shrink while valid</td>
+<td><code>O(n)</code></td>
+<td><code>O(1)</code> – <code>O(alphabet)</code></td>
+</tr>
+<tr>
+<td>Count subarrays, &quot;at most&quot;</td>
+<td><code>+= right - left + 1</code></td>
+<td><code>O(n)</code></td>
+<td>same</td>
+</tr>
+<tr>
+<td>Count subarrays, &quot;exactly K&quot;</td>
+<td><code>atMost(K) − atMost(K−1)</code></td>
+<td><code>O(n)</code> (2 passes)</td>
+<td>same</td>
+</tr>
+<tr>
+<td>Sum = k with negatives (count / longest)</td>
+<td>Prefix sum + hash map</td>
+<td><code>O(n)</code> avg</td>
+<td><code>O(n)</code></td>
+</tr>
+<tr>
+<td>Sum ≥ k with negatives (shortest)</td>
+<td>Monotonic deque on prefix sums</td>
+<td><code>O(n)</code></td>
+<td><code>O(n)</code></td>
+</tr>
+<tr>
+<td>Max / min of every window</td>
+<td>Technique 9 (🛑 spoiler for problem 20)</td>
+<td><code>O(n)</code></td>
+<td><code>O(k)</code></td>
+</tr>
+<tr>
+<td>Match a fixed-length string pattern</td>
+<td>Count array per window, or rolling hash</td>
+<td><code>O(n)</code> / <code>O(n + m)</code> expected</td>
+<td><code>O(alphabet)</code> / <code>O(1)</code></td>
+</tr>
+<tr>
+<td>Brute force over all windows</td>
+<td>Two nested loops (+ inner scan)</td>
+<td><code>O(n²)</code> (<code>O(n³)</code> with a rescan)</td>
+<td><code>O(1)</code></td>
+</tr>
+</tbody></table>
+<p><strong>Two pointers vs sliding window (people mix them up):</strong></p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Opposite-ends two pointers</th>
+<th>Sliding window (same direction)</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Pointers start</td>
+<td><code>left = 0</code>, <code>right = n − 1</code></td>
+<td>both at <code>0</code></td>
+</tr>
+<tr>
+<td>Move</td>
+<td>toward each other</td>
+<td>both forward; <code>right</code> every step, <code>left</code> when needed</td>
+</tr>
+<tr>
+<td>Looks at</td>
+<td>the <strong>pair</strong> <code>(nums[left], nums[right])</code></td>
+<td><strong>everything between</strong> <code>left</code> and <code>right</code></td>
+</tr>
+<tr>
+<td>Needs</td>
+<td>sorted input or another rule saying which end to move</td>
+<td>a monotone window condition</td>
+</tr>
+<tr>
+<td>Typical</td>
+<td>pair sum in sorted array, palindrome check, container with most water</td>
+<td>longest/shortest/count of contiguous subarrays</td>
+</tr>
+<tr>
+<td>State</td>
+<td>usually none</td>
+<td>sum / counts / deque of the window</td>
+</tr>
+</tbody></table>
+<p>Sliding window is really the <em>same-direction</em> (fast/slow) family of two pointers, plus window state. Saying this in the interview shows you understand both.</p>
+<p><strong>How to choose (say this out loud):</strong></p>
+<ol>
+<li>Brute force: &quot;check every subarray, <code>O(n²)</code> windows&quot; (and <code>O(n³)</code> if each check rescans).</li>
+<li>&quot;Neighbouring windows overlap, so I&#39;ll maintain the state incrementally.&quot;</li>
+<li>&quot;The condition is monotone (more elements only make it harder/easier), so the left pointer never needs to go back. Each index enters and leaves once → <code>O(n)</code>.&quot;</li>
+<li>If values can be negative: &quot;monotonicity breaks, so I&#39;ll use prefix sums + hash map instead.&quot;</li>
+</ol>
+<p><strong>Constraint → target complexity:</strong> <code>n ≤ 10^3</code> → <code>O(n²)</code> is fine. <code>n ≤ 10^5</code> (typical for these problems) → you need the <code>O(n)</code> window. Alphabet &quot;lowercase letters&quot; → count arrays and dicts are <code>O(1)</code> space.</p>
+</details>
+
+<details>
+<summary><b>🎤 Pattern-level interviewer questions</b></summary>
+
+<details>
+<summary>Q: There's a while loop inside a for loop. Why is this O(n) and not O(n²)?</summary>
+
+<p>Amortized argument: <code>right</code> moves forward <code>n</code> times. <code>left</code> only ever moves forward and never past <code>right + 1</code>, so the inner <code>while</code> body runs at most <code>n</code> times <strong>in total</strong> across the whole run, not per outer step. Each element is added once and removed at most once: <code>2n</code> state updates, each <code>O(1)</code> average → <code>O(n)</code>. (If each update is <code>O(alphabet)</code>, e.g. comparing two count arrays, say <code>O(n · 26)</code>.)</p>
+</details>
+
+<details>
+<summary>Q: How do you know a problem can be solved with a sliding window? What property do you need?</summary>
+
+<p>Contiguity, plus a <strong>monotone</strong> condition. For &quot;longest&quot;: if <code>[l..r]</code> is valid, every <code>[l&#39;..r]</code> with <code>l&#39; &gt; l</code> is valid too (shrinking never breaks it). For &quot;shortest&quot;: if <code>[l..r]</code> is valid, every larger window containing it is valid. Then for each <code>right</code> the best <code>left</code> only moves forward, which is what makes one pass enough. If a condition is not monotone (sum = k with negatives; &quot;each char appears ≥ k times&quot;), the window can&#39;t decide which pointer to move.</p>
+</details>
+
+<details>
+<summary>Q: The input now has negative numbers. Does your solution still work?</summary>
+
+<p>For fixed-size windows: yes (no shrink decision). For variable windows on sums: no. Use prefix sums + hash map for &quot;sum equals k&quot; (count: store counts of prefixes; longest: store first index), and a monotonic deque over prefix sums for &quot;shortest with sum ≥ k&quot;. Mention the cost: space goes from <code>O(1)</code> to <code>O(n)</code>.</p>
+</details>
+
+<details>
+<summary>Q: How do you count subarrays with EXACTLY k of something?</summary>
+
+<p><code>exactly(k) = atMost(k) − atMost(k − 1)</code>, where <code>atMost</code> adds <code>right − left + 1</code> per step. Two linear passes. There&#39;s also a one-pass version with two left pointers (the leftmost valid start and the rightmost valid start); it&#39;s more fiddly, so lead with the subtraction. Works only when &quot;at most&quot; is window-friendly (non-negative values for sum conditions).</p>
+</details>
+
+<details>
+<summary>Q: When do you record the answer: inside or after the shrink loop?</summary>
+
+<p><strong>Longest</strong> (shrink while <em>invalid</em>): after the loop, because only then is the window valid. <strong>Shortest</strong> (shrink while <em>valid</em>): inside the loop, before removing the left element, because that&#39;s when the window is valid. Recording in the wrong place is the most common bug in this pattern.</p>
+</details>
+
+<details>
+<summary>Q: Return the actual substring, not just its length.</summary>
+
+<p>Store the best <code>(left, right)</code> indices when you update the answer and slice <strong>once</strong> at the end: <code>s[best_l:best_r + 1]</code>. Slicing inside the loop costs <code>O(window)</code> each time and can make the solution <code>O(n²)</code>.</p>
+</details>
+
+<details>
+<summary>Q: What's the space complexity of a window over characters?</summary>
+
+<p><code>O(min(n, alphabet))</code>: at most one dict entry per distinct character. For lowercase letters that&#39;s <code>O(26)</code> = <code>O(1)</code>. For arbitrary Unicode it&#39;s <code>O(min(n, 1.1M))</code>. State the alphabet assumption explicitly.</p>
+</details>
+
+<details>
+<summary>Q: Prove that moving left only forward never skips the optimal window.</summary>
+
+<p>Take &quot;longest valid window&quot; with an &quot;at most&quot; condition. Let the best window be <code>[L*..R*]</code>. When <code>right</code> reaches <code>R*</code>, the current <code>left</code> is ≤ <code>L*</code>: <code>left</code> only passes an index <code>i</code> when some window starting at <code>i</code> and ending at an earlier <code>right&#39; ≤ R*</code> was invalid; that window lies inside <code>[i..R*]</code>, so every window starting at <code>i</code> and ending at <code>R*</code> is also invalid (supersets of invalid windows are invalid). <code>[L*..R*]</code> is valid, so <code>left</code> never passed <code>L*</code>. Then the shrink loop stops at some <code>left ≤ L*</code>, so we record a length ≥ <code>R* − L* + 1</code>. The &quot;shortest&quot; case is the mirror argument. This is the &quot;monotone condition&quot; idea in proof form: say it in two sentences in an interview.</p>
+</details>
+
+<details>
+<summary>Q: The window is defined by time, not by count ("events in the last 60 seconds").</summary>
+
+<p>Same idea, but <code>left</code> moves while the oldest timestamp is too old. Keep the timestamps in a <code>deque</code> (they arrive in sorted order), pop from the left while <code>t - q[0] &gt;= window</code>. Each timestamp is pushed and popped once → amortized <code>O(1)</code> per event, <code>O(events in the window)</code> memory. This is the &quot;sliding window log&quot; rate limiter and LeetCode 362 Design Hit Counter.</p>
+<pre><code><span class="hljs-keyword">from</span> collections <span class="hljs-keyword">import</span> deque
+
+<span class="hljs-keyword">class</span> <span class="hljs-title class_">RecentCounter</span>:
+    <span class="hljs-string">&quot;&quot;&quot;Counts events in the last `window` seconds. Timestamps must be non-decreasing.&quot;&quot;&quot;</span>
+
+    <span class="hljs-keyword">def</span> <span class="hljs-title function_">__init__</span>(<span class="hljs-params">self, window: <span class="hljs-built_in">int</span> = <span class="hljs-number">60</span></span>) -&gt; <span class="hljs-literal">None</span>:
+        <span class="hljs-variable language_">self</span>.window = window
+        <span class="hljs-variable language_">self</span>.times = deque()
+
+    <span class="hljs-keyword">def</span> <span class="hljs-title function_">hit</span>(<span class="hljs-params">self, t: <span class="hljs-built_in">int</span></span>) -&gt; <span class="hljs-built_in">int</span>:
+        <span class="hljs-string">&quot;&quot;&quot;Record an event at time t; return how many events happened in (t - window, t].&quot;&quot;&quot;</span>
+        <span class="hljs-variable language_">self</span>.times.append(t)
+        <span class="hljs-keyword">while</span> <span class="hljs-variable language_">self</span>.times[<span class="hljs-number">0</span>] &lt;= t - <span class="hljs-variable language_">self</span>.window:   <span class="hljs-comment"># too old: slide the left edge</span>
+            <span class="hljs-variable language_">self</span>.times.popleft()
+        <span class="hljs-keyword">return</span> <span class="hljs-built_in">len</span>(<span class="hljs-variable language_">self</span>.times)</code></pre>
+<p>If memory matters and you only need counts, use fixed buckets (one counter per second in a circular array of size <code>window</code>): <code>O(window)</code> memory regardless of traffic, at the cost of one-second granularity.</p>
+</details>
+
+<details>
+<summary>Q: The input is a stream (you can't store it all). Can you still do it?</summary>
+
+<p>Fixed window: yes, keep only the last <code>k</code> items (<code>deque(maxlen=k)</code>) plus the state; <code>O(k)</code> memory. Variable windows need the elements between <code>left</code> and <code>right</code>, so memory is <code>O(longest window)</code>; sometimes you only need counts (e.g. &quot;last index of each char&quot;), which is <code>O(alphabet)</code>. For huge windows, approximate structures (exponential histograms, Count-Min Sketch per time bucket) trade accuracy for memory.</p>
+</details>
+
+<details>
+<summary>Q: What if k &gt; n, k = 0, or the input is empty?</summary>
+
+<p>Ask. Typical answers: <code>k &gt; n</code> → no full window, return an empty list / 0 / -1 per the problem; <code>k = 0</code> → often invalid or returns 0. An empty input should return 0 / <code>&quot;&quot;</code> without indexing errors. The <code>sum(nums[:k])</code> start of a fixed window must not crash or silently use a short window when <code>k &gt; n</code>.</p>
+</details>
+
+<details>
+<summary>Q: The array is circular. What changes?</summary>
+
+<p>Either iterate <code>right</code> over <code>2n</code> indices using <code>i % n</code> (with the window length capped at <code>n</code>), or flip the problem: &quot;best window that wraps&quot; = &quot;total minus the best window that doesn&#39;t&quot; (e.g. 1423 Maximum Points You Can Obtain from Cards: take k from the ends ⇔ leave a contiguous middle of <code>n − k</code>).</p>
+</details>
+
+<details>
+<summary>Q: Sliding window vs two pointers vs prefix sums: how do you pick?</summary>
+
+<p>Sorted array + pair condition → opposite-ends two pointers. Contiguous + monotone condition → sliding window (<code>O(1)</code> extra space). Contiguous + sum condition with negatives, or many range queries → prefix sums (+ hash map). &quot;Max/min of each window&quot; → technique 9 (🛑 spoiler for problem 20). Say the trade-off: window is <code>O(n)</code>/<code>O(1)</code>, prefix + hash is <code>O(n)</code>/<code>O(n)</code> but handles negatives.</p>
+</details>
+
+<details>
+<summary>Q: Can a window problem be solved with binary search instead?</summary>
+
+<p>Yes, when &quot;does a valid window of length L exist?&quot; is monotone in L: binary search on L and check each length with a fixed window, <code>O(n log n)</code>. Useful when the variable window is hard to get right, and it&#39;s the standard approach for &quot;longest duplicate substring&quot; (binary search + rolling hash).</p>
+</details>
+
+<details>
+<summary>Q: Where are sliding windows used in real systems?</summary>
+
+<p>Rate limiting (requests in the last 60 seconds, &quot;sliding window log/counter&quot;), TCP flow control (the sender may have at most a window of unacknowledged bytes in flight), moving averages and anomaly detection in monitoring dashboards, stream processing (Kafka Streams / Flink tumbling and sliding windows), rolling hashes for deduplication and rsync&#39;s delta transfer, and DNA k-mer counting.</p>
+</details>
+
+</details>
+
+<details>
+<summary><b>🪤 Classic traps</b></summary>
+
+<ul>
+<li><strong>Recording the answer in the wrong place</strong> → longest: after the shrink loop; shortest: inside it, before shrinking.</li>
+<li><strong>Off-by-one in the length</strong> → the window <code>[left..right]</code> inclusive has length <code>right - left + 1</code>. Counting subarrays ending at <code>right</code> also adds <code>right - left + 1</code>, not <code>right - left</code>. But read the task: if one element <em>must</em> be deleted from the window (e.g. 1493), the answer is <code>right - left</code>.</li>
+<li><strong>Fixed window loop bounds</strong> → the first full window ends at index <code>k - 1</code>; there are <code>n - k + 1</code> windows. Start emitting when <code>right &gt;= k - 1</code>.</li>
+<li><strong>Not deleting zero-count keys</strong> → <code>len(counts)</code> stops meaning &quot;distinct values in the window&quot;. Same for <code>Counter</code>: zero entries stay until you <code>del</code> them.</li>
+<li><strong>Using <code>if</code> where you need <code>while</code></strong> (or the reverse) → <code>if</code> is only correct in the deliberate non-shrinking max-length template. For shortest/count problems it gives wrong answers.</li>
+<li><strong>Using a sliding window with negative numbers</strong> on a sum condition → wrong answers, not just slow ones. Use prefix sums + hash map.</li>
+<li><strong>&quot;Exactly k&quot; with one window</strong> → misses subarrays. Use <code>atMost(k) − atMost(k − 1)</code>.</li>
+<li><strong>Forgetting <code>atMost(-1)</code></strong> → with <code>k = 0</code> the subtraction calls <code>atMost(-1)</code>; guard it to return 0.</li>
+<li><strong>Recomputing the window</strong> (<code>sum(nums[l:r+1])</code>, <code>Counter(s[l:r+1])</code>, <code>max(window)</code>) each step → <code>O(n·k)</code>. Update the state incrementally.</li>
+<li><strong>Slicing to build the answer inside the loop</strong> → store indices, slice once.</li>
+<li><strong><code>list.pop(0)</code> as a queue</strong> → <code>O(n)</code> each. Use <code>collections.deque</code>.</li>
+<li><strong>Moving <code>left</code> past <code>right</code></strong> → happens if the shrink condition can stay true on an empty window (e.g. <code>target &lt;= 0</code> in &quot;sum ≥ target&quot;). Check <code>left &lt;= right</code> or handle that case first.</li>
+<li><strong>Initializing min-length with 0</strong> → <code>min(0, ...)</code> is always 0. Use <code>float(&#39;inf&#39;)</code> and convert at the end.</li>
+<li><strong>Assuming a 26-letter alphabet</strong> when the input can have uppercase, digits, spaces or Unicode → index errors or wrong counts. Ask, or use a dict.</li>
+</ul>
+</details>
+
+<details>
+<summary><b>🗺️ Problems in this pattern (NeetCode 150) and what each one teaches</b></summary>
+
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Problem</th>
+<th>Difficulty</th>
+<th>What it teaches (no solution)</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>15</td>
+<td><a href="https://leetcode.com/problems/best-time-to-buy-and-sell-stock/">Best Time to Buy And Sell Stock (121)</a></td>
+<td>Easy</td>
+<td>The gentlest &quot;two indices, one pass&quot; problem: deciding when the left end should jump instead of creeping.</td>
+</tr>
+<tr>
+<td>16</td>
+<td><a href="https://leetcode.com/problems/longest-substring-without-repeating-characters/">Longest Substring Without Repeating Characters (3)</a></td>
+<td>Medium</td>
+<td>The textbook variable window: choosing the window state and how fast <code>left</code> can move.</td>
+</tr>
+<tr>
+<td>17</td>
+<td><a href="https://leetcode.com/problems/longest-repeating-character-replacement/">Longest Repeating Character Replacement (424)</a></td>
+<td>Medium</td>
+<td>Turning a &quot;how many changes&quot; rule into a window validity check; a famous place where the non-shrinking window shines.</td>
+</tr>
+<tr>
+<td>18</td>
+<td><a href="https://leetcode.com/problems/permutation-in-string/">Permutation In String (567)</a></td>
+<td>Medium</td>
+<td>Fixed-size window + frequency comparison; making each slide <code>O(1)</code> instead of <code>O(26)</code>.</td>
+</tr>
+<tr>
+<td>19</td>
+<td><a href="https://leetcode.com/problems/minimum-window-substring/">Minimum Window Substring (76)</a></td>
+<td>Hard</td>
+<td>The &quot;shortest window that covers everything&quot; template with careful bookkeeping of what is still missing.</td>
+</tr>
+<tr>
+<td>20</td>
+<td><a href="https://leetcode.com/problems/sliding-window-maximum/">Sliding Window Maximum (239)</a></td>
+<td>Hard</td>
+<td>Keeping an aggregate that can&#39;t be &quot;un-added&quot; (the max) up to date in <code>O(1)</code> amortized per step.</td>
+</tr>
+</tbody></table>
+<p><strong>Suggested order:</strong> as listed. 15 and 16 build the basic window instinct, 17 adds the non-shrinking idea, 18 is the fixed window, 19 is the shortest-window template at full difficulty, and 20 needs a new data structure for window aggregates.</p>
+</details>
+
+<details>
+<summary><b>➕ Beyond the 150: other problems in this pattern worth knowing</b></summary>
+
+<p><strong>Fixed-size windows</strong></p>
+<ul>
+<li><a href="https://leetcode.com/problems/maximum-average-subarray-i/">Maximum Average Subarray I (643)</a>: the simplest running-sum window.</li>
+<li><a href="https://leetcode.com/problems/find-all-anagrams-in-a-string/">Find All Anagrams in a String (438)</a>: fixed window + counts, returns all positions.</li>
+<li><a href="https://leetcode.com/problems/contains-duplicate-ii/">Contains Duplicate II (219)</a>: a sliding set of the last <code>k</code> values.</li>
+<li><a href="https://leetcode.com/problems/maximum-points-you-can-obtain-from-cards/">Maximum Points You Can Obtain from Cards (1423)</a>: &quot;take from both ends&quot; ⇔ &quot;leave a middle window&quot;.</li>
+<li><a href="https://leetcode.com/problems/minimum-swaps-to-group-all-1s-together-ii/">Minimum Swaps to Group All 1&#39;s Together II (2134)</a>: circular fixed window.</li>
+<li><a href="https://leetcode.com/problems/substring-with-concatenation-of-all-words/">Substring with Concatenation of All Words (30)</a> (Hard): fixed window stepping by word length.</li>
+<li><a href="https://leetcode.com/problems/repeated-dna-sequences/">Repeated DNA Sequences (187)</a>: fixed window + set / rolling hash.</li>
+<li><a href="https://leetcode.com/problems/maximum-sum-of-distinct-subarrays-with-length-k/">Maximum Sum of Distinct Subarrays With Length K (2461)</a>: fixed window carrying both a sum and a count map.</li>
+<li><a href="https://leetcode.com/problems/grumpy-bookstore-owner/">Grumpy Bookstore Owner (1052)</a>: fixed window over the &quot;extra gain&quot; only.</li>
+</ul>
+<p><strong>Variable windows: longest (shrink while invalid / non-shrinking)</strong></p>
+<ul>
+<li><a href="https://leetcode.com/problems/max-consecutive-ones-iii/">Max Consecutive Ones III (1004)</a>: technique 5.</li>
+<li><a href="https://leetcode.com/problems/longest-substring-with-at-most-k-distinct-characters/">Longest Substring with At Most K Distinct Characters (340)</a> (premium) and <a href="https://leetcode.com/problems/fruit-into-baskets/">Fruit Into Baskets (904)</a> (k = 2): technique 3.</li>
+<li><a href="https://leetcode.com/problems/frequency-of-the-most-frequent-element/">Frequency of the Most Frequent Element (1838)</a>: sort, then window with a sum condition.</li>
+<li><a href="https://leetcode.com/problems/longest-subarray-of-1s-after-deleting-one-element/">Longest Subarray of 1&#39;s After Deleting One Element (1493)</a>.</li>
+<li><a href="https://leetcode.com/problems/longest-continuous-subarray-with-absolute-diff-less-than-or-equal-to-limit/">Longest Continuous Subarray With Absolute Diff ≤ Limit (1438)</a>: window + window max and min (technique 9; do it after problem 20).</li>
+<li><a href="https://leetcode.com/problems/get-equal-substrings-within-budget/">Get Equal Substrings Within Budget (1208)</a>.</li>
+</ul>
+<p><strong>Variable windows: shortest (shrink while valid)</strong></p>
+<ul>
+<li><a href="https://leetcode.com/problems/minimum-size-subarray-sum/">Minimum Size Subarray Sum (209)</a>: technique 4; follow-up asks for an <code>O(n log n)</code> binary-search version.</li>
+<li><a href="https://leetcode.com/problems/minimum-window-subsequence/">Minimum Window Subsequence (727)</a> (premium, Hard).</li>
+<li><a href="https://leetcode.com/problems/minimum-operations-to-reduce-x-to-zero/">Minimum Operations to Reduce X to Zero (1658)</a>: flip to &quot;longest middle window with sum = total − x&quot;.</li>
+</ul>
+<p><strong>Counting subarrays</strong></p>
+<ul>
+<li><a href="https://leetcode.com/problems/subarray-product-less-than-k/">Subarray Product Less Than K (713)</a>: <code>+= right − left + 1</code>.</li>
+<li><a href="https://leetcode.com/problems/subarrays-with-k-different-integers/">Subarrays with K Different Integers (992)</a> (Hard): atMost(K) − atMost(K−1).</li>
+<li><a href="https://leetcode.com/problems/count-number-of-nice-subarrays/">Count Number of Nice Subarrays (1248)</a> and <a href="https://leetcode.com/problems/binary-subarrays-with-sum/">Binary Subarrays With Sum (930)</a>: the same trick (or prefix counts).</li>
+<li><a href="https://leetcode.com/problems/number-of-substrings-containing-all-three-characters/">Number of Substrings Containing All Three Characters (1358)</a>: &quot;at least&quot; counting (<code>+= left</code>).</li>
+<li><a href="https://leetcode.com/problems/count-subarrays-where-max-element-appears-at-least-k-times/">Count Subarrays Where Max Element Appears at Least K Times (2962)</a>: same &quot;at least&quot; counting.</li>
+<li><a href="https://leetcode.com/problems/count-vowel-substrings-of-a-string/">Count Vowel Substrings of a String (2062)</a>.</li>
+</ul>
+<p><strong>When the window fails (negatives / non-monotone)</strong></p>
+<ul>
+<li><a href="https://leetcode.com/problems/subarray-sum-equals-k/">Subarray Sum Equals K (560)</a> and <a href="https://leetcode.com/problems/maximum-size-subarray-sum-equals-k/">Maximum Size Subarray Sum Equals k (325)</a> (premium): prefix sums + hash map.</li>
+<li><a href="https://leetcode.com/problems/shortest-subarray-with-sum-at-least-k/">Shortest Subarray with Sum at Least K (862)</a> (Hard): monotonic deque on prefix sums (technique 8). A Google favourite.</li>
+<li><a href="https://leetcode.com/problems/longest-substring-with-at-least-k-repeating-characters/">Longest Substring with At Least K Repeating Characters (395)</a>: non-monotone; fix the number of distinct chars (26 windows) or divide and conquer.</li>
+</ul>
+<p><strong>Window aggregates (do these after problem 20)</strong></p>
+<ul>
+<li><a href="https://leetcode.com/problems/sliding-window-median/">Sliding Window Median (480)</a> (Hard): two heaps with lazy deletion.</li>
+<li><a href="https://leetcode.com/problems/constrained-subsequence-sum/">Constrained Subsequence Sum (1425)</a> (Hard): DP + the max of the last <code>k</code> DP values (technique 9; do it after problem 20).</li>
+<li><a href="https://leetcode.com/problems/jump-game-vi/">Jump Game VI (1696)</a>: same DP + window-max idea.</li>
+<li><a href="https://leetcode.com/problems/moving-average-from-data-stream/">Moving Average from Data Stream (346)</a> (premium): <code>deque(maxlen=k)</code> + running sum.</li>
+<li><a href="https://leetcode.com/problems/design-hit-counter/">Design Hit Counter (362)</a> (premium) and <a href="https://leetcode.com/problems/number-of-recent-calls/">Number of Recent Calls (933)</a>: time-based window (see the interviewer question above).</li>
+</ul>
+<p><strong>Rolling hash</strong></p>
+<ul>
+<li><a href="https://leetcode.com/problems/longest-duplicate-substring/">Longest Duplicate Substring (1044)</a> (Hard): binary search on length + Rabin–Karp.</li>
+</ul>
+<p><strong>Sources:</strong></p>
+<ul>
+<li><a href="https://interviewing.io/sliding-window-interview-questions">interviewing.io: Sliding window interview questions &amp; tips</a></li>
+<li><a href="https://www.techinterview.org/post/3233460431/sliding-window-two-pointers-patterns/">techinterview.org: Sliding window and two pointers, interview patterns</a></li>
+<li><a href="https://qinghaoh.github.io/posts/sliding-window">qinghaoh: Sliding window (monotone conditions, non-shrinking window, at-most-K trick)</a></li>
+<li><a href="https://neetcode.io/solutions/subarrays-with-k-different-integers">NeetCode: Subarrays with K Different Integers, all approaches</a></li>
+<li><a href="https://robinali34.github.io/blog_leetcode_python/2026/01/26/hard-862-shortest-subarray-with-sum-at-least-k">LeetCode 862 write-up: why the window fails with negatives, deque on prefix sums</a></li>
+<li><a href="https://docs.python.org/3/library/collections.html">Python docs: collections (deque costs, maxlen, Counter equality change in 3.10)</a></li>
+<li><a href="https://leetcode.com/discuss/post/8336805/how-to-solve-any-sliding-window-problem-srrx7/">LeetCode Discuss: How to solve any sliding window problem (types, traps, practice list)</a></li>
+<li><a href="https://docs.python.org/3/builtins/time-complexity.html">Python docs: Time complexity of built-in types</a></li>
+</ul>
+</details></div>
+  </section>
+
+  <nav class="pager" aria-label="Other patterns">
+    <a href="../two-pointers/"><small>← Previous pattern</small>Two Pointers</a>
+    <a class="nx" href="../stack/"><small>Next pattern →</small>Stack</a>
+  </nav>
+</div>
+
+</main>
+<footer class="foot"><div class="wrap">
+  <span>NeetCode Visual Lab · 150 problems · 18 patterns · built from Shashank's study notes</span>
+  <span>Problems are from the <a href="https://neetcode.io/roadmap">NeetCode 150 roadmap</a>. Your progress is saved in this browser only.</span>
+</div></footer>
+<script src="../../assets/site.js"></script>
+</body>
+</html>

@@ -1,0 +1,1785 @@
+<!DOCTYPE html>
+<html lang="en" data-root="../../" data-up="../../#roadmap">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tries · NeetCode Visual Lab</title>
+<meta name="description" content="Tries: A tree of letters where shared beginnings are stored once. 3 NeetCode problems with step-by-step visual walkthroughs.">
+<meta property="og:title" content="Tries · NeetCode Visual Lab">
+<meta property="og:description" content="Tries: A tree of letters where shared beginnings are stored once. 3 NeetCode problems with step-by-step visual walkthroughs.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#0d0f14">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%236b6ef0'/%3E%3Cpath d='M16 9v6M16 15c0 4-7 3-7 8M16 15c0 4 7 3 7 8' fill='none' stroke='white' stroke-width='2.2' stroke-linecap='round'/%3E%3Ccircle cx='16' cy='8' r='2.6' fill='white'/%3E%3Ccircle cx='9' cy='24' r='2.6' fill='white'/%3E%3Ccircle cx='23' cy='24' r='2.6' fill='white'/%3E%3C/svg%3E">
+<link rel="preload" href="../../assets/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/site.css">
+<script>(function(){var t;try{t=localStorage.getItem("lab-theme")}catch(e){}document.documentElement.dataset.theme=(t==="light"||t==="dark")?t:"dark";})();</script>
+</head>
+<body>
+<a class="sr" href="#main">Skip to content</a>
+<header class="nav"><div class="wrap">
+  <a class="brand" href="../../"><svg width="26" height="26" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#6b6ef0"/><path d="M16 9v6M16 15c0 4-7 3-7 8M16 15c0 4 7 3 7 8" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/><circle cx="16" cy="8" r="2.6" fill="#fff"/><circle cx="9" cy="24" r="2.6" fill="#fff"/><circle cx="23" cy="24" r="2.6" fill="#fff"/></svg><span>NeetCode Visual Lab</span></a>
+  <nav class="nav-links" aria-label="Site">
+    <a href="../../#roadmap">Roadmap</a>
+    <a href="../../patterns/">Patterns</a>
+    <a href="../../lab/">Lab</a>
+  </nav>
+  <div class="nav-right">
+    <button class="search-btn" data-search aria-label="Search problems and patterns"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><span class="lbl">Search problems…</span><kbd>/</kbd></button>
+    <button class="icon-btn" data-theme-toggle aria-label="Switch between dark and light"><svg class="only-dark" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><svg class="only-light" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
+  </div>
+</div></header>
+<main id="main">
+
+<div class="wrap">
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../#roadmap">Roadmap</a><span aria-hidden="true">›</span><span>Tries</span></nav>
+  <header class="phero">
+    <div><span class="eyebrow">Pattern 10 of 18 · problems #77–79</span>
+      <h1>Tries</h1><p class="lead">A tree of letters where shared beginnings are stored once.</p></div>
+    <div class="ring" id="ring" role="img" aria-label="Your progress in this pattern"><div><b>0/3</b><span>solved</span></div></div>
+  </header>
+  <div class="tiles">
+    <section class="tile"><h2>What it is</h2><p>A trie (say &quot;try&quot;) stores words letter by letter. Words that start the same way share the same path from the root. Checking whether any word starts with a prefix takes one step per letter, however many words are stored.</p><p>Builds on <a href="../trees/">Trees</a>.</p></section>
+    <section class="tile"><h2>Spot it when you see</h2><ul><li>Prefix, starts with, autocomplete</li><li>Many words searched against the same dictionary</li><li>Wildcards that match any letter</li><li>Searching a board for many words at once</li></ul></section>
+    <section class="tile"><h2>The key move</h2><p>Picture each word as a path that starts at the root and takes one step per letter. Adding a word and looking one up walk the same path, so they cost the same: one step per letter.</p></section>
+  </div>
+
+  <section class="block" id="problems" style="padding-top:44px">
+    <div class="block-head"><div><span class="eyebrow">Problems</span><h2>3 problems, in roadmap order</h2>
+      <p>Open a problem to read it, try it, and then step through every approach. Solutions stay locked until you type SHOW ME.</p></div></div>
+    <div class="plist"><div class="prow" data-id="77"><span class="dot" aria-hidden="true"></span><span class="num">#77</span>
+<a class="title" href="../../lab/#/p/77">Implement Trie Prefix Tree</a><span class="pill medium">Medium</span>
+<span class="apps">6 approaches</span>
+<span class="links"><a href="https://neetcode.io/problems/implement-prefix-tree" target="_blank" rel="noopener">NeetCode ↗</a><a href="https://leetcode.com/problems/implement-trie-prefix-tree/" target="_blank" rel="noopener">LeetCode ↗</a></span></div><div class="prow" data-id="78"><span class="dot" aria-hidden="true"></span><span class="num">#78</span>
+<a class="title" href="../../lab/#/p/78">Design Add And Search Words Data Structure</a><span class="pill medium">Medium</span>
+<span class="apps">6 approaches</span>
+<span class="links"><a href="https://neetcode.io/problems/design-word-search-data-structure" target="_blank" rel="noopener">NeetCode ↗</a><a href="https://leetcode.com/problems/design-add-and-search-words-data-structure/" target="_blank" rel="noopener">LeetCode ↗</a></span></div><div class="prow" data-id="79"><span class="dot" aria-hidden="true"></span><span class="num">#79</span>
+<a class="title" href="../../lab/#/p/79">Word Search II</a><span class="pill hard">Hard</span>
+<span class="apps">8 approaches</span>
+<span class="links"><a href="https://neetcode.io/problems/search-for-word-ii" target="_blank" rel="noopener">NeetCode ↗</a><a href="https://leetcode.com/problems/word-search-ii/" target="_blank" rel="noopener">LeetCode ↗</a></span></div></div>
+  </section>
+
+  <section class="block playbook" id="playbook" style="padding-top:44px">
+    <div class="block-head"><div><span class="eyebrow">From your notes</span><h2>Interview playbook</h2>
+      <p>The full pattern guide: how to recognise it, the core techniques with Python templates, trade-offs, and the questions interviewers ask. Each part opens when you click it.</p></div></div>
+    <div class="callout"><p>💡 This page has pattern-level ideas and generic templates. Tries are unusual: problem #77 is literally &quot;implement a trie&quot;, so any code that inserts words into a trie and walks them back out is, line for line, the answer to #77. Every such piece of code sits in a collapsed toggle whose title starts with 🛑 and names the problem: the basic trie in four representations, the counting trie with deletion, autocomplete and the radix tree (all contain #77), the wildcard search (#78), and the trie + grid search (#79). The wildcard search idea (technique 7), the trie + grid ingredients (technique 14) and the &quot;clear the marker&quot; trick (technique 4) are also behind 🛑 toggles. Everything outside those toggles is generic and safe to read first: what a trie is, when to pick it over a hash set or a sorted list, node layouts, memory and <strong>slots</strong>, sorted list + bisect prefix queries, the binary trie for maximum XOR, suffix structures, DAWGs, complexities, interviewer questions and traps.</p>
+</div>
+    <div class="prose"><details>
+<summary><b>🔍 How to recognize it (signals in the problem statement)</b></summary>
+
+<p><strong>Glossary (used on this page):</strong></p>
+<ul>
+<li><strong>Trie</strong> (say &quot;try&quot;, from re-<em>trie</em>-val; also called <strong>prefix tree</strong>): a tree that stores a set of strings one character per edge. The path from the root to a node spells a <strong>prefix</strong>; words that share a prefix share the nodes of that prefix.</li>
+<li><strong>Prefix</strong>: the first few characters of a string. &quot;ca&quot; is a prefix of &quot;cat&quot;. The empty string is a prefix of every string.</li>
+<li><strong>Node</strong>: one point in the tree. It holds its <strong>children</strong> (a map from the next character to the child node) and a flag saying whether a word ends there.</li>
+<li><strong>Root</strong>: the top node. It stands for the empty prefix and has no character of its own.</li>
+<li><strong>End-of-word marker</strong> (terminal flag): a boolean (or a counter, or the word itself) on a node that says &quot;a stored word ends exactly here&quot;. Without it you can&#39;t tell the word &quot;car&quot; from the prefix &quot;car&quot; of &quot;cart&quot;.</li>
+<li><strong>Alphabet <code>Σ</code></strong> (sigma) and its size <code>|Σ|</code>: the set of characters that can appear. Lowercase English: 26. Bits: 2.</li>
+<li><strong><code>L</code></strong>: length of the word or prefix in one operation. <strong><code>n</code></strong>: number of words. <strong><code>N</code></strong>: total characters of all stored words (sum of their lengths). <strong><code>P</code></strong>: length of a query prefix. <strong><code>k</code></strong>: how many results a query wants.</li>
+<li><strong>Wildcard</strong>: a pattern character that matches any letter (like <code>.</code> in &quot;b.d&quot;).</li>
+<li><strong>DFS</strong> (depth-first search): explore one branch as deep as possible before backing up to try the next.</li>
+<li><strong>Backtracking</strong>: DFS over choices where you undo each choice after exploring it (see the Backtracking page).</li>
+<li><strong>Radix tree</strong> (compressed trie, Patricia trie): a trie where every chain of single-child nodes is merged into one edge labeled with a whole substring.</li>
+<li><strong>Suffix</strong>: the last few characters of a string. &quot;at&quot; is a suffix of &quot;cat&quot;.</li>
+<li><strong>Suffix trie / suffix tree / suffix array / suffix automaton</strong>: structures that index every suffix of one text, so that any substring can be found quickly (technique 11).</li>
+<li><strong>DAWG</strong> (directed acyclic word graph): a trie where identical sub-trees are merged, so shared <strong>endings</strong> are stored once, not only shared beginnings (technique 13).</li>
+<li><strong>XOR</strong> (<code>^</code> in Python): bitwise &quot;exclusive or&quot;. A result bit is 1 when the two input bits differ.</li>
+<li><strong>Lexicographic order</strong>: dictionary order (&quot;app&quot; &lt; &quot;apple&quot; &lt; &quot;apply&quot; &lt; &quot;b&quot;).</li>
+<li><strong>Amortized</strong>: averaged over many operations.</li>
+</ul>
+<p><strong>Signals that a trie is the tool:</strong></p>
+<ul>
+<li>The word <strong>prefix</strong> appears: &quot;starts with&quot;, &quot;autocomplete&quot;, &quot;type-ahead&quot;, &quot;suggestions as the user types&quot;, &quot;longest common prefix&quot;, &quot;replace each word by its shortest root&quot;, &quot;is any word a prefix of another&quot;.</li>
+<li><strong>Many words against one text or one grid</strong>: &quot;find all dictionary words in this board / stream / sentence&quot;. Running a single-word search once per word repeats work; a trie lets all words that share a prefix share the walk.</li>
+<li><strong>Pattern search with wildcards</strong> over a stored dictionary (&quot;.&quot; matches any letter).</li>
+<li>A <strong>design</strong> problem with operations like <code>insert</code>, <code>search</code>, <code>startsWith</code>, <code>countWordsStartingWith</code>, <code>delete</code>, <code>suggest(prefix)</code>.</li>
+<li><strong>Streams of characters</strong>: &quot;after each new character, does some word end here?&quot; (store reversed words, or use Aho-Corasick).</li>
+<li><strong>Maximum (or minimum) XOR</strong> of pairs of integers, or XOR queries with limits → a <strong>binary trie</strong> over bits, from the highest bit down (technique 10).</li>
+<li>Counting <strong>distinct substrings</strong>, or many substring queries on one text → suffix structures (technique 11).</li>
+</ul>
+<p><strong>Signals that a trie is NOT needed:</strong></p>
+<ul>
+<li>You only ask &quot;is this exact word in the set?&quot; → a Python <code>set</code> is simpler and usually faster.</li>
+<li>The word list is <strong>fixed</strong> and you only need prefix ranges or counts → sort once and use <code>bisect</code> (technique 9). No nodes, little memory.</li>
+<li>One pattern against one text → string algorithms (KMP, Z-function, or just <code>in</code> / <code>str.find</code>).</li>
+</ul>
+<p><strong>The 10-second mental check:</strong> &quot;Do I need to ask questions about <strong>prefixes</strong> of many stored strings, or walk <strong>many words at once</strong> through some search?&quot; → trie. &quot;Only exact lookups?&quot; → <code>set</code>. &quot;Static list, prefix ranges only?&quot; → sorted list + <code>bisect</code>.</p>
+</details>
+
+<details>
+<summary><b>🧰 Core techniques &amp; Python templates</b></summary>
+
+<p>Every Python block on this page is copied verbatim into <code>_pattern_test.py</code> and checked against simple references (a Python <code>set</code>, brute-force scans, <code>re</code>) on thousands of random inputs.</p>
+<details>
+<summary>1. The picture: what a trie stores</summary>
+
+<p>Store the words &quot;car&quot;, &quot;cart&quot;, &quot;cat&quot; and &quot;do&quot;. Each edge is one character. A star marks a node where a word ends:</p>
+<pre><code>            (root)
+           /      \
+          c        d
+          |        |
+          a        o*        "do"
+         / \
+       r*   t*               "car", "cat"
+       |
+       t*                    "cart"</code></pre>
+<p><strong>How the trie grows</strong> (inserting one word walks from the root, reusing existing nodes and creating the missing ones):</p>
+<table>
+<thead>
+<tr>
+<th>step</th>
+<th>insert</th>
+<th>nodes reused</th>
+<th>nodes created</th>
+<th>node count (root included)</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>1</td>
+<td>&quot;car&quot;</td>
+<td>root</td>
+<td>c, a, r</td>
+<td>4</td>
+</tr>
+<tr>
+<td>2</td>
+<td>&quot;cart&quot;</td>
+<td>root, c, a, r</td>
+<td>t</td>
+<td>5</td>
+</tr>
+<tr>
+<td>3</td>
+<td>&quot;cat&quot;</td>
+<td>root, c, a</td>
+<td>t</td>
+<td>6</td>
+</tr>
+<tr>
+<td>4</td>
+<td>&quot;do&quot;</td>
+<td>root</td>
+<td>d, o</td>
+<td>8</td>
+</tr>
+</tbody></table>
+<p><strong>Three questions the trie answers by walking down one edge per character:</strong></p>
+<ul>
+<li><strong>Is &quot;car&quot; stored?</strong> Walk c, a, r. The walk succeeds and the node has the end marker → yes.</li>
+<li><strong>Is &quot;ca&quot; stored?</strong> Walk c, a. The node exists but has no end marker → no (&quot;ca&quot; is only a prefix).</li>
+<li><strong>Does any stored word start with &quot;ca&quot;?</strong> Walk c, a. The node exists → yes. (Every node in a trie lies on the path of at least one stored word, as long as deletions prune empty branches.)</li>
+<li><strong>Is &quot;cab&quot; stored?</strong> At node &quot;ca&quot; there is no edge &quot;b&quot; → stop: no, and no word starts with &quot;cab&quot; either.</li>
+</ul>
+<p><strong>Why it&#39;s fast:</strong> the work depends only on the length of the query (<code>L</code> steps), not on how many words are stored. With a million words, searching &quot;cat&quot; is still 3 steps.</p>
+<p><strong>Why it costs memory:</strong> the worst case is no shared prefixes at all: one node per character, <code>N + 1</code> nodes in total. Each Python node costs more than 100 bytes (technique 5), while the same character inside a Python string costs 1 byte.</p>
+</details>
+
+<details>
+<summary>2. Node representations</summary>
+
+<p><strong>Four common ways to store the children of a node:</strong></p>
+<table>
+<thead>
+<tr>
+<th>Representation</th>
+<th>Child lookup</th>
+<th>Memory per node</th>
+<th>Children in sorted order?</th>
+<th>Best for</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Class with <code>children: dict</code> + <code>is_end</code></td>
+<td><code>O(1)</code> average</td>
+<td>one object + one dict (only the existing children)</td>
+<td>no (insertion order); sort when needed</td>
+<td>the default in Python interviews; any alphabet</td>
+</tr>
+<tr>
+<td>Class with <code>children = [None] * 26</code></td>
+<td><code>O(1)</code> worst case, index <code>ord(ch) - 97</code></td>
+<td>always 26 slots, even when empty</td>
+<td>yes, by index</td>
+<td>fixed small alphabet; Java/C++ style; fast in compiled languages</td>
+</tr>
+<tr>
+<td>Plain nested dicts, a sentinel key for the end</td>
+<td><code>O(1)</code> average</td>
+<td>one dict per node, the lightest in Python</td>
+<td>no</td>
+<td>short code; contests</td>
+</tr>
+<tr>
+<td><code>defaultdict</code> that builds itself</td>
+<td><code>O(1)</code> average</td>
+<td>one defaultdict per node</td>
+<td>no</td>
+<td>the shortest insert; dangerous for searches (technique 3 trap)</td>
+</tr>
+</tbody></table>
+<pre><code><span class="hljs-keyword">class</span> <span class="hljs-title class_">TrieNode</span>:
+    <span class="hljs-string">&quot;&quot;&quot;A trie node: a dict of children plus an end-of-word flag.&quot;&quot;&quot;</span>
+    __slots__ = (<span class="hljs-string">&quot;children&quot;</span>, <span class="hljs-string">&quot;is_end&quot;</span>)       <span class="hljs-comment"># optional; saves memory (technique 5)</span>
+
+    <span class="hljs-keyword">def</span> <span class="hljs-title function_">__init__</span>(<span class="hljs-params">self</span>) -&gt; <span class="hljs-literal">None</span>:
+        <span class="hljs-variable language_">self</span>.children: <span class="hljs-built_in">dict</span>[<span class="hljs-built_in">str</span>, <span class="hljs-string">&quot;TrieNode&quot;</span>] = {}   <span class="hljs-comment"># next character -&gt; child node</span>
+        <span class="hljs-variable language_">self</span>.is_end = <span class="hljs-literal">False</span>                          <span class="hljs-comment"># True if a stored word ends exactly here</span>
+
+<span class="hljs-keyword">class</span> <span class="hljs-title class_">ArrayTrieNode</span>:
+    <span class="hljs-string">&quot;&quot;&quot;A trie node for lowercase a-z only: child i is the letter chr(97 + i).&quot;&quot;&quot;</span>
+    __slots__ = (<span class="hljs-string">&quot;children&quot;</span>, <span class="hljs-string">&quot;is_end&quot;</span>)
+
+    <span class="hljs-keyword">def</span> <span class="hljs-title function_">__init__</span>(<span class="hljs-params">self</span>) -&gt; <span class="hljs-literal">None</span>:
+        <span class="hljs-variable language_">self</span>.children: <span class="hljs-built_in">list</span>[<span class="hljs-string">&quot;ArrayTrieNode | None&quot;</span>] = [<span class="hljs-literal">None</span>] * <span class="hljs-number">26</span>
+        <span class="hljs-variable language_">self</span>.is_end = <span class="hljs-literal">False</span>
+
+END = <span class="hljs-string">&quot;$&quot;</span>   <span class="hljs-comment"># nested dicts: a node is a plain dict; the key END marks a word end</span>
+<span class="hljs-comment"># a hand-built trie holding &quot;car&quot;, &quot;cat&quot; and &quot;do&quot;</span>
+tiny = {<span class="hljs-string">&quot;c&quot;</span>: {<span class="hljs-string">&quot;a&quot;</span>: {<span class="hljs-string">&quot;r&quot;</span>: {END: <span class="hljs-literal">True</span>}, <span class="hljs-string">&quot;t&quot;</span>: {END: <span class="hljs-literal">True</span>}}}, <span class="hljs-string">&quot;d&quot;</span>: {<span class="hljs-string">&quot;o&quot;</span>: {END: <span class="hljs-literal">True</span>}}}
+
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">count_nodes</span>(<span class="hljs-params">node: <span class="hljs-built_in">dict</span></span>) -&gt; <span class="hljs-built_in">int</span>:
+    <span class="hljs-string">&quot;&quot;&quot;Number of nodes in a nested-dict trie, root included.&quot;&quot;&quot;</span>
+    <span class="hljs-keyword">return</span> <span class="hljs-number">1</span> + <span class="hljs-built_in">sum</span>(count_nodes(child) <span class="hljs-keyword">for</span> ch, child <span class="hljs-keyword">in</span> node.items() <span class="hljs-keyword">if</span> ch != END)</code></pre>
+<p><code>count_nodes(tiny)</code> is 7: the root plus c, a, r, t, d, o.</p>
+<p><strong>What to put at a node besides the children</strong> (pick what the problem needs; you can combine them):</p>
+<ul>
+<li><code>is_end: bool</code> → plain set of words.</li>
+<li><code>end_count: int</code> → a multiset (the same word inserted twice); &quot;how many copies of this word?&quot;.</li>
+<li><code>prefix_count: int</code> → &quot;how many stored words start with this prefix?&quot; in <code>O(P)</code> (technique 6).</li>
+<li><code>word: str | None</code> → the whole word stored at its last node. Saves rebuilding the word from a path during a DFS (useful in grid searches and autocomplete).</li>
+<li><code>value</code> → turns the trie into a map (string → value), like LC 677 Map Sum Pairs.</li>
+<li><code>top: list</code> → a small cached list of the best completions below this node (technique 8).</li>
+</ul>
+<p><strong>Sentinel choice for nested dicts:</strong> the end key must be something that can&#39;t be a real character. <code>&quot;$&quot;</code> is fine for lowercase words; for arbitrary text use a key that isn&#39;t a 1-character string at all, like <code>None</code>, <code>0</code>, or a tuple.</p>
+</details>
+
+<details>
+<summary>3. Insert, search, starts-with: the core operations</summary>
+
+<p><strong>Exact costs</strong> (for a query of length <code>L</code>, dict children, average-case dict operations):</p>
+<table>
+<thead>
+<tr>
+<th>Operation</th>
+<th>Time</th>
+<th>Extra space</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>insert(word)</td>
+<td><code>O(L)</code></td>
+<td>up to <code>L</code> new nodes</td>
+<td>walks down, creates missing children, sets the end marker at the last node</td>
+</tr>
+<tr>
+<td>search(word)</td>
+<td><code>O(L)</code></td>
+<td><code>O(1)</code></td>
+<td>the walk must succeed <strong>and</strong> the last node must be an end</td>
+</tr>
+<tr>
+<td>starts_with(prefix)</td>
+<td><code>O(P)</code></td>
+<td><code>O(1)</code></td>
+<td>the walk must succeed; no end check</td>
+</tr>
+<tr>
+<td>build from <code>n</code> words</td>
+<td><code>O(N)</code></td>
+<td><code>O(N)</code> nodes worst case</td>
+<td><code>N</code> = total characters</td>
+</tr>
+</tbody></table>
+<p>With 26-slot arrays every step is <code>O(1)</code> worst case instead of average, but each new node allocates 26 slots, so insert is <code>O(L · 26)</code> in the worst case for allocation (still <code>O(L)</code> for a fixed alphabet).</p>
+<details>
+<summary>🛑 Spoiler for #77 (Implement Trie Prefix Tree): the full trie in four representations</summary>
+
+<blockquote>
+<p>🛑 <b>Each class below is a complete solution to #77 Implement Trie Prefix Tree (LeetCode names the methods insert / search / startsWith).</b> Solve #77 first if you want to find it yourself.</p>
+</blockquote>
+<p><strong>The walk is the heart of everything.</strong> All three operations share one loop: start at the root, and for each character move to that child. Insert creates a missing child; search and starts-with stop with &quot;not found&quot; instead. A helper that returns the node reached by a prefix (or nothing) keeps the class tiny.</p>
+<pre><code><span class="hljs-keyword">class</span> <span class="hljs-title class_">Trie</span>:
+    <span class="hljs-string">&quot;&quot;&quot;Class nodes with dict children. The interview default.&quot;&quot;&quot;</span>
+
+    <span class="hljs-keyword">def</span> <span class="hljs-title function_">__init__</span>(<span class="hljs-params">self</span>) -&gt; <span class="hljs-literal">None</span>:
+        <span class="hljs-variable language_">self</span>.root = TrieNode()
+
+    <span class="hljs-keyword">def</span> <span class="hljs-title function_">insert</span>(<span class="hljs-params">self, word: <span class="hljs-built_in">str</span></span>) -&gt; <span class="hljs-literal">None</span>:
+        node = <span class="hljs-variable language_">self</span>.root
+        <span class="hljs-keyword">for</span> ch <span class="hljs-keyword">in</span> word:
+            <span class="hljs-keyword">if</span> ch <span class="hljs-keyword">not</span> <span class="hljs-keyword">in</span> node.children:          <span class="hljs-comment"># create only what is missing</span>
+                node.children[ch] = TrieNode()
+            node = node.children[ch]
+        node.is_end = <span class="hljs-literal">True</span>                       <span class="hljs-comment"># mark the LAST node, not every node</span>
+
+    <span class="hljs-keyword">def</span> <span class="hljs-title function_">_walk</span>(<span class="hljs-params">self, s: <span class="hljs-built_in">str</span></span>) -&gt; <span class="hljs-string">&quot;TrieNode | None&quot;</span>:
+        <span class="hljs-string">&quot;&quot;&quot;The node reached by following s from the root, or None if the path breaks.&quot;&quot;&quot;</span>
+        node = <span class="hljs-variable language_">self</span>.root
+        <span class="hljs-keyword">for</span> ch <span class="hljs-keyword">in</span> s:
+            node = node.children.get(ch)
+            <span class="hljs-keyword">if</span> node <span class="hljs-keyword">is</span> <span class="hljs-literal">None</span>:
+                <span class="hljs-keyword">return</span> <span class="hljs-literal">None</span>
+        <span class="hljs-keyword">return</span> node
+
+    <span class="hljs-keyword">def</span> <span class="hljs-title function_">search</span>(<span class="hljs-params">self, word: <span class="hljs-built_in">str</span></span>) -&gt; <span class="hljs-built_in">bool</span>:
+        node = <span class="hljs-variable language_">self</span>._walk(word)
+        <span class="hljs-keyword">return</span> node <span class="hljs-keyword">is</span> <span class="hljs-keyword">not</span> <span class="hljs-literal">None</span> <span class="hljs-keyword">and</span> node.is_end  <span class="hljs-comment"># path exists AND a word ends here</span>
+
+    <span class="hljs-keyword">def</span> <span class="hljs-title function_">starts_with</span>(<span class="hljs-params">self, prefix: <span class="hljs-built_in">str</span></span>) -&gt; <span class="hljs-built_in">bool</span>:
+        <span class="hljs-keyword">return</span> <span class="hljs-variable language_">self</span>._walk(prefix) <span class="hljs-keyword">is</span> <span class="hljs-keyword">not</span> <span class="hljs-literal">None</span>    <span class="hljs-comment"># path exists: some word continues it</span>
+
+<span class="hljs-keyword">class</span> <span class="hljs-title class_">ArrayTrie</span>:
+    <span class="hljs-string">&quot;&quot;&quot;26-slot array children (lowercase a-z only).&quot;&quot;&quot;</span>
+
+    <span class="hljs-keyword">def</span> <span class="hljs-title function_">__init__</span>(<span class="hljs-params">self</span>) -&gt; <span class="hljs-literal">None</span>:
+        <span class="hljs-variable language_">self</span>.root = ArrayTrieNode()
+
+    <span class="hljs-keyword">def</span> <span class="hljs-title function_">insert</span>(<span class="hljs-params">self, word: <span class="hljs-built_in">str</span></span>) -&gt; <span class="hljs-literal">None</span>:
+        node = <span class="hljs-variable language_">self</span>.root
+        <span class="hljs-keyword">for</span> ch <span class="hljs-keyword">in</span> word:
+            i = <span class="hljs-built_in">ord</span>(ch) - <span class="hljs-number">97</span>                     <span class="hljs-comment"># &#x27;a&#x27; -&gt; 0 ... &#x27;z&#x27; -&gt; 25</span>
+            <span class="hljs-keyword">if</span> node.children[i] <span class="hljs-keyword">is</span> <span class="hljs-literal">None</span>:
+                node.children[i] = ArrayTrieNode()
+            node = node.children[i]
+        node.is_end = <span class="hljs-literal">True</span>
+
+    <span class="hljs-keyword">def</span> <span class="hljs-title function_">_walk</span>(<span class="hljs-params">self, s: <span class="hljs-built_in">str</span></span>) -&gt; <span class="hljs-string">&quot;ArrayTrieNode | None&quot;</span>:
+        node = <span class="hljs-variable language_">self</span>.root
+        <span class="hljs-keyword">for</span> ch <span class="hljs-keyword">in</span> s:
+            node = node.children[<span class="hljs-built_in">ord</span>(ch) - <span class="hljs-number">97</span>]
+            <span class="hljs-keyword">if</span> node <span class="hljs-keyword">is</span> <span class="hljs-literal">None</span>:
+                <span class="hljs-keyword">return</span> <span class="hljs-literal">None</span>
+        <span class="hljs-keyword">return</span> node
+
+    <span class="hljs-keyword">def</span> <span class="hljs-title function_">search</span>(<span class="hljs-params">self, word: <span class="hljs-built_in">str</span></span>) -&gt; <span class="hljs-built_in">bool</span>:
+        node = <span class="hljs-variable language_">self</span>._walk(word)
+        <span class="hljs-keyword">return</span> node <span class="hljs-keyword">is</span> <span class="hljs-keyword">not</span> <span class="hljs-literal">None</span> <span class="hljs-keyword">and</span> node.is_end
+
+    <span class="hljs-keyword">def</span> <span class="hljs-title function_">starts_with</span>(<span class="hljs-params">self, prefix: <span class="hljs-built_in">str</span></span>) -&gt; <span class="hljs-built_in">bool</span>:
+        <span class="hljs-keyword">return</span> <span class="hljs-variable language_">self</span>._walk(prefix) <span class="hljs-keyword">is</span> <span class="hljs-keyword">not</span> <span class="hljs-literal">None</span>
+
+<span class="hljs-keyword">class</span> <span class="hljs-title class_">DictTrie</span>:
+    <span class="hljs-string">&quot;&quot;&quot;Nested plain dicts; the key END marks a word end. Fewest lines, least memory.&quot;&quot;&quot;</span>
+
+    <span class="hljs-keyword">def</span> <span class="hljs-title function_">__init__</span>(<span class="hljs-params">self</span>) -&gt; <span class="hljs-literal">None</span>:
+        <span class="hljs-variable language_">self</span>.root: <span class="hljs-built_in">dict</span> = {}
+
+    <span class="hljs-keyword">def</span> <span class="hljs-title function_">insert</span>(<span class="hljs-params">self, word: <span class="hljs-built_in">str</span></span>) -&gt; <span class="hljs-literal">None</span>:
+        node = <span class="hljs-variable language_">self</span>.root
+        <span class="hljs-keyword">for</span> ch <span class="hljs-keyword">in</span> word:
+            node = node.setdefault(ch, {})       <span class="hljs-comment"># fine here: an empty dict is cheap</span>
+        node[END] = <span class="hljs-literal">True</span>
+
+    <span class="hljs-keyword">def</span> <span class="hljs-title function_">_walk</span>(<span class="hljs-params">self, s: <span class="hljs-built_in">str</span></span>) -&gt; <span class="hljs-string">&quot;dict | None&quot;</span>:
+        node = <span class="hljs-variable language_">self</span>.root
+        <span class="hljs-keyword">for</span> ch <span class="hljs-keyword">in</span> s:
+            node = node.get(ch)
+            <span class="hljs-keyword">if</span> node <span class="hljs-keyword">is</span> <span class="hljs-literal">None</span>:
+                <span class="hljs-keyword">return</span> <span class="hljs-literal">None</span>
+        <span class="hljs-keyword">return</span> node
+
+    <span class="hljs-keyword">def</span> <span class="hljs-title function_">search</span>(<span class="hljs-params">self, word: <span class="hljs-built_in">str</span></span>) -&gt; <span class="hljs-built_in">bool</span>:
+        node = <span class="hljs-variable language_">self</span>._walk(word)
+        <span class="hljs-keyword">return</span> node <span class="hljs-keyword">is</span> <span class="hljs-keyword">not</span> <span class="hljs-literal">None</span> <span class="hljs-keyword">and</span> END <span class="hljs-keyword">in</span> node
+
+    <span class="hljs-keyword">def</span> <span class="hljs-title function_">starts_with</span>(<span class="hljs-params">self, prefix: <span class="hljs-built_in">str</span></span>) -&gt; <span class="hljs-built_in">bool</span>:
+        <span class="hljs-keyword">return</span> <span class="hljs-variable language_">self</span>._walk(prefix) <span class="hljs-keyword">is</span> <span class="hljs-keyword">not</span> <span class="hljs-literal">None</span>
+
+<span class="hljs-keyword">from</span> collections <span class="hljs-keyword">import</span> defaultdict
+<span class="hljs-keyword">from</span> functools <span class="hljs-keyword">import</span> reduce
+
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">make_node</span>() -&gt; defaultdict:
+    <span class="hljs-string">&quot;&quot;&quot;A defaultdict whose missing keys create more nodes of the same kind.&quot;&quot;&quot;</span>
+    <span class="hljs-keyword">return</span> defaultdict(make_node)
+
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">dd_insert</span>(<span class="hljs-params">root: defaultdict, word: <span class="hljs-built_in">str</span></span>) -&gt; <span class="hljs-literal">None</span>:
+    <span class="hljs-comment"># dict.__getitem__ on a defaultdict calls __missing__, so the walk creates missing children</span>
+    reduce(<span class="hljs-built_in">dict</span>.__getitem__, word, root)[END] = <span class="hljs-literal">True</span>
+
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">dd_search</span>(<span class="hljs-params">root: defaultdict, word: <span class="hljs-built_in">str</span></span>) -&gt; <span class="hljs-built_in">bool</span>:
+    node = root
+    <span class="hljs-keyword">for</span> ch <span class="hljs-keyword">in</span> word:
+        <span class="hljs-keyword">if</span> ch <span class="hljs-keyword">not</span> <span class="hljs-keyword">in</span> node:                       <span class="hljs-comment"># NEVER node[ch] here: it would create the node</span>
+            <span class="hljs-keyword">return</span> <span class="hljs-literal">False</span>
+        node = node[ch]
+    <span class="hljs-keyword">return</span> END <span class="hljs-keyword">in</span> node</code></pre>
+<p><strong>Why <code>setdefault</code> is fine for <code>DictTrie</code> but not for <code>Trie</code>:</strong> <code>node.setdefault(ch, TrieNode())</code> builds a new <code>TrieNode</code> object on <strong>every</strong> call, even when the child already exists, and throws it away. That&#39;s an object allocation per character for nothing. With <code>{}</code> the waste is tiny, but the explicit <code>if ch not in node.children</code> is clearer in both.</p>
+<p><strong>The defaultdict trick&#39;s trap:</strong> reading <code>node[ch]</code> on a missing key <strong>creates</strong> that child. A search written with <code>[]</code> silently adds the searched word&#39;s path to the trie, so <code>starts_with(&quot;xyz&quot;)</code> becomes true after <code>search(&quot;xyz&quot;)</code>. Always walk with <code>in</code> or <code>.get</code> when searching.</p>
+</details>
+
+</details>
+
+<details>
+<summary>4. End-of-word markers vs storing words at nodes</summary>
+
+<p><strong>Why a marker is needed at all:</strong> after inserting only &quot;cart&quot;, the nodes for &quot;car&quot; exist, but &quot;car&quot; was never inserted. The marker on the &quot;t&quot; node, and its absence on the &quot;r&quot; node, is what makes <code>search(&quot;car&quot;)</code> false while <code>starts_with(&quot;car&quot;)</code> is true.</p>
+<p><strong>Marker options and what each one buys:</strong></p>
+<table>
+<thead>
+<tr>
+<th>Marker</th>
+<th>Answers</th>
+<th>Cost</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>is_end = True</code></td>
+<td>&quot;is this exact word stored?&quot;</td>
+<td>1 attribute</td>
+</tr>
+<tr>
+<td><code>end_count += 1</code></td>
+<td>the same, plus duplicates (&quot;how many times was it inserted?&quot;) and safe deletion of one copy</td>
+<td>1 int</td>
+</tr>
+<tr>
+<td><code>word = &quot;cart&quot;</code> (the whole string)</td>
+<td>the same, plus &quot;which word ends here?&quot; without rebuilding it from the path</td>
+<td>a reference to the string (the string itself is shared with the input list)</td>
+</tr>
+<tr>
+<td><code>value = 42</code></td>
+<td>a string → value map</td>
+<td>1 reference</td>
+</tr>
+</tbody></table>
+<p><strong>Storing the word at its last node</strong> is a standard trick for searches that wander through the trie (a DFS over a grid, collecting completions). Without it, the DFS must keep a list of characters, append before going down, pop after coming back, and <code>&quot;&quot;.join</code> it when a word is found: <code>O(L)</code> per found word and more code. With it, you read <code>node.word</code> directly.</p>
+<details>
+<summary>🛑 Spoiler for #79 (Word Search II): clearing the marker after use</summary>
+
+<blockquote>
+<p>🛑 <b>This trick is a key line of #79 Word Search II.</b> Solve #79 first.</p>
+</blockquote>
+<p><strong>Clearing the marker after use</strong> turns &quot;find each word once&quot; into a one-line rule: when a search finds <code>node.word</code>, record it and set <code>node.word = None</code>. A later path that spells the same word finds nothing new, so the output has no duplicates without needing a set.</p>
+</details>
+
+<p><strong>A marker on a node vs a marker child:</strong> with nested dicts it&#39;s common to store the end as a special key (<code>node[END] = True</code>, or <code>node[END] = word</code>). That makes <code>END in node</code> the end test, and you must skip that key when looping over children (<code>if ch != END</code>).</p>
+</details>
+
+<details>
+<summary>5. Memory cost and __slots__</summary>
+
+<p><strong>Why tries are memory-hungry in Python:</strong> every node is a Python object, and every object has overhead. Measured on CPython 3.13, 64-bit, with <code>tracemalloc</code>. These figures are <strong>CPython-version-dependent</strong> (they changed in 3.11 and 3.12 and will change again); the ranking is what to remember:</p>
+<table>
+<thead>
+<tr>
+<th>One node, no children yet</th>
+<th>Bytes (about)</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>plain class with <code>self.children = {}</code> and <code>self.is_end</code></td>
+<td>160</td>
+</tr>
+<tr>
+<td>the same class with <code>__slots__</code></td>
+<td>120</td>
+</tr>
+<tr>
+<td>class with <code>__slots__</code> and <code>[None] * 26</code></td>
+<td>320</td>
+</tr>
+<tr>
+<td>a bare <code>{}</code> (nested-dict trie)</td>
+<td>72</td>
+</tr>
+</tbody></table>
+<p>Once a dict holds a key it grows (an empty dict has no key table yet; the first insert allocates one), so a real node is larger than these figures: on 3.13 a <code>__slots__</code> node with one child is about 230 bytes, and a bare dict with one key about 185. A trie of <code>N</code> characters can hold up to <code>N + 1</code> nodes, so 10^6 characters with no sharing can cost a few hundred MB. A <code>set</code> of the same words costs about 41 bytes per string object plus 1 byte per (ASCII) character, plus roughly 20 to 40 bytes per word for the set&#39;s hash table (CPython 3.13 figures, version-dependent).</p>
+<p><strong>What <code>__slots__</code> does:</strong> a normal instance stores its attributes in a per-instance dict-like table. Writing <code>__slots__ = (&quot;children&quot;, &quot;is_end&quot;)</code> in the class tells Python to reserve exactly those fields inside the object instead, so there is no per-instance attribute table. Effects: less memory per node (about 25% less here), slightly faster attribute access, and assigning any attribute not listed raises <code>AttributeError</code> (a nice typo guard). Every class in a hierarchy must declare <code>__slots__</code> for the saving to hold.</p>
+<pre><code><span class="hljs-keyword">import</span> tracemalloc
+
+<span class="hljs-keyword">class</span> <span class="hljs-title class_">PlainNode</span>:
+    <span class="hljs-keyword">def</span> <span class="hljs-title function_">__init__</span>(<span class="hljs-params">self</span>) -&gt; <span class="hljs-literal">None</span>:
+        <span class="hljs-variable language_">self</span>.children = {}
+        <span class="hljs-variable language_">self</span>.is_end = <span class="hljs-literal">False</span>
+
+<span class="hljs-keyword">class</span> <span class="hljs-title class_">SlotNode</span>:
+    __slots__ = (<span class="hljs-string">&quot;children&quot;</span>, <span class="hljs-string">&quot;is_end&quot;</span>)
+
+    <span class="hljs-keyword">def</span> <span class="hljs-title function_">__init__</span>(<span class="hljs-params">self</span>) -&gt; <span class="hljs-literal">None</span>:
+        <span class="hljs-variable language_">self</span>.children = {}
+        <span class="hljs-variable language_">self</span>.is_end = <span class="hljs-literal">False</span>
+
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">bytes_per_object</span>(<span class="hljs-params">factory, count: <span class="hljs-built_in">int</span> = <span class="hljs-number">20000</span></span>) -&gt; <span class="hljs-built_in">float</span>:
+    <span class="hljs-string">&quot;&quot;&quot;Average memory of one object made by factory(), measured with tracemalloc.&quot;&quot;&quot;</span>
+    tracemalloc.start()
+    objs = [factory() <span class="hljs-keyword">for</span> _ <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(count)]
+    used, _peak = tracemalloc.get_traced_memory()
+    tracemalloc.stop()
+    <span class="hljs-keyword">del</span> objs
+    <span class="hljs-keyword">return</span> used / count</code></pre>
+<p>On 3.13, <code>bytes_per_object(PlainNode)</code> gives about 160 and <code>bytes_per_object(SlotNode)</code> about 120 (each figure includes the 8-byte slot in the list that holds the objects; other versions give other numbers).</p>
+<p><strong>Other ways to save memory, from cheapest to most work:</strong></p>
+<ol>
+<li><strong>Nested plain dicts</strong> instead of node objects (no object around the dict).</li>
+<li><strong><code>__slots__</code></strong> on node classes.</li>
+<li><strong>Dicts instead of 26-slot arrays</strong> when most nodes have few children (typical for words: most nodes deep in the trie have one child).</li>
+<li><strong>Flat arrays (&quot;struct of arrays&quot;)</strong>: node <code>i</code> is an index; keep <code>children = [[0] * 26]</code> style lists or one dict keyed by <code>(node, ch)</code>, and parallel lists for <code>is_end</code> and counts. No per-node object. The binary trie in technique 10 uses this.</li>
+<li><strong>A radix tree</strong> (technique 12): merge single-child chains. At most <code>2n</code> nodes for <code>n</code> words instead of up to <code>N + 1</code>.</li>
+<li><strong>A DAWG</strong> (technique 13): also merge shared endings.</li>
+<li><strong>Don&#39;t use a trie</strong>: a sorted list + <code>bisect</code> (technique 9) stores the words once, with no node overhead at all.</li>
+</ol>
+</details>
+
+<details>
+<summary>6. Counting (prefix counts) and deletion with pruning</summary>
+
+<p><strong>Prefix counts:</strong> give each node a counter <code>prefix_count</code>, increased on every node of the path during insert. Then &quot;how many stored words start with <code>p</code>?&quot; is: walk <code>p</code>, return the counter of the node reached (0 if the walk breaks). <code>O(P)</code> per query, no DFS. Add an <code>end_count</code> at the last node to support duplicates and &quot;how many copies of this exact word?&quot;.</p>
+<p><strong>Deletion has two halves:</strong></p>
+<ol>
+<li><strong>Unmark</strong>: walk the word, check it&#39;s stored, and clear the end marker (or decrease <code>end_count</code>). This alone makes <code>search</code> correct.</li>
+<li><strong>Prune</strong>: nodes that no longer lead to any stored word must be removed, or <code>starts_with</code> keeps answering true for prefixes of deleted words, and memory never shrinks. Walking back up from the last node, delete a node while it has no children and no end marker; stop at the first node that is still needed.</li>
+</ol>
+<p>With prefix counts, pruning is simpler: decrease <code>prefix_count</code> along the path, and the first time a child&#39;s count reaches 0, delete that child and stop. Everything below it belonged only to this one word.</p>
+<p><strong>Complexities:</strong> count queries <code>O(P)</code>; delete <code>O(L)</code> time, <code>O(L)</code> extra space if you keep the path in a list (<code>O(1)</code> with counts).</p>
+<details>
+<summary>🛑 Spoiler for #77 (Implement Trie Prefix Tree): a counting trie with erase (LC 1804) and pruning delete</summary>
+
+<blockquote>
+<p>🛑 <b>The insert and walk code below also solves #77 Implement Trie Prefix Tree</b> (search is count_equal(word) &gt; 0; startsWith is count_prefix(prefix) &gt; 0). Solve #77 first.</p>
+</blockquote>
+<pre><code><span class="hljs-keyword">class</span> <span class="hljs-title class_">CountNode</span>:
+    __slots__ = (<span class="hljs-string">&quot;children&quot;</span>, <span class="hljs-string">&quot;prefix_count&quot;</span>, <span class="hljs-string">&quot;end_count&quot;</span>)
+
+    <span class="hljs-keyword">def</span> <span class="hljs-title function_">__init__</span>(<span class="hljs-params">self</span>) -&gt; <span class="hljs-literal">None</span>:
+        <span class="hljs-variable language_">self</span>.children: <span class="hljs-built_in">dict</span>[<span class="hljs-built_in">str</span>, <span class="hljs-string">&quot;CountNode&quot;</span>] = {}
+        <span class="hljs-variable language_">self</span>.prefix_count = <span class="hljs-number">0</span>      <span class="hljs-comment"># how many stored words pass through this node</span>
+        <span class="hljs-variable language_">self</span>.end_count = <span class="hljs-number">0</span>         <span class="hljs-comment"># how many stored words end exactly here</span>
+
+<span class="hljs-keyword">class</span> <span class="hljs-title class_">CountingTrie</span>:
+    <span class="hljs-string">&quot;&quot;&quot;A multiset of words (LC 1804 Implement Trie II): duplicates allowed.&quot;&quot;&quot;</span>
+
+    <span class="hljs-keyword">def</span> <span class="hljs-title function_">__init__</span>(<span class="hljs-params">self</span>) -&gt; <span class="hljs-literal">None</span>:
+        <span class="hljs-variable language_">self</span>.root = CountNode()
+
+    <span class="hljs-keyword">def</span> <span class="hljs-title function_">insert</span>(<span class="hljs-params">self, word: <span class="hljs-built_in">str</span></span>) -&gt; <span class="hljs-literal">None</span>:
+        node = <span class="hljs-variable language_">self</span>.root
+        node.prefix_count += <span class="hljs-number">1</span>                   <span class="hljs-comment"># the root counts every word</span>
+        <span class="hljs-keyword">for</span> ch <span class="hljs-keyword">in</span> word:
+            <span class="hljs-keyword">if</span> ch <span class="hljs-keyword">not</span> <span class="hljs-keyword">in</span> node.children:
+                node.children[ch] = CountNode()
+            node = node.children[ch]
+            node.prefix_count += <span class="hljs-number">1</span>
+        node.end_count += <span class="hljs-number">1</span>
+
+    <span class="hljs-keyword">def</span> <span class="hljs-title function_">_walk</span>(<span class="hljs-params">self, s: <span class="hljs-built_in">str</span></span>) -&gt; <span class="hljs-string">&quot;CountNode | None&quot;</span>:
+        node = <span class="hljs-variable language_">self</span>.root
+        <span class="hljs-keyword">for</span> ch <span class="hljs-keyword">in</span> s:
+            node = node.children.get(ch)
+            <span class="hljs-keyword">if</span> node <span class="hljs-keyword">is</span> <span class="hljs-literal">None</span>:
+                <span class="hljs-keyword">return</span> <span class="hljs-literal">None</span>
+        <span class="hljs-keyword">return</span> node
+
+    <span class="hljs-keyword">def</span> <span class="hljs-title function_">count_equal</span>(<span class="hljs-params">self, word: <span class="hljs-built_in">str</span></span>) -&gt; <span class="hljs-built_in">int</span>:
+        node = <span class="hljs-variable language_">self</span>._walk(word)
+        <span class="hljs-keyword">return</span> node.end_count <span class="hljs-keyword">if</span> node <span class="hljs-keyword">else</span> <span class="hljs-number">0</span>
+
+    <span class="hljs-keyword">def</span> <span class="hljs-title function_">count_prefix</span>(<span class="hljs-params">self, prefix: <span class="hljs-built_in">str</span></span>) -&gt; <span class="hljs-built_in">int</span>:
+        node = <span class="hljs-variable language_">self</span>._walk(prefix)
+        <span class="hljs-keyword">return</span> node.prefix_count <span class="hljs-keyword">if</span> node <span class="hljs-keyword">else</span> <span class="hljs-number">0</span>
+
+    <span class="hljs-keyword">def</span> <span class="hljs-title function_">erase</span>(<span class="hljs-params">self, word: <span class="hljs-built_in">str</span></span>) -&gt; <span class="hljs-built_in">bool</span>:
+        <span class="hljs-string">&quot;&quot;&quot;Remove ONE copy of word. Returns False if it wasn&#x27;t stored. O(L).&quot;&quot;&quot;</span>
+        <span class="hljs-keyword">if</span> <span class="hljs-variable language_">self</span>.count_equal(word) == <span class="hljs-number">0</span>:          <span class="hljs-comment"># check first, or the counts go wrong</span>
+            <span class="hljs-keyword">return</span> <span class="hljs-literal">False</span>
+        node = <span class="hljs-variable language_">self</span>.root
+        node.prefix_count -= <span class="hljs-number">1</span>
+        <span class="hljs-keyword">for</span> ch <span class="hljs-keyword">in</span> word:
+            child = node.children[ch]
+            child.prefix_count -= <span class="hljs-number">1</span>
+            <span class="hljs-keyword">if</span> child.prefix_count == <span class="hljs-number">0</span>:          <span class="hljs-comment"># no other word uses this branch:</span>
+                <span class="hljs-keyword">del</span> node.children[ch]            <span class="hljs-comment"># drop the whole branch at once</span>
+                <span class="hljs-keyword">return</span> <span class="hljs-literal">True</span>
+            node = child
+        node.end_count -= <span class="hljs-number">1</span>
+        <span class="hljs-keyword">return</span> <span class="hljs-literal">True</span>
+
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">dict_trie_delete</span>(<span class="hljs-params">root: <span class="hljs-built_in">dict</span>, word: <span class="hljs-built_in">str</span></span>) -&gt; <span class="hljs-built_in">bool</span>:
+    <span class="hljs-string">&quot;&quot;&quot;Delete word from a nested-dict trie (END marks word ends) and prune
+    nodes that no longer lead to any word. Iterative, so no recursion limit.&quot;&quot;&quot;</span>
+    path = [root]                                <span class="hljs-comment"># path[i] = node after i characters</span>
+    <span class="hljs-keyword">for</span> ch <span class="hljs-keyword">in</span> word:
+        nxt = path[-<span class="hljs-number">1</span>].get(ch)
+        <span class="hljs-keyword">if</span> nxt <span class="hljs-keyword">is</span> <span class="hljs-literal">None</span>:
+            <span class="hljs-keyword">return</span> <span class="hljs-literal">False</span>                         <span class="hljs-comment"># word not stored</span>
+        path.append(nxt)
+    <span class="hljs-keyword">if</span> END <span class="hljs-keyword">not</span> <span class="hljs-keyword">in</span> path[-<span class="hljs-number">1</span>]:
+        <span class="hljs-keyword">return</span> <span class="hljs-literal">False</span>                             <span class="hljs-comment"># only a prefix, not a stored word</span>
+    <span class="hljs-keyword">del</span> path[-<span class="hljs-number">1</span>][END]                            <span class="hljs-comment"># 1) unmark</span>
+    <span class="hljs-keyword">for</span> i <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(<span class="hljs-built_in">len</span>(word) - <span class="hljs-number">1</span>, -<span class="hljs-number">1</span>, -<span class="hljs-number">1</span>):       <span class="hljs-comment"># 2) prune, bottom up</span>
+        <span class="hljs-keyword">if</span> path[i + <span class="hljs-number">1</span>]:                          <span class="hljs-comment"># still has children or an END: keep it</span>
+            <span class="hljs-keyword">break</span>
+        <span class="hljs-keyword">del</span> path[i][word[i]]                     <span class="hljs-comment"># empty node: unlink it from its parent</span>
+    <span class="hljs-keyword">return</span> <span class="hljs-literal">True</span></code></pre>
+<p><strong>Walkthrough</strong> of <code>dict_trie_delete</code> on a trie holding &quot;car&quot; and &quot;cart&quot;, deleting &quot;cart&quot;: unmark the &quot;t&quot; node; it is now empty → unlink it from &quot;r&quot;; the &quot;r&quot; node still has <code>END</code> (&quot;car&quot;) → stop. Deleting &quot;car&quot; instead: unmark &quot;r&quot;; &quot;r&quot; still has the child &quot;t&quot; → stop at once.</p>
+</details>
+
+</details>
+
+<details>
+<summary>7. Wildcard search via DFS</summary>
+
+<p><strong>The problem shape:</strong> stored words, and a query pattern where <code>.</code> matches any one letter (&quot;b.d&quot; matches &quot;bad&quot; and &quot;bed&quot;). How to search, the complexity, and the code are all in the spoiler below, because they are the solution to #78.</p>
+<details>
+<summary>🛑 Spoiler for #78 (Design Add And Search Words Data Structure): the wildcard search, its complexity and code</summary>
+
+<blockquote>
+<p>🛑 <b>Together with any trie insert from the #77 spoiler, these functions are a complete solution to #78 Design Add And Search Words Data Structure.</b> Solve #78 first.</p>
+</blockquote>
+<p><strong>Idea:</strong> a normal walk follows one child per character. At a <code>.</code>, there is no single child to follow, so you <strong>branch</strong>: try every child, and succeed if any branch succeeds. That turns the walk into a DFS over the trie.</p>
+<p><strong>Complexity:</strong></p>
+<ul>
+<li>A pattern with no dots: <code>O(L)</code>, as before.</li>
+<li>With dots: each <code>.</code> multiplies the number of live paths by up to <code>|Σ|</code>. The worst case is <code>O(|Σ|^d · L)</code> for <code>d</code> dots, but it can never be more than the number of trie nodes at depth <code>≤ L</code>, since each node is visited at most once per query. So the true bound is <code>O(min(nodes in the first L levels, |Σ|^d · L))</code>.</li>
+<li>An all-dots pattern of length <code>L</code> visits every node at depth up to <code>L</code>.</li>
+<li>Stopping at the first match (<code>any(...)</code>, or <code>return True</code> as soon as a branch succeeds) is what makes typical queries fast.</li>
+</ul>
+<p><strong>Two ways to write it:</strong> recursive DFS (index into the pattern + current node), or iterative &quot;frontier&quot; BFS: keep the set of nodes that match the pattern so far; for each pattern character replace the frontier by the matching children of all its nodes. The BFS version has no recursion and checks all paths level by level; the DFS version stops at the first full match.</p>
+<p><strong>Speed-ups worth mentioning:</strong> group stored words by length (a pattern of length <code>L</code> can only match words of length <code>L</code>, so you can check a per-length bucket or store the max depth below each node), and cache answers to repeated patterns.</p>
+<pre><code><span class="hljs-keyword">def</span> <span class="hljs-title function_">wildcard_match</span>(<span class="hljs-params">node: <span class="hljs-built_in">dict</span>, pattern: <span class="hljs-built_in">str</span>, i: <span class="hljs-built_in">int</span> = <span class="hljs-number">0</span></span>) -&gt; <span class="hljs-built_in">bool</span>:
+    <span class="hljs-string">&quot;&quot;&quot;Recursive DFS on a nested-dict trie. &#x27;.&#x27; matches any one letter.&quot;&quot;&quot;</span>
+    <span class="hljs-keyword">if</span> i == <span class="hljs-built_in">len</span>(pattern):
+        <span class="hljs-keyword">return</span> END <span class="hljs-keyword">in</span> node                       <span class="hljs-comment"># the whole pattern was used: a word must end here</span>
+    ch = pattern[i]
+    <span class="hljs-keyword">if</span> ch == <span class="hljs-string">&quot;.&quot;</span>:
+        <span class="hljs-comment"># branch: any child may stand in for the dot; any() stops at the first success</span>
+        <span class="hljs-keyword">return</span> <span class="hljs-built_in">any</span>(wildcard_match(child, pattern, i + <span class="hljs-number">1</span>)
+                   <span class="hljs-keyword">for</span> key, child <span class="hljs-keyword">in</span> node.items() <span class="hljs-keyword">if</span> key != END)
+    child = node.get(ch)
+    <span class="hljs-keyword">return</span> child <span class="hljs-keyword">is</span> <span class="hljs-keyword">not</span> <span class="hljs-literal">None</span> <span class="hljs-keyword">and</span> wildcard_match(child, pattern, i + <span class="hljs-number">1</span>)
+
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">wildcard_match_bfs</span>(<span class="hljs-params">root: <span class="hljs-built_in">dict</span>, pattern: <span class="hljs-built_in">str</span></span>) -&gt; <span class="hljs-built_in">bool</span>:
+    <span class="hljs-string">&quot;&quot;&quot;Iterative version: keep every node that matches the pattern read so far.&quot;&quot;&quot;</span>
+    frontier = [root]
+    <span class="hljs-keyword">for</span> ch <span class="hljs-keyword">in</span> pattern:
+        nxt = []
+        <span class="hljs-keyword">for</span> node <span class="hljs-keyword">in</span> frontier:
+            <span class="hljs-keyword">if</span> ch == <span class="hljs-string">&quot;.&quot;</span>:
+                nxt.extend(child <span class="hljs-keyword">for</span> key, child <span class="hljs-keyword">in</span> node.items() <span class="hljs-keyword">if</span> key != END)
+            <span class="hljs-keyword">elif</span> ch <span class="hljs-keyword">in</span> node:
+                nxt.append(node[ch])
+        <span class="hljs-keyword">if</span> <span class="hljs-keyword">not</span> nxt:
+            <span class="hljs-keyword">return</span> <span class="hljs-literal">False</span>                         <span class="hljs-comment"># no path survives</span>
+        frontier = nxt
+    <span class="hljs-keyword">return</span> <span class="hljs-built_in">any</span>(END <span class="hljs-keyword">in</span> node <span class="hljs-keyword">for</span> node <span class="hljs-keyword">in</span> frontier)</code></pre>
+</details>
+
+</details>
+
+<details>
+<summary>8. Autocomplete and top-k suggestions</summary>
+
+<p><strong>The problem shape:</strong> after the user types a prefix, return the best <code>k</code> stored strings that start with it: the most frequent, or the lexicographically smallest, or a mix (LC 642, LC 1268).</p>
+<p><strong>Three designs, from simplest to fastest query:</strong></p>
+<table>
+<thead>
+<tr>
+<th>Design</th>
+<th>Query</th>
+<th>Update (add / bump a count)</th>
+<th>Memory</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Walk to the prefix node, DFS everything below it, pick the best k with <code>heapq.nsmallest</code></td>
+<td><code>O(P + M log k)</code> where <code>M</code> = characters in all completions below the node</td>
+<td><code>O(L)</code></td>
+<td>the trie</td>
+</tr>
+<tr>
+<td>Walk to the prefix node, DFS in <strong>sorted child order</strong>, stop after k words (only for &quot;lexicographically smallest k&quot;)</td>
+<td><code>O(P + k · L)</code> roughly, because the DFS stops early</td>
+<td><code>O(L)</code></td>
+<td>the trie</td>
+</tr>
+<tr>
+<td>Cache the best k at <strong>every node</strong> on insert</td>
+<td><code>O(P + k)</code></td>
+<td><code>O(L · k log k)</code>: every node on the path re-sorts its small list</td>
+<td>the trie + <code>k</code> references per node</td>
+</tr>
+</tbody></table>
+<p>Interviewers usually expect: start with design 1, then move to the cache when told queries are far more frequent than updates (which is true for a search box).</p>
+<p><strong>Careful with frequency updates in the cache:</strong> when a string&#39;s count goes up, every node on its path must drop the <strong>old</strong> entry before adding the new one. Keeping <code>(count, string)</code> tuples and only appending leaves stale entries that duplicate results. Store only the string in each node&#39;s list and look the count up in one shared dict when sorting.</p>
+<p><strong>Typing character by character:</strong> keep the current node between keystrokes. Each new character is one step down (<code>O(1)</code>), not a new walk from the root. If the step fails, remember that the user is &quot;off the trie&quot; until the input is reset.</p>
+<p><strong>Ranking ties:</strong> say the order up front: higher count first, then lexicographically smaller. In Python, sort by the key <code>(-count, string)</code>.</p>
+<details>
+<summary>🛑 Spoiler for #77 (Implement Trie Prefix Tree): an autocomplete trie with cached top-k</summary>
+
+<blockquote>
+<p>🛑 <b>The insert walk below is the core of #77 Implement Trie Prefix Tree.</b> Solve #77 first.</p>
+</blockquote>
+<pre><code><span class="hljs-keyword">import</span> heapq
+
+<span class="hljs-keyword">class</span> <span class="hljs-title class_">AutoNode</span>:
+    __slots__ = (<span class="hljs-string">&quot;children&quot;</span>, <span class="hljs-string">&quot;word&quot;</span>, <span class="hljs-string">&quot;top&quot;</span>)
+
+    <span class="hljs-keyword">def</span> <span class="hljs-title function_">__init__</span>(<span class="hljs-params">self</span>) -&gt; <span class="hljs-literal">None</span>:
+        <span class="hljs-variable language_">self</span>.children: <span class="hljs-built_in">dict</span>[<span class="hljs-built_in">str</span>, <span class="hljs-string">&quot;AutoNode&quot;</span>] = {}
+        <span class="hljs-variable language_">self</span>.word: <span class="hljs-string">&quot;str | None&quot;</span> = <span class="hljs-literal">None</span>           <span class="hljs-comment"># the whole string, stored at its last node</span>
+        <span class="hljs-variable language_">self</span>.top: <span class="hljs-built_in">list</span>[<span class="hljs-built_in">str</span>] = []                 <span class="hljs-comment"># cached best strings below this node</span>
+
+<span class="hljs-keyword">class</span> <span class="hljs-title class_">Autocomplete</span>:
+    <span class="hljs-string">&quot;&quot;&quot;Strings with counts; suggest(prefix) returns the k best by (-count, string).&quot;&quot;&quot;</span>
+
+    <span class="hljs-keyword">def</span> <span class="hljs-title function_">__init__</span>(<span class="hljs-params">self, k: <span class="hljs-built_in">int</span> = <span class="hljs-number">3</span></span>) -&gt; <span class="hljs-literal">None</span>:
+        <span class="hljs-variable language_">self</span>.k = k
+        <span class="hljs-variable language_">self</span>.root = AutoNode()
+        <span class="hljs-variable language_">self</span>.count: <span class="hljs-built_in">dict</span>[<span class="hljs-built_in">str</span>, <span class="hljs-built_in">int</span>] = {}
+
+    <span class="hljs-keyword">def</span> <span class="hljs-title function_">_rank</span>(<span class="hljs-params">self, s: <span class="hljs-built_in">str</span></span>) -&gt; <span class="hljs-built_in">tuple</span>[<span class="hljs-built_in">int</span>, <span class="hljs-built_in">str</span>]:
+        <span class="hljs-keyword">return</span> (-<span class="hljs-variable language_">self</span>.count[s], s)               <span class="hljs-comment"># higher count first, then smaller string</span>
+
+    <span class="hljs-keyword">def</span> <span class="hljs-title function_">add</span>(<span class="hljs-params">self, s: <span class="hljs-built_in">str</span>, times: <span class="hljs-built_in">int</span> = <span class="hljs-number">1</span></span>) -&gt; <span class="hljs-literal">None</span>:
+        <span class="hljs-variable language_">self</span>.count[s] = <span class="hljs-variable language_">self</span>.count.get(s, <span class="hljs-number">0</span>) + times
+        node = <span class="hljs-variable language_">self</span>.root
+        path = [node]
+        <span class="hljs-keyword">for</span> ch <span class="hljs-keyword">in</span> s:
+            <span class="hljs-keyword">if</span> ch <span class="hljs-keyword">not</span> <span class="hljs-keyword">in</span> node.children:
+                node.children[ch] = AutoNode()
+            node = node.children[ch]
+            path.append(node)
+        node.word = s
+        <span class="hljs-keyword">for</span> n <span class="hljs-keyword">in</span> path:                           <span class="hljs-comment"># refresh the cache on every node of the path</span>
+            <span class="hljs-keyword">if</span> s <span class="hljs-keyword">not</span> <span class="hljs-keyword">in</span> n.top:
+                n.top.append(s)                  <span class="hljs-comment"># the string appears at most once per list</span>
+            n.top.sort(key=<span class="hljs-variable language_">self</span>._rank)
+            <span class="hljs-keyword">del</span> n.top[<span class="hljs-variable language_">self</span>.k:]                   <span class="hljs-comment"># keep only the best k</span>
+
+    <span class="hljs-keyword">def</span> <span class="hljs-title function_">_walk</span>(<span class="hljs-params">self, prefix: <span class="hljs-built_in">str</span></span>) -&gt; <span class="hljs-string">&quot;AutoNode | None&quot;</span>:
+        node = <span class="hljs-variable language_">self</span>.root
+        <span class="hljs-keyword">for</span> ch <span class="hljs-keyword">in</span> prefix:
+            node = node.children.get(ch)
+            <span class="hljs-keyword">if</span> node <span class="hljs-keyword">is</span> <span class="hljs-literal">None</span>:
+                <span class="hljs-keyword">return</span> <span class="hljs-literal">None</span>
+        <span class="hljs-keyword">return</span> node
+
+    <span class="hljs-keyword">def</span> <span class="hljs-title function_">suggest</span>(<span class="hljs-params">self, prefix: <span class="hljs-built_in">str</span></span>) -&gt; <span class="hljs-built_in">list</span>[<span class="hljs-built_in">str</span>]:
+        <span class="hljs-string">&quot;&quot;&quot;O(P + k) with the cache.&quot;&quot;&quot;</span>
+        node = <span class="hljs-variable language_">self</span>._walk(prefix)
+        <span class="hljs-keyword">return</span> <span class="hljs-built_in">list</span>(node.top) <span class="hljs-keyword">if</span> node <span class="hljs-keyword">else</span> []
+
+    <span class="hljs-keyword">def</span> <span class="hljs-title function_">suggest_dfs</span>(<span class="hljs-params">self, prefix: <span class="hljs-built_in">str</span></span>) -&gt; <span class="hljs-built_in">list</span>[<span class="hljs-built_in">str</span>]:
+        <span class="hljs-string">&quot;&quot;&quot;No cache: collect every string below the prefix node, keep the k best.&quot;&quot;&quot;</span>
+        node = <span class="hljs-variable language_">self</span>._walk(prefix)
+        <span class="hljs-keyword">if</span> node <span class="hljs-keyword">is</span> <span class="hljs-literal">None</span>:
+            <span class="hljs-keyword">return</span> []
+        found = []
+        stack = [node]                           <span class="hljs-comment"># iterative DFS: no recursion limit</span>
+        <span class="hljs-keyword">while</span> stack:
+            cur = stack.pop()
+            <span class="hljs-keyword">if</span> cur.word <span class="hljs-keyword">is</span> <span class="hljs-keyword">not</span> <span class="hljs-literal">None</span>:
+                found.append(cur.word)
+            stack.extend(cur.children.values())
+        <span class="hljs-keyword">return</span> heapq.nsmallest(<span class="hljs-variable language_">self</span>.k, found, key=<span class="hljs-variable language_">self</span>._rank)</code></pre>
+<p><strong>Why the cache is correct with count bumps:</strong> a string&#39;s count only ever goes <strong>up</strong> here, so it can only climb in a node&#39;s ranking; re-sorting with the current counts and keeping the best <code>k</code> never drops a string that should stay. If counts can go <strong>down</strong> (deletions), a node&#39;s cache may need strings it has already thrown away, so you must recompute it from its children&#39;s caches (or fall back to the DFS).</p>
+</details>
+
+</details>
+
+<details>
+<summary>9. Sorted list + bisect: the trie-free alternative for static prefix queries</summary>
+
+<p><strong>Idea:</strong> in a sorted list of strings, all strings that start with a prefix <code>p</code> sit next to each other. Their block starts at <code>bisect_left(words, p)</code>. It ends just before the first string that is at least &quot;<code>p</code> with its last character increased by one&quot; (for &quot;ca&quot; that is &quot;cb&quot;). Two binary searches give the block; its length is the count.</p>
+<pre><code><span class="hljs-keyword">from</span> bisect <span class="hljs-keyword">import</span> bisect_left, insort
+
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">prefix_block</span>(<span class="hljs-params">sorted_words: <span class="hljs-built_in">list</span>[<span class="hljs-built_in">str</span>], prefix: <span class="hljs-built_in">str</span></span>) -&gt; <span class="hljs-built_in">tuple</span>[<span class="hljs-built_in">int</span>, <span class="hljs-built_in">int</span>]:
+    <span class="hljs-string">&quot;&quot;&quot;[lo, hi) = the indices of all words that start with prefix. O(P log n).&quot;&quot;&quot;</span>
+    lo = bisect_left(sorted_words, prefix)
+    <span class="hljs-keyword">if</span> <span class="hljs-keyword">not</span> prefix:
+        <span class="hljs-keyword">return</span> lo, <span class="hljs-built_in">len</span>(sorted_words)             <span class="hljs-comment"># every word starts with &quot;&quot;</span>
+    <span class="hljs-comment"># the smallest string that is bigger than every string starting with prefix</span>
+    upper = prefix[:-<span class="hljs-number">1</span>] + <span class="hljs-built_in">chr</span>(<span class="hljs-built_in">ord</span>(prefix[-<span class="hljs-number">1</span>]) + <span class="hljs-number">1</span>)
+    <span class="hljs-keyword">return</span> lo, bisect_left(sorted_words, upper, lo)
+
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">count_with_prefix</span>(<span class="hljs-params">sorted_words: <span class="hljs-built_in">list</span>[<span class="hljs-built_in">str</span>], prefix: <span class="hljs-built_in">str</span></span>) -&gt; <span class="hljs-built_in">int</span>:
+    lo, hi = prefix_block(sorted_words, prefix)
+    <span class="hljs-keyword">return</span> hi - lo
+
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">first_k_with_prefix</span>(<span class="hljs-params">sorted_words: <span class="hljs-built_in">list</span>[<span class="hljs-built_in">str</span>], prefix: <span class="hljs-built_in">str</span>, k: <span class="hljs-built_in">int</span></span>) -&gt; <span class="hljs-built_in">list</span>[<span class="hljs-built_in">str</span>]:
+    <span class="hljs-string">&quot;&quot;&quot;The k lexicographically smallest words with this prefix (LC 1268 style).&quot;&quot;&quot;</span>
+    lo, hi = prefix_block(sorted_words, prefix)
+    <span class="hljs-keyword">return</span> sorted_words[lo:<span class="hljs-built_in">min</span>(hi, lo + k)]
+
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">add_word</span>(<span class="hljs-params">sorted_words: <span class="hljs-built_in">list</span>[<span class="hljs-built_in">str</span>], word: <span class="hljs-built_in">str</span></span>) -&gt; <span class="hljs-literal">None</span>:
+    insort(sorted_words, word)                   <span class="hljs-comment"># O(log n) to find the spot, O(n) to shift: slow for many inserts</span></code></pre>
+<p><strong>Why the upper bound is right:</strong> every string that starts with &quot;ca&quot; is smaller than &quot;cb&quot;; every string at least &quot;ca&quot; and smaller than &quot;cb&quot; starts with &quot;ca&quot;. (It needs the last character not to be the largest possible code point, <code>chr(0x10FFFF)</code>; for normal text that never happens.)</p>
+<p><strong>Costs:</strong> building is one sort, <code>O(n log n)</code> comparisons, each comparison up to <code>O(L)</code>. A query is two binary searches of <code>O(log n)</code> comparisons, each up to <code>O(P)</code>, so <code>O(P log n)</code>. Listing <code>k</code> results costs <code>O(k)</code> more. Inserting a word into the middle is <code>O(n)</code> (the list shifts), so this is for <strong>static</strong> or rarely-changing word lists.</p>
+<p><strong>When to say this in an interview:</strong> &quot;If the dictionary is fixed, I can sort it once and answer prefix counts with two binary searches, using no extra memory beyond the list. A trie wins when words are added and removed often, or when the search must branch per character (wildcards, grids).&quot;</p>
+</details>
+
+<details>
+<summary>10. Binary (bitwise) tries for maximum XOR (LC 421)</summary>
+
+<p><strong>The problem shape:</strong> given integers, find the maximum value of <code>a ^ b</code> over pairs (LC 421), or answer &quot;max XOR of <code>x</code> with any stored number&quot; queries.</p>
+<p><strong>Key idea:</strong> the highest bit dominates: a 1 in bit 30 is worth more than all lower bits together (<code>2^30 &gt; 2^30 - 1</code>). So, to maximize <code>x ^ y</code>, decide the bits of <code>y</code> from the top down, and at each bit prefer the value <strong>opposite</strong> to <code>x</code>&#39;s bit (that makes the XOR bit 1). Store the numbers in a trie over their bits, highest bit first, with fixed width <code>B</code> (pad with leading zeros so every number has exactly <code>B</code> levels). Then a query walks down <code>B</code> levels, taking the opposite child when it exists and the same child otherwise: a <strong>greedy walk</strong>, provably optimal because each decision is about a higher bit than all later ones.</p>
+<p><strong>Walkthrough</strong> with stored numbers 3 (<code>0011</code>), 10 (<code>1010</code>), 5 (<code>0101</code>), width <code>B = 4</code>, query <code>x = 5</code> (<code>0101</code>):</p>
+<table>
+<thead>
+<tr>
+<th>bit</th>
+<th>x&#39;s bit</th>
+<th>want</th>
+<th>available?</th>
+<th>take</th>
+<th>XOR bit</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>3</td>
+<td>0</td>
+<td>1</td>
+<td>yes (10)</td>
+<td>1</td>
+<td>1</td>
+</tr>
+<tr>
+<td>2</td>
+<td>1</td>
+<td>0</td>
+<td>yes (10 has 0)</td>
+<td>0</td>
+<td>1</td>
+</tr>
+<tr>
+<td>1</td>
+<td>0</td>
+<td>1</td>
+<td>yes (10 has 1)</td>
+<td>1</td>
+<td>1</td>
+</tr>
+<tr>
+<td>0</td>
+<td>1</td>
+<td>0</td>
+<td>yes (10 has 0)</td>
+<td>0</td>
+<td>1</td>
+</tr>
+</tbody></table>
+<p>Result: <code>5 ^ 10 = 15</code> (<code>1111</code>).</p>
+<p><strong>Complexity:</strong> insert and query are <code>O(B)</code> each, so LC 421 is <code>O(n · B)</code> time (B = 31 for values below 2^31) and <code>O(n · B)</code> nodes, versus <code>O(n²)</code> for checking every pair. Counts on the nodes allow <strong>removing</strong> numbers too (needed for sliding windows like LC 2935, and for &quot;offline&quot; queries sorted by a limit like LC 1707).</p>
+<pre><code><span class="hljs-keyword">class</span> <span class="hljs-title class_">XorTrie</span>:
+    <span class="hljs-string">&quot;&quot;&quot;Binary trie over fixed-width non-negative integers, highest bit first.
+    Flat arrays instead of node objects: node i has children kids[i][0], kids[i][1]
+    (0 = no child; the root is node 0 and is never anyone&#x27;s child).&quot;&quot;&quot;</span>
+
+    <span class="hljs-keyword">def</span> <span class="hljs-title function_">__init__</span>(<span class="hljs-params">self, bits: <span class="hljs-built_in">int</span> = <span class="hljs-number">31</span></span>) -&gt; <span class="hljs-literal">None</span>:
+        <span class="hljs-variable language_">self</span>.bits = bits
+        <span class="hljs-variable language_">self</span>.kids: <span class="hljs-built_in">list</span>[<span class="hljs-built_in">list</span>[<span class="hljs-built_in">int</span>]] = [[<span class="hljs-number">0</span>, <span class="hljs-number">0</span>]]
+        <span class="hljs-variable language_">self</span>.cnt: <span class="hljs-built_in">list</span>[<span class="hljs-built_in">int</span>] = [<span class="hljs-number">0</span>]                <span class="hljs-comment"># how many stored numbers pass through node i</span>
+
+    <span class="hljs-keyword">def</span> <span class="hljs-title function_">insert</span>(<span class="hljs-params">self, x: <span class="hljs-built_in">int</span></span>) -&gt; <span class="hljs-literal">None</span>:
+        node = <span class="hljs-number">0</span>
+        <span class="hljs-variable language_">self</span>.cnt[<span class="hljs-number">0</span>] += <span class="hljs-number">1</span>
+        <span class="hljs-keyword">for</span> b <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(<span class="hljs-variable language_">self</span>.bits - <span class="hljs-number">1</span>, -<span class="hljs-number">1</span>, -<span class="hljs-number">1</span>):
+            bit = (x &gt;&gt; b) &amp; <span class="hljs-number">1</span>
+            <span class="hljs-keyword">if</span> <span class="hljs-keyword">not</span> <span class="hljs-variable language_">self</span>.kids[node][bit]:
+                <span class="hljs-variable language_">self</span>.kids[node][bit] = <span class="hljs-built_in">len</span>(<span class="hljs-variable language_">self</span>.kids)
+                <span class="hljs-variable language_">self</span>.kids.append([<span class="hljs-number">0</span>, <span class="hljs-number">0</span>])
+                <span class="hljs-variable language_">self</span>.cnt.append(<span class="hljs-number">0</span>)
+            node = <span class="hljs-variable language_">self</span>.kids[node][bit]
+            <span class="hljs-variable language_">self</span>.cnt[node] += <span class="hljs-number">1</span>
+
+    <span class="hljs-keyword">def</span> <span class="hljs-title function_">remove</span>(<span class="hljs-params">self, x: <span class="hljs-built_in">int</span></span>) -&gt; <span class="hljs-literal">None</span>:
+        <span class="hljs-string">&quot;&quot;&quot;Remove one copy of x (it must be stored). Counts make empty branches invisible.&quot;&quot;&quot;</span>
+        node = <span class="hljs-number">0</span>
+        <span class="hljs-variable language_">self</span>.cnt[<span class="hljs-number">0</span>] -= <span class="hljs-number">1</span>
+        <span class="hljs-keyword">for</span> b <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(<span class="hljs-variable language_">self</span>.bits - <span class="hljs-number">1</span>, -<span class="hljs-number">1</span>, -<span class="hljs-number">1</span>):
+            node = <span class="hljs-variable language_">self</span>.kids[node][(x &gt;&gt; b) &amp; <span class="hljs-number">1</span>]
+            <span class="hljs-variable language_">self</span>.cnt[node] -= <span class="hljs-number">1</span>
+
+    <span class="hljs-keyword">def</span> <span class="hljs-title function_">max_xor</span>(<span class="hljs-params">self, x: <span class="hljs-built_in">int</span></span>) -&gt; <span class="hljs-built_in">int</span>:
+        <span class="hljs-string">&quot;&quot;&quot;max(x ^ y) over stored y. The trie must not be empty. O(bits).&quot;&quot;&quot;</span>
+        node, res = <span class="hljs-number">0</span>, <span class="hljs-number">0</span>
+        <span class="hljs-keyword">for</span> b <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(<span class="hljs-variable language_">self</span>.bits - <span class="hljs-number">1</span>, -<span class="hljs-number">1</span>, -<span class="hljs-number">1</span>):
+            bit = (x &gt;&gt; b) &amp; <span class="hljs-number">1</span>
+            want = <span class="hljs-variable language_">self</span>.kids[node][bit ^ <span class="hljs-number">1</span>]      <span class="hljs-comment"># the opposite bit makes this XOR bit 1</span>
+            <span class="hljs-keyword">if</span> want <span class="hljs-keyword">and</span> <span class="hljs-variable language_">self</span>.cnt[want] &gt; <span class="hljs-number">0</span>:
+                res |= <span class="hljs-number">1</span> &lt;&lt; b
+                node = want
+            <span class="hljs-keyword">else</span>:
+                node = <span class="hljs-variable language_">self</span>.kids[node][bit]
+        <span class="hljs-keyword">return</span> res
+
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">max_xor_pair</span>(<span class="hljs-params">nums: <span class="hljs-built_in">list</span>[<span class="hljs-built_in">int</span>]</span>) -&gt; <span class="hljs-built_in">int</span>:
+    <span class="hljs-string">&quot;&quot;&quot;LC 421: max nums[i] ^ nums[j]. O(n * B) with B = bit length of the max value.&quot;&quot;&quot;</span>
+    trie = XorTrie(bits=<span class="hljs-built_in">max</span>(<span class="hljs-built_in">max</span>(nums).bit_length(), <span class="hljs-number">1</span>))
+    best = <span class="hljs-number">0</span>
+    trie.insert(nums[<span class="hljs-number">0</span>])
+    <span class="hljs-keyword">for</span> x <span class="hljs-keyword">in</span> nums[<span class="hljs-number">1</span>:]:
+        best = <span class="hljs-built_in">max</span>(best, trie.max_xor(x))        <span class="hljs-comment"># best partner among the numbers seen so far</span>
+        trie.insert(x)
+    <span class="hljs-keyword">return</span> best</code></pre>
+<p><strong>Other bit-trie tricks:</strong> the <strong>minimum</strong> XOR walk prefers the <strong>same</strong> bit at each level. &quot;Count pairs with XOR less than <code>K</code>&quot; walks <code>K</code>&#39;s bits and adds whole subtree counts where the XOR bit would be smaller than <code>K</code>&#39;s bit (LC 1803). There is also a trie-free <code>O(n · B)</code> solution to LC 421 that builds the answer bit by bit with a set of prefixes (<code>max_xor_prefix_set</code> below is tested against the trie).</p>
+<pre><code><span class="hljs-keyword">def</span> <span class="hljs-title function_">max_xor_prefix_set</span>(<span class="hljs-params">nums: <span class="hljs-built_in">list</span>[<span class="hljs-built_in">int</span>]</span>) -&gt; <span class="hljs-built_in">int</span>:
+    <span class="hljs-string">&quot;&quot;&quot;LC 421 without a trie: decide the answer&#x27;s bits from the top using a set of prefixes.&quot;&quot;&quot;</span>
+    best = <span class="hljs-number">0</span>
+    <span class="hljs-keyword">for</span> b <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(<span class="hljs-built_in">max</span>(<span class="hljs-built_in">max</span>(nums).bit_length(), <span class="hljs-number">1</span>) - <span class="hljs-number">1</span>, -<span class="hljs-number">1</span>, -<span class="hljs-number">1</span>):
+        prefixes = {x &gt;&gt; b <span class="hljs-keyword">for</span> x <span class="hljs-keyword">in</span> nums}        <span class="hljs-comment"># every number&#x27;s top bits</span>
+        candidate = (best &lt;&lt; <span class="hljs-number">1</span>) | <span class="hljs-number">1</span>              <span class="hljs-comment"># can this bit of the answer be 1?</span>
+        <span class="hljs-comment"># a ^ b == candidate  &lt;=&gt;  b == a ^ candidate: a two-sum style check with a set</span>
+        best = candidate <span class="hljs-keyword">if</span> <span class="hljs-built_in">any</span>(candidate ^ p <span class="hljs-keyword">in</span> prefixes <span class="hljs-keyword">for</span> p <span class="hljs-keyword">in</span> prefixes) <span class="hljs-keyword">else</span> best &lt;&lt; <span class="hljs-number">1</span>
+    <span class="hljs-keyword">return</span> best</code></pre>
+</details>
+
+<details>
+<summary>11. Suffix tries vs suffix arrays and suffix automata (high level)</summary>
+
+<p><strong>The question they answer:</strong> a trie of a <strong>word list</strong> answers prefix questions about those words. To answer questions about <strong>substrings of one text</strong> (&quot;does <code>t</code> occur in <code>s</code>?&quot;, &quot;how many distinct substrings?&quot;, &quot;longest repeated substring&quot;), use the fact that every substring is a <strong>prefix of some suffix</strong>. Index all suffixes of <code>s</code>.</p>
+<table>
+<thead>
+<tr>
+<th>Structure</th>
+<th>Size for a text of length n</th>
+<th>Build</th>
+<th>What it&#39;s good at</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Suffix trie</strong>: plain trie of all n suffixes</td>
+<td><code>O(n²)</code> nodes in the worst case (e.g. all distinct letters)</td>
+<td><code>O(n²)</code></td>
+<td>teaching; tiny inputs; each node = one distinct substring</td>
+</tr>
+<tr>
+<td><strong>Suffix tree</strong>: compressed suffix trie (radix tree of the suffixes), edges labeled by index ranges</td>
+<td><code>O(n)</code> nodes (at most <code>2n</code>)</td>
+<td><code>O(n)</code> with Ukkonen&#39;s algorithm (constant alphabet); hard to code</td>
+<td>substring search <code>O(m)</code>, longest repeated substring, many string problems in linear time</td>
+</tr>
+<tr>
+<td><strong>Suffix array</strong>: the starting indexes of the suffixes in sorted order, plus the <strong>LCP array</strong> (longest common prefix of neighbors)</td>
+<td><code>O(n)</code> integers</td>
+<td>naive sort <code>O(n² log n)</code>; prefix doubling <code>O(n log n)</code> or <code>O(n log² n)</code>; SA-IS <code>O(n)</code></td>
+<td>substring search by binary search <code>O(m log n)</code>; distinct substrings, repeats, with LCP; the practical choice</td>
+</tr>
+<tr>
+<td><strong>Suffix automaton</strong>: the smallest automaton that accepts exactly the substrings of s</td>
+<td>at most <code>2n - 1</code> states and <code>3n - 4</code> transitions (n ≥ 3)</td>
+<td><code>O(n)</code> online (one character at a time)</td>
+<td>distinct substrings, longest common substring of two strings, occurrence counts</td>
+</tr>
+</tbody></table>
+<p><strong>Interview level:</strong> you are almost never asked to code Ukkonen or a suffix automaton. Know what they are, their sizes, and that a suffix array (with Kasai&#39;s LCP algorithm) is the practical tool. Code below: the suffix trie, the naive suffix array, and Kasai&#39;s LCP, all counting distinct substrings, tested against a brute-force set of all substrings.</p>
+<p><strong>Distinct substrings with a suffix array:</strong> a text of length <code>n</code> has <code>n(n+1)/2</code> substrings counted with repetition, one per (suffix, prefix length) pair. Neighboring suffixes in sorted order share <code>lcp[i]</code> leading characters, and exactly those prefixes repeat. So the count of distinct non-empty substrings is <code>n(n+1)/2 - sum(lcp)</code>.</p>
+<pre><code><span class="hljs-keyword">def</span> <span class="hljs-title function_">distinct_substrings_suffix_trie</span>(<span class="hljs-params">s: <span class="hljs-built_in">str</span></span>) -&gt; <span class="hljs-built_in">int</span>:
+    <span class="hljs-string">&quot;&quot;&quot;Insert every suffix into a nested-dict trie; each non-root node is one distinct
+    substring. O(n^2) time and nodes: fine for n up to a few thousand.&quot;&quot;&quot;</span>
+    root: <span class="hljs-built_in">dict</span> = {}
+    nodes = <span class="hljs-number">0</span>
+    <span class="hljs-keyword">for</span> i <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(<span class="hljs-built_in">len</span>(s)):
+        node = root
+        <span class="hljs-keyword">for</span> ch <span class="hljs-keyword">in</span> s[i:]:
+            <span class="hljs-keyword">if</span> ch <span class="hljs-keyword">not</span> <span class="hljs-keyword">in</span> node:
+                node[ch] = {}
+                nodes += <span class="hljs-number">1</span>
+            node = node[ch]
+    <span class="hljs-keyword">return</span> nodes
+
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">suffix_array_naive</span>(<span class="hljs-params">s: <span class="hljs-built_in">str</span></span>) -&gt; <span class="hljs-built_in">list</span>[<span class="hljs-built_in">int</span>]:
+    <span class="hljs-string">&quot;&quot;&quot;Start indexes of the suffixes in sorted order. Sorting slices costs
+    O(n^2 log n) time and O(n^2) memory for the keys: fine for small n.&quot;&quot;&quot;</span>
+    <span class="hljs-keyword">return</span> <span class="hljs-built_in">sorted</span>(<span class="hljs-built_in">range</span>(<span class="hljs-built_in">len</span>(s)), key=<span class="hljs-keyword">lambda</span> i: s[i:])
+
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">lcp_kasai</span>(<span class="hljs-params">s: <span class="hljs-built_in">str</span>, sa: <span class="hljs-built_in">list</span>[<span class="hljs-built_in">int</span>]</span>) -&gt; <span class="hljs-built_in">list</span>[<span class="hljs-built_in">int</span>]:
+    <span class="hljs-string">&quot;&quot;&quot;lcp[i] = longest common prefix of suffixes sa[i-1] and sa[i] (lcp[0] = 0). O(n).&quot;&quot;&quot;</span>
+    n = <span class="hljs-built_in">len</span>(s)
+    rank = [<span class="hljs-number">0</span>] * n
+    <span class="hljs-keyword">for</span> i, start <span class="hljs-keyword">in</span> <span class="hljs-built_in">enumerate</span>(sa):
+        rank[start] = i
+    lcp = [<span class="hljs-number">0</span>] * n
+    h = <span class="hljs-number">0</span>
+    <span class="hljs-keyword">for</span> i <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(n):                           <span class="hljs-comment"># suffixes in text order</span>
+        <span class="hljs-keyword">if</span> rank[i] &gt; <span class="hljs-number">0</span>:
+            j = sa[rank[i] - <span class="hljs-number">1</span>]                  <span class="hljs-comment"># the suffix just before s[i:] in sorted order</span>
+            <span class="hljs-keyword">while</span> i + h &lt; n <span class="hljs-keyword">and</span> j + h &lt; n <span class="hljs-keyword">and</span> s[i + h] == s[j + h]:
+                h += <span class="hljs-number">1</span>
+            lcp[rank[i]] = h
+            <span class="hljs-keyword">if</span> h:
+                h -= <span class="hljs-number">1</span>                           <span class="hljs-comment"># key fact: the next LCP is at least h - 1</span>
+        <span class="hljs-keyword">else</span>:
+            h = <span class="hljs-number">0</span>
+    <span class="hljs-keyword">return</span> lcp
+
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">distinct_substrings_sa</span>(<span class="hljs-params">s: <span class="hljs-built_in">str</span></span>) -&gt; <span class="hljs-built_in">int</span>:
+    n = <span class="hljs-built_in">len</span>(s)
+    <span class="hljs-keyword">return</span> n * (n + <span class="hljs-number">1</span>) // <span class="hljs-number">2</span> - <span class="hljs-built_in">sum</span>(lcp_kasai(s, suffix_array_naive(s)))</code></pre>
+<p><strong>Why Kasai is <code>O(n)</code>:</strong> going from suffix <code>i</code> to suffix <code>i + 1</code> drops one leading character, so the shared prefix with its sorted neighbor shrinks by at most 1. <code>h</code> decreases by at most 1 per step and never exceeds <code>n</code>, so the inner <code>while</code> runs at most <code>2n</code> times in total.</p>
+<p><strong>Other famous trie-based string structure:</strong> <strong>Aho-Corasick</strong> = a trie of many patterns + &quot;failure links&quot; (where to jump when the next character doesn&#39;t match, like KMP for many patterns). It finds all occurrences of all patterns in a text in <code>O(text + total pattern length + matches)</code>. Used in grep-like tools, virus scanners, and LC 1032 Stream of Characters (which also has a simpler reversed-trie solution).</p>
+</details>
+
+<details>
+<summary>12. Compressed tries: radix trees and Patricia tries</summary>
+
+<p><strong>Idea:</strong> a plain trie for {&quot;romane&quot;, &quot;romanus&quot;, &quot;romulus&quot;} has long chains of nodes with exactly one child (&quot;r-o-m&quot;). A <strong>radix tree</strong> merges every such chain into one edge labeled with the whole substring:</p>
+<pre><code>(root) --"rom"--&gt; ( ) --"an"--&gt; ( ) --"e"--&gt;  *
+                   |             \---"us"--&gt; *
+                   \---"ulus"--&gt; *</code></pre>
+<p><strong>Size:</strong> every node except the root either ends a word or has at least 2 children, so a radix tree of <code>n</code> words has at most <code>2n</code> nodes (root included), however long the words are. A plain trie can have <code>N + 1</code>.</p>
+<p><strong>Operations</strong> are still <code>O(L)</code> (you compare <code>L</code> characters in total), but with far fewer node hops:</p>
+<ul>
+<li><strong>Search:</strong> at each node, pick the edge that starts with the next character (key the edges by their first character), and check that the query continues with the whole edge label.</li>
+<li><strong>Insert</strong> has three cases at an edge: (1) the label is fully matched → go down; (2) no edge starts with the next character → add one leaf edge with the whole rest of the word; (3) the word and the label agree on only part of the label → <strong>split the edge</strong>: make a new middle node at the point where they differ, hang the old child under it with the rest of the label, and continue from the middle node.</li>
+<li><strong>Delete:</strong> unmark, remove an empty leaf, and if its parent is left with one child and no end marker, merge the parent&#39;s two edges back into one.</li>
+<li><strong>Starts-with:</strong> the prefix may end in the <strong>middle</strong> of an edge label; that still counts as found.</li>
+</ul>
+<p><strong>Patricia trie</strong> (Morrison, 1968): the binary (bitwise) radix tree. Each node stores only the index of the bit where its two subtrees first differ, not the labels, so a search must finish with one full key comparison. Used in IP routing tables (longest prefix match) and in Ethereum&#39;s Merkle Patricia trie. Linux&#39;s kernel &quot;radix tree&quot; and databases&#39; <strong>adaptive radix trees</strong> (node size grows with the number of children) are cousins.</p>
+<p><strong>When to bring it up:</strong> when the interviewer asks how to cut memory, or what real systems use (routers, key-value stores, search engines). Coding one is rare but possible as a follow-up to #77.</p>
+<details>
+<summary>🛑 Spoiler for #77 (Implement Trie Prefix Tree): a radix tree with insert, search and starts_with</summary>
+
+<blockquote>
+<p>🛑 <b>This class is a complete (alternative) solution to #77 Implement Trie Prefix Tree.</b> Solve #77 with a plain trie first.</p>
+</blockquote>
+<pre><code><span class="hljs-keyword">class</span> <span class="hljs-title class_">RadixNode</span>:
+    __slots__ = (<span class="hljs-string">&quot;edges&quot;</span>, <span class="hljs-string">&quot;is_end&quot;</span>)
+
+    <span class="hljs-keyword">def</span> <span class="hljs-title function_">__init__</span>(<span class="hljs-params">self</span>) -&gt; <span class="hljs-literal">None</span>:
+        <span class="hljs-comment"># first character of the label -&gt; (label, child); at most one edge per first character</span>
+        <span class="hljs-variable language_">self</span>.edges: <span class="hljs-built_in">dict</span>[<span class="hljs-built_in">str</span>, <span class="hljs-built_in">tuple</span>[<span class="hljs-built_in">str</span>, <span class="hljs-string">&quot;RadixNode&quot;</span>]] = {}
+        <span class="hljs-variable language_">self</span>.is_end = <span class="hljs-literal">False</span>
+
+<span class="hljs-keyword">class</span> <span class="hljs-title class_">RadixTree</span>:
+    <span class="hljs-keyword">def</span> <span class="hljs-title function_">__init__</span>(<span class="hljs-params">self</span>) -&gt; <span class="hljs-literal">None</span>:
+        <span class="hljs-variable language_">self</span>.root = RadixNode()
+
+    <span class="hljs-keyword">def</span> <span class="hljs-title function_">insert</span>(<span class="hljs-params">self, word: <span class="hljs-built_in">str</span></span>) -&gt; <span class="hljs-literal">None</span>:
+        node, i = <span class="hljs-variable language_">self</span>.root, <span class="hljs-number">0</span>
+        <span class="hljs-keyword">while</span> i &lt; <span class="hljs-built_in">len</span>(word):
+            edge = node.edges.get(word[i])
+            <span class="hljs-keyword">if</span> edge <span class="hljs-keyword">is</span> <span class="hljs-literal">None</span>:                     <span class="hljs-comment"># case 2: brand-new branch, one edge for the rest</span>
+                leaf = RadixNode()
+                leaf.is_end = <span class="hljs-literal">True</span>
+                node.edges[word[i]] = (word[i:], leaf)
+                <span class="hljs-keyword">return</span>
+            label, child = edge
+            j = <span class="hljs-number">0</span>                                <span class="hljs-comment"># how much of the label matches the word</span>
+            <span class="hljs-keyword">while</span> j &lt; <span class="hljs-built_in">len</span>(label) <span class="hljs-keyword">and</span> i + j &lt; <span class="hljs-built_in">len</span>(word) <span class="hljs-keyword">and</span> label[j] == word[i + j]:
+                j += <span class="hljs-number">1</span>
+            <span class="hljs-keyword">if</span> j &lt; <span class="hljs-built_in">len</span>(label):                   <span class="hljs-comment"># case 3: split the edge at j</span>
+                mid = RadixNode()
+                mid.edges[label[j]] = (label[j:], child)
+                node.edges[word[i]] = (label[:j], mid)
+                child = mid
+            node, i = child, i + j               <span class="hljs-comment"># case 1 (or after a split): go down</span>
+        node.is_end = <span class="hljs-literal">True</span>
+
+    <span class="hljs-keyword">def</span> <span class="hljs-title function_">search</span>(<span class="hljs-params">self, word: <span class="hljs-built_in">str</span></span>) -&gt; <span class="hljs-built_in">bool</span>:
+        node, i = <span class="hljs-variable language_">self</span>.root, <span class="hljs-number">0</span>
+        <span class="hljs-keyword">while</span> i &lt; <span class="hljs-built_in">len</span>(word):
+            edge = node.edges.get(word[i])
+            <span class="hljs-keyword">if</span> edge <span class="hljs-keyword">is</span> <span class="hljs-literal">None</span> <span class="hljs-keyword">or</span> <span class="hljs-keyword">not</span> word.startswith(edge[<span class="hljs-number">0</span>], i):
+                <span class="hljs-keyword">return</span> <span class="hljs-literal">False</span>                     <span class="hljs-comment"># missing edge, or the label doesn&#x27;t fit</span>
+            i += <span class="hljs-built_in">len</span>(edge[<span class="hljs-number">0</span>])
+            node = edge[<span class="hljs-number">1</span>]
+        <span class="hljs-keyword">return</span> node.is_end
+
+    <span class="hljs-keyword">def</span> <span class="hljs-title function_">starts_with</span>(<span class="hljs-params">self, prefix: <span class="hljs-built_in">str</span></span>) -&gt; <span class="hljs-built_in">bool</span>:
+        node, i = <span class="hljs-variable language_">self</span>.root, <span class="hljs-number">0</span>
+        <span class="hljs-keyword">while</span> i &lt; <span class="hljs-built_in">len</span>(prefix):
+            edge = node.edges.get(prefix[i])
+            <span class="hljs-keyword">if</span> edge <span class="hljs-keyword">is</span> <span class="hljs-literal">None</span>:
+                <span class="hljs-keyword">return</span> <span class="hljs-literal">False</span>
+            label, child = edge
+            rest = prefix[i:]
+            <span class="hljs-keyword">if</span> label.startswith(rest):           <span class="hljs-comment"># the prefix ends inside (or at the end of) this edge</span>
+                <span class="hljs-keyword">return</span> <span class="hljs-literal">True</span>
+            <span class="hljs-keyword">if</span> <span class="hljs-keyword">not</span> rest.startswith(label):       <span class="hljs-comment"># they disagree somewhere inside the label</span>
+                <span class="hljs-keyword">return</span> <span class="hljs-literal">False</span>
+            i += <span class="hljs-built_in">len</span>(label)
+            node = child
+        <span class="hljs-keyword">return</span> <span class="hljs-literal">True</span>
+
+    <span class="hljs-keyword">def</span> <span class="hljs-title function_">node_count</span>(<span class="hljs-params">self</span>) -&gt; <span class="hljs-built_in">int</span>:
+        stack, count = [<span class="hljs-variable language_">self</span>.root], <span class="hljs-number">0</span>
+        <span class="hljs-keyword">while</span> stack:
+            n = stack.pop()
+            count += <span class="hljs-number">1</span>
+            stack.extend(child <span class="hljs-keyword">for</span> _label, child <span class="hljs-keyword">in</span> n.edges.values())
+        <span class="hljs-keyword">return</span> count</code></pre>
+<p><strong>Split walkthrough:</strong> the tree holds &quot;romane&quot; (one edge &quot;romane&quot;). Insert &quot;romulus&quot;: the edge matches &quot;rom&quot; (j = 3), then &quot;a&quot; vs &quot;u&quot; differ → new middle node after &quot;rom&quot;; the old child hangs under it with label &quot;ane&quot;; the loop continues at the middle node and adds the leaf edge &quot;ulus&quot;.</p>
+</details>
+
+</details>
+
+<details>
+<summary>13. DAWG: sharing the endings too</summary>
+
+<p><strong>Idea:</strong> a trie shares common <strong>beginnings</strong> (&quot;tap&quot; and &quot;top&quot; share &quot;t&quot;). Many words also share <strong>endings</strong> (&quot;taps&quot;, &quot;tops&quot;, &quot;maps&quot; all end in &quot;ps&quot;). A <strong>DAWG</strong> (directed acyclic word graph; in automata terms, the minimal acyclic DFA for the word set) merges trie nodes whose sub-trees are identical, so each distinct &quot;rest of the word&quot; set is stored once. It is no longer a tree: a node can have several parents, but it has no cycles.</p>
+<p><strong>When two nodes can merge:</strong> when they accept exactly the same set of endings: same end marker, and the same labels leading to (already merged) children. Computing a signature bottom-up and merging equal signatures gives the minimal DAWG.</p>
+<p><strong>Example:</strong> {&quot;tap&quot;, &quot;taps&quot;, &quot;top&quot;, &quot;tops&quot;} → the trie has 8 nodes (root, t, a, o, p, p, s, s). After merging the two &quot;s&quot; nodes, then the two &quot;p&quot; nodes, then &quot;a&quot; with &quot;o&quot;, the DAWG has 5: root → t → (a or o) → p* → s*.</p>
+<pre><code><span class="hljs-keyword">def</span> <span class="hljs-title function_">dawg_size</span>(<span class="hljs-params">trie: <span class="hljs-built_in">dict</span></span>) -&gt; <span class="hljs-built_in">int</span>:
+    <span class="hljs-string">&quot;&quot;&quot;Nodes in the minimal DAWG of a nested-dict trie (END marks word ends):
+    merge every pair of nodes whose sub-tries are identical. O(N log |Σ|).&quot;&quot;&quot;</span>
+    ids: <span class="hljs-built_in">dict</span>[<span class="hljs-built_in">tuple</span>, <span class="hljs-built_in">int</span>] = {}                   <span class="hljs-comment"># signature -&gt; id of the merged node</span>
+
+    <span class="hljs-keyword">def</span> <span class="hljs-title function_">sig</span>(<span class="hljs-params">node: <span class="hljs-built_in">dict</span></span>) -&gt; <span class="hljs-built_in">int</span>:
+        key = (END <span class="hljs-keyword">in</span> node,) + <span class="hljs-built_in">tuple</span>(<span class="hljs-built_in">sorted</span>((ch, sig(child))
+                                            <span class="hljs-keyword">for</span> ch, child <span class="hljs-keyword">in</span> node.items() <span class="hljs-keyword">if</span> ch != END))
+        <span class="hljs-keyword">return</span> ids.setdefault(key, <span class="hljs-built_in">len</span>(ids))     <span class="hljs-comment"># same signature = same merged node</span>
+
+    sig(trie)
+    <span class="hljs-keyword">return</span> <span class="hljs-built_in">len</span>(ids)</code></pre>
+<p><strong>Trade-offs:</strong> much smaller than a trie for natural-language word lists (spell checkers, Scrabble/word-game engines, compact dictionaries). Lookups and prefix checks work exactly as in a trie. But a node is shared, so it can&#39;t hold per-word data (counts, top-k, the word itself), and adding a word may require un-sharing nodes. DAWGs are usually built once from a <strong>sorted</strong> word list (Daciuk&#39;s incremental algorithm builds the minimal DAWG directly, without the full trie). Not to be confused with the suffix automaton, which is sometimes also called a DAWG (of all substrings of one text).</p>
+</details>
+
+<details>
+<summary>14. Trie + grid DFS (many words in a board)</summary>
+
+<p><strong>The problem shape:</strong> a grid of letters and a list of words; find every word that can be spelled by walking between neighboring cells, using each cell at most once per word.</p>
+<p><strong>Complexity (no spoilers):</strong> building the trie is <code>O(N)</code>. The search is bounded by <code>O(R · C · 4 · 3^(L-1))</code> for grid size <code>R × C</code> and longest word <code>L</code>: 4 directions for the first step, then at most 3 (you can&#39;t step back onto the cell you came from). Real searches are usually far smaller than this bound.</p>
+<details>
+<summary>🛑 Spoiler for #79 (Word Search II): the trie + grid search template</summary>
+
+<blockquote>
+<p>🛑 <b>This function is a complete solution to #79 Word Search II.</b> Solve #79 first (and #73 Word Search from Backtracking before it).</p>
+</blockquote>
+<p><strong>Why a trie:</strong> searching each word separately repeats the same grid walks for words with a shared prefix, and keeps searching from a cell even when no word at all starts with what the path spells. With all words in one trie, a single DFS from each cell carries a <strong>trie node</strong> alongside the grid position:</p>
+<ul>
+<li>Step into a neighbor only if the current trie node has a child for that neighbor&#39;s letter. Paths that spell no prefix of any word die at once (pruning).</li>
+<li>Reaching a node that ends a word reports it.</li>
+</ul>
+<p><strong>Ingredients that turn it from slow to fast</strong>: store the word at its last node; remove a word once found; prune trie branches that become empty so later searches don&#39;t enter them; mark visited cells in place and restore them.</p>
+<pre><code><span class="hljs-keyword">def</span> <span class="hljs-title function_">find_words</span>(<span class="hljs-params">board: <span class="hljs-built_in">list</span>[<span class="hljs-built_in">list</span>[<span class="hljs-built_in">str</span>]], words: <span class="hljs-built_in">list</span>[<span class="hljs-built_in">str</span>]</span>) -&gt; <span class="hljs-built_in">list</span>[<span class="hljs-built_in">str</span>]:
+    <span class="hljs-string">&quot;&quot;&quot;All words of the list that can be traced in the board (each cell once per word).&quot;&quot;&quot;</span>
+    WORD = <span class="hljs-number">0</span>                                     <span class="hljs-comment"># key that holds a finished word (not a 1-char string)</span>
+    root: <span class="hljs-built_in">dict</span> = {}
+    <span class="hljs-keyword">for</span> w <span class="hljs-keyword">in</span> words:                              <span class="hljs-comment"># build the trie, word stored at its last node</span>
+        node = root
+        <span class="hljs-keyword">for</span> ch <span class="hljs-keyword">in</span> w:
+            node = node.setdefault(ch, {})
+        node[WORD] = w
+    rows, cols = <span class="hljs-built_in">len</span>(board), <span class="hljs-built_in">len</span>(board[<span class="hljs-number">0</span>])
+    found: <span class="hljs-built_in">list</span>[<span class="hljs-built_in">str</span>] = []
+
+    <span class="hljs-keyword">def</span> <span class="hljs-title function_">dfs</span>(<span class="hljs-params">r: <span class="hljs-built_in">int</span>, c: <span class="hljs-built_in">int</span>, parent: <span class="hljs-built_in">dict</span></span>) -&gt; <span class="hljs-literal">None</span>:
+        ch = board[r][c]
+        node = parent[ch]
+        word = node.pop(WORD, <span class="hljs-literal">None</span>)              <span class="hljs-comment"># found a word: record it once, then forget it</span>
+        <span class="hljs-keyword">if</span> word <span class="hljs-keyword">is</span> <span class="hljs-keyword">not</span> <span class="hljs-literal">None</span>:
+            found.append(word)
+        board[r][c] = <span class="hljs-string">&quot;#&quot;</span>                        <span class="hljs-comment"># mark: this path may not reuse the cell</span>
+        <span class="hljs-keyword">for</span> nr, nc <span class="hljs-keyword">in</span> ((r + <span class="hljs-number">1</span>, c), (r - <span class="hljs-number">1</span>, c), (r, c + <span class="hljs-number">1</span>), (r, c - <span class="hljs-number">1</span>)):
+            <span class="hljs-keyword">if</span> <span class="hljs-number">0</span> &lt;= nr &lt; rows <span class="hljs-keyword">and</span> <span class="hljs-number">0</span> &lt;= nc &lt; cols <span class="hljs-keyword">and</span> board[nr][nc] <span class="hljs-keyword">in</span> node:
+                dfs(nr, nc, node)
+        board[r][c] = ch                         <span class="hljs-comment"># restore on the way back</span>
+        <span class="hljs-keyword">if</span> <span class="hljs-keyword">not</span> node:                             <span class="hljs-comment"># nothing left below: prune the branch</span>
+            <span class="hljs-keyword">del</span> parent[ch]
+
+    <span class="hljs-keyword">for</span> r <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(rows):
+        <span class="hljs-keyword">for</span> c <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(cols):
+            <span class="hljs-keyword">if</span> board[r][c] <span class="hljs-keyword">in</span> root:
+                dfs(r, c, root)
+    <span class="hljs-keyword">return</span> found</code></pre>
+<p><strong>Why each line matters:</strong> <code>node.pop(WORD)</code> gives each word once (no set needed) and stops a later path from finding it again; <code>del parent[ch]</code> removes exhausted branches, which is the big speed-up on boards with many repeated letters; <code>&quot;#&quot;</code> can&#39;t be in any trie node, so a marked cell never matches (the board must not contain <code>#</code> itself; otherwise use a visited set); the recursion depth is at most the longest word length, far below the default limit of 1000 for dictionary words.</p>
+</details>
+
+</details>
+
+</details>
+
+<details>
+<summary><b>🐍 Python toolkit for this pattern</b></summary>
+
+<p><strong>dict (the children map):</strong></p>
+<table>
+<thead>
+<tr>
+<th>Operation</th>
+<th>Complexity</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>ch in node</code> / <code>node.get(ch)</code></td>
+<td><code>O(1)</code> average</td>
+<td>the search step; never creates anything</td>
+</tr>
+<tr>
+<td><code>node[ch] = child</code></td>
+<td><code>O(1)</code> amortized</td>
+<td>insert step</td>
+</tr>
+<tr>
+<td><code>node.setdefault(ch, {})</code></td>
+<td><code>O(1)</code> average</td>
+<td>returns the existing child or inserts the default; the default <strong>is built every time</strong></td>
+</tr>
+<tr>
+<td><code>del node[ch]</code> / <code>node.pop(ch, None)</code></td>
+<td><code>O(1)</code> average</td>
+<td>pruning; <code>pop</code> with a default never raises</td>
+</tr>
+<tr>
+<td><code>for ch, child in node.items()</code></td>
+<td><code>O(children)</code></td>
+<td>insertion order, not sorted; use <code>sorted(node)</code> for lexicographic DFS</td>
+</tr>
+<tr>
+<td><code>len(node)</code>, <code>bool(node)</code></td>
+<td><code>O(1)</code></td>
+<td>&quot;is this node empty?&quot; for pruning</td>
+</tr>
+<tr>
+<td>worst case for any dict operation</td>
+<td><code>O(n)</code></td>
+<td>many hash collisions; not a concern for 1-character keys</td>
+</tr>
+</tbody></table>
+<p><strong>collections.defaultdict:</strong> <code>defaultdict(factory)</code> calls <code>factory()</code> for a missing key <strong>on read</strong> (<code>d[k]</code>), not on <code>in</code> or <code>.get</code>. The recursive <code>make_node</code> (a function that returns <code>defaultdict(make_node)</code>) builds a trie that grows itself. Great for insert, a trap for search.</p>
+<p><strong>Strings:</strong></p>
+<table>
+<thead>
+<tr>
+<th>Operation</th>
+<th>Complexity</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>s.startswith(p)</code> / <code>s.startswith(p, i)</code></td>
+<td><code>O(len(p))</code></td>
+<td>the second form checks at index <code>i</code> with no slicing</td>
+</tr>
+<tr>
+<td><code>s[i:]</code>, <code>s[:k]</code></td>
+<td><code>O(length of the slice)</code></td>
+<td>slicing <strong>copies</strong>; inside a loop over <code>i</code> this is <code>O(n²)</code></td>
+</tr>
+<tr>
+<td><code>ord(ch) - ord(&quot;a&quot;)</code> / <code>ord(ch) - 97</code></td>
+<td><code>O(1)</code></td>
+<td>index for 26-slot arrays</td>
+</tr>
+<tr>
+<td><code>&quot;&quot;.join(parts)</code></td>
+<td><code>O(total length)</code></td>
+<td>rebuild a word from a path of characters</td>
+</tr>
+<tr>
+<td><code>hash(s)</code></td>
+<td><code>O(len(s))</code> the first time, then cached on the string object</td>
+<td>why <code>set</code> lookups of long strings still cost <code>O(L)</code></td>
+</tr>
+<tr>
+<td><code>a &lt; b</code> on strings</td>
+<td><code>O(length of the common prefix + 1)</code></td>
+<td>lexicographic by code point; uppercase sorts before lowercase</td>
+</tr>
+</tbody></table>
+<p><strong>Other stdlib tools:</strong></p>
+<ul>
+<li><code>bisect.bisect_left(a, x, lo, hi)</code>: <code>O(log n)</code> comparisons; <code>insort</code> is <code>O(n)</code> because of the shift (technique 9).</li>
+<li><code>heapq.nsmallest(k, items, key=...)</code>: <code>O(m log k)</code> for <code>m</code> items; the best <code>k</code> completions (technique 8).</li>
+<li><code>__slots__</code>: smaller, faster node objects (technique 5).</li>
+<li><code>tracemalloc</code> / <code>sys.getsizeof</code>: measure memory. <code>getsizeof</code> is <strong>shallow</strong>: it doesn&#39;t count the children dict inside a node.</li>
+<li><code>int.bit_length()</code>, <code>x &gt;&gt; b &amp; 1</code>, <code>1 &lt;&lt; b</code>: bit tricks for the binary trie (technique 10).</li>
+<li><code>sys.setrecursionlimit</code>: default 1000. Trie recursion is only as deep as the longest word (+1), which is usually small; but recursive DFS over a trie of very long strings (a suffix trie of a 10^4-character text) needs an explicit stack.</li>
+</ul>
+<pre><code><span class="hljs-keyword">from</span> collections <span class="hljs-keyword">import</span> defaultdict
+
+d: <span class="hljs-built_in">dict</span> = {}
+d.setdefault(<span class="hljs-string">&quot;a&quot;</span>, {})[<span class="hljs-string">&quot;b&quot;</span>] = <span class="hljs-number">1</span>                   <span class="hljs-comment"># insert along a path</span>
+<span class="hljs-keyword">assert</span> d == {<span class="hljs-string">&quot;a&quot;</span>: {<span class="hljs-string">&quot;b&quot;</span>: <span class="hljs-number">1</span>}}
+<span class="hljs-keyword">assert</span> d.get(<span class="hljs-string">&quot;z&quot;</span>) <span class="hljs-keyword">is</span> <span class="hljs-literal">None</span> <span class="hljs-keyword">and</span> <span class="hljs-string">&quot;z&quot;</span> <span class="hljs-keyword">not</span> <span class="hljs-keyword">in</span> d       <span class="hljs-comment"># reading with get or in never creates keys</span>
+
+dd = defaultdict(<span class="hljs-built_in">int</span>)
+_ = dd[<span class="hljs-string">&quot;x&quot;</span>]                                      <span class="hljs-comment"># reading a missing key with [] CREATES it</span>
+<span class="hljs-keyword">assert</span> <span class="hljs-string">&quot;x&quot;</span> <span class="hljs-keyword">in</span> dd <span class="hljs-keyword">and</span> dd[<span class="hljs-string">&quot;x&quot;</span>] == <span class="hljs-number">0</span>
+
+made = []
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">factory</span>() -&gt; <span class="hljs-built_in">dict</span>:
+    made.append(<span class="hljs-number">1</span>)
+    <span class="hljs-keyword">return</span> {}
+e = {<span class="hljs-string">&quot;k&quot;</span>: {}}
+e.setdefault(<span class="hljs-string">&quot;k&quot;</span>, factory())                     <span class="hljs-comment"># the default is built even though &quot;k&quot; exists</span>
+<span class="hljs-keyword">assert</span> <span class="hljs-built_in">len</span>(made) == <span class="hljs-number">1</span>
+
+<span class="hljs-keyword">assert</span> <span class="hljs-string">&quot;banana&quot;</span>.startswith(<span class="hljs-string">&quot;nan&quot;</span>, <span class="hljs-number">2</span>)             <span class="hljs-comment"># check at an index without slicing</span>
+<span class="hljs-keyword">assert</span> <span class="hljs-built_in">sorted</span>([<span class="hljs-string">&quot;b&quot;</span>, <span class="hljs-string">&quot;B&quot;</span>, <span class="hljs-string">&quot;a&quot;</span>]) == [<span class="hljs-string">&quot;B&quot;</span>, <span class="hljs-string">&quot;a&quot;</span>, <span class="hljs-string">&quot;b&quot;</span>]   <span class="hljs-comment"># code-point order: uppercase first</span></code></pre>
+</details>
+
+<details>
+<summary><b>⚖️ Trade-offs &amp; complexity cheat sheet</b></summary>
+
+<p><strong>Trie vs hash set vs sorted list + bisect</strong> (<code>n</code> words, <code>N</code> total characters, query length <code>L</code> or <code>P</code>, <code>k</code> results):</p>
+<table>
+<thead>
+<tr>
+<th>Need</th>
+<th>Trie</th>
+<th>Hash set of words</th>
+<th>Sorted list + bisect</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>exact lookup</td>
+<td><code>O(L)</code></td>
+<td><code>O(L)</code> average (hashing the query), often faster in practice</td>
+<td><code>O(L log n)</code></td>
+</tr>
+<tr>
+<td>&quot;any word starts with p?&quot;</td>
+<td><code>O(P)</code></td>
+<td><code>O(n · P)</code> scan, or <code>O(P)</code> if you also store every prefix in a set (<code>O(N)</code> extra entries, <code>O(sum of L²)</code> characters)</td>
+<td><code>O(P log n)</code></td>
+</tr>
+<tr>
+<td>count words with prefix p</td>
+<td><code>O(P)</code> with prefix counts</td>
+<td>scan, or a Counter of all prefixes (same memory issue)</td>
+<td><code>O(P log n)</code> (two bisects)</td>
+</tr>
+<tr>
+<td>list the k words with prefix p</td>
+<td><code>O(P + size of the subtree)</code>, or <code>O(P + k)</code> with cached top-k</td>
+<td>scan</td>
+<td><code>O(P log n + k)</code>, already sorted</td>
+</tr>
+<tr>
+<td>insert / delete a word</td>
+<td><code>O(L)</code></td>
+<td><code>O(L)</code> average</td>
+<td><code>O(n)</code> (shifting the list)</td>
+</tr>
+<tr>
+<td>wildcard &quot;b.d&quot;</td>
+<td>supported (technique 7, spoiler)</td>
+<td>scan all words of length 3, or try all 26 letters per dot</td>
+<td>scan</td>
+</tr>
+<tr>
+<td>many words in a grid / text</td>
+<td>yes (technique 14, spoiler)</td>
+<td>per-word search</td>
+<td>no</td>
+</tr>
+<tr>
+<td>memory</td>
+<td>highest (an object per node)</td>
+<td>low</td>
+<td>lowest</td>
+</tr>
+<tr>
+<td>sorted (lexicographic) iteration</td>
+<td>DFS in sorted child order</td>
+<td>sort first</td>
+<td>free</td>
+</tr>
+</tbody></table>
+<p><strong>Rule of thumb:</strong> exact membership only → <code>set</code>. Static list with prefix ranges or counts → sorted list + <code>bisect</code>. Changing set of words with prefix queries, or any search that branches character by character (wildcards, grids, streams, autocomplete while typing) → trie.</p>
+<p><strong>Node layout:</strong></p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>dict children</th>
+<th>26-slot list</th>
+<th>nested plain dicts</th>
+<th>flat arrays (index nodes)</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>lookup</td>
+<td><code>O(1)</code> average</td>
+<td><code>O(1)</code> worst</td>
+<td><code>O(1)</code> average</td>
+<td><code>O(1)</code></td>
+</tr>
+<tr>
+<td>memory</td>
+<td>children only</td>
+<td>26 slots per node</td>
+<td>lightest object form</td>
+<td>lightest overall</td>
+</tr>
+<tr>
+<td>any alphabet</td>
+<td>yes</td>
+<td>no</td>
+<td>yes</td>
+<td>with a dict per node</td>
+</tr>
+<tr>
+<td>sorted DFS</td>
+<td><code>sorted(children)</code></td>
+<td>free</td>
+<td><code>sorted(...)</code></td>
+<td>free</td>
+</tr>
+<tr>
+<td>code length</td>
+<td>medium</td>
+<td>medium</td>
+<td>shortest</td>
+<td>longest</td>
+</tr>
+</tbody></table>
+<p><strong>Recursive vs iterative:</strong> insert and search are naturally loops; write them iteratively. DFS (wildcards, collecting words, grids) is easiest recursively; depth equals word length, so recursion is safe unless strings are very long. Delete with pruning can be recursive (&quot;return True if this child became empty&quot;) or iterative with a path list (technique 6).</p>
+<p><strong>Complexity table for this page&#39;s techniques:</strong></p>
+<table>
+<thead>
+<tr>
+<th>Technique</th>
+<th>Time</th>
+<th>Space</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>insert / search / starts-with</td>
+<td><code>O(L)</code></td>
+<td><code>O(L)</code> new nodes per insert; <code>O(N)</code> total</td>
+</tr>
+<tr>
+<td>build from n words</td>
+<td><code>O(N)</code></td>
+<td><code>O(N)</code> nodes worst case (no shared prefixes)</td>
+</tr>
+<tr>
+<td>prefix count</td>
+<td><code>O(P)</code></td>
+<td>1 counter per node</td>
+</tr>
+<tr>
+<td>delete with pruning</td>
+<td><code>O(L)</code></td>
+<td><code>O(L)</code> for the path (or <code>O(1)</code> with counts)</td>
+</tr>
+<tr>
+<td>wildcard search</td>
+<td><code>O(L)</code> without dots; <code>O(min(nodes up to depth L, σ^d · L))</code> with <code>d</code> dots</td>
+<td><code>O(L)</code> recursion</td>
+</tr>
+<tr>
+<td>autocomplete, DFS</td>
+<td><code>O(P + M log k)</code></td>
+<td><code>O(M)</code> for the collected strings</td>
+</tr>
+<tr>
+<td>autocomplete, cached top-k</td>
+<td>query <code>O(P + k)</code>; update <code>O(L · k log k)</code></td>
+<td><code>k</code> per node</td>
+</tr>
+<tr>
+<td>sorted list + bisect</td>
+<td>query <code>O(P log n)</code>; insert <code>O(n)</code></td>
+<td>the list only</td>
+</tr>
+<tr>
+<td>binary trie (XOR)</td>
+<td><code>O(B)</code> per insert / query; LC 421 <code>O(n · B)</code></td>
+<td><code>O(n · B)</code> nodes</td>
+</tr>
+<tr>
+<td>suffix trie</td>
+<td><code>O(n²)</code> build</td>
+<td><code>O(n²)</code> nodes</td>
+</tr>
+<tr>
+<td>suffix array, naive + Kasai</td>
+<td><code>O(n² log n)</code> + <code>O(n)</code></td>
+<td><code>O(n²)</code> temporary keys, <code>O(n)</code> result</td>
+</tr>
+<tr>
+<td>radix tree</td>
+<td><code>O(L)</code> per operation</td>
+<td>at most <code>2n</code> nodes</td>
+</tr>
+<tr>
+<td>DAWG (minimize a trie)</td>
+<td><code>O(N log σ)</code></td>
+<td>at most the trie&#39;s node count, often far fewer</td>
+</tr>
+<tr>
+<td>trie + grid DFS</td>
+<td><code>O(N + R · C · 4 · 3^(L-1))</code> worst</td>
+<td><code>O(N)</code> trie + <code>O(L)</code> recursion</td>
+</tr>
+</tbody></table>
+<p>(In the wildcard and DAWG rows, <code>σ</code> (sigma) is the alphabet size: 26 for lowercase letters.)</p>
+<p><strong>Space formula to say out loud:</strong> &quot;The trie has at most <code>N + 1</code> nodes, where <code>N</code> is the total length of all words; with shared prefixes it&#39;s fewer. With 26-slot arrays that&#39;s <code>26(N + 1)</code> pointers; with dicts, only the existing edges, which is at most <code>N</code> edges in total, since every non-root node has exactly one parent edge.&quot;</p>
+</details>
+
+<details>
+<summary><b>🎤 Pattern-level interviewer questions</b></summary>
+
+<details>
+<summary>Q: Why use a trie when a hash set already gives O(1) lookups?</summary>
+
+<p>Two corrections and one real reason. (1) A hash set lookup is <code>O(L)</code>, not <code>O(1)</code>, in the length of the string: hashing reads every character (Python caches a string&#39;s hash, but the query string is usually new). A trie lookup is also <code>O(L)</code>. (2) For exact lookups the set usually wins in practice: one hash, one probe, much less memory. The real reason: a set can&#39;t answer <strong>prefix</strong> questions without scanning every word or storing every prefix. A trie answers &quot;any word with this prefix?&quot;, &quot;how many?&quot;, &quot;which ones, in order?&quot; in <code>O(P)</code> plus output, supports <strong>branching</strong> searches (wildcards, grids, streams) that share work across words, and iterates the words in sorted order.</p>
+</details>
+
+<details>
+<summary>Q: What are the exact time and space complexities of a trie?</summary>
+
+<p>Insert, search and starts-with: <code>O(L)</code> time each, with dict children (average case) or fixed arrays (worst case). Building from <code>n</code> words: <code>O(N)</code> with <code>N</code> = total characters. Space: at most <code>N + 1</code> nodes (fewer when prefixes are shared). Each node costs <code>O(|Σ|)</code> with arrays or <code>O(children)</code> with dicts; summed over the whole trie, dicts store exactly one edge per non-root node, <code>O(N)</code> edges total. Insert allocates up to <code>L</code> new nodes, so it uses <code>O(L)</code> extra space; search uses <code>O(1)</code>.</p>
+</details>
+
+<details>
+<summary>Q: Array of 26 children or a dict? Which would you use?</summary>
+
+<p>In Python, a dict by default: it stores only existing children (most deep nodes have one), works for any alphabet (uppercase, digits, Unicode), and a 26-slot list costs more memory per node (about 320 vs 120 bytes with <code>__slots__</code>, before any child is added; CPython 3.13, version-dependent). The array wins in compiled languages (no hashing, cache-friendly, children in sorted order by index), and in Python it gives sorted iteration for free and a guaranteed <code>O(1)</code> step. Say: &quot;dict for flexibility and memory; array if the alphabet is small and fixed and I need children in order or worst-case guarantees&quot;.</p>
+</details>
+
+<details>
+<summary>Q: The trie uses too much memory. How do you shrink it?</summary>
+
+<p>In order of effort: <code>__slots__</code> on the node class (about 25% here); plain nested dicts instead of node objects; dict children instead of 26-slot arrays; flat arrays (nodes as integer indexes, parallel lists for children / flags / counts); a <strong>radix tree</strong> that merges single-child chains (at most <code>2n</code> nodes); a <strong>DAWG</strong> that also shares endings (static word lists); or no trie at all: a sorted list + <code>bisect</code> for static prefix queries, or a succinct trie (bit-packed, LOUDS) in production systems. Also prune on delete so dead branches don&#39;t accumulate.</p>
+</details>
+
+<details>
+<summary>Q: How do you delete a word? What goes wrong if you only clear the end flag?</summary>
+
+<p>Walk to the word&#39;s last node; if it isn&#39;t marked, the word isn&#39;t stored. Clear the marker, then walk back up removing nodes that have no children and no marker, stopping at the first node still in use. If you only clear the flag, <code>search</code> is right but <code>starts_with</code> keeps returning true for prefixes of deleted words (their nodes still exist), and memory never shrinks. With prefix counters it&#39;s simpler: decrease the counts along the path and cut the branch where a count reaches 0. Edge cases: deleting a word that&#39;s only a prefix of a stored word (unmark only, no pruning), deleting a word that has another word as its prefix (prune up to that word&#39;s node, not past it), deleting something not stored (must not change counts), duplicates (decrease <code>end_count</code>).</p>
+</details>
+
+<details>
+<summary>Q: How do you get all stored words in sorted order? What's the complexity?</summary>
+
+<p>DFS from the root, visiting children in sorted order (<code>sorted(node.children)</code>, or index order with 26-slot arrays), and record each word at its end node (preorder: a word comes before its extensions, so &quot;app&quot; before &quot;apple&quot;). Time: sorting each node&#39;s children costs <code>c log c</code> for <code>c</code> children, and the children of all nodes add up to at most <code>N</code>, so <code>O(N log |Σ|)</code> plus the output size with dict children; with 26-slot arrays it is <code>O(nodes · |Σ|)</code> (scan every slot) plus the output size, where the output size is the total length of the words written out; this is how a trie sorts strings (&quot;burst sort&quot; and MSD radix sort are cousins). Compare with <code>sorted(words)</code>: <code>O(n log n)</code> comparisons of up to <code>O(L)</code> each.</p>
+</details>
+
+<details>
+<summary>Q: How would you build autocomplete for a search box with millions of queries?</summary>
+
+<p>Trie of past queries with their frequencies; at every node cache the top <code>k</code> (say 10) completions, so a keystroke costs <code>O(1)</code> (one step down from the previous node) plus <code>O(k)</code> to return the list. Updates (new counts) refresh the caches along the path, <code>O(L · k log k)</code>; in production they are batched offline (rebuild hourly or daily from logs) rather than done per query. For scale: shard the trie by the first character or two across servers, replicate for reads, cache hot prefixes at the edge, cap the depth (long tail prefixes fall back to a search index), and rank by more than frequency (recency, personalization, typo tolerance via edit-distance search over the trie). A radix tree or a compact succinct trie keeps the memory down.</p>
+</details>
+
+<details>
+<summary>Q: What is the maximum XOR pair problem and why does a trie solve it?</summary>
+
+<p>LC 421: <code>max(a ^ b)</code> over pairs. Insert each number&#39;s bits, highest first, into a binary trie (fixed width, e.g. 31 bits). For each number, walk down preferring the opposite bit; if it exists, that bit of the XOR is 1. Greedy is optimal because a 1 in a higher bit beats any combination of lower bits (<code>2^b &gt; 2^b - 1</code>). <code>O(n · B)</code> time and nodes versus <code>O(n²)</code>. Follow-ups: queries with an upper limit on the partner (LC 1707): sort the queries by limit and insert numbers offline in increasing order; a sliding window (LC 2935): counts on the nodes so numbers can be removed; negative numbers: adding an offset does NOT work (it changes the XOR); instead mask each number to a fixed width (<code>x &amp; 0xFFFFFFFF</code> gives its 32-bit two&#39;s complement bits), because Python ints are unbounded and <code>-1</code> has infinitely many leading 1s. If the answer is read as a signed number, the top (sign) bit of the XOR should be 0, so at that one level prefer the <strong>same</strong> bit, and the opposite bit everywhere below.</p>
+</details>
+
+<details>
+<summary>Q: Words keep arriving one character at a time (a stream). After each character, does any word end here?</summary>
+
+<p>Store the <strong>reversed</strong> words in a trie. Keep the last <code>M</code> characters of the stream (<code>M</code> = longest word length), and after each new character walk the trie from the newest character backwards; stop when the path breaks; answer yes if you pass an end marker. <code>O(M)</code> per character (LC 1032). The textbook optimal is <strong>Aho-Corasick</strong>: a trie of the words plus failure links, <code>O(1)</code> amortized per character plus the number of matches reported.</p>
+</details>
+
+<details>
+<summary>Q: The dictionary is too big for one machine. What do you do?</summary>
+
+<p>Partition by prefix: route each word to a shard by its first character (or first two), so every prefix query goes to exactly one shard (except very short prefixes, which need all shards whose ranges they cover; precompute and cache their answers). Balance the shards by the actual distribution (more words start with &quot;s&quot; than &quot;x&quot;), using ranges of a sorted key space rather than a fixed hash. Replicate shards for read traffic. On a single machine with a large static set, use a compressed or succinct trie, or a memory-mapped sorted file searched with binary search. A trie-shaped key space is exactly what range-partitioned stores (Bigtable, HBase) and LSM / B-tree indexes give you with prefix scans.</p>
+</details>
+
+<details>
+<summary>Q: Trie vs a sorted array with binary search for prefix queries. When does each win?</summary>
+
+<p>Sorted array: no per-node overhead, <code>O(P log n)</code> per query (two bisects give the block and its count), results come out sorted, trivial to build once; but inserting or deleting is <code>O(n)</code>. Trie: <code>O(P)</code> per query regardless of <code>n</code>, <code>O(L)</code> updates, supports branching searches (wildcards, grids), but costs much more memory. So: static or rarely-changing list → sorted array; frequent updates or character-by-character branching search → trie. A B-tree or skip list gives <code>O(log n)</code> updates with sorted order if you need both.</p>
+</details>
+
+<details>
+<summary>Q: How would you support case-insensitive search, or Unicode?</summary>
+
+<p>Case-insensitive: normalize on insert and on query (<code>s.casefold()</code> is the Unicode-correct lower-casing; <code>lower()</code> misses cases like the German &quot;ß&quot; → &quot;ss&quot;); if you must return the original spelling, store it at the end node. Unicode: dict children handle any characters (a 26-slot array doesn&#39;t). Normalize to one Unicode form first (<code>unicodedata.normalize(&quot;NFC&quot;, s)</code>), because &quot;é&quot; can be one code point or &quot;e&quot; + a combining accent, which would otherwise be two different paths. For huge alphabets (Chinese), dict children are a must; some systems trie the UTF-8 bytes instead (alphabet 256).</p>
+</details>
+
+<details>
+<summary>Q: When is recursion a problem in trie code?</summary>
+
+<p>Recursion depth equals the length of the word being walked (+1). For dictionary words (length up to ~50) it is never a problem. It becomes one for very long keys: inserting every suffix of a 10^5-character text, DNA reads, or a trie of long URLs walked recursively; Python raises <code>RecursionError</code> at depth 1000 by default. Write insert / search / delete as loops, and DFS with an explicit stack when strings can be long.</p>
+</details>
+
+<details>
+<summary>Q: How do you find the longest common prefix of a set of words with a trie, and is a trie the best tool?</summary>
+
+<p>Insert all words, then walk from the root while the node has exactly one child and is not an end node; the path is the LCP. <code>O(N)</code> time and space. But a trie is overkill here: sorting and comparing only the first and last word (<code>O(n L log n)</code>), or comparing characters column by column (<code>O(N)</code>, <code>O(1)</code> extra space), is simpler. The trie pays off when the set changes and you must answer LCP queries repeatedly, or for LCPs of <strong>pairs</strong> of strings.</p>
+</details>
+
+<details>
+<summary>Q: Find the longest stored word that is a prefix of a query (longest prefix match). How?</summary>
+
+<p>Walk the query down the trie one character at a time and <strong>remember the last end marker you passed</strong>. Keep walking after an end marker, since a longer stored word may still match. Stop when the path breaks or the query runs out; the answer is the last remembered end. <code>O(len(query))</code>. Routers do exactly this to pick the most specific route for an IP address (a binary trie over the address bits), and LC 648 Replace Words is the same walk, except it wants the <strong>shortest</strong> stored prefix, so it stops at the <strong>first</strong> end marker. The two classic bugs: stopping at the first end marker when you want the longest, and returning the deepest node reached instead of the deepest <strong>end</strong> node.</p>
+<pre><code><span class="hljs-keyword">def</span> <span class="hljs-title function_">longest_stored_prefix</span>(<span class="hljs-params">root: <span class="hljs-built_in">dict</span>, s: <span class="hljs-built_in">str</span></span>) -&gt; <span class="hljs-string">&quot;str | None&quot;</span>:
+    <span class="hljs-string">&quot;&quot;&quot;Longest stored word that is a prefix of s, in a nested-dict trie (END marks
+    word ends). None if no stored word is a prefix of s. O(len(s)).&quot;&quot;&quot;</span>
+    node = root
+    best = <span class="hljs-number">0</span> <span class="hljs-keyword">if</span> END <span class="hljs-keyword">in</span> node <span class="hljs-keyword">else</span> -<span class="hljs-number">1</span>              <span class="hljs-comment"># length of the best match so far (-1 = none)</span>
+    <span class="hljs-keyword">for</span> i, ch <span class="hljs-keyword">in</span> <span class="hljs-built_in">enumerate</span>(s):
+        node = node.get(ch)
+        <span class="hljs-keyword">if</span> node <span class="hljs-keyword">is</span> <span class="hljs-literal">None</span>:
+            <span class="hljs-keyword">break</span>                                <span class="hljs-comment"># the path breaks: no longer match is possible</span>
+        <span class="hljs-keyword">if</span> END <span class="hljs-keyword">in</span> node:
+            best = i + <span class="hljs-number">1</span>                         <span class="hljs-comment"># remember it, and keep walking for a longer one</span>
+    <span class="hljs-keyword">return</span> s[:best] <span class="hljs-keyword">if</span> best &gt;= <span class="hljs-number">0</span> <span class="hljs-keyword">else</span> <span class="hljs-literal">None</span>       <span class="hljs-comment"># slice once at the end, not inside the loop</span></code></pre>
+</details>
+
+<details>
+<summary>Q: What is a ternary search tree, and when would you pick it over a trie?</summary>
+
+<p>A <strong>ternary search tree</strong> (TST) stores one character per node and <strong>three</strong> links: left (smaller character), middle (equal: go to the next character), right (larger character). At each node you compare the current query character: smaller → go left, larger → go right, equal → go down the middle and move to the next character. It is a trie whose children at each level are kept in a little binary search tree instead of a dict or a 26-slot array. Trade-offs (Princeton COS 226): far fewer empty links than a 26-way trie, about <code>4n</code> references in total; a hit costs about <code>L + log n</code> character comparisons for random keys (worse if the tree is unbalanced); it still supports prefix queries, longest prefix match and sorted iteration (in-order walk). Pick it in a language without cheap hash maps, when the alphabet is large (Unicode) and 26-slot arrays would waste memory, or when you need sorted order without sorting children. In Python, dict children already give you most of these benefits, so the TST is mainly something to <strong>name</strong>, not to code.</p>
+</details>
+
+<details>
+<summary>Q: Spell checker: find every stored word within edit distance k of a query. How does a trie help?</summary>
+
+<p><strong>Edit distance</strong> (Levenshtein distance) = the fewest single-character inserts, deletes or replacements that turn one string into the other. Comparing the query (length <code>L</code>) with every word costs one <code>O(L · |word|)</code> DP table per word. With a trie, do a DFS and keep <strong>one DP row per trie node</strong>: the row for a node is computed from its parent&#39;s row in <code>O(L)</code>, so words that share a prefix share those rows. When the row&#39;s smallest value is already more than <code>k</code>, no word below this node can be within <code>k</code>, so prune the whole branch. The cost becomes <code>O(nodes visited · L)</code>, and pruning keeps the visited part small for small <code>k</code>. Alternatives to mention: a BK-tree (a tree keyed by edit distances), or generating all strings within distance 1 of the query and looking them up in a set (<code>O(26 · L)</code> candidates for distance 1, which explodes for larger <code>k</code>).</p>
+</details>
+
+<details>
+<summary>🛑 Spoiler for #78: Q: How do you search with wildcards, and what is the worst case?</summary>
+
+<blockquote>
+<p>🛑 <b>Spoiler for #78 Design Add And Search Words Data Structure: this answer describes the technique.</b> Open after solving it.</p>
+</blockquote>
+<p>DFS through the trie: a normal character follows one child; a <code>.</code> tries every child and succeeds if any branch does. Without dots it&#39;s <code>O(L)</code>. With <code>d</code> dots the worst case is <code>O(26^d · L)</code>, capped by the number of trie nodes in the first <code>L</code> levels (each node is visited at most once per query); an all-dots pattern visits all of them. Speed-ups: return at the first full match, store the max remaining depth (or keep per-length buckets) to skip branches that can&#39;t reach the pattern&#39;s length, and cache repeated queries. The alternative without a trie, checking every stored word of the same length, is <code>O(n · L)</code> per query, which loses badly when there are many words.</p>
+</details>
+
+<details>
+<summary>🛑 Spoiler for #79: Q: Why is a trie the right tool for finding many words in a grid, and what makes it fast?</summary>
+
+<blockquote>
+<p>🛑 <b>Spoiler for #79 Word Search II: this answer names the key optimizations.</b> Open after solving it.</p>
+</blockquote>
+<p>Searching word by word costs <code>O(W · R · C · 3^L)</code> and repeats the walks shared by words with the same prefix. With a trie, one DFS per starting cell follows the trie and the grid together, stops the moment the path spells no prefix of any word, and reports every word met along the way. What makes it fast in practice: store each word at its last node (no path rebuilding), remove a word once found (no duplicates, no repeat finds), delete trie branches that become empty (later searches never enter them), mark cells in place instead of a visited set, and only start from cells whose letter is a child of the root.</p>
+</details>
+
+</details>
+
+<details>
+<summary><b>🪤 Classic traps</b></summary>
+
+<ul>
+<li><strong>Marking the end on every node instead of the last</strong> → every prefix becomes a &quot;word&quot;. Set the marker once, after the loop.</li>
+<li><strong>Forgetting the end marker check in search</strong> → <code>search(&quot;app&quot;)</code> returns true when only &quot;apple&quot; is stored. Search = path exists <strong>and</strong> end marker; starts-with = path exists.</li>
+<li><strong>Creating nodes during search</strong> → with a <code>defaultdict</code> trie or <code>setdefault</code>, a read can insert. Searches must walk with <code>in</code> / <code>.get</code>.</li>
+<li><strong><code>setdefault(ch, TrieNode())</code></strong> → builds a throwaway node every step. Use <code>if ch not in children</code>.</li>
+<li><strong>Sharing one children dict between nodes</strong> → a mutable default (<code>def __init__(self, children={})</code>) or a class attribute <code>children = {}</code> puts every node&#39;s children in the same dict. Create the dict inside <code>__init__</code>.</li>
+<li><strong><code>[[None] * 26] * n</code> or <code>[TrieNode()] * 26</code></strong> → one object repeated. Build each child when needed.</li>
+<li><strong><code>ord(ch) - ord(&quot;a&quot;)</code> on input that isn&#39;t lowercase a-z</strong> → negative or out-of-range indexes (a negative index silently reads from the end of the list). Ask about the alphabet; use dict children if unsure.</li>
+<li><strong>The empty string</strong> → inserting <code>&quot;&quot;</code> marks the <strong>root</strong> as an end; <code>search(&quot;&quot;)</code> should then be true, and <code>starts_with(&quot;&quot;)</code> is true even for an empty trie (every string starts with &quot;&quot;). Decide and test it.</li>
+<li><strong>An end sentinel that can be a real character</strong> → with nested dicts and <code>END = &quot;$&quot;</code>, a word containing &quot;$&quot; breaks. Use a key that is not a 1-character string (like <code>0</code> or <code>None</code>).</li>
+<li><strong>Looping over a nested-dict node without skipping the end key</strong> → you recurse into <code>True</code> (or into the stored word). Skip <code>END</code> in every children loop.</li>
+<li><strong>Deleting without checking membership first</strong> → counters go negative, or a word that was only a prefix gets its branch removed.</li>
+<li><strong>Pruning too far on delete</strong> → removing a node that another word ends at, or that still has children. Stop at the first node that is marked or has another child.</li>
+<li><strong>Stale entries in cached top-k lists</strong> → updating a frequency by appending a new <code>(count, word)</code> pair while the old one stays. Store each word once and re-rank.</li>
+<li><strong>Assuming a fixed bit width in the XOR trie without checking the input range</strong> → numbers above <code>2^B</code> lose their high bits; negative numbers have infinitely many leading 1s in Python. Compute <code>B</code> from the max value, or ask.</li>
+<li><strong>Deleting children while looping over them</strong> → <code>for ch in node.children: del node.children[ch]</code> raises <code>RuntimeError: dictionary changed size during iteration</code>. Loop over <code>list(node.children)</code> instead, or collect the keys to delete first.</li>
+<li><strong>Slicing in loops</strong> → <code>walk(word[1:])</code> recursion copies the rest of the word each call: <code>O(L²)</code>. Pass an index.</li>
+<li><strong>Counting memory with <code>sys.getsizeof</code></strong> → it is shallow and ignores the children dict and every descendant. Use <code>tracemalloc</code> or a recursive count.</li>
+<li><strong>Using a trie when a set would do</strong> → more code and more memory for exact lookups. Say why you need prefixes before reaching for it.</li>
+</ul>
+<details>
+<summary>🛑 Spoiler for #78 and #79: traps that name their technique</summary>
+
+<blockquote>
+<p>🛑 <b>These traps reveal key lines of #78 Design Add And Search Words Data Structure and #79 Word Search II.</b> Open after solving them.</p>
+</blockquote>
+<ul>
+<li><strong>Wildcard: returning the first branch&#39;s result instead of trying all branches</strong> → <code>return dfs(first_child)</code> inside the loop over children stops after one child. Return true only on success; otherwise keep looping, and return false after the loop.</li>
+<li><strong>Wildcard: forgetting the end check when the pattern is used up</strong> → &quot;b..&quot; matches the prefix &quot;bad&quot; of &quot;badge&quot; even if &quot;bad&quot; isn&#39;t stored.</li>
+<li><strong>Grid: not removing found words</strong> → the same word is reported once per path that spells it. Clear the stored word when found (or use a set, which is slower).</li>
+<li><strong>Grid: not pruning empty trie branches</strong> → correct but times out on boards like all &quot;a&quot; with words like &quot;aaaa...b&quot;.</li>
+<li><strong>Grid: marking the cell after the recursive calls, or not restoring it on every path</strong> → cells get reused within one word, or later starts see a damaged board.</li>
+<li><strong>Grid: running Word Search I once per word</strong> → <code>O(W · R · C · 3^L)</code>; the whole point is one shared walk.</li>
+<li><strong>Grid: checking bounds after indexing</strong> → <code>board[-1][c]</code> silently reads the last row.</li>
+</ul>
+</details>
+
+</details>
+
+<details>
+<summary><b>🗺️ Problems in this pattern (NeetCode 150) and what each one teaches</b></summary>
+
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Problem</th>
+<th>Difficulty</th>
+<th>What it teaches (no solution)</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>77</td>
+<td><a href="https://leetcode.com/problems/implement-trie-prefix-tree/">Implement Trie Prefix Tree (208)</a></td>
+<td>Medium</td>
+<td>The trie itself: nodes, children, the end marker, and the difference between a stored word and a prefix.</td>
+</tr>
+<tr>
+<td>78</td>
+<td><a href="https://leetcode.com/problems/design-add-and-search-words-data-structure/">Design Add And Search Words Data Structure (211)</a></td>
+<td>Medium</td>
+<td>Searching a trie when one pattern character can match many children; worst-case analysis.</td>
+</tr>
+<tr>
+<td>79</td>
+<td><a href="https://leetcode.com/problems/word-search-ii/">Word Search II (212)</a></td>
+<td>Hard</td>
+<td>Combining a trie with grid backtracking; pruning shared work across many words; deduplicating results.</td>
+</tr>
+</tbody></table>
+<p><strong>Tries in other sections of the 150:</strong> #73 Word Search (Backtracking) is the one-word version of #79, solve it first. #108 Word Break (1-D DP) has an optional trie speed-up for checking which dictionary words start at a position. #2 Valid Anagram and #4 Group Anagrams (Arrays &amp; Hashing) are the &quot;hash it, don&#39;t trie it&quot; contrast.</p>
+<p><strong>Suggested order:</strong> 77 (build the structure by hand, then again from memory), 78 (branching search), 73 then 79 (grid + trie).</p>
+</details>
+
+<details>
+<summary><b>➕ Beyond the 150: other problems in this pattern worth knowing</b></summary>
+
+<p><strong>Trie basics and design</strong></p>
+<ul>
+<li><a href="https://leetcode.com/problems/implement-trie-ii-prefix-tree/">Implement Trie II (1804)</a> (premium): counts and erase (technique 6).</li>
+<li><a href="https://leetcode.com/problems/map-sum-pairs/">Map Sum Pairs (677)</a>: values at nodes, prefix sums with updates.</li>
+<li><a href="https://leetcode.com/problems/longest-word-in-dictionary/">Longest Word in Dictionary (720)</a>: words built one letter at a time; DFS through end nodes only.</li>
+<li><a href="https://leetcode.com/problems/replace-words/">Replace Words (648)</a>: shortest stored prefix of each word.</li>
+<li><a href="https://leetcode.com/problems/longest-common-prefix/">Longest Common Prefix (14)</a>: easy; a trie is possible but not the best tool.</li>
+<li><a href="https://leetcode.com/problems/sum-of-prefix-scores-of-strings/">Sum of Prefix Scores of Strings (2416)</a> (Hard): prefix counts.</li>
+<li><a href="https://leetcode.com/problems/remove-sub-folders-from-the-filesystem/">Remove Sub-Folders from the Filesystem (1233)</a>: trie over path parts, or sort.</li>
+<li><a href="https://leetcode.com/problems/design-file-system/">Design File System (1166)</a> (premium) and <a href="https://leetcode.com/problems/design-in-memory-file-system/">Design In-Memory File System (588)</a> (premium, Hard): tries whose &quot;characters&quot; are folder names.</li>
+</ul>
+<p><strong>Autocomplete and suggestions</strong></p>
+<ul>
+<li><a href="https://leetcode.com/problems/search-suggestions-system/">Search Suggestions System (1268)</a>: trie or sort + bisect (technique 9).</li>
+<li><a href="https://leetcode.com/problems/design-search-autocomplete-system/">Design Search Autocomplete System (642)</a> (premium, Hard): ranked top-3 with frequency updates (technique 8).</li>
+<li><a href="https://leetcode.com/problems/prefix-and-suffix-search/">Prefix and Suffix Search (745)</a> (Hard): trie of &quot;suffix#word&quot; strings, or two tries.</li>
+</ul>
+<p><strong>Searching with a trie</strong></p>
+<ul>
+<li><a href="https://leetcode.com/problems/stream-of-characters/">Stream of Characters (1032)</a> (Hard): reversed-word trie or Aho-Corasick.</li>
+<li><a href="https://leetcode.com/problems/word-break-ii/">Word Break II (140)</a> (Hard): trie + memoized DFS.</li>
+<li><a href="https://leetcode.com/problems/concatenated-words/">Concatenated Words (472)</a> (Hard): trie or set + DP per word.</li>
+<li><a href="https://leetcode.com/problems/palindrome-pairs/">Palindrome Pairs (336)</a> (Hard): trie of reversed words with palindrome checks.</li>
+<li><a href="https://leetcode.com/problems/short-encoding-of-words/">Short Encoding of Words (820)</a>: suffix sharing with a trie of reversed words.</li>
+<li><a href="https://leetcode.com/problems/k-th-smallest-in-lexicographical-order/">K-th Smallest in Lexicographical Order (440)</a> (Hard) and <a href="https://leetcode.com/problems/lexicographical-numbers/">Lexicographical Numbers (386)</a>: an implicit 10-ary trie of numbers; count subtree sizes without building it.</li>
+</ul>
+<p><strong>Binary tries (XOR)</strong></p>
+<ul>
+<li><a href="https://leetcode.com/problems/maximum-xor-of-two-numbers-in-an-array/">Maximum XOR of Two Numbers in an Array (421)</a>: the classic (technique 10).</li>
+<li><a href="https://leetcode.com/problems/maximum-xor-with-an-element-from-array/">Maximum XOR With an Element From Array (1707)</a> (Hard): offline queries sorted by limit.</li>
+<li><a href="https://leetcode.com/problems/count-pairs-with-xor-in-a-range/">Count Pairs With XOR in a Range (1803)</a> (Hard): subtree counts along the bound.</li>
+<li><a href="https://leetcode.com/problems/maximum-strong-pair-xor-ii/">Maximum Strong Pair XOR II (2935)</a> (Hard): sliding window with removals.</li>
+</ul>
+<p><strong>Suffix structures</strong></p>
+<ul>
+<li><a href="https://leetcode.com/problems/number-of-distinct-substrings-in-a-string/">Number of Distinct Substrings in a String (1698)</a> (premium): suffix trie, or suffix array + LCP (technique 11).</li>
+<li><a href="https://leetcode.com/problems/longest-duplicate-substring/">Longest Duplicate Substring (1044)</a> (Hard): suffix array + LCP, or binary search + rolling hash.</li>
+</ul>
+<p><strong>Sources:</strong></p>
+<ul>
+<li><a href="https://www.techinterviewhandbook.org/algorithms/trie/">Tech Interview Handbook: Trie cheatsheet</a>: <code>O(m)</code> search / insert / remove, the empty-trie and empty-string corner cases, the recommended problems (Implement Trie, Add and Search Word, Word Break, Word Search II).</li>
+<li><a href="https://en.wikipedia.org/wiki/Radix_tree">Wikipedia: Radix tree</a>: definition (merge only children), edge splitting on insert and merging on delete, Patricia as the binary radix tree storing the first differing bit, uses (IP routing, inverted indexes), comparison with hash tables (hashing is <code>O(k)</code> too) and tries, adaptive radix trees and HAT-tries.</li>
+<li><a href="https://www.techinterview.org/post/3233466455/tries-advanced-patterns/?format=md">techinterview.org: Advanced trie interview patterns</a>: cross-check of the Word Search II, cached top-k autocomplete and binary-trie XOR patterns; its autocomplete code keeps stale (count, sentence) entries, which is why technique 8 stores each string once and re-ranks.</li>
+<li><a href="https://interviewing.io/tries-interview-questions">interviewing.io: Tries interview questions</a>: interview signals (autocomplete, spell checking, IP routing, longest prefix match), duplicates via counters, caching suggestions per node, case normalization.</li>
+<li><a href="https://www.cs.princeton.edu/courses/archive/spring23/cos226/lectures/52Tries.pdf">Princeton COS 226: Tries lecture slides</a>: R-way trie space, ternary search trees (node layout, about <code>L + log n</code> per hit, about <code>4n</code> references), longest prefix match, prefix match.</li>
+<li>Own expertise for the rest (templates, suffix automaton and suffix tree size bounds, Kasai&#39;s LCP, DAWG minimization, complexity proofs, edit-distance search over a trie). The memory figures on this page were measured with <code>tracemalloc</code> on CPython 3.13 and are version-dependent. Every code block is verified in <code>_pattern_test.py</code>.</li>
+</ul>
+</details></div>
+  </section>
+
+  <nav class="pager" aria-label="Other patterns">
+    <a href="../backtracking/"><small>← Previous pattern</small>Backtracking</a>
+    <a class="nx" href="../graphs/"><small>Next pattern →</small>Graphs</a>
+  </nav>
+</div>
+
+</main>
+<footer class="foot"><div class="wrap">
+  <span>NeetCode Visual Lab · 150 problems · 18 patterns · built from Shashank's study notes</span>
+  <span>Problems are from the <a href="https://neetcode.io/roadmap">NeetCode 150 roadmap</a>. Your progress is saved in this browser only.</span>
+</div></footer>
+<script src="../../assets/site.js"></script>
+</body>
+</html>

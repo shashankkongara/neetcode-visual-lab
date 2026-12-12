@@ -1,0 +1,1123 @@
+<!DOCTYPE html>
+<html lang="en" data-root="../../" data-up="../../#roadmap">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Binary Search · NeetCode Visual Lab</title>
+<meta name="description" content="Binary Search: Halve the search space with every question. 7 NeetCode problems with step-by-step visual walkthroughs.">
+<meta property="og:title" content="Binary Search · NeetCode Visual Lab">
+<meta property="og:description" content="Binary Search: Halve the search space with every question. 7 NeetCode problems with step-by-step visual walkthroughs.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#0d0f14">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%236b6ef0'/%3E%3Cpath d='M16 9v6M16 15c0 4-7 3-7 8M16 15c0 4 7 3 7 8' fill='none' stroke='white' stroke-width='2.2' stroke-linecap='round'/%3E%3Ccircle cx='16' cy='8' r='2.6' fill='white'/%3E%3Ccircle cx='9' cy='24' r='2.6' fill='white'/%3E%3Ccircle cx='23' cy='24' r='2.6' fill='white'/%3E%3C/svg%3E">
+<link rel="preload" href="../../assets/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/site.css">
+<script>(function(){var t;try{t=localStorage.getItem("lab-theme")}catch(e){}document.documentElement.dataset.theme=(t==="light"||t==="dark")?t:"dark";})();</script>
+</head>
+<body>
+<a class="sr" href="#main">Skip to content</a>
+<header class="nav"><div class="wrap">
+  <a class="brand" href="../../"><svg width="26" height="26" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#6b6ef0"/><path d="M16 9v6M16 15c0 4-7 3-7 8M16 15c0 4 7 3 7 8" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/><circle cx="16" cy="8" r="2.6" fill="#fff"/><circle cx="9" cy="24" r="2.6" fill="#fff"/><circle cx="23" cy="24" r="2.6" fill="#fff"/></svg><span>NeetCode Visual Lab</span></a>
+  <nav class="nav-links" aria-label="Site">
+    <a href="../../#roadmap">Roadmap</a>
+    <a href="../../patterns/">Patterns</a>
+    <a href="../../lab/">Lab</a>
+  </nav>
+  <div class="nav-right">
+    <button class="search-btn" data-search aria-label="Search problems and patterns"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><span class="lbl">Search problems…</span><kbd>/</kbd></button>
+    <button class="icon-btn" data-theme-toggle aria-label="Switch between dark and light"><svg class="only-dark" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><svg class="only-light" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
+  </div>
+</div></header>
+<main id="main">
+
+<div class="wrap">
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../#roadmap">Roadmap</a><span aria-hidden="true">›</span><span>Binary Search</span></nav>
+  <header class="phero">
+    <div><span class="eyebrow">Pattern 5 of 18 · problems #28–34</span>
+      <h1>Binary Search</h1><p class="lead">Halve the search space with every question.</p></div>
+    <div class="ring" id="ring" role="img" aria-label="Your progress in this pattern"><div><b>0/7</b><span>solved</span></div></div>
+  </header>
+  <div class="tiles">
+    <section class="tile"><h2>What it is</h2><p>If the data is ordered, one look at the middle tells you which half cannot contain the answer. Throw that half away and repeat. A million items need only about 20 looks. The same idea works on a range of possible answers, not just on arrays.</p><p>Builds on <a href="../two-pointers/">Two Pointers</a>. Opens the way to <a href="../trees/">Trees</a>.</p></section>
+    <section class="tile"><h2>Spot it when you see</h2><ul><li>Sorted input, or a rotated sorted input</li><li>&quot;Find the minimum X such that...&quot; where bigger X always works once some X works</li><li>The required time is O(log n): the work may only grow by one step each time the input doubles</li><li>A yes/no test that flips from no to yes exactly once</li></ul></section>
+    <section class="tile"><h2>The key move</h2><p>Keep a low and high boundary. Test the middle, then move the boundary that the test proves wrong.</p></section>
+  </div>
+
+  <section class="block" id="problems" style="padding-top:44px">
+    <div class="block-head"><div><span class="eyebrow">Problems</span><h2>7 problems, in roadmap order</h2>
+      <p>Open a problem to read it, try it, and then step through every approach. Solutions stay locked until you type SHOW ME.</p></div></div>
+    <div class="plist"><div class="prow" data-id="28"><span class="dot" aria-hidden="true"></span><span class="num">#28</span>
+<a class="title" href="../../lab/#/p/28">Binary Search</a><span class="pill easy">Easy</span>
+<span class="apps">7 approaches</span>
+<span class="links"><a href="https://neetcode.io/problems/binary-search" target="_blank" rel="noopener">NeetCode ↗</a><a href="https://leetcode.com/problems/binary-search/" target="_blank" rel="noopener">LeetCode ↗</a></span></div><div class="prow" data-id="29"><span class="dot" aria-hidden="true"></span><span class="num">#29</span>
+<a class="title" href="../../lab/#/p/29">Search a 2D Matrix</a><span class="pill medium">Medium</span>
+<span class="apps">7 approaches</span>
+<span class="links"><a href="https://neetcode.io/problems/search-2d-matrix" target="_blank" rel="noopener">NeetCode ↗</a><a href="https://leetcode.com/problems/search-a-2d-matrix/" target="_blank" rel="noopener">LeetCode ↗</a></span></div><div class="prow" data-id="30"><span class="dot" aria-hidden="true"></span><span class="num">#30</span>
+<a class="title" href="../../lab/#/p/30">Koko Eating Bananas</a><span class="pill medium">Medium</span>
+<span class="apps">5 approaches</span>
+<span class="links"><a href="https://neetcode.io/problems/eating-bananas" target="_blank" rel="noopener">NeetCode ↗</a><a href="https://leetcode.com/problems/koko-eating-bananas/" target="_blank" rel="noopener">LeetCode ↗</a></span></div><div class="prow" data-id="31"><span class="dot" aria-hidden="true"></span><span class="num">#31</span>
+<a class="title" href="../../lab/#/p/31">Find Minimum In Rotated Sorted Array</a><span class="pill medium">Medium</span>
+<span class="apps">6 approaches</span>
+<span class="links"><a href="https://neetcode.io/problems/find-minimum-in-rotated-sorted-array" target="_blank" rel="noopener">NeetCode ↗</a><a href="https://leetcode.com/problems/find-minimum-in-rotated-sorted-array/" target="_blank" rel="noopener">LeetCode ↗</a></span></div><div class="prow" data-id="32"><span class="dot" aria-hidden="true"></span><span class="num">#32</span>
+<a class="title" href="../../lab/#/p/32">Search In Rotated Sorted Array</a><span class="pill medium">Medium</span>
+<span class="apps">6 approaches</span>
+<span class="links"><a href="https://neetcode.io/problems/find-target-in-rotated-sorted-array" target="_blank" rel="noopener">NeetCode ↗</a><a href="https://leetcode.com/problems/search-in-rotated-sorted-array/" target="_blank" rel="noopener">LeetCode ↗</a></span></div><div class="prow" data-id="33"><span class="dot" aria-hidden="true"></span><span class="num">#33</span>
+<a class="title" href="../../lab/#/p/33">Time Based Key Value Store</a><span class="pill medium">Medium</span>
+<span class="apps">5 approaches</span>
+<span class="links"><a href="https://neetcode.io/problems/time-based-key-value-store" target="_blank" rel="noopener">NeetCode ↗</a><a href="https://leetcode.com/problems/time-based-key-value-store/" target="_blank" rel="noopener">LeetCode ↗</a></span></div><div class="prow" data-id="34"><span class="dot" aria-hidden="true"></span><span class="num">#34</span>
+<a class="title" href="../../lab/#/p/34">Median of Two Sorted Arrays</a><span class="pill hard">Hard</span>
+<span class="apps">7 approaches</span>
+<span class="links"><a href="https://neetcode.io/problems/median-of-two-sorted-arrays" target="_blank" rel="noopener">NeetCode ↗</a><a href="https://leetcode.com/problems/median-of-two-sorted-arrays/" target="_blank" rel="noopener">LeetCode ↗</a></span></div></div>
+  </section>
+
+  <section class="block playbook" id="playbook" style="padding-top:44px">
+    <div class="block-head"><div><span class="eyebrow">From your notes</span><h2>Interview playbook</h2>
+      <p>The full pattern guide: how to recognise it, the core techniques with Python templates, trade-offs, and the questions interviewers ask. Each part opens when you click it.</p></div></div>
+    <div class="callout"><p>💡 This page has pattern-level ideas and generic templates only. Template 1 below is the textbook binary search, which is basically problem 28 (the Easy one): solve it first if you want to write it yourself. Technique 6 (binary search on the answer) is the general tool behind problem 30, shown on a different problem. The rotated / 2D section stays at the level of &quot;which question to ask&quot; and sits behind a warning. Nothing here gives away the key idea of problems 29–34.</p>
+</div>
+    <div class="prose"><details>
+<summary><b>🔍 How to recognize it (signals in the problem statement)</b></summary>
+
+<p><strong>Glossary (used on this page):</strong></p>
+<ul>
+<li><strong>Binary search</strong>: repeatedly halve a range of candidates by asking one yes/no question about the middle candidate. Each question throws away half, so <code>n</code> candidates need about <code>log2(n)</code> questions.</li>
+<li><strong>Search space</strong>: the set of candidates you&#39;re still considering, usually a range of integers <code>lo..hi</code> (array indices, or possible answers like speeds, capacities, days).</li>
+<li><strong>Predicate</strong>: a function that answers yes/no (<code>True</code>/<code>False</code>) for a candidate, e.g. <code>pred(i) = nums[i] &gt;= 7</code>.</li>
+<li><strong>Monotonic predicate</strong>: once it becomes <code>True</code>, it stays <code>True</code> for every bigger candidate: <code>False False False True True</code>. This is the one thing binary search really needs. &quot;Sorted array&quot; is just the most common way to get one.</li>
+<li><strong>Loop invariant</strong>: a statement that is true before every loop iteration (e.g. &quot;everything left of <code>lo</code> is False&quot;). It&#39;s how you prove the loop is correct and how you avoid off-by-one bugs.</li>
+<li><strong>Off-by-one error</strong>: a bug where an index or bound is 1 too big or too small (<code>&lt;</code> vs <code>&lt;=</code>, <code>mid</code> vs <code>mid - 1</code>).</li>
+<li><strong>Half-open interval</strong> <code>[lo, hi)</code>: includes <code>lo</code>, excludes <code>hi</code>. <strong>Closed interval</strong> <code>[lo, hi]</code>: includes both ends.</li>
+<li><strong>lower_bound(x)</strong>: first index whose value is <code>&gt;= x</code>. <strong>upper_bound(x)</strong>: first index whose value is <code>&gt; x</code>. (C++ names; Python&#39;s are <code>bisect_left</code> and <code>bisect_right</code>.)</li>
+<li><strong>Insertion point</strong>: the index where <code>x</code> could be inserted while keeping the list sorted.</li>
+<li><strong>Feasibility check</strong> (<code>feasible(v)</code>): a function that answers &quot;can the task be done if the answer is <code>v</code>?&quot; Used when binary searching over answers instead of indices.</li>
+<li><strong>Unimodal function</strong>: goes up then down (or down then up), with a single peak (or valley).</li>
+<li><strong>Sentinel</strong>: an imaginary value placed just outside the array (like <code>-inf</code> at index <code>-1</code>) so the code needs no special cases.</li>
+<li><strong>Integer overflow</strong>: in languages with fixed-size integers (Java, C++, Go), a sum like <code>lo + hi</code> can exceed the largest storable value and wrap around to a negative number. Python ints never overflow.</li>
+</ul>
+<p><strong>Signals that binary search is the tool:</strong></p>
+<ul>
+<li>The input is <strong>sorted</strong> (or &quot;sorted then rotated&quot;, or each row/column sorted) and you need to find a value, a position, or a count → binary search on indices.</li>
+<li>The problem asks for <strong><code>O(log n)</code></strong> time, or <code>n</code> is huge (10^9, 10^18) and you can&#39;t even look at every candidate → binary search (or math).</li>
+<li>&quot;Find the <strong>first / last</strong> position&quot;, &quot;the <strong>smallest</strong> element <code>&gt;= x</code>&quot;, &quot;<strong>insert position</strong>&quot;, &quot;how many elements are <code>&lt; x</code>&quot; → lower_bound / upper_bound.</li>
+<li>&quot;Find the <strong>minimum</strong> value of X such that something <strong>is possible</strong>&quot; or &quot;the <strong>maximum</strong> X such that ...&quot; → <strong>binary search on the answer</strong>. Typical words: &quot;minimum speed / capacity / days / time&quot;, &quot;at most k groups&quot;, &quot;minimize the largest&quot;, &quot;maximize the smallest&quot;.</li>
+<li>The answer range is a <strong>number line</strong>, not the input, and checking one candidate is easy (often a greedy <code>O(n)</code> pass), but finding the best one directly is hard → binary search on the answer.</li>
+<li>&quot;<strong>k-th smallest</strong>&quot; in something sorted-ish (a sorted matrix, a multiplication table, all pair distances) that&#39;s too big to list → binary search on the value + count how many are <code>&lt;= mid</code>.</li>
+<li>&quot;Return the answer within <code>10^-5</code>&quot; / real-valued answer → <strong>floating-point binary search</strong> (bisection).</li>
+<li>&quot;Find a <strong>peak</strong>&quot;, &quot;the array increases then decreases&quot;, &quot;mountain&quot; → binary search on the slope (or ternary search).</li>
+<li>&quot;Array of <strong>unknown size</strong>&quot;, &quot;infinite sorted stream&quot;, &quot;you can only call <code>get(i)</code>&quot; → <strong>exponential search</strong> (double the bound, then binary search).</li>
+<li>A query like &quot;the latest entry <strong>at or before</strong> time <code>t</code>&quot;, &quot;the closest value <code>&lt;= x</code>&quot;, &quot;the next event after <code>t</code>&quot; → a <strong>predecessor / successor query</strong>: ask yourself what keeps the data in sorted order, then <code>bisect</code>.</li>
+<li>&quot;Find the <strong>longest / largest length <code>L</code></strong> such that some window, substring or square of size <code>L</code> works&quot;, and a size that works means every smaller size works too → binary search on the length, with an <code>O(n)</code> check per length (e.g. <a href="https://leetcode.com/problems/longest-duplicate-substring/">Longest Duplicate Substring (1044)</a>: binary search on <code>L</code> + rolling hash).</li>
+<li>Prefix sums of <strong>non-negative</strong> numbers are sorted → &quot;first prefix that reaches <code>S</code>&quot; is a <code>bisect</code> on the prefix array (weighted random pick, &quot;shortest subarray with sum <code>&gt;= S</code>&quot; in <code>O(n log n)</code>). With negatives the prefix array isn&#39;t sorted and this breaks.</li>
+<li>&quot;Minimize the <strong>largest edge / effort / height</strong> on a path through a grid or graph&quot; (a <em>bottleneck</em> path) → binary search on the limit + BFS/DFS &quot;can I get through using only edges <code>&lt;= mid</code>?&quot; (Dijkstra or union-find are the alternatives).</li>
+<li>The interviewer says &quot;your <code>O(n)</code> is fine, but can we do better?&quot; on sorted or monotonic data → they almost always mean <code>O(log n)</code>.</li>
+<li>&quot;Find the first bad version / first commit that broke the build&quot; → literally &quot;find the first <code>True</code>&quot; (this is what <code>git bisect</code> does).</li>
+</ul>
+<p><strong>Signals that it&#39;s probably NOT this pattern:</strong></p>
+<ul>
+<li>The data is unsorted and you need one lookup → a hash set is <code>O(1)</code> average; sorting first just to binary search is <code>O(n log n)</code>.</li>
+<li>The predicate is not monotonic (e.g. &quot;subarray sum equals k&quot; with negative numbers) → binary search silently gives wrong answers. Check monotonicity before you code.</li>
+<li>You need many inserts and deletes while staying sorted → a plain list + <code>insort</code> is <code>O(n)</code> per insert; use a heap, a balanced BST / <code>SortedList</code>, or rethink.</li>
+<li>Linked lists: no <code>O(1)</code> random access, so &quot;binary search&quot; costs <code>O(n)</code> anyway.</li>
+<li>&quot;Binary search on the answer&quot; only helps if the <strong>yes/no version is easier</strong> than the original problem. &quot;Can I reach total reward <code>&gt;= R</code>?&quot; in weighted interval scheduling is as hard as the original (it&#39;s DP), so searching on <code>R</code> buys nothing.</li>
+<li>The answer range is tiny (say, at most a few hundred candidates) → a linear scan over candidates is simpler and just as fast.</li>
+</ul>
+<p><strong>The 10-second mental check:</strong> &quot;Can I phrase the question as <strong>&#39;find the first candidate where some yes/no test becomes True&#39;</strong>, and does the test flip from False to True only once?&quot; If yes, it&#39;s binary search, whatever the problem looks like.</p>
+</details>
+
+<details>
+<summary><b>🧰 Core techniques &amp; Python templates</b></summary>
+
+<p>Every template below is tested in <code>_pattern_test.py</code> (against brute force on thousands of random inputs). They are generic, not solutions to problems 29–34.</p>
+<details>
+<summary>1. The one idea: a monotonic predicate, find the first True</summary>
+
+<p><strong>Idea:</strong> forget &quot;sorted arrays&quot; for a moment. Binary search finds the boundary in any sequence of answers shaped like this:</p>
+<table>
+<thead>
+<tr>
+<th>candidate</th>
+<th>0</th>
+<th>1</th>
+<th>2</th>
+<th>3</th>
+<th>4</th>
+<th>5</th>
+<th>6</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>pred(candidate)</code></td>
+<td>F</td>
+<td>F</td>
+<td>F</td>
+<td><strong>T</strong></td>
+<td>T</td>
+<td>T</td>
+<td>T</td>
+</tr>
+</tbody></table>
+<p>Ask <code>pred(mid)</code>. If it&#39;s <code>True</code>, the first <code>True</code> is at <code>mid</code> or to its left. If it&#39;s <code>False</code>, it&#39;s strictly to the right. Either way half the candidates are gone.</p>
+<p>Every binary search problem is this, once you find the right predicate:</p>
+<ul>
+<li>&quot;Find <code>target</code> in sorted <code>nums</code>&quot;: <code>pred(i) = nums[i] &gt;= target</code>. Then check whether the first True is actually equal to <code>target</code>.</li>
+<li>&quot;Last element <code>&lt;= x</code>&quot;: first <code>i</code> with <code>nums[i] &gt; x</code>, minus 1.</li>
+<li>&quot;Minimum capacity that ships everything in <code>D</code> days&quot;: <code>pred(c) = feasible(c)</code>. Bigger capacity never hurts, so it&#39;s monotonic.</li>
+<li>&quot;First bad version&quot;: <code>pred(v) = is_bad(v)</code>.</li>
+</ul>
+<pre><code><span class="hljs-keyword">from</span> collections.abc <span class="hljs-keyword">import</span> <span class="hljs-type">Callable</span>
+
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">first_true</span>(<span class="hljs-params">lo: <span class="hljs-built_in">int</span>, hi: <span class="hljs-built_in">int</span>, pred: <span class="hljs-type">Callable</span>[[<span class="hljs-built_in">int</span>], <span class="hljs-built_in">bool</span>]</span>) -&gt; <span class="hljs-built_in">int</span>:
+    <span class="hljs-string">&quot;&quot;&quot;Smallest i in [lo, hi) with pred(i) True, or hi if there is none.
+    Requires pred to be monotonic on [lo, hi): False ... False True ... True.&quot;&quot;&quot;</span>
+    <span class="hljs-keyword">while</span> lo &lt; hi:
+        mid = (lo + hi) // <span class="hljs-number">2</span>      <span class="hljs-comment"># lo &lt;= mid &lt; hi: always a real candidate</span>
+        <span class="hljs-keyword">if</span> pred(mid):
+            hi = mid              <span class="hljs-comment"># mid is True: the answer is mid or to its left, so keep mid</span>
+        <span class="hljs-keyword">else</span>:
+            lo = mid + <span class="hljs-number">1</span>          <span class="hljs-comment"># mid is False, so the answer is strictly to its right</span>
+    <span class="hljs-keyword">return</span> lo                     <span class="hljs-comment"># lo == hi: the boundary</span></code></pre>
+<p><strong>Walkthrough:</strong> <code>first_true(0, 7, lambda i: i * i &gt;= 10)</code> (squares: 0 1 4 9 16 25 36):</p>
+<table>
+<thead>
+<tr>
+<th>lo</th>
+<th>hi</th>
+<th>mid</th>
+<th>mid² ≥ 10?</th>
+<th>action</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>0</td>
+<td>7</td>
+<td>3</td>
+<td>9: no</td>
+<td>lo = 4</td>
+</tr>
+<tr>
+<td>4</td>
+<td>7</td>
+<td>5</td>
+<td>25: yes</td>
+<td>hi = 5</td>
+</tr>
+<tr>
+<td>4</td>
+<td>5</td>
+<td>4</td>
+<td>16: yes</td>
+<td>hi = 4</td>
+</tr>
+<tr>
+<td>4</td>
+<td>4</td>
+<td></td>
+<td></td>
+<td>stop, return 4</td>
+</tr>
+</tbody></table>
+<p><strong>Why this framing wins in interviews:</strong> you write one loop shape for every problem, and all thinking goes into (1) choosing the predicate, (2) checking it&#39;s monotonic, (3) choosing <code>lo</code> and <code>hi</code> so the answer is guaranteed inside. The loop itself never changes.</p>
+</details>
+
+<details>
+<summary>2. Template 1: closed interval [lo, hi], "exact match" search</summary>
+
+<p><strong>Idea:</strong> the classic. The search space is every index in <code>[lo, hi]</code>, both ends included. Stop as soon as <code>nums[mid] == target</code>.</p>
+<pre><code><span class="hljs-keyword">def</span> <span class="hljs-title function_">search_closed</span>(<span class="hljs-params">nums: <span class="hljs-built_in">list</span>[<span class="hljs-built_in">int</span>], target: <span class="hljs-built_in">int</span></span>) -&gt; <span class="hljs-built_in">int</span>:
+    <span class="hljs-string">&quot;&quot;&quot;Index of target in ascending nums, or -1. Closed interval [lo, hi].&quot;&quot;&quot;</span>
+    lo, hi = <span class="hljs-number">0</span>, <span class="hljs-built_in">len</span>(nums) - <span class="hljs-number">1</span>          <span class="hljs-comment"># every index that could hold target</span>
+    <span class="hljs-keyword">while</span> lo &lt;= hi:                    <span class="hljs-comment"># [lo, hi] is non-empty while lo &lt;= hi</span>
+        mid = (lo + hi) // <span class="hljs-number">2</span>
+        <span class="hljs-keyword">if</span> nums[mid] == target:
+            <span class="hljs-keyword">return</span> mid
+        <span class="hljs-keyword">if</span> nums[mid] &lt; target:
+            lo = mid + <span class="hljs-number">1</span>               <span class="hljs-comment"># mid is checked and too small: exclude it</span>
+        <span class="hljs-keyword">else</span>:
+            hi = mid - <span class="hljs-number">1</span>               <span class="hljs-comment"># mid is checked and too big: exclude it</span>
+    <span class="hljs-keyword">return</span> -<span class="hljs-number">1</span>                          <span class="hljs-comment"># lo == hi + 1: the interval is empty</span></code></pre>
+<p><strong>Loop invariant:</strong> &quot;if <code>target</code> is in <code>nums</code>, it is in <code>nums[lo..hi]</code>.&quot; True at the start (whole array). Each branch only throws away indices that can&#39;t hold <code>target</code>, so it stays true. When the loop ends, <code>lo &gt; hi</code>, the interval is empty, so <code>target</code> isn&#39;t there.</p>
+<p><strong>Off-by-one rules for this template (they go together; never mix with template 2):</strong></p>
+<ul>
+<li><code>hi = len(nums) - 1</code> (last real index), loop <code>while lo &lt;= hi</code>.</li>
+<li>Both updates exclude <code>mid</code>: <code>lo = mid + 1</code>, <code>hi = mid - 1</code> (we already compared it).</li>
+<li>Writing <code>hi = mid</code> here can loop forever: with <code>lo == hi</code>, <code>mid == lo</code>, nothing shrinks.</li>
+</ul>
+<p><strong>Termination:</strong> the size <code>hi - lo + 1</code> is a non-negative integer and strictly drops each iteration (<code>mid</code> itself is removed), so the loop ends. At most <code>floor(log2 n) + 1</code> iterations: about 30 for <code>n = 10^9</code>.</p>
+<p><strong>When to use:</strong> &quot;does it exist / where is it&quot; with distinct values. With duplicates it returns <em>some</em> matching index, not the first. For &quot;first&quot; or &quot;last&quot;, use template 2.</p>
+<p><strong>Alternative ending:</strong> when the loop ends without a match, <code>lo</code> is the insertion point (<code>lo == bisect_left(nums, target)</code>). Tested.</p>
+</details>
+
+<details>
+<summary>3. Template 2: half-open interval [lo, hi), lower_bound / upper_bound</summary>
+
+<p><strong>Idea:</strong> the search space is <code>[lo, hi)</code>. <code>hi</code> starts at <code>len(nums)</code>, which is a legal answer meaning &quot;no element qualifies&quot; (insert at the end). This is exactly how Python&#39;s <code>bisect</code> and C++&#39;s <code>std::lower_bound</code> are written.</p>
+<pre><code><span class="hljs-keyword">def</span> <span class="hljs-title function_">lower_bound</span>(<span class="hljs-params">nums: <span class="hljs-built_in">list</span>[<span class="hljs-built_in">int</span>], target: <span class="hljs-built_in">int</span></span>) -&gt; <span class="hljs-built_in">int</span>:
+    <span class="hljs-string">&quot;&quot;&quot;First index i with nums[i] &gt;= target, or len(nums). Same as bisect.bisect_left.&quot;&quot;&quot;</span>
+    lo, hi = <span class="hljs-number">0</span>, <span class="hljs-built_in">len</span>(nums)              <span class="hljs-comment"># answer is somewhere in [lo, hi], search [lo, hi)</span>
+    <span class="hljs-keyword">while</span> lo &lt; hi:
+        mid = (lo + hi) // <span class="hljs-number">2</span>           <span class="hljs-comment"># lo &lt;= mid &lt; hi, so nums[mid] is always a valid index</span>
+        <span class="hljs-keyword">if</span> nums[mid] &gt;= target:
+            hi = mid                   <span class="hljs-comment"># mid qualifies: answer is mid or to its left</span>
+        <span class="hljs-keyword">else</span>:
+            lo = mid + <span class="hljs-number">1</span>               <span class="hljs-comment"># mid doesn&#x27;t qualify: answer is to its right</span>
+    <span class="hljs-keyword">return</span> lo
+
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">upper_bound</span>(<span class="hljs-params">nums: <span class="hljs-built_in">list</span>[<span class="hljs-built_in">int</span>], target: <span class="hljs-built_in">int</span></span>) -&gt; <span class="hljs-built_in">int</span>:
+    <span class="hljs-string">&quot;&quot;&quot;First index i with nums[i] &gt; target, or len(nums). Same as bisect.bisect_right.&quot;&quot;&quot;</span>
+    lo, hi = <span class="hljs-number">0</span>, <span class="hljs-built_in">len</span>(nums)
+    <span class="hljs-keyword">while</span> lo &lt; hi:
+        mid = (lo + hi) // <span class="hljs-number">2</span>
+        <span class="hljs-keyword">if</span> nums[mid] &gt; target:         <span class="hljs-comment"># the ONLY difference from lower_bound: &gt; instead of &gt;=</span>
+            hi = mid
+        <span class="hljs-keyword">else</span>:
+            lo = mid + <span class="hljs-number">1</span>
+    <span class="hljs-keyword">return</span> lo</code></pre>
+<p><strong>Loop invariant:</strong> every index <code>&lt; lo</code> is False (<code>nums[i] &lt; target</code>), every index <code>&gt;= hi</code> is True (<code>nums[i] &gt;= target</code>). Indices in <code>[lo, hi)</code> are unknown. When <code>lo == hi</code> nothing is unknown, so <code>lo</code> is the first True.</p>
+<p><strong>Off-by-one rules for this template:</strong></p>
+<ul>
+<li><code>hi = len(nums)</code> (one past the end), loop <code>while lo &lt; hi</code>.</li>
+<li>True branch: <code>hi = mid</code> (keep <code>mid</code>, it might be the answer). False branch: <code>lo = mid + 1</code>.</li>
+<li><code>mid = (lo + hi) // 2</code> rounds <strong>down</strong>, so <code>mid &lt; hi</code> always and <code>hi = mid</code> always shrinks. <code>lo = mid + 1</code> always shrinks too. So no infinite loop.</li>
+</ul>
+<p><strong>Walkthrough</strong> on <code>nums = [1, 3, 3, 3, 5]</code>, <code>target = 3</code>:</p>
+<table>
+<thead>
+<tr>
+<th>lo</th>
+<th>hi</th>
+<th>mid</th>
+<th>nums[mid]</th>
+<th>lower_bound (&gt;= 3?)</th>
+<th>upper_bound (&gt; 3?)</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>0</td>
+<td>5</td>
+<td>2</td>
+<td>3</td>
+<td>yes → hi = 2</td>
+<td>no → lo = 3</td>
+</tr>
+</tbody></table>
+<p>lower_bound continues: (0,2) mid 1 → 3 ≥ 3, hi = 1; (0,1) mid 0 → 1 &lt; 3, lo = 1. Returns <strong>1</strong>.
+upper_bound continues: (3,5) mid 4 → 5 &gt; 3, hi = 4; (3,4) mid 3 → 3 not &gt; 3, lo = 4. Returns <strong>4</strong>.</p>
+<p><strong>What you get from the two bounds:</strong></p>
+<ul>
+<li><code>x</code> present? <code>i = lower_bound(nums, x)</code>; check <code>i &lt; len(nums) and nums[i] == x</code>.</li>
+<li>First occurrence = <code>lower_bound</code>; last occurrence = <code>upper_bound - 1</code> (if present).</li>
+<li>Count of <code>x</code> = <code>upper_bound - lower_bound</code>. Count of values <code>&lt; x</code> = <code>lower_bound</code>; <code>&lt;= x</code> = <code>upper_bound</code>.</li>
+<li>Count in a value range <code>[a, b]</code> = <code>upper_bound(b) - lower_bound(a)</code>.</li>
+<li>Largest value <code>&lt; x</code> is at <code>lower_bound - 1</code>; largest <code>&lt;= x</code> at <code>upper_bound - 1</code>; smallest <code>&gt; x</code> at <code>upper_bound</code> (always check the index is in range).</li>
+</ul>
+</details>
+
+<details>
+<summary>4. Template 3: lo + 1 &lt; hi, both ends are sentinels</summary>
+
+<p><strong>Idea:</strong> keep <code>lo</code> pointing at a known False and <code>hi</code> at a known True. Start them <em>outside</em> the array (<code>lo = -1</code> is an imaginary <code>-inf</code>, <code>hi = n</code> an imaginary <code>+inf</code>). Stop when they&#39;re neighbours: then <code>hi</code> is the first True and <code>lo</code> the last False. Both updates are just <code>= mid</code>, so there&#39;s nothing to get wrong.</p>
+<pre><code><span class="hljs-keyword">def</span> <span class="hljs-title function_">lower_bound_sentinel</span>(<span class="hljs-params">nums: <span class="hljs-built_in">list</span>[<span class="hljs-built_in">int</span>], target: <span class="hljs-built_in">int</span></span>) -&gt; <span class="hljs-built_in">int</span>:
+    <span class="hljs-string">&quot;&quot;&quot;First index i with nums[i] &gt;= target, or len(nums). Invariant: lo is False, hi is True.&quot;&quot;&quot;</span>
+    lo, hi = -<span class="hljs-number">1</span>, <span class="hljs-built_in">len</span>(nums)             <span class="hljs-comment"># imaginary nums[-1] = -inf (False), nums[n] = +inf (True)</span>
+    <span class="hljs-keyword">while</span> lo + <span class="hljs-number">1</span> &lt; hi:                 <span class="hljs-comment"># stop when lo and hi are neighbours</span>
+        mid = (lo + hi) // <span class="hljs-number">2</span>           <span class="hljs-comment"># lo &lt; mid &lt; hi, so mid is always a real index</span>
+        <span class="hljs-keyword">if</span> nums[mid] &gt;= target:
+            hi = mid
+        <span class="hljs-keyword">else</span>:
+            lo = mid
+    <span class="hljs-keyword">return</span> hi                          <span class="hljs-comment"># lo = last False, hi = first True</span></code></pre>
+<p><strong>Why <code>mid</code> never touches the sentinels:</strong> the loop runs only when <code>hi - lo &gt;= 2</code>, so <code>lo &lt; mid &lt; hi</code>. (Important in Python: <code>nums[-1]</code> would silently read the last element if <code>mid</code> could be <code>-1</code>. It can&#39;t.)</p>
+<p><strong>Termination:</strong> <code>hi - lo &gt;= 2</code> and <code>mid</code> is strictly between, so <code>hi - lo</code> strictly drops; it stops at 1.</p>
+<p><strong>Pros:</strong> symmetric, works the same for &quot;first True&quot; and &quot;last False&quot;, no <code>+1</code> / <code>-1</code> to remember. Many competitive programmers prefer it. <strong>Cons:</strong> you must pick sentinel values that really are outside (for &quot;binary search on the answer&quot;, <code>lo</code> = a value known to fail, <code>hi</code> = a value known to work).</p>
+<p><strong>Which template should you use?</strong> Any one, consistently. A good default: template 2 for everything (it&#39;s what <code>bisect</code> does), template 1 only when the interviewer expects the textbook exact-match version.</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Template 1 (closed)</th>
+<th>Template 2 (half-open)</th>
+<th>Template 3 (sentinels)</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Start</td>
+<td><code>lo=0, hi=n-1</code></td>
+<td><code>lo=0, hi=n</code></td>
+<td><code>lo=-1, hi=n</code></td>
+</tr>
+<tr>
+<td>Loop</td>
+<td><code>lo &lt;= hi</code></td>
+<td><code>lo &lt; hi</code></td>
+<td><code>lo + 1 &lt; hi</code></td>
+</tr>
+<tr>
+<td>Updates</td>
+<td><code>lo=mid+1</code>, <code>hi=mid-1</code></td>
+<td><code>lo=mid+1</code>, <code>hi=mid</code></td>
+<td><code>lo=mid</code>, <code>hi=mid</code></td>
+</tr>
+<tr>
+<td>Ends with</td>
+<td><code>lo = hi + 1</code></td>
+<td><code>lo = hi</code></td>
+<td><code>lo + 1 = hi</code></td>
+</tr>
+<tr>
+<td>Answer</td>
+<td>return inside the loop</td>
+<td><code>lo</code></td>
+<td><code>hi</code> (first True) / <code>lo</code> (last False)</td>
+</tr>
+<tr>
+<td>Best for</td>
+<td>exact match</td>
+<td>first True, bounds, answer search</td>
+<td>any boundary, no off-by-one</td>
+</tr>
+</tbody></table>
+<p>All three are checked against each other and against <code>bisect</code> on thousands of random arrays in <code>_pattern_test.py</code>.</p>
+</details>
+
+<details>
+<summary>5. "Last True" and the upper-middle trick (why lo = mid can loop forever)</summary>
+
+<p><strong>Idea:</strong> some problems are shaped <code>True True True False False</code> and you want the <strong>last</strong> True (e.g. &quot;maximum value such that ...&quot;). You have two safe options.</p>
+<p><strong>Option A (recommended): reuse first_true.</strong> Last True = (first index where the <em>negated</em> predicate is True) − 1. No new code to get wrong.</p>
+<p><strong>Option B: the mirror template with an upper middle.</strong></p>
+<pre><code><span class="hljs-keyword">from</span> collections.abc <span class="hljs-keyword">import</span> <span class="hljs-type">Callable</span>
+
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">last_true</span>(<span class="hljs-params">lo: <span class="hljs-built_in">int</span>, hi: <span class="hljs-built_in">int</span>, pred: <span class="hljs-type">Callable</span>[[<span class="hljs-built_in">int</span>], <span class="hljs-built_in">bool</span>]</span>) -&gt; <span class="hljs-built_in">int</span>:
+    <span class="hljs-string">&quot;&quot;&quot;Largest i in [lo, hi] with pred(i) True. pred is True ... True False ... False,
+    and pred(lo) must be True (lo is a known-good answer).&quot;&quot;&quot;</span>
+    <span class="hljs-keyword">while</span> lo &lt; hi:
+        mid = (lo + hi + <span class="hljs-number">1</span>) // <span class="hljs-number">2</span>       <span class="hljs-comment"># UPPER middle: lo &lt; mid &lt;= hi, so lo = mid always moves</span>
+        <span class="hljs-keyword">if</span> pred(mid):
+            lo = mid                   <span class="hljs-comment"># mid is good: answer is mid or to its right</span>
+        <span class="hljs-keyword">else</span>:
+            hi = mid - <span class="hljs-number">1</span>               <span class="hljs-comment"># mid is bad: answer is strictly to its left</span>
+    <span class="hljs-keyword">return</span> lo</code></pre>
+<p><strong>The infinite-loop trap:</strong> with the usual lower middle <code>mid = (lo + hi) // 2</code>, when <code>hi = lo + 1</code> you get <code>mid = lo</code>. If the branch is <code>lo = mid</code>, nothing changes: infinite loop. <strong>Rule: if a branch does <code>lo = mid</code>, round the middle up; if a branch does <code>hi = mid</code>, round it down.</strong> Concretely, <code>lo=4, hi=5</code>: lower mid = 4 (stuck if <code>lo = mid</code>), upper mid = 5 (fine).</p>
+<p><strong>Quick self-check before running any binary search:</strong> mentally run the loop on a 2-element range (<code>hi = lo + 1</code> for templates 1–2, <code>hi = lo + 2</code> for template 3) with both outcomes of the test. If both cases shrink the range, the loop terminates.</p>
+</details>
+
+<details>
+<summary>6. Binary search on the answer (minimize the maximum / maximize the minimum)</summary>
+
+<p><strong>Idea:</strong> the input isn&#39;t searched at all. You search the <strong>range of possible answers</strong>. Works when:</p>
+<ol>
+<li>You can write <code>feasible(v)</code>: &quot;can the task be done with answer <code>v</code>?&quot;, usually a greedy <code>O(n)</code> pass.</li>
+<li>Feasibility is <strong>monotonic</strong>: if <code>v</code> works, every &quot;looser&quot; value works too (bigger capacity, more time, smaller required gap).</li>
+<li>You know a range <code>[lo, hi]</code> that surely contains the answer (<code>lo</code> = smallest value that could possibly work, <code>hi</code> = a value that surely works).</li>
+</ol>
+<p>Total cost: <code>O(cost of feasible × log(hi − lo))</code>. With <code>n = 10^5</code> and answers up to <code>10^9</code>: about <code>30 × 10^5 = 3·10^6</code> steps.</p>
+<p><strong>Min-max example</strong> (LeetCode 1011, Capacity To Ship Packages Within D Days; not in the 150): packages must go in order; each day the ship carries a prefix of the remaining ones up to its capacity. Smallest capacity that finishes in <code>days</code> days?</p>
+<pre><code><span class="hljs-keyword">def</span> <span class="hljs-title function_">min_ship_capacity</span>(<span class="hljs-params">weights: <span class="hljs-built_in">list</span>[<span class="hljs-built_in">int</span>], days: <span class="hljs-built_in">int</span></span>) -&gt; <span class="hljs-built_in">int</span>:
+    <span class="hljs-string">&quot;&quot;&quot;LeetCode 1011: smallest capacity that ships all packages (in order) within `days`.&quot;&quot;&quot;</span>
+    <span class="hljs-keyword">def</span> <span class="hljs-title function_">feasible</span>(<span class="hljs-params">cap: <span class="hljs-built_in">int</span></span>) -&gt; <span class="hljs-built_in">bool</span>:          <span class="hljs-comment"># monotonic: if cap works, cap + 1 works too</span>
+        used, load = <span class="hljs-number">1</span>, <span class="hljs-number">0</span>
+        <span class="hljs-keyword">for</span> w <span class="hljs-keyword">in</span> weights:
+            <span class="hljs-keyword">if</span> load + w &gt; cap:               <span class="hljs-comment"># doesn&#x27;t fit today: start a new day</span>
+                used += <span class="hljs-number">1</span>
+                load = <span class="hljs-number">0</span>
+            load += w
+        <span class="hljs-keyword">return</span> used &lt;= days
+
+    lo, hi = <span class="hljs-built_in">max</span>(weights), <span class="hljs-built_in">sum</span>(weights)      <span class="hljs-comment"># lo: must carry the heaviest; hi: all in one day</span>
+    <span class="hljs-keyword">while</span> lo &lt; hi:                           <span class="hljs-comment"># template 2 on the answer range: first feasible cap</span>
+        mid = (lo + hi) // <span class="hljs-number">2</span>
+        <span class="hljs-keyword">if</span> feasible(mid):
+            hi = mid
+        <span class="hljs-keyword">else</span>:
+            lo = mid + <span class="hljs-number">1</span>
+    <span class="hljs-keyword">return</span> lo</code></pre>
+<p><strong>Max-min example</strong> (LeetCode 1552, Magnetic Force Between Two Balls, a.k.a. &quot;aggressive cows&quot;): put <code>k</code> balls at distinct given positions to make the smallest gap as big as possible. Now the predicate is True for small gaps and False for big ones, so we want the <strong>last True</strong>.</p>
+<pre><code><span class="hljs-keyword">def</span> <span class="hljs-title function_">max_min_gap</span>(<span class="hljs-params">positions: <span class="hljs-built_in">list</span>[<span class="hljs-built_in">int</span>], k: <span class="hljs-built_in">int</span></span>) -&gt; <span class="hljs-built_in">int</span>:
+    <span class="hljs-string">&quot;&quot;&quot;LeetCode 1552: place k &gt;= 2 balls on distinct positions; maximize the minimum gap.&quot;&quot;&quot;</span>
+    pos = <span class="hljs-built_in">sorted</span>(positions)
+
+    <span class="hljs-keyword">def</span> <span class="hljs-title function_">can</span>(<span class="hljs-params">gap: <span class="hljs-built_in">int</span></span>) -&gt; <span class="hljs-built_in">bool</span>:               <span class="hljs-comment"># monotonic: a smaller required gap is always easier</span>
+        count, last = <span class="hljs-number">1</span>, pos[<span class="hljs-number">0</span>]              <span class="hljs-comment"># greedy: put a ball as early as possible</span>
+        <span class="hljs-keyword">for</span> p <span class="hljs-keyword">in</span> pos[<span class="hljs-number">1</span>:]:
+            <span class="hljs-keyword">if</span> p - last &gt;= gap:
+                count += <span class="hljs-number">1</span>
+                last = p
+        <span class="hljs-keyword">return</span> count &gt;= k
+
+    lo, hi = <span class="hljs-number">1</span>, pos[-<span class="hljs-number">1</span>] - pos[<span class="hljs-number">0</span>]             <span class="hljs-comment"># gap 1 always works (distinct positions, k &lt;= n)</span>
+    <span class="hljs-keyword">while</span> lo &lt; hi:                           <span class="hljs-comment"># last True -&gt; upper middle (technique 5)</span>
+        mid = (lo + hi + <span class="hljs-number">1</span>) // <span class="hljs-number">2</span>
+        <span class="hljs-keyword">if</span> can(mid):
+            lo = mid
+        <span class="hljs-keyword">else</span>:
+            hi = mid - <span class="hljs-number">1</span>
+    <span class="hljs-keyword">return</span> lo</code></pre>
+<p><strong>Recipe to say out loud:</strong></p>
+<ol>
+<li>&quot;The answer is a number between <code>L</code> and <code>H</code>.&quot;</li>
+<li>&quot;If I fix a candidate answer, I can check it greedily in <code>O(n)</code>.&quot;</li>
+<li>&quot;Feasibility is monotonic because a looser value never makes it harder.&quot; (Say <em>why</em> for this problem.)</li>
+<li>&quot;So I binary search for the first feasible value: <code>O(n log(H − L))</code>.&quot;</li>
+</ol>
+<p><strong>Why the binary search always lands on a real, achievable answer:</strong> it returns the boundary between infeasible and feasible, and <code>feasible(lo)</code> is True there. Some problems (k-th smallest by counting, technique 7) need an extra argument that the boundary value actually occurs.</p>
+<p><strong>Bounds matter:</strong> <code>lo</code> too high or <code>hi</code> too low silently returns a wrong answer. Typical bounds: <code>lo</code> = a lower limit forced by a single element (e.g. the max element, or 1), <code>hi</code> = the sum, the max element, or the max coordinate.</p>
+</details>
+
+<details>
+<summary>7. Binary search on the value + counting (k-th smallest without listing everything)</summary>
+
+<p><strong>Idea:</strong> to find the k-th smallest element of a huge implicit sorted set, binary search on the <strong>value</strong> <code>v</code>: <code>count_le(v)</code> = how many elements are <code>&lt;= v</code> is monotonic in <code>v</code>. The answer is the first <code>v</code> with <code>count_le(v) &gt;= k</code>.</p>
+<p>Example: LeetCode 668, k-th smallest number in an <code>m × n</code> multiplication table (cell <code>(i, j)</code> holds <code>i·j</code>).</p>
+<pre><code><span class="hljs-keyword">def</span> <span class="hljs-title function_">kth_in_mult_table</span>(<span class="hljs-params">m: <span class="hljs-built_in">int</span>, n: <span class="hljs-built_in">int</span>, k: <span class="hljs-built_in">int</span></span>) -&gt; <span class="hljs-built_in">int</span>:
+    <span class="hljs-string">&quot;&quot;&quot;LeetCode 668: k-th smallest number in the m x n multiplication table (1-indexed k).&quot;&quot;&quot;</span>
+    <span class="hljs-keyword">def</span> <span class="hljs-title function_">count_le</span>(<span class="hljs-params">v: <span class="hljs-built_in">int</span></span>) -&gt; <span class="hljs-built_in">int</span>:             <span class="hljs-comment"># row i holds i, 2i, ..., ni: min(v // i, n) are &lt;= v</span>
+        <span class="hljs-keyword">return</span> <span class="hljs-built_in">sum</span>(<span class="hljs-built_in">min</span>(v // i, n) <span class="hljs-keyword">for</span> i <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(<span class="hljs-number">1</span>, m + <span class="hljs-number">1</span>))
+
+    lo, hi = <span class="hljs-number">1</span>, m * n
+    <span class="hljs-keyword">while</span> lo &lt; hi:                           <span class="hljs-comment"># first v with count_le(v) &gt;= k</span>
+        mid = (lo + hi) // <span class="hljs-number">2</span>
+        <span class="hljs-keyword">if</span> count_le(mid) &gt;= k:
+            hi = mid
+        <span class="hljs-keyword">else</span>:
+            lo = mid + <span class="hljs-number">1</span>
+    <span class="hljs-keyword">return</span> lo</code></pre>
+<p><strong>Why the result is actually in the table:</strong> let <code>v</code> be the first value with <code>count_le(v) &gt;= k</code>. Then <code>count_le(v - 1) &lt; k</code>, so going from <code>v - 1</code> to <code>v</code> added at least one element, which means some element equals <code>v</code>.</p>
+<p><strong>Cost:</strong> <code>O(m · log(mn))</code> time, <code>O(1)</code> space, versus <code>O(mn log(mn))</code> to list and sort. Same idea: k-th smallest in a sorted matrix (378), k-th smallest pair distance (719), k-th smallest prime fraction (786).</p>
+</details>
+
+<details>
+<summary>8. Floating-point binary search (bisection)</summary>
+
+<p><strong>Idea:</strong> when the answer is a real number, there&#39;s no &quot;first index&quot;. Shrink an interval <code>[lo, hi]</code> that always contains the answer, and stop after a <strong>fixed number of iterations</strong> instead of comparing with an epsilon.</p>
+<pre><code><span class="hljs-keyword">def</span> <span class="hljs-title function_">cube_root</span>(<span class="hljs-params">x: <span class="hljs-built_in">float</span></span>) -&gt; <span class="hljs-built_in">float</span>:
+    <span class="hljs-string">&quot;&quot;&quot;Real cube root of x for |x| &lt;= 1e12, by bisection. Fixed 100 halvings, no epsilon test.&quot;&quot;&quot;</span>
+    lo, hi = <span class="hljs-built_in">min</span>(-<span class="hljs-number">1.0</span>, x), <span class="hljs-built_in">max</span>(<span class="hljs-number">1.0</span>, x)       <span class="hljs-comment"># the root always lies in this interval</span>
+    <span class="hljs-keyword">for</span> _ <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(<span class="hljs-number">100</span>):                     <span class="hljs-comment"># width shrinks to (hi - lo) / 2**100 ~ 1e-18</span>
+        mid = (lo + hi) / <span class="hljs-number">2</span>
+        <span class="hljs-keyword">if</span> mid * mid * mid &lt; x:              <span class="hljs-comment"># f(m) = m**3 is increasing: monotonic predicate</span>
+            lo = mid
+        <span class="hljs-keyword">else</span>:
+            hi = mid
+    <span class="hljs-keyword">return</span> (lo + hi) / <span class="hljs-number">2</span></code></pre>
+<p><strong>Why not <code>while hi - lo &gt; 1e-9</code>?</strong> A double has about 15–16 significant digits. If the answer is around <code>1e12</code>, neighbouring doubles are about <code>1e-4</code> apart, so <code>hi - lo</code> can never get below <code>1e-9</code>: <strong>infinite loop</strong>. A fixed iteration count always ends. 100 iterations divide the width by <code>2^100 ≈ 10^30</code>; 60 is enough for most contest/interview ranges.</p>
+<p><strong>Most robust version:</strong> stop when the midpoint can&#39;t be represented strictly between <code>lo</code> and <code>hi</code>. That reaches full double precision for any range, in at most about 2100 iterations even from <code>[-1e308, 1e308]</code> (each halving lowers the exponent of the width by one, and doubles span exponents from about -1074 to 1024).</p>
+<pre><code><span class="hljs-keyword">def</span> <span class="hljs-title function_">bisect_float</span>(<span class="hljs-params">f, lo: <span class="hljs-built_in">float</span>, hi: <span class="hljs-built_in">float</span></span>) -&gt; <span class="hljs-built_in">float</span>:
+    <span class="hljs-string">&quot;&quot;&quot;Boundary of an increasing predicate f on [lo, hi] (f(lo) False, f(hi) True), to full precision.&quot;&quot;&quot;</span>
+    <span class="hljs-keyword">while</span> <span class="hljs-literal">True</span>:
+        mid = lo / <span class="hljs-number">2</span> + hi / <span class="hljs-number">2</span>                <span class="hljs-comment"># NOT (lo + hi) / 2: that overflows to inf near 1.8e308</span>
+        <span class="hljs-keyword">if</span> mid &lt;= lo <span class="hljs-keyword">or</span> mid &gt;= hi:           <span class="hljs-comment"># no double strictly between lo and hi: done</span>
+            <span class="hljs-keyword">return</span> hi
+        <span class="hljs-keyword">if</span> f(mid):
+            hi = mid
+        <span class="hljs-keyword">else</span>:
+            lo = mid</code></pre>
+<p><strong>Python floats DO overflow (ints don&#39;t):</strong> the largest double is about <code>1.8e308</code>, so <code>(1e308 + 1.7e308) / 2</code> is <code>inf</code>. With <code>(lo + hi) / 2</code> the version above would stop at once and return <code>hi</code>. <code>lo / 2 + hi / 2</code> gives the same result as <code>(lo + hi) / 2</code> whenever that doesn&#39;t overflow (halving a double is exact, except for the tiniest &quot;subnormal&quot; numbers, where the stop test still ends correctly). Tested on random ranges from <code>1e-320</code> to <code>1.7e308</code>. For everyday ranges like <code>[0, 1e9]</code> the plain <code>(lo + hi) / 2</code> is fine.</p>
+<p><strong>Tips:</strong> if the inputs are integers and you only need a rounded answer, binary search on integers scaled by <code>10^k</code> instead (exact, no float trouble). Use <code>math.isqrt(n)</code> for exact integer square roots. &quot;Minimize the max distance to gas station&quot; (774) and &quot;Separate squares&quot; problems are classic float answer searches.</p>
+</details>
+
+<details>
+<summary>9. Exponential (galloping) search: unknown size or "infinite" arrays</summary>
+
+<p><strong>Idea:</strong> you don&#39;t know <code>n</code>. Probe indices <code>0, 1, 3, 7, 15, ...</code> (double the window each time) until you hit a value <code>&gt;= target</code>, then binary search inside the last window. If the target is at position <code>p</code>, the doubling takes <code>O(log p)</code> probes and the final search <code>O(log p)</code> too: <code>O(log p)</code> overall, which can be much less than <code>O(log n)</code> when the answer is near the front.</p>
+<pre><code><span class="hljs-keyword">import</span> math
+
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">search_unknown_size</span>(<span class="hljs-params">get, target: <span class="hljs-built_in">int</span></span>) -&gt; <span class="hljs-built_in">int</span>:
+    <span class="hljs-string">&quot;&quot;&quot;Index of target in an ascending array of unknown length, or -1.
+    get(i) returns the i-th value, or math.inf when i is past the end (LeetCode 702 style).&quot;&quot;&quot;</span>
+    hi = <span class="hljs-number">1</span>
+    <span class="hljs-keyword">while</span> get(hi - <span class="hljs-number">1</span>) &lt; target:        <span class="hljs-comment"># grow until the window [0, hi) must contain target if present</span>
+        hi *= <span class="hljs-number">2</span>
+    lo = hi // <span class="hljs-number">2</span>                       <span class="hljs-comment"># every index &lt; hi // 2 was already seen to be &lt; target</span>
+    <span class="hljs-keyword">while</span> lo &lt; hi:                     <span class="hljs-comment"># lower_bound inside [lo, hi)</span>
+        mid = (lo + hi) // <span class="hljs-number">2</span>
+        <span class="hljs-keyword">if</span> get(mid) &lt; target:
+            lo = mid + <span class="hljs-number">1</span>
+        <span class="hljs-keyword">else</span>:
+            hi = mid
+    <span class="hljs-keyword">return</span> lo <span class="hljs-keyword">if</span> get(lo) == target <span class="hljs-keyword">else</span> -<span class="hljs-number">1</span></code></pre>
+<p><strong>Where it&#39;s used:</strong> LeetCode 702 (Search in a Sorted Array of Unknown Size), searching a sorted stream / huge file by offset, &quot;galloping mode&quot; in Python&#39;s own Timsort when merging runs, and binary search on the answer when you don&#39;t know an upper bound (double <code>hi</code> until <code>feasible(hi)</code> is True).</p>
+</details>
+
+<details>
+<summary>10. Ternary search and peak finding (unimodal functions)</summary>
+
+<p><strong>Idea:</strong> for a function that strictly increases then strictly decreases, compare two inner points <code>m1 &lt; m2</code>. If <code>f(m1) &lt; f(m2)</code>, the peak can&#39;t be left of <code>m1</code>; otherwise it can&#39;t be right of <code>m2</code>. Each step keeps 2/3 of the range.</p>
+<pre><code><span class="hljs-keyword">def</span> <span class="hljs-title function_">ternary_max</span>(<span class="hljs-params">f, lo: <span class="hljs-built_in">float</span>, hi: <span class="hljs-built_in">float</span>, iters: <span class="hljs-built_in">int</span> = <span class="hljs-number">200</span></span>) -&gt; <span class="hljs-built_in">float</span>:
+    <span class="hljs-string">&quot;&quot;&quot;x in [lo, hi] maximizing a strictly unimodal f (strictly up, then strictly down).&quot;&quot;&quot;</span>
+    <span class="hljs-keyword">for</span> _ <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(iters):                   <span class="hljs-comment"># keeps 2/3 each step: (2/3)**200 ~ 1e-35 of the range</span>
+        m1 = lo + (hi - lo) / <span class="hljs-number">3</span>
+        m2 = hi - (hi - lo) / <span class="hljs-number">3</span>
+        <span class="hljs-keyword">if</span> f(m1) &lt; f(m2):
+            lo = m1                          <span class="hljs-comment"># the peak is not in [lo, m1)</span>
+        <span class="hljs-keyword">else</span>:
+            hi = m2                          <span class="hljs-comment"># the peak is not in (m2, hi]</span>
+    <span class="hljs-keyword">return</span> (lo + hi) / <span class="hljs-number">2</span></code></pre>
+<p><strong>On integers, prefer binary search on the slope.</strong> &quot;Is <code>f</code> going down at <code>m</code>?&quot; (<code>f(m) &gt; f(m + 1)</code>) is a monotonic predicate: False on the way up, True on the way down. The first True is the peak. Fewer evaluations than ternary search (<code>log2</code> vs <code>log_{1.5}</code> steps, 1 comparison of 2 values per step) and no <code>m1</code>/<code>m2</code> off-by-one fiddling.</p>
+<pre><code><span class="hljs-keyword">def</span> <span class="hljs-title function_">peak_index</span>(<span class="hljs-params">f, lo: <span class="hljs-built_in">int</span>, hi: <span class="hljs-built_in">int</span></span>) -&gt; <span class="hljs-built_in">int</span>:
+    <span class="hljs-string">&quot;&quot;&quot;Index of the maximum of f on the integers [lo, hi]; f strictly up, then strictly down.
+    Binary search on the slope: the first m with f(m) &gt; f(m + 1).&quot;&quot;&quot;</span>
+    <span class="hljs-keyword">while</span> lo &lt; hi:
+        mid = (lo + hi) // <span class="hljs-number">2</span>                 <span class="hljs-comment"># mid &lt; hi, so mid + 1 &lt;= hi is in range</span>
+        <span class="hljs-keyword">if</span> f(mid) &gt; f(mid + <span class="hljs-number">1</span>):              <span class="hljs-comment"># going down at mid: peak is mid or to its left</span>
+            hi = mid
+        <span class="hljs-keyword">else</span>:
+            lo = mid + <span class="hljs-number">1</span>                     <span class="hljs-comment"># going up: peak is strictly to the right</span>
+    <span class="hljs-keyword">return</span> lo</code></pre>
+<p><strong>Caveats:</strong></p>
+<ul>
+<li>Needs <strong>strict</strong> unimodality. On a flat stretch away from the peak, <code>f(m1) == f(m2)</code> tells you nothing about which side the peak is on, so ternary search (and the slope search) can throw it away. Example: <code>[1, 1, 1, 1, 5, 1]</code>. With plateaus allowed, no <code>O(log n)</code> method works in general (any unread <code>1</code> could have been the <code>5</code>).</li>
+<li>&quot;Find <strong>a</strong> peak&quot; in an arbitrary array with no equal neighbours (LeetCode 162) works with the slope search too, because walking uphill always reaches some peak.</li>
+<li>Ternary search shines for <strong>continuous</strong> convex/concave functions (minimize a cost over a real parameter), and as an inner loop in geometry.</li>
+<li>A flat <strong>top</strong> is fine: ties <code>f(m1) == f(m2)</code> can go to either branch when both points are on the peak plateau. Integer ternary search: stop when <code>hi - lo &lt; 3</code> and check the last few candidates directly.</li>
+<li><strong>Golden-section search</strong> places <code>m1</code>, <code>m2</code> at golden-ratio points so one of the two values is reused next step: one function evaluation per step instead of two. Worth mentioning when <code>f</code> is expensive.</li>
+</ul>
+</details>
+
+<details>
+<summary>11. Rotated, 2D and other "not quite sorted" spaces (open after solving 29, 31, 32)</summary>
+
+<blockquote>
+<p>🛑 These are questions to ask, not solutions. They point in the direction of problems 29, 31 and 32, so open this after you&#39;ve tried them.</p>
+</blockquote>
+<p><strong>The general question is always the same:</strong> &quot;What is my search space, and what predicate over it is monotonic?&quot; The array doesn&#39;t need to be sorted. Only the predicate does.</p>
+<ul>
+<li><strong>Rotated sorted arrays</strong> (a sorted array cut once and swapped, e.g. <code>[4, 5, 6, 1, 2, 3]</code>): the whole array isn&#39;t sorted, but it&#39;s made of two sorted runs. Ask: compared with a <em>fixed</em> element of the array, which positions belong to which run? Is that True/False pattern monotonic? And when you look at <code>nums[lo]</code>, <code>nums[mid]</code>, <code>nums[hi]</code>, what can you say for sure about at least one of the two halves?</li>
+<li><strong>With duplicates</strong> (LeetCode 81, 154), comparisons can be equal and tell you nothing (e.g. <code>[1, 1, 1, 0, 1]</code> vs <code>[1, 0, 1, 1, 1]</code>). Worst case becomes <code>O(n)</code>: no algorithm can do better, because any skipped position could hide the odd element.</li>
+<li><strong>2D matrices</strong>: ask how the sorted order of rows and columns links together. Does reading the cells in some order give one sorted sequence? If so, does your search really need a 2D loop? If only each row and each column is sorted on its own (LeetCode 240, not in the 150), there is no single sorted order, and the classic answer is a different technique: start at a corner where one direction increases and the other decreases (&quot;staircase search&quot;, <code>O(m + n)</code>).</li>
+<li><strong>Two sorted arrays at once</strong> (k-th element / median of two arrays): ask what quantity you could binary search over <em>other than</em> a value or an index of the merged array, and what you&#39;d need to look at to tell whether a guess is too far left or too far right.</li>
+<li><strong>Sorted keys inside a data structure</strong>: ask which values arrive in an order that keeps a list sorted for free, and which query is then a lower_bound or upper_bound in disguise.</li>
+</ul>
+</details>
+
+<details>
+<summary>12. Overflow and language details (Java / C++ / Go)</summary>
+
+<p><strong>Python:</strong> ints are unbounded, so <code>(lo + hi) // 2</code> is always safe. <code>//</code> rounds toward minus infinity (floor), so <code>mid</code> is always in <code>[lo, hi)</code> even for negative ranges.</p>
+<p><strong>Other languages:</strong> <code>(lo + hi) / 2</code> overflows when <code>lo + hi</code> exceeds <code>2^31 − 1</code> (about 2.1 billion) for 32-bit ints. This bug sat in Java&#39;s <code>Arrays.binarySearch</code> for about 9 years, and in the version printed in Jon Bentley&#39;s <em>Programming Pearls</em> (1986); Joshua Bloch&#39;s 2006 Google Research blog post made it famous. It only triggers for arrays of about 2^30 (a billion) elements or more, which is why tests never caught it. Safe forms:</p>
+<pre><code>int mid = lo + (hi - lo) / 2;     // hi - lo can't overflow when 0 &lt;= lo &lt;= hi
+int mid = (lo + hi) &gt;&gt;&gt; 1;        // Java: unsigned shift treats the overflowed sum as unsigned</code></pre>
+<p>In C++20 there is <code>std::midpoint(lo, hi)</code>, which never overflows. Note <code>lo + (hi - lo) / 2</code> can itself overflow if <code>lo</code> is very negative and <code>hi</code> very positive (then <code>hi - lo</code> is too big), which matters only for answer searches over the full int range; use a 64-bit type there.</p>
+<p><strong>Second trap: negative ranges and truncating division.</strong> In Java/C++/Go, <code>/</code> truncates toward zero, so <code>(-3 + -2) / 2 == -2</code> (not <code>-3</code>). For a half-open search on <code>[-3, -2)</code> that gives <code>mid == hi</code>, so <code>hi = mid</code> doesn&#39;t shrink: infinite loop (or reading out of range). <code>lo + (hi - lo) / 2</code> fixes both problems because <code>hi - lo &gt;= 0</code>. This matters when you binary search on an answer range that includes negative numbers.</p>
+<p><strong>Library behaviour worth knowing:</strong></p>
+<ul>
+<li>C++: <code>std::lower_bound</code> / <code>std::upper_bound</code> / <code>std::equal_range</code> (iterators; <code>O(log n)</code> comparisons on random-access iterators), <code>std::binary_search</code> returns only a bool, <code>std::partition_point</code> = &quot;first True&quot; for any predicate.</li>
+<li>Java: <code>Arrays.binarySearch</code> / <code>Collections.binarySearch</code> return <strong>any</strong> matching index with duplicates, and <code>-(insertion point) - 1</code> when missing. <code>TreeMap.floorKey / ceilingKey</code> give &quot;largest ≤ / smallest ≥&quot; in <code>O(log n)</code> with inserts.</li>
+<li>Python: <code>bisect</code> (next section). Equivalent of <code>partition_point</code>: <code>bisect_left(range(lo, hi), True, key=pred)</code> (3.10+).</li>
+</ul>
+</details>
+
+<details>
+<summary>13. Recursive binary search (and why iterative is preferred)</summary>
+
+<pre><code><span class="hljs-keyword">def</span> <span class="hljs-title function_">search_recursive</span>(<span class="hljs-params">nums: <span class="hljs-built_in">list</span>[<span class="hljs-built_in">int</span>], target: <span class="hljs-built_in">int</span>, lo: <span class="hljs-built_in">int</span> = <span class="hljs-number">0</span>, hi: <span class="hljs-built_in">int</span> | <span class="hljs-literal">None</span> = <span class="hljs-literal">None</span></span>) -&gt; <span class="hljs-built_in">int</span>:
+    <span class="hljs-string">&quot;&quot;&quot;Index of target in ascending nums, or -1. Recursive closed-interval version.&quot;&quot;&quot;</span>
+    <span class="hljs-keyword">if</span> hi <span class="hljs-keyword">is</span> <span class="hljs-literal">None</span>:
+        hi = <span class="hljs-built_in">len</span>(nums) - <span class="hljs-number">1</span>
+    <span class="hljs-keyword">if</span> lo &gt; hi:                              <span class="hljs-comment"># empty interval</span>
+        <span class="hljs-keyword">return</span> -<span class="hljs-number">1</span>
+    mid = (lo + hi) // <span class="hljs-number">2</span>
+    <span class="hljs-keyword">if</span> nums[mid] == target:
+        <span class="hljs-keyword">return</span> mid
+    <span class="hljs-keyword">if</span> nums[mid] &lt; target:
+        <span class="hljs-keyword">return</span> search_recursive(nums, target, mid + <span class="hljs-number">1</span>, hi)
+    <span class="hljs-keyword">return</span> search_recursive(nums, target, lo, mid - <span class="hljs-number">1</span>)</code></pre>
+<p><strong>Cost:</strong> same <code>O(log n)</code> time, but <code>O(log n)</code> stack space (Python doesn&#39;t optimize tail calls). Depth is only ~30 for <code>n = 10^9</code>, so it won&#39;t hit the recursion limit, but the iterative loop is <code>O(1)</code> space and what interviewers expect. Never slice (<code>nums[mid:]</code>) in a recursive version: each slice copies, making it <code>O(n)</code> time and space.</p>
+</details>
+
+</details>
+
+<details>
+<summary><b>🐍 Python toolkit for this pattern</b></summary>
+
+<p><strong>The <code>bisect</code> module</strong> (implemented in C; a pure-Python fallback with the same behaviour exists). It works on any <strong>ascending</strong> sequence that supports <code>len()</code> and indexing.</p>
+<table>
+<thead>
+<tr>
+<th>Function</th>
+<th>Returns / does</th>
+<th>Cost</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>bisect_left(a, x, lo=0, hi=len(a), *, key=None)</code></td>
+<td>first <code>i</code> with <code>a[i] &gt;= x</code> (lower_bound): all of <code>a[:i]</code> are <code>&lt; x</code></td>
+<td><code>O(log n)</code> comparisons</td>
+</tr>
+<tr>
+<td><code>bisect_right(a, x, ...)</code> / <code>bisect(a, x, ...)</code></td>
+<td>first <code>i</code> with <code>a[i] &gt; x</code> (upper_bound): all of <code>a[:i]</code> are <code>&lt;= x</code></td>
+<td><code>O(log n)</code></td>
+</tr>
+<tr>
+<td><code>insort_left(a, x, ...)</code> / <code>insort_right</code> / <code>insort</code></td>
+<td>inserts <code>x</code> at that position</td>
+<td><code>O(log n)</code> search <strong>+ <code>O(n)</code> shift</strong> = <code>O(n)</code></td>
+</tr>
+<tr>
+<td><code>key=</code> argument</td>
+<td>added in <strong>Python 3.10</strong></td>
+<td>calls <code>key</code> <code>O(log n)</code> times</td>
+</tr>
+</tbody></table>
+<p><strong>Gotchas:</strong></p>
+<ul>
+<li><code>key</code> is applied to the <strong>list elements only, not to <code>x</code></strong> in <code>bisect_*</code>. So <code>x</code> must already be in &quot;key space&quot;: search a list of <code>(name, age)</code> records by age with <code>bisect_left(people, 25, key=lambda p: p[1])</code>, not with a tuple. But <code>insort_*</code> <strong>does</strong> apply <code>key</code> to <code>x</code> (it inserts the whole record). Easy to mix up.</li>
+<li>The list must be sorted by the same <code>key</code> (and ascending). On an unsorted list, <code>bisect</code> returns garbage silently, no error.</li>
+<li><strong>Descending list:</strong> negate in key space: <code>bisect_left(desc, -x, key=lambda v: -v)</code>.</li>
+<li><strong><code>insort</code> is <code>O(n)</code></strong>, because <code>list.insert</code> shifts every later element. <code>n</code> inserts cost <code>O(n²)</code> in the worst case (in practice the memmove is fast, so up to about 10^5 elements it&#39;s often fine, but say the complexity correctly). For true <code>O(log n)</code> sorted inserts use a balanced BST, a heap (if you only need the min), or <code>sortedcontainers.SortedList</code> (third-party, available on LeetCode; its docs give roughly <code>O(log n)</code> add/remove/index).</li>
+<li><code>lo</code> must be non-negative (<code>ValueError</code> otherwise); <code>hi</code> defaults to <code>len(a)</code>.</li>
+<li><code>bisect</code> uses only <code>&lt;</code> on elements (same as <code>sort</code> and <code>heapq</code>), so custom classes need <code>__lt__</code>.</li>
+<li>Tuples compare element by element: to find the first pair with first component <code>&gt;= t</code>, use <code>bisect_left(pairs, (t,))</code> because a shorter tuple sorts before any longer tuple with the same prefix. For &quot;last pair with first component <code>&lt;= t</code>&quot;: <code>bisect_right(pairs, (t, math.inf)) - 1</code> (when second components are numbers).</li>
+<li><strong>&quot;First True&quot; in one line</strong> (3.10+): <code>bisect_left(range(lo, hi), True, key=pred)</code> returns an <em>offset</em>: the answer is <code>lo +</code> that. <code>range</code> supports <code>len</code> and indexing without building a list, so this is <code>O(log(hi − lo))</code> calls of <code>pred</code>. Great for answer searches, but explain it, since some interviewers want the hand-written loop. Limit: <code>len(range(...))</code> must fit in a C <code>ssize_t</code> (<code>sys.maxsize</code>, about <code>9.2·10^18</code>), otherwise <code>OverflowError</code>. For bigger answer ranges write the loop.</li>
+<li><strong>Tuples with an uncomparable payload:</strong> <code>insort(events, (t, payload))</code> compares the second item when two <code>t</code> are equal. If the payload is a <code>dict</code>, a custom object or anything without <code>&lt;</code>, you get <code>TypeError</code> at the first tie (which your small tests may never hit). Fixes: insert <code>(t, counter, payload)</code> with a unique increasing counter, or use <code>key=lambda e: e[0]</code> (3.10+). Same trap as <code>heapq</code>.</li>
+<li><strong><code>bool</code> is an <code>int</code>:</strong> <code>bisect_left([False, False, True], True)</code> works because <code>False &lt; True</code>. That&#39;s why <code>key=pred</code> with <code>x=True</code> finds the first True.</li>
+</ul>
+<pre><code><span class="hljs-keyword">import</span> bisect
+
+a = [<span class="hljs-number">1</span>, <span class="hljs-number">2</span>, <span class="hljs-number">4</span>, <span class="hljs-number">4</span>, <span class="hljs-number">4</span>, <span class="hljs-number">7</span>]
+<span class="hljs-keyword">assert</span> bisect.bisect_left(a, <span class="hljs-number">4</span>) == <span class="hljs-number">2</span>                               <span class="hljs-comment"># first index with a[i] &gt;= 4</span>
+<span class="hljs-keyword">assert</span> bisect.bisect_right(a, <span class="hljs-number">4</span>) == <span class="hljs-number">5</span> == bisect.bisect(a, <span class="hljs-number">4</span>)       <span class="hljs-comment"># first index with a[i] &gt; 4</span>
+<span class="hljs-keyword">assert</span> bisect.bisect_right(a, <span class="hljs-number">4</span>) - bisect.bisect_left(a, <span class="hljs-number">4</span>) == <span class="hljs-number">3</span>   <span class="hljs-comment"># how many 4s</span>
+<span class="hljs-keyword">assert</span> bisect.bisect_left(a, <span class="hljs-number">5</span>) == bisect.bisect_right(a, <span class="hljs-number">5</span>) == <span class="hljs-number">5</span>  <span class="hljs-comment"># missing: both give the insertion point</span>
+<span class="hljs-keyword">assert</span> bisect.bisect_left(a, <span class="hljs-number">0</span>) == <span class="hljs-number">0</span> <span class="hljs-keyword">and</span> bisect.bisect_left(a, <span class="hljs-number">99</span>) == <span class="hljs-built_in">len</span>(a)
+<span class="hljs-keyword">assert</span> bisect.bisect_left(a, <span class="hljs-number">4</span>, lo=<span class="hljs-number">3</span>) == <span class="hljs-number">3</span>                         <span class="hljs-comment"># lo/hi restrict the searched slice</span></code></pre>
+<p><strong>The standard recipes</strong> (adapted from the <code>bisect</code> docs, whose versions raise <code>ValueError</code> instead of returning <code>None</code> / <code>-1</code>; they turn the two bounds into the questions you actually ask):</p>
+<pre><code><span class="hljs-keyword">from</span> bisect <span class="hljs-keyword">import</span> bisect_left, bisect_right
+
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">index_of</span>(<span class="hljs-params">a: <span class="hljs-built_in">list</span>, x</span>) -&gt; <span class="hljs-built_in">int</span>:
+    <span class="hljs-string">&quot;&quot;&quot;Index of the leftmost x in sorted a, or -1.&quot;&quot;&quot;</span>
+    i = bisect_left(a, x)
+    <span class="hljs-keyword">return</span> i <span class="hljs-keyword">if</span> i &lt; <span class="hljs-built_in">len</span>(a) <span class="hljs-keyword">and</span> a[i] == x <span class="hljs-keyword">else</span> -<span class="hljs-number">1</span>
+
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">find_lt</span>(<span class="hljs-params">a: <span class="hljs-built_in">list</span>, x</span>):
+    <span class="hljs-string">&quot;&quot;&quot;Largest value &lt; x, or None.&quot;&quot;&quot;</span>
+    i = bisect_left(a, x)
+    <span class="hljs-keyword">return</span> a[i - <span class="hljs-number">1</span>] <span class="hljs-keyword">if</span> i <span class="hljs-keyword">else</span> <span class="hljs-literal">None</span>
+
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">find_le</span>(<span class="hljs-params">a: <span class="hljs-built_in">list</span>, x</span>):
+    <span class="hljs-string">&quot;&quot;&quot;Largest value &lt;= x, or None.&quot;&quot;&quot;</span>
+    i = bisect_right(a, x)
+    <span class="hljs-keyword">return</span> a[i - <span class="hljs-number">1</span>] <span class="hljs-keyword">if</span> i <span class="hljs-keyword">else</span> <span class="hljs-literal">None</span>
+
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">find_gt</span>(<span class="hljs-params">a: <span class="hljs-built_in">list</span>, x</span>):
+    <span class="hljs-string">&quot;&quot;&quot;Smallest value &gt; x, or None.&quot;&quot;&quot;</span>
+    i = bisect_right(a, x)
+    <span class="hljs-keyword">return</span> a[i] <span class="hljs-keyword">if</span> i &lt; <span class="hljs-built_in">len</span>(a) <span class="hljs-keyword">else</span> <span class="hljs-literal">None</span>
+
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">find_ge</span>(<span class="hljs-params">a: <span class="hljs-built_in">list</span>, x</span>):
+    <span class="hljs-string">&quot;&quot;&quot;Smallest value &gt;= x, or None.&quot;&quot;&quot;</span>
+    i = bisect_left(a, x)
+    <span class="hljs-keyword">return</span> a[i] <span class="hljs-keyword">if</span> i &lt; <span class="hljs-built_in">len</span>(a) <span class="hljs-keyword">else</span> <span class="hljs-literal">None</span></code></pre>
+<p><strong><code>key=</code>, descending lists, <code>range</code>, tuple ties (tested):</strong></p>
+<pre><code><span class="hljs-keyword">from</span> bisect <span class="hljs-keyword">import</span> bisect_left, insort
+
+people = [(<span class="hljs-string">&quot;ann&quot;</span>, <span class="hljs-number">21</span>), (<span class="hljs-string">&quot;bob&quot;</span>, <span class="hljs-number">25</span>), (<span class="hljs-string">&quot;cy&quot;</span>, <span class="hljs-number">25</span>), (<span class="hljs-string">&quot;di&quot;</span>, <span class="hljs-number">30</span>)]   <span class="hljs-comment"># sorted by age</span>
+by_age = <span class="hljs-keyword">lambda</span> p: p[<span class="hljs-number">1</span>]
+<span class="hljs-keyword">assert</span> bisect_left(people, <span class="hljs-number">25</span>, key=by_age) == <span class="hljs-number">1</span>      <span class="hljs-comment"># x is in KEY space: pass 25, not a tuple</span>
+insort(people, (<span class="hljs-string">&quot;ed&quot;</span>, <span class="hljs-number">25</span>), key=by_age)               <span class="hljs-comment"># insort applies key to x: pass the whole record</span>
+<span class="hljs-keyword">assert</span> people[<span class="hljs-number">3</span>] == (<span class="hljs-string">&quot;ed&quot;</span>, <span class="hljs-number">25</span>)                       <span class="hljs-comment"># goes after the existing 25s (insort = insort_right)</span>
+
+desc = [<span class="hljs-number">9</span>, <span class="hljs-number">7</span>, <span class="hljs-number">7</span>, <span class="hljs-number">3</span>, <span class="hljs-number">1</span>]                               <span class="hljs-comment"># descending: search in negated key space</span>
+<span class="hljs-keyword">assert</span> bisect_left(desc, -<span class="hljs-number">7</span>, key=<span class="hljs-keyword">lambda</span> v: -v) == <span class="hljs-number">1</span>  <span class="hljs-comment"># first index with value &lt;= 7</span>
+
+<span class="hljs-comment"># any sequence with len() and indexing works, e.g. range: &quot;first True&quot; in one line (3.10+)</span>
+<span class="hljs-keyword">assert</span> bisect_left(<span class="hljs-built_in">range</span>(<span class="hljs-number">0</span>, <span class="hljs-number">100</span>), <span class="hljs-literal">True</span>, key=<span class="hljs-keyword">lambda</span> m: m * m &gt;= <span class="hljs-number">50</span>) == <span class="hljs-number">8</span>
+
+events = [(<span class="hljs-number">5</span>, {<span class="hljs-string">&quot;id&quot;</span>: <span class="hljs-number">1</span>})]
+<span class="hljs-keyword">try</span>:
+    insort(events, (<span class="hljs-number">5</span>, {<span class="hljs-string">&quot;id&quot;</span>: <span class="hljs-number">2</span>}))                   <span class="hljs-comment"># tie on 5 -&gt; compares two dicts</span>
+<span class="hljs-keyword">except</span> TypeError:
+    <span class="hljs-keyword">pass</span>                                             <span class="hljs-comment"># &#x27;&lt;&#x27; not supported between &#x27;dict&#x27; and &#x27;dict&#x27;</span>
+insort(events, (<span class="hljs-number">5</span>, {<span class="hljs-string">&quot;id&quot;</span>: <span class="hljs-number">2</span>}), key=<span class="hljs-keyword">lambda</span> e: e[<span class="hljs-number">0</span>])   <span class="hljs-comment"># fix: compare by time only</span>
+<span class="hljs-keyword">assert</span> [e[<span class="hljs-number">1</span>][<span class="hljs-string">&quot;id&quot;</span>] <span class="hljs-keyword">for</span> e <span class="hljs-keyword">in</span> events] == [<span class="hljs-number">1</span>, <span class="hljs-number">2</span>]</code></pre>
+<p><strong>Other stdlib helpers:</strong></p>
+<ul>
+<li><code>math.isqrt(n)</code>: exact integer square root, no float error (beats <code>int(n ** 0.5)</code> for big <code>n</code>).</li>
+<li><code>math.inf</code>: handy sentinel for &quot;past the end&quot; or padding.</li>
+<li><code>itertools.accumulate(nums)</code>: prefix sums, which are sorted when all values are non-negative, so you can <code>bisect</code> on them (weighted random pick, LeetCode 528).</li>
+<li><code>sorted(range(n), key=...)</code>: sort indices to binary search while keeping original positions.</li>
+</ul>
+<p><strong>Key-function cost:</strong> the search functions don&#39;t remember key results, so calling <code>bisect(..., key=f)</code> in a loop recomputes <code>f</code> on the same elements again and again. If <code>f</code> is slow, the docs suggest wrapping it with <code>functools.cache</code>, or precomputing a parallel list <code>keys = [f(r) for r in records]</code> once and bisecting that. Also from the docs: for locating exact values, a dict is faster; bisect is for <strong>ranges</strong> and nearest-neighbour questions.</p>
+<p><strong>Speed note:</strong> <code>bisect</code> runs in C and is several times faster than a hand-written Python loop. With <code>key=</code>, each step calls back into Python, so it&#39;s slower but still <code>O(log n)</code> calls.</p>
+</details>
+
+<details>
+<summary><b>⚖️ Trade-offs &amp; complexity cheat sheet</b></summary>
+
+<table>
+<thead>
+<tr>
+<th>Technique</th>
+<th>Time</th>
+<th>Extra space</th>
+<th>Use when</th>
+<th>Watch out</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Linear scan</td>
+<td><code>O(n)</code></td>
+<td><code>O(1)</code></td>
+<td>unsorted data, a single query, tiny <code>n</code></td>
+<td>fine if you&#39;d have to sort first</td>
+</tr>
+<tr>
+<td>Binary search on a sorted array</td>
+<td><code>O(log n)</code></td>
+<td><code>O(1)</code> iterative</td>
+<td>sorted, random access, many queries</td>
+<td>must be sorted by the same order you compare with</td>
+</tr>
+<tr>
+<td>Sort + binary search</td>
+<td><code>O(n log n)</code> + <code>O(log n)</code> per query</td>
+<td><code>O(n)</code> for <code>sorted()</code></td>
+<td>many queries on static data</td>
+<td>one query? hashing or a scan is cheaper</td>
+</tr>
+<tr>
+<td>Hash set lookup</td>
+<td><code>O(1)</code> average</td>
+<td><code>O(n)</code></td>
+<td>exact membership only</td>
+<td>no order: can&#39;t answer &quot;next bigger&quot;, ranges, k-th</td>
+</tr>
+<tr>
+<td>Binary search on the answer</td>
+<td><code>O(C · log R)</code> (<code>C</code> = check cost, <code>R</code> = answer range)</td>
+<td>check&#39;s space</td>
+<td>&quot;min X such that feasible&quot;, monotonic feasibility</td>
+<td>wrong bounds, non-monotonic check</td>
+</tr>
+<tr>
+<td>Value search + counting</td>
+<td><code>O(count cost · log R)</code></td>
+<td><code>O(1)</code></td>
+<td>k-th smallest in an implicit sorted set</td>
+<td>argue the result really occurs</td>
+</tr>
+<tr>
+<td>Bisection on reals</td>
+<td><code>O(iterations × check)</code></td>
+<td><code>O(1)</code></td>
+<td>real-valued answers</td>
+<td>use a fixed iteration count</td>
+</tr>
+<tr>
+<td>Exponential search</td>
+<td><code>O(log p)</code></td>
+<td><code>O(1)</code></td>
+<td>unknown size, target near the front</td>
+<td>probes past the end must be safe</td>
+</tr>
+<tr>
+<td>Ternary search</td>
+<td><code>O(log_{1.5} R)</code> evaluations, 2 per step</td>
+<td><code>O(1)</code></td>
+<td>strictly unimodal real function</td>
+<td>plateaus break it; on integers use the slope search</td>
+</tr>
+<tr>
+<td><code>insort</code> into a list</td>
+<td><code>O(n)</code> per insert</td>
+<td><code>O(1)</code></td>
+<td>few inserts, many queries</td>
+<td><code>O(n²)</code> for <code>n</code> inserts</td>
+</tr>
+<tr>
+<td>Balanced BST / <code>SortedList</code></td>
+<td><code>O(log n)</code> insert/delete/query</td>
+<td><code>O(n)</code></td>
+<td>many inserts <em>and</em> order queries</td>
+<td>not in stdlib</td>
+</tr>
+<tr>
+<td>Interpolation search</td>
+<td><code>O(log log n)</code> average on uniform data, <code>O(n)</code> worst</td>
+<td><code>O(1)</code></td>
+<td>very large, uniformly spread numeric keys</td>
+<td>skewed data makes it linear</td>
+</tr>
+</tbody></table>
+<p><strong>Advanced, rarely asked:</strong> <em>fractional cascading</em> speeds up searching the same value in many sorted lists; <em>parallel binary search</em> runs many independent answer searches together in rounds, sharing the expensive check.</p>
+<p><strong>Iteration counts to quote:</strong> <code>n = 10^3 → 10</code>, <code>10^6 → 20</code>, <code>10^9 → 30</code>, <code>10^18 → 60</code> iterations. &quot;Binary search on the answer over <code>[1, 10^9]</code> with an <code>O(n)</code> check, <code>n = 10^5</code>&quot;: about <code>3·10^6</code> operations, comfortable in Python.</p>
+<p><strong>How to choose (say this out loud):</strong></p>
+<ol>
+<li>&quot;Is there a monotonic yes/no question?&quot; If yes, binary search applies, sorted array or not.</li>
+<li>&quot;What exactly am I searching: indices, values, or answers?&quot; Set <code>lo</code>/<code>hi</code> so the answer is guaranteed inside.</li>
+<li>&quot;Which boundary do I want: first True or last True?&quot; Pick the template and the <code>mid</code> rounding accordingly.</li>
+<li>&quot;What does each step cost?&quot; Total = steps × cost of one check.</li>
+</ol>
+</details>
+
+<details>
+<summary><b>🎤 Pattern-level interviewer questions</b></summary>
+
+<details>
+<summary>Q: Why is binary search O(log n)? Prove it.</summary>
+
+<p>Each iteration removes at least half of the remaining candidates (in template 1 we remove <code>mid</code> too, so slightly more). After <code>k</code> iterations at most <code>n / 2^k</code> candidates remain. The loop stops once fewer than 1 remain, so <code>k ≤ floor(log2 n) + 1</code>. Each iteration does <code>O(1)</code> work (one comparison) for an array, so <code>O(log n)</code> total. It&#39;s also optimal for comparison-based search: there are <code>n + 1</code> possible answers (insertion points) and each comparison has 2 outcomes, so you need at least <code>log2(n + 1)</code> comparisons in the worst case (decision tree argument).</p>
+</details>
+
+<details>
+<summary>Q: How do you know your loop terminates and doesn't skip the answer?</summary>
+
+<p>Two arguments. <strong>Termination:</strong> define the size of the search range (<code>hi - lo + 1</code> for closed, <code>hi - lo</code> for half-open). It&#39;s a non-negative integer and every branch makes it strictly smaller (check the 2-element case: <code>mid</code> rounding must not let <code>lo = mid</code> or <code>hi = mid</code> stand still). A strictly decreasing non-negative integer can&#39;t decrease forever. <strong>Correctness:</strong> state the invariant (&quot;everything left of <code>lo</code> is False, everything from <code>hi</code> on is True&quot;), show it holds at the start, show each branch keeps it, and show that when the loop exits the invariant gives the answer (<code>lo == hi</code> is the first True).</p>
+</details>
+
+<details>
+<summary>Q: Why <code>lo + (hi - lo) // 2</code> instead of <code>(lo + hi) // 2</code>?</summary>
+
+<p>In Python both are correct because ints don&#39;t overflow. In Java/C++ with 32-bit ints, <code>lo + hi</code> can exceed <code>2^31 − 1</code> and wrap to a negative number, giving a negative index (the famous <code>Arrays.binarySearch</code> bug reported in 2006). <code>lo + (hi - lo) / 2</code> can&#39;t overflow and also rounds correctly for negative ranges where truncating division would round the wrong way. Writing the safe form in Python too shows awareness; saying why is what earns credit.</p>
+</details>
+
+<details>
+<summary>Q: The array has duplicates. Find the first and last occurrence.</summary>
+
+<p>First = <code>lower_bound(x)</code> (first index <code>&gt;= x</code>), last = <code>upper_bound(x) - 1</code> (first index <code>&gt; x</code>, minus one), after checking that <code>x</code> is present (<code>lower_bound &lt; n</code> and <code>nums[lower_bound] == x</code>). Two <code>O(log n)</code> searches; count = difference. Don&#39;t find any occurrence and then walk left/right: that&#39;s <code>O(n)</code> when all values are equal.</p>
+</details>
+
+<details>
+<summary>Q: Does binary search require a sorted array?</summary>
+
+<p>No. It requires a <strong>monotonic predicate</strong> over a range of candidates with <code>O(1)</code>-ish random access to evaluate it. Sorted arrays are one source. Others: answer ranges with monotonic feasibility, rotated arrays (some predicate is monotonic), slopes of unimodal functions, the &quot;first bad version&quot; of a code history, an increasing function of an integer (<code>n²</code>, <code>count_le(v)</code>).</p>
+</details>
+
+<details>
+<summary>Q: Can you binary search a linked list? A stream?</summary>
+
+<p>A linked list has no random access: reaching the middle costs <code>O(n)</code>, so total <code>O(n)</code> (the halving still gives <code>n/2 + n/4 + ... = O(n)</code> steps), no better than a scan. Options: copy into an array once (<code>O(n)</code>) if you&#39;ll do many queries, or use a skip list or balanced BST, which are basically &quot;linked structures built for binary search&quot;. For a stream or unknown-size array that allows <code>get(i)</code>, use exponential search.</p>
+</details>
+
+<details>
+<summary>Q: How do you pick lo and hi for binary search on the answer?</summary>
+
+<p><code>lo</code> must be a value that&#39;s at most the answer (often the tightest obvious lower bound: 1, or the largest single item), and <code>hi</code> a value that&#39;s surely feasible (the sum, the maximum, the max coordinate). Then the answer is guaranteed in range. Tighter bounds save only a few iterations (<code>log</code> of the range), so correctness matters far more than tightness. If you can&#39;t find an upper bound, double <code>hi</code> until <code>feasible(hi)</code> is True (exponential search).</p>
+</details>
+
+<details>
+<summary>Q: How do you prove feasibility is monotonic?</summary>
+
+<p>Show that any solution for <code>v</code> is also a solution for the looser value <code>v + 1</code> (or <code>v − 1</code> for max-min problems). Example for ship capacity: the same day-by-day split that works with capacity <code>c</code> still works with <code>c + 1</code>. If you can&#39;t find such an argument, the predicate may not be monotonic, and binary search is wrong. Test a few values by hand when unsure.</p>
+</details>
+
+<details>
+<summary>Q: Ternary search vs binary search: when do you use which?</summary>
+
+<p>Binary search needs a monotonic predicate; ternary search needs a unimodal function. On integers, you can turn unimodal into monotonic by looking at the slope (<code>f(m) &gt; f(m + 1)</code>), so binary search is better: ~`log2 n<code> steps instead of ~</code>log_{1.5} n<code>≈</code>1.7 × log2 n` and fewer function evaluations. Use ternary search for continuous functions where you can&#39;t compute a slope cheaply (or golden-section search, which reuses one evaluation per step). Neither works with plateaus.</p>
+</details>
+
+<details>
+<summary>Q: The values have duplicates in a rotated sorted array. What's the complexity now?</summary>
+
+<p>Worst case <code>O(n)</code>. When <code>nums[lo] == nums[mid] == nums[hi]</code> you can&#39;t tell which side is sorted, so you can only shrink by one element. Lower bound argument: in <code>[1, 1, ..., 1, 0, 1, ..., 1]</code> the <code>0</code> can be anywhere, and every position you don&#39;t read could hide it, so any algorithm must read <code>Ω(n)</code> positions in the worst case. Average case is still fast.</p>
+</details>
+
+<details>
+<summary>Q: Recursive or iterative?</summary>
+
+<p>Iterative: <code>O(1)</code> extra space, no call overhead. Recursive: same <code>O(log n)</code> time but <code>O(log n)</code> stack (Python has no tail-call optimization). Depth ~30 for <code>10^9</code> elements, so no recursion-limit problem, but iterative is standard. Never pass slices recursively (<code>O(n)</code> copies per level).</p>
+</details>
+
+<details>
+<summary>Q: Where does binary search show up in real systems?</summary>
+
+<p><code>git bisect</code> (first bad commit), database B-tree indexes (binary search inside each node, then descend), searching sorted SSTables in LSM-tree stores (LevelDB, RocksDB, Cassandra), looking up an IP address in sorted ranges (routing / geo-IP tables), finding a timestamp in sorted logs or time-series data, version resolution (largest version <code>&lt;=</code> a constraint), autoscaling / load testing (largest load the system can handle: binary search on the answer), numerical root finding (bisection), and <code>bisect</code> inside Python&#39;s Timsort (binary insertion sort for short runs, galloping when merging).</p>
+</details>
+
+<details>
+<summary>Q: Can binary search be faster than O(log n)?</summary>
+
+<p>For comparison-based search, no (decision tree bound). With extra assumptions: <strong>interpolation search</strong> guesses the position from the value (<code>lo + (x - a[lo]) * (hi - lo) / (a[hi] - a[lo])</code>), <code>O(log log n)</code> on average for uniformly distributed keys, <code>O(n)</code> worst case. <strong>Hashing</strong> gives <code>O(1)</code> average for exact lookups but loses order. <strong>Precomputed tables / van Emde Boas trees</strong> give <code>O(log log U)</code> for integer keys from a universe of size <code>U</code>. In practice, the constant factor matters too: memory layouts like the Eytzinger (BFS-order) array or B-tree-style blocks make binary search faster by using the CPU cache better.</p>
+</details>
+
+<details>
+<summary>Q: The sorted data doesn't fit in memory / lives on many machines.</summary>
+
+<p>On disk: use a B-tree style index (each node holds many keys, so lookups take <code>O(log_B n)</code> disk reads, <code>B</code> = keys per block), or keep a small sparse index in memory (every 1000th key with its file offset), binary search it, then read one block. Distributed: shard by key range; a small routing table maps ranges to machines (binary search it), then search within the shard. For &quot;k-th smallest across machines&quot;: binary search on the <strong>value</strong>, ask each machine &quot;how many are <code>&lt;= mid</code>?&quot; (each answers with its own binary search), sum the counts. That&#39;s <code>O(log R)</code> rounds of communication.</p>
+</details>
+
+<details>
+<summary>Q: Many insertions mixed with "smallest element &gt;= x" queries. What structure?</summary>
+
+<p>A sorted Python list + <code>bisect</code> gives <code>O(log n)</code> queries but <code>O(n)</code> inserts. For heavy mixed workloads use a balanced BST (red-black / AVL; Java <code>TreeMap</code>, C++ <code>std::set</code>), a skip list, or <code>sortedcontainers.SortedList</code> in Python: <code>O(log n)</code> per operation. If keys are small integers, a Fenwick tree (binary indexed tree) or segment tree with a &quot;descend to the first position with prefix count &gt;= k&quot; search also works. If you only need the minimum, a heap suffices.</p>
+</details>
+
+</details>
+
+<details>
+<summary><b>🪤 Classic traps</b></summary>
+
+<ul>
+<li><strong>Mixing templates</strong> (closed-interval <code>hi = n - 1</code> with half-open <code>hi = mid</code>, or <code>while lo &lt; hi</code> with <code>hi = mid - 1</code>) → misses the answer or loops forever. Pick one template and keep all four parts (start, loop condition, two updates) together.</li>
+<li><strong><code>lo = mid</code> with a lower middle</strong> → infinite loop when <code>hi = lo + 1</code>. If a branch sets <code>lo = mid</code>, use <code>mid = (lo + hi + 1) // 2</code>.</li>
+<li><strong>Not testing a 1- or 2-element range</strong> → most off-by-one bugs show up there. Dry run <code>[]</code>, <code>[x]</code>, <code>[x, y]</code> with the target before, between, at, and after the elements. interviewing.io&#39;s &quot;FINDABLE&quot; checklist covers it: <strong>F</strong>irst/final element, <strong>I</strong>dentical (duplicates), <strong>N</strong>on-existent target, <strong>D</strong>uplicates only (every element identical), <strong>A</strong>lone (one element), <strong>B</strong>inary (two elements), <strong>L</strong>arge input, <strong>E</strong>mpty input. Binary search is famously easy to get wrong: Jon Bentley reported that about 90% of professional programmers he asked couldn&#39;t write a correct one in a couple of hours.</li>
+<li><strong>Forgetting the &quot;not found&quot; check</strong> after a lower_bound → <code>nums[i]</code> with <code>i == len(nums)</code> raises <code>IndexError</code>, or you return the insertion point as if it were a match. Check <code>i &lt; len(nums) and nums[i] == target</code>.</li>
+<li><strong>Negative index silently works in Python</strong> → <code>nums[lo - 1]</code> with <code>lo == 0</code> reads the <em>last</em> element instead of failing. Guard with <code>if i:</code> / <code>i &gt; 0</code>.</li>
+<li><strong>Predicate not monotonic</strong> → binary search returns a plausible but wrong answer with no error. Prove monotonicity (or test it against brute force on small inputs).</li>
+<li><strong>Wrong answer bounds</strong> in &quot;binary search on the answer&quot; → <code>lo</code> above the true answer or <code>hi</code> below it gives a wrong result. Make <code>hi</code> provably feasible.</li>
+<li><strong>Off-by-one in the feasibility check itself</strong> (e.g. <code>&lt;</code> vs <code>&lt;=</code> days, integer ceiling division written as <code>a // b + 1</code>) → off-by-one answer. Ceiling division in Python: <code>-(-a // b)</code> or <code>(a + b - 1) // b</code> for positive ints. <code>math.ceil(a / b)</code> goes through floats and can be wrong for huge ints.</li>
+<li><strong>The answer might not exist</strong> → if even the loosest value fails (e.g. more items needed than available), the loop still returns <code>hi</code> as if it worked. Check <code>feasible(hi)</code> once before searching, or search a half-open range whose end means &quot;impossible&quot; and test for it after.</li>
+<li><strong><code>lo = 0</code> in an answer search that divides by the candidate</strong> (speed, divisor, length) → <code>ZeroDivisionError</code> on the first probe that reaches 0. Start at 1 if 0 can&#39;t be an answer, or handle 0 separately.</li>
+<li><strong>Float midpoint overflow</strong> → Python floats are 64-bit doubles: <code>(lo + hi) / 2</code> is <code>inf</code> when both are near <code>1.8e308</code>. Use <code>lo / 2 + hi / 2</code> or a sane <code>hi</code>.</li>
+<li><strong>Searching for the wrong boundary</strong> → &quot;minimum X such that ...&quot; is <em>first True</em>; &quot;maximum X such that ...&quot; is <em>last True</em>. Say which one you&#39;re computing before coding.</li>
+<li><strong>Float loops with an epsilon</strong> → <code>while hi - lo &gt; 1e-9</code> can loop forever for large values. Use a fixed iteration count.</li>
+<li><strong>Calling <code>bisect</code> on an unsorted or differently sorted list</strong> (descending, or sorted by another key) → garbage results, no exception.</li>
+<li><strong><code>key=</code> semantics</strong> → <code>bisect_left(records, x, key=f)</code> compares <code>f(record)</code> with <code>x</code> as is (don&#39;t pass a record); <code>insort(records, rec, key=f)</code> applies <code>f</code> to <code>rec</code>. Also <code>key=</code> needs Python 3.10+.</li>
+<li><strong>Using <code>insort</code> in a loop and calling it <code>O(n log n)</code></strong> → it&#39;s <code>O(n²)</code> worst case (each insert shifts <code>O(n)</code> elements).</li>
+<li><strong>Slicing in recursive binary search</strong> (<code>search(nums[mid+1:])</code>) → <code>O(n)</code> copies; also loses the original indices. Pass <code>lo</code>, <code>hi</code> instead.</li>
+<li><strong><code>(lo + hi) / 2</code> in Python</strong> → <code>/</code> gives a float; indexing with it raises <code>TypeError</code>. Use <code>//</code>.</li>
+<li><strong>Overflow / truncation in other languages</strong> → use <code>lo + (hi - lo) / 2</code>. Mention it even in Python interviews if they ask about Java/C++.</li>
+<li><strong>Returning <code>mid</code> instead of <code>lo</code>/<code>hi</code> after the loop</strong> → in templates 2 and 3, <code>mid</code> is just the last probe, not the answer.</li>
+<li><strong>Sorting first just to binary search once</strong> → <code>O(n log n)</code> to save <code>O(n)</code>. Only worth it for many queries.</li>
+<li><strong>Assuming &quot;find any peak&quot; means a unimodal array</strong> → slope search finds <em>a</em> peak, not the global maximum, unless the array really is unimodal.</li>
+</ul>
+</details>
+
+<details>
+<summary><b>🗺️ Problems in this pattern (NeetCode 150) and what each one teaches</b></summary>
+
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Problem</th>
+<th>Difficulty</th>
+<th>What it teaches (no solution)</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>28</td>
+<td><a href="https://leetcode.com/problems/binary-search/">Binary Search (704)</a></td>
+<td>Easy</td>
+<td>Writing the core loop bug-free: interval convention, loop condition, updates, termination.</td>
+</tr>
+<tr>
+<td>29</td>
+<td><a href="https://leetcode.com/problems/search-a-2d-matrix/">Search a 2D Matrix (74)</a></td>
+<td>Medium</td>
+<td>Seeing past the shape of the input: what&#39;s really sorted, and index arithmetic.</td>
+</tr>
+<tr>
+<td>30</td>
+<td><a href="https://leetcode.com/problems/koko-eating-bananas/">Koko Eating Bananas (875)</a></td>
+<td>Medium</td>
+<td>Searching over possible answers instead of the input; bounds; integer ceiling division.</td>
+</tr>
+<tr>
+<td>31</td>
+<td><a href="https://leetcode.com/problems/find-minimum-in-rotated-sorted-array/">Find Minimum in Rotated Sorted Array (153)</a></td>
+<td>Medium</td>
+<td>Finding a monotonic question in data that isn&#39;t sorted.</td>
+</tr>
+<tr>
+<td>32</td>
+<td><a href="https://leetcode.com/problems/search-in-rotated-sorted-array/">Search in Rotated Sorted Array (33)</a></td>
+<td>Medium</td>
+<td>Careful case analysis inside the loop; deciding which half is safe to discard.</td>
+</tr>
+<tr>
+<td>33</td>
+<td><a href="https://leetcode.com/problems/time-based-key-value-store/">Time Based Key-Value Store (981)</a></td>
+<td>Medium</td>
+<td>Binary search inside a design problem; &quot;largest key at or before t&quot;; using <code>bisect</code> well.</td>
+</tr>
+<tr>
+<td>34</td>
+<td><a href="https://leetcode.com/problems/median-of-two-sorted-arrays/">Median of Two Sorted Arrays (4)</a></td>
+<td>Hard</td>
+<td>Binary searching something that isn&#39;t a value or an index; a famously tricky boundary analysis.</td>
+</tr>
+</tbody></table>
+<p><strong>Suggested order:</strong> as listed. 28 first (the loop), then 29 and 30 (searching a disguised space and an answer space), 31 then 32 (32 builds on the idea in 31), 33 (bisect in a design), 34 last (the hardest boundary reasoning in the whole list).</p>
+</details>
+
+<details>
+<summary><b>➕ Beyond the 150: other problems in this pattern worth knowing</b></summary>
+
+<p><strong>Bounds on sorted arrays (warm-ups)</strong></p>
+<ul>
+<li><a href="https://leetcode.com/problems/search-insert-position/">Search Insert Position (35)</a>: lower_bound, nothing else.</li>
+<li><a href="https://leetcode.com/problems/find-first-and-last-position-of-element-in-sorted-array/">Find First and Last Position of Element in Sorted Array (34)</a>: lower and upper bound; a Meta/Google favourite.</li>
+<li><a href="https://leetcode.com/problems/first-bad-version/">First Bad Version (278)</a>: &quot;first True&quot; with an API predicate.</li>
+<li><a href="https://leetcode.com/problems/sqrtx/">Sqrt(x) (69)</a> and <a href="https://leetcode.com/problems/valid-perfect-square/">Valid Perfect Square (367)</a>: binary search on an increasing function.</li>
+<li><a href="https://leetcode.com/problems/find-smallest-letter-greater-than-target/">Find Smallest Letter Greater Than Target (744)</a>: upper_bound with wrap-around.</li>
+<li><a href="https://leetcode.com/problems/find-k-closest-elements/">Find K Closest Elements (658)</a>: binary search for the left edge of a window.</li>
+<li><a href="https://leetcode.com/problems/single-element-in-a-sorted-array/">Single Element in a Sorted Array (540)</a>: a predicate based on index parity.</li>
+<li><a href="https://leetcode.com/problems/h-index-ii/">H-Index II (275)</a>: predicate mixing value and index.</li>
+<li><a href="https://leetcode.com/problems/kth-missing-positive-number/">Kth Missing Positive Number (1539)</a> and <a href="https://leetcode.com/problems/missing-element-in-sorted-array/">Missing Element in Sorted Array (1060)</a>: predicate &quot;how many numbers are missing before index <code>i</code>?&quot;, which is monotonic. Frequent at Meta.</li>
+</ul>
+<p><strong>Peaks and unimodal</strong></p>
+<ul>
+<li><a href="https://leetcode.com/problems/find-peak-element/">Find Peak Element (162)</a> and <a href="https://leetcode.com/problems/peak-index-in-a-mountain-array/">Peak Index in a Mountain Array (852)</a>: slope search (technique 10).</li>
+<li><a href="https://leetcode.com/problems/find-in-mountain-array/">Find in Mountain Array (1095)</a> (Hard): peak search + two binary searches with a limited API.</li>
+</ul>
+<p><strong>Rotated / unknown size / 2D</strong></p>
+<ul>
+<li><a href="https://leetcode.com/problems/search-in-rotated-sorted-array-ii/">Search in Rotated Sorted Array II (81)</a> and <a href="https://leetcode.com/problems/find-minimum-in-rotated-sorted-array-ii/">Find Minimum in Rotated Sorted Array II (154)</a> (Hard): the duplicates versions, worst case <code>O(n)</code>. Do them after 31/32.</li>
+<li><a href="https://leetcode.com/problems/search-in-a-sorted-array-of-unknown-size/">Search in a Sorted Array of Unknown Size (702)</a>: exponential search (technique 9).</li>
+<li><a href="https://leetcode.com/problems/search-a-2d-matrix-ii/">Search a 2D Matrix II (240)</a>: rows and columns sorted separately; staircase search beats binary search.</li>
+</ul>
+<p><strong>Binary search on the answer (min-max / max-min)</strong></p>
+<ul>
+<li><a href="https://leetcode.com/problems/capacity-to-ship-packages-within-d-days/">Capacity To Ship Packages Within D Days (1011)</a>: technique 6&#39;s example.</li>
+<li><a href="https://leetcode.com/problems/split-array-largest-sum/">Split Array Largest Sum (410)</a> (Hard): the classic &quot;minimize the largest part&quot; (also has a DP solution; compare them).</li>
+<li><a href="https://leetcode.com/problems/minimum-number-of-days-to-make-m-bouquets/">Minimum Number of Days to Make m Bouquets (1482)</a>: answer = a day; check = count consecutive blooms.</li>
+<li><a href="https://leetcode.com/problems/find-the-smallest-divisor-given-a-threshold/">Find the Smallest Divisor Given a Threshold (1283)</a>: ceiling-division feasibility.</li>
+<li><a href="https://leetcode.com/problems/magnetic-force-between-two-balls/">Magnetic Force Between Two Balls (1552)</a>: maximize the minimum gap (last True).</li>
+<li><a href="https://leetcode.com/problems/minimum-time-to-complete-trips/">Minimum Time to Complete Trips (2187)</a>: huge answer range (<code>10^14</code>), easy check.</li>
+<li><a href="https://leetcode.com/problems/minimized-maximum-of-products-distributed-to-any-store/">Minimized Maximum of Products Distributed to Any Store (2064)</a> and <a href="https://leetcode.com/problems/maximum-candies-allocated-to-k-children/">Maximum Candies Allocated to K Children (2226)</a>: one min-max, one max-min.</li>
+<li><a href="https://leetcode.com/problems/cutting-ribbons/">Cutting Ribbons (1891)</a>: largest length that still gives <code>k</code> pieces (last True). A Meta favourite.</li>
+<li><a href="https://leetcode.com/problems/divide-chocolate/">Divide Chocolate (1231)</a> (Hard): maximize the minimum piece; the mirror image of 410.</li>
+<li><a href="https://leetcode.com/problems/path-with-minimum-effort/">Path With Minimum Effort (1631)</a>: binary search on the limit + BFS on a grid (or Dijkstra).</li>
+<li><a href="https://leetcode.com/problems/maximum-average-subarray-ii/">Maximum Average Subarray II (644)</a> (Hard): binary search on a real-valued average: &quot;is there a window with average <code>&gt;= m</code>?&quot; becomes &quot;is there a window with sum of <code>(x - m)</code> <code>&gt;= 0</code>?&quot; (a classic ratio trick).</li>
+<li><a href="https://leetcode.com/problems/ugly-number-iii/">Ugly Number III (1201)</a>: count with inclusion–exclusion (lcm), then value search.</li>
+<li><a href="https://leetcode.com/problems/minimize-max-distance-to-gas-station/">Minimize Max Distance to Gas Station (774)</a> (Hard): floating-point answer search.</li>
+</ul>
+<p><strong>k-th smallest by counting</strong></p>
+<ul>
+<li><a href="https://leetcode.com/problems/kth-smallest-element-in-a-sorted-matrix/">Kth Smallest Element in a Sorted Matrix (378)</a>: value search + staircase count (also a heap solution).</li>
+<li><a href="https://leetcode.com/problems/kth-smallest-number-in-multiplication-table/">Kth Smallest Number in Multiplication Table (668)</a> (Hard): technique 7&#39;s example.</li>
+<li><a href="https://leetcode.com/problems/find-k-th-smallest-pair-distance/">Find K-th Smallest Pair Distance (719)</a> (Hard): sort + value search + two-pointer count.</li>
+<li><a href="https://leetcode.com/problems/find-the-duplicate-number/">Find the Duplicate Number (287)</a> (in the 150 under Linked List): has an <code>O(n log n)</code> value-search solution by pigeonhole counting.</li>
+</ul>
+<p><strong><code>bisect</code> as a building block</strong></p>
+<ul>
+<li><a href="https://leetcode.com/problems/longest-increasing-subsequence/">Longest Increasing Subsequence (300)</a> (in the 150 under 1-D DP): the <code>O(n log n)</code> &quot;patience sorting&quot; solution uses <code>bisect_left</code>.</li>
+<li><a href="https://leetcode.com/problems/russian-doll-envelopes/">Russian Doll Envelopes (354)</a> (Hard): sort trick + LIS with bisect.</li>
+<li><a href="https://leetcode.com/problems/random-pick-with-weight/">Random Pick with Weight (528)</a>: prefix sums + bisect.</li>
+<li><a href="https://leetcode.com/problems/minimum-size-subarray-sum/">Minimum Size Subarray Sum (209)</a>: the <code>O(n log n)</code> follow-up binary searches the sorted prefix sums (the <code>O(n)</code> answer is a sliding window).</li>
+<li><a href="https://leetcode.com/problems/longest-duplicate-substring/">Longest Duplicate Substring (1044)</a> (Hard): binary search on the length + rolling hash.</li>
+<li><a href="https://leetcode.com/problems/snapshot-array/">Snapshot Array (1146)</a> and <a href="https://leetcode.com/problems/online-election/">Online Election (911)</a>: per-key history + &quot;latest at or before&quot;.</li>
+<li><a href="https://leetcode.com/problems/find-right-interval/">Find Right Interval (436)</a>: sort starts, lower_bound for each end.</li>
+<li><a href="https://leetcode.com/problems/count-of-smaller-numbers-after-self/">Count of Smaller Numbers After Self (315)</a> (Hard): <code>insort</code> works but is <code>O(n²)</code>; leads to Fenwick trees / merge sort.</li>
+<li><a href="https://leetcode.com/problems/successful-pairs-of-spells-and-potions/">Successful Pairs of Spells and Potions (2300)</a>: sort once, one bisect per query.</li>
+</ul>
+<p><strong>Sources:</strong></p>
+<ul>
+<li><a href="https://docs.python.org/3/library/bisect.html">Python docs: bisect — Array bisection algorithm</a></li>
+<li><a href="https://research.google/blog/extra-extra-read-all-about-it-nearly-all-binary-searches-and-mergesorts-are-broken/">Google Research blog (Joshua Bloch, 2006): Nearly All Binary Searches and Mergesorts are Broken</a></li>
+<li><a href="https://cp-algorithms.com/num_methods/binary_search.html">cp-algorithms: Binary search</a></li>
+<li><a href="https://cp-algorithms.com/num_methods/ternary_search.html">cp-algorithms: Ternary search</a></li>
+<li><a href="https://towardsdatascience.com/powerful-ultimate-binary-search-template-and-many-leetcode-problems-1f850ef95651">Towards Data Science (zhijun_liao): Powerful Ultimate Binary Search Template and Many LeetCode Problems</a></li>
+<li><a href="https://interviewing.io/binary-search-interview-questions">interviewing.io: Binary search interview questions and tips</a></li>
+<li><a href="https://prachub.com/resources/binary-search-on-answer">PracHub: Binary Search on Answer — the pattern, the template, and when it fails</a></li>
+<li><a href="https://en.wikipedia.org/wiki/Binary_search">Wikipedia: Binary search</a></li>
+</ul>
+</details></div>
+  </section>
+
+  <nav class="pager" aria-label="Other patterns">
+    <a href="../stack/"><small>← Previous pattern</small>Stack</a>
+    <a class="nx" href="../linked-list/"><small>Next pattern →</small>Linked List</a>
+  </nav>
+</div>
+
+</main>
+<footer class="foot"><div class="wrap">
+  <span>NeetCode Visual Lab · 150 problems · 18 patterns · built from Shashank's study notes</span>
+  <span>Problems are from the <a href="https://neetcode.io/roadmap">NeetCode 150 roadmap</a>. Your progress is saved in this browser only.</span>
+</div></footer>
+<script src="../../assets/site.js"></script>
+</body>
+</html>

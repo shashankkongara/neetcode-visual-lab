@@ -1,0 +1,1591 @@
+<!DOCTYPE html>
+<html lang="en" data-root="../../" data-up="../../#roadmap">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>1-D Dynamic Programming · NeetCode Visual Lab</title>
+<meta name="description" content="1-D Dynamic Programming: Solve each small question once, write it down, reuse it. 12 NeetCode problems with step-by-step visual walkthroughs.">
+<meta property="og:title" content="1-D Dynamic Programming · NeetCode Visual Lab">
+<meta property="og:description" content="1-D Dynamic Programming: Solve each small question once, write it down, reuse it. 12 NeetCode problems with step-by-step visual walkthroughs.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#0d0f14">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%236b6ef0'/%3E%3Cpath d='M16 9v6M16 15c0 4-7 3-7 8M16 15c0 4 7 3 7 8' fill='none' stroke='white' stroke-width='2.2' stroke-linecap='round'/%3E%3Ccircle cx='16' cy='8' r='2.6' fill='white'/%3E%3Ccircle cx='9' cy='24' r='2.6' fill='white'/%3E%3Ccircle cx='23' cy='24' r='2.6' fill='white'/%3E%3C/svg%3E">
+<link rel="preload" href="../../assets/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/site.css">
+<script>(function(){var t;try{t=localStorage.getItem("lab-theme")}catch(e){}document.documentElement.dataset.theme=(t==="light"||t==="dark")?t:"dark";})();</script>
+</head>
+<body>
+<a class="sr" href="#main">Skip to content</a>
+<header class="nav"><div class="wrap">
+  <a class="brand" href="../../"><svg width="26" height="26" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#6b6ef0"/><path d="M16 9v6M16 15c0 4-7 3-7 8M16 15c0 4 7 3 7 8" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/><circle cx="16" cy="8" r="2.6" fill="#fff"/><circle cx="9" cy="24" r="2.6" fill="#fff"/><circle cx="23" cy="24" r="2.6" fill="#fff"/></svg><span>NeetCode Visual Lab</span></a>
+  <nav class="nav-links" aria-label="Site">
+    <a href="../../#roadmap">Roadmap</a>
+    <a href="../../patterns/">Patterns</a>
+    <a href="../../lab/">Lab</a>
+  </nav>
+  <div class="nav-right">
+    <button class="search-btn" data-search aria-label="Search problems and patterns"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><span class="lbl">Search problems…</span><kbd>/</kbd></button>
+    <button class="icon-btn" data-theme-toggle aria-label="Switch between dark and light"><svg class="only-dark" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><svg class="only-light" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
+  </div>
+</div></header>
+<main id="main">
+
+<div class="wrap">
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../#roadmap">Roadmap</a><span aria-hidden="true">›</span><span>1-D Dynamic Programming</span></nav>
+  <header class="phero">
+    <div><span class="eyebrow">Pattern 13 of 18 · problems #99–110</span>
+      <h1>1-D Dynamic Programming</h1><p class="lead">Solve each small question once, write it down, reuse it.</p></div>
+    <div class="ring" id="ring" role="img" aria-label="Your progress in this pattern"><div><b>0/12</b><span>solved</span></div></div>
+  </header>
+  <div class="tiles">
+    <section class="tile"><h2>What it is</h2><p>Dynamic programming is recursion that remembers. When a brute-force recursion keeps asking the same sub-question, store each answer in a table and look it up next time. In 1-D DP one number (an index, an amount) is enough to name each sub-question.</p><p>Builds on <a href="../backtracking/">Backtracking</a>. Opens the way to <a href="../2-d-dp/">2-D Dynamic Programming</a>, <a href="../bit-manipulation/">Bit Manipulation</a>.</p></section>
+    <section class="tile"><h2>Spot it when you see</h2><ul><li>Count the ways, or find the min/max cost to reach the end</li><li>Each step is a choice: take or skip, 1 step or 2</li><li>Brute force is a recursion tree with repeated calls</li><li>The answer for n depends on answers for smaller n</li></ul></section>
+    <section class="tile"><h2>The key move</h2><p>Say in words what dp[i] means. Write how dp[i] comes from earlier entries. Fill the table from the smallest case up.</p></section>
+  </div>
+
+  <section class="block" id="problems" style="padding-top:44px">
+    <div class="block-head"><div><span class="eyebrow">Problems</span><h2>12 problems, in roadmap order</h2>
+      <p>Open a problem to read it, try it, and then step through every approach. Solutions stay locked until you type SHOW ME.</p></div></div>
+    <div class="plist"><div class="prow" data-id="99"><span class="dot" aria-hidden="true"></span><span class="num">#99</span>
+<a class="title" href="../../lab/#/p/99">Climbing Stairs</a><span class="pill easy">Easy</span>
+<span class="apps">8 approaches</span>
+<span class="links"><a href="https://neetcode.io/problems/climbing-stairs" target="_blank" rel="noopener">NeetCode ↗</a><a href="https://leetcode.com/problems/climbing-stairs/" target="_blank" rel="noopener">LeetCode ↗</a></span></div><div class="prow" data-id="100"><span class="dot" aria-hidden="true"></span><span class="num">#100</span>
+<a class="title" href="../../lab/#/p/100">Min Cost Climbing Stairs</a><span class="pill easy">Easy</span>
+<span class="apps">5 approaches</span>
+<span class="links"><a href="https://neetcode.io/problems/min-cost-climbing-stairs" target="_blank" rel="noopener">NeetCode ↗</a><a href="https://leetcode.com/problems/min-cost-climbing-stairs/" target="_blank" rel="noopener">LeetCode ↗</a></span></div><div class="prow" data-id="101"><span class="dot" aria-hidden="true"></span><span class="num">#101</span>
+<a class="title" href="../../lab/#/p/101">House Robber</a><span class="pill medium">Medium</span>
+<span class="apps">6 approaches</span>
+<span class="links"><a href="https://neetcode.io/problems/house-robber" target="_blank" rel="noopener">NeetCode ↗</a><a href="https://leetcode.com/problems/house-robber/" target="_blank" rel="noopener">LeetCode ↗</a></span></div><div class="prow" data-id="102"><span class="dot" aria-hidden="true"></span><span class="num">#102</span>
+<a class="title" href="../../lab/#/p/102">House Robber II</a><span class="pill medium">Medium</span>
+<span class="apps">5 approaches</span>
+<span class="links"><a href="https://neetcode.io/problems/house-robber-ii" target="_blank" rel="noopener">NeetCode ↗</a><a href="https://leetcode.com/problems/house-robber-ii/" target="_blank" rel="noopener">LeetCode ↗</a></span></div><div class="prow" data-id="103"><span class="dot" aria-hidden="true"></span><span class="num">#103</span>
+<a class="title" href="../../lab/#/p/103">Longest Palindromic Substring</a><span class="pill medium">Medium</span>
+<span class="apps">6 approaches</span>
+<span class="links"><a href="https://neetcode.io/problems/longest-palindromic-substring" target="_blank" rel="noopener">NeetCode ↗</a><a href="https://leetcode.com/problems/longest-palindromic-substring/" target="_blank" rel="noopener">LeetCode ↗</a></span></div><div class="prow" data-id="104"><span class="dot" aria-hidden="true"></span><span class="num">#104</span>
+<a class="title" href="../../lab/#/p/104">Palindromic Substrings</a><span class="pill medium">Medium</span>
+<span class="apps">5 approaches</span>
+<span class="links"><a href="https://neetcode.io/problems/palindromic-substrings" target="_blank" rel="noopener">NeetCode ↗</a><a href="https://leetcode.com/problems/palindromic-substrings/" target="_blank" rel="noopener">LeetCode ↗</a></span></div><div class="prow" data-id="105"><span class="dot" aria-hidden="true"></span><span class="num">#105</span>
+<a class="title" href="../../lab/#/p/105">Decode Ways</a><span class="pill medium">Medium</span>
+<span class="apps">5 approaches</span>
+<span class="links"><a href="https://neetcode.io/problems/decode-ways" target="_blank" rel="noopener">NeetCode ↗</a><a href="https://leetcode.com/problems/decode-ways/" target="_blank" rel="noopener">LeetCode ↗</a></span></div><div class="prow" data-id="106"><span class="dot" aria-hidden="true"></span><span class="num">#106</span>
+<a class="title" href="../../lab/#/p/106">Coin Change</a><span class="pill medium">Medium</span>
+<span class="apps">5 approaches</span>
+<span class="links"><a href="https://neetcode.io/problems/coin-change" target="_blank" rel="noopener">NeetCode ↗</a><a href="https://leetcode.com/problems/coin-change/" target="_blank" rel="noopener">LeetCode ↗</a></span></div><div class="prow" data-id="107"><span class="dot" aria-hidden="true"></span><span class="num">#107</span>
+<a class="title" href="../../lab/#/p/107">Maximum Product Subarray</a><span class="pill medium">Medium</span>
+<span class="apps">8 approaches</span>
+<span class="links"><a href="https://neetcode.io/problems/maximum-product-subarray" target="_blank" rel="noopener">NeetCode ↗</a><a href="https://leetcode.com/problems/maximum-product-subarray/" target="_blank" rel="noopener">LeetCode ↗</a></span></div><div class="prow" data-id="108"><span class="dot" aria-hidden="true"></span><span class="num">#108</span>
+<a class="title" href="../../lab/#/p/108">Word Break</a><span class="pill medium">Medium</span>
+<span class="apps">6 approaches</span>
+<span class="links"><a href="https://neetcode.io/problems/word-break" target="_blank" rel="noopener">NeetCode ↗</a><a href="https://leetcode.com/problems/word-break/" target="_blank" rel="noopener">LeetCode ↗</a></span></div><div class="prow" data-id="109"><span class="dot" aria-hidden="true"></span><span class="num">#109</span>
+<a class="title" href="../../lab/#/p/109">Longest Increasing Subsequence</a><span class="pill medium">Medium</span>
+<span class="apps">6 approaches</span>
+<span class="links"><a href="https://neetcode.io/problems/longest-increasing-subsequence" target="_blank" rel="noopener">NeetCode ↗</a><a href="https://leetcode.com/problems/longest-increasing-subsequence/" target="_blank" rel="noopener">LeetCode ↗</a></span></div><div class="prow" data-id="110"><span class="dot" aria-hidden="true"></span><span class="num">#110</span>
+<a class="title" href="../../lab/#/p/110">Partition Equal Subset Sum</a><span class="pill medium">Medium</span>
+<span class="apps">6 approaches</span>
+<span class="links"><a href="https://neetcode.io/problems/partition-equal-subset-sum" target="_blank" rel="noopener">NeetCode ↗</a><a href="https://leetcode.com/problems/partition-equal-subset-sum/" target="_blank" rel="noopener">LeetCode ↗</a></span></div></div>
+  </section>
+
+  <section class="block playbook" id="playbook" style="padding-top:44px">
+    <div class="block-head"><div><span class="eyebrow">From your notes</span><h2>Interview playbook</h2>
+      <p>The full pattern guide: how to recognise it, the core techniques with Python templates, trade-offs, and the questions interviewers ask. Each part opens when you click it.</p></div></div>
+    <div class="callout"><p>💡 This is your first dynamic programming (DP) page, so it starts from zero. DP is hard to keep spoiler-free, because several generic templates are, line for line, the answer to one of the 12 problems (#99 to #110), and some even solve a problem from later patterns (#114 Coin Change II in 2-D DP, #122 Maximum Subarray in Greedy). Every such piece of code sits in a collapsed toggle whose title starts with 🛑 and names the problem: ordered step counting (#99), take-or-skip on a line and on a circle (#101, #102), palindromes around a center (#103, #104), cutting a string into valid pieces (#105, #108), fewest coins (#106), best product ending here (#107, with #122), chains of earlier elements and increasing subsequences (#109), 0/1 knapsack code and subset sums (#110), and counting coin combinations (#114). Everything outside those toggles is generic and safe to read first: what DP is, the 5-step recipe, memoization vs tabulation vs rolling variables, complexity counting, the families with examples that are NOT in the 150, loop-direction rules, rebuilding the answer, beating greedy with counterexamples, interviewer questions and traps.</p>
+</div>
+    <div class="prose"><details>
+<summary><b>🔍 How to recognize it (signals in the problem statement)</b></summary>
+
+<p><strong>Glossary (used on this page):</strong></p>
+<ul>
+<li><strong>Dynamic programming (DP)</strong>: solve a big problem by combining answers to smaller versions of the same problem, and <strong>store each smaller answer so it is computed only once</strong>. That&#39;s all it is: &quot;recursion + a notebook&quot;.</li>
+<li><strong>Subproblem</strong>: a smaller version of the problem, like &quot;the answer for the first <code>i</code> elements&quot; or &quot;the answer for amount <code>a</code>&quot;.</li>
+<li><strong>Overlapping subproblems</strong>: the plain recursion asks for the same subproblem many times. Fibonacci: <code>F(5)</code> needs <code>F(4)</code> and <code>F(3)</code>, and <code>F(4)</code> needs <code>F(3)</code> again. Storing answers turns exponential work into linear work. (If subproblems never repeat, as in merge sort, storing them doesn&#39;t help: that&#39;s plain <strong>divide and conquer</strong>.)</li>
+<li><strong>Optimal substructure</strong>: the best answer to the big problem is built from best answers to subproblems. Example: the cheapest route A → C through B uses the cheapest route A → B. Counter-example: the <strong>longest simple path</strong> in a graph doesn&#39;t have it (the longest A → B path may reuse vertices that the B → C part needs).</li>
+<li><strong>State</strong>: the few numbers that identify one subproblem, like <code>i</code> (a position) or <code>(i, capacity)</code>. <strong><code>dp[state]</code></strong> is the stored answer for that state.</li>
+<li><strong>Recurrence</strong> (or <strong>transition</strong>): the formula that computes one state from smaller states, like <code>dp[i] = dp[i - 1] + dp[i - 2]</code>.</li>
+<li><strong>Base case</strong>: the smallest states, whose answers you know without the recurrence, like <code>dp[0]</code>.</li>
+<li><strong>Memoization</strong> (top-down DP): write the recursion, and cache each result in a dict (the &quot;memo&quot;) the first time it&#39;s computed.</li>
+<li><strong>Tabulation</strong> (bottom-up DP): fill an array of answers in an order where every state&#39;s inputs are already filled, with loops and no recursion.</li>
+<li><strong>Rolling variables</strong> (space optimization): keep only the last few states the recurrence still needs, instead of the whole array.</li>
+<li><strong>Subarray / substring</strong>: a contiguous piece (<code>[2, 3]</code> of <code>[1, 2, 3, 4]</code>). <strong>Subsequence</strong>: keep some elements in their original order, gaps allowed (<code>[1, 3, 4]</code>). <strong>Subset</strong>: any selection, order ignored.</li>
+<li><strong>Pseudo-polynomial time</strong>: polynomial in the numeric <strong>value</strong> of an input (like a target sum <code>T</code>), not in its length in bits. <code>O(n · T)</code> is fast for <code>T = 10^4</code>, hopeless for <code>T = 10^12</code>.</li>
+<li><strong>Greedy</strong>: build the answer by always taking the locally best choice and never undoing it. Fast, but often wrong; DP tries all choices (through stored subproblems).</li>
+</ul>
+<p><strong>Signals that it&#39;s a DP problem:</strong></p>
+<ul>
+<li><strong>&quot;Count the number of ways&quot;</strong> (to climb, to decode, to make change, to reach a cell). Counting can&#39;t be done by greedy, and brute-force enumeration is exponential.</li>
+<li><strong>&quot;Minimum / maximum&quot;</strong> cost, length, profit, number of items, <strong>where choices interact</strong> (taking one thing blocks or changes another).</li>
+<li><strong>&quot;Is it possible&quot;</strong> to reach a target, split, segment, partition.</li>
+<li><strong>&quot;Longest / shortest subsequence&quot;</strong> with some property, or a <strong>best contiguous piece</strong>.</li>
+<li>Each step has a <strong>small set of choices</strong> (take or skip, step 1 or 2, which coin, where to cut), and the future only depends on <strong>where you are now</strong>, not on how you got there. That last property is what lets the state be small.</li>
+<li>You wrote a brute-force recursion and <strong>the same arguments repeat</strong>. Draw the recursion tree for a small input: repeated nodes are the signal.</li>
+<li>Constraints like <code>n ≤ 1000</code> with <code>O(n²)</code> expected, <code>n ≤ 10^5</code> with <code>O(n)</code> or <code>O(n log n)</code>, or &quot;target ≤ 10^4&quot; (a hint that the target value can be an array index).</li>
+<li>The answer is huge and must be returned <strong>modulo <code>10^9 + 7</code></strong>: almost always a counting DP.</li>
+</ul>
+<p><strong>Signals that 1-D DP is NOT the tool:</strong></p>
+<ul>
+<li>A simple greedy rule is provably right (interval scheduling by earliest end, Jump Game). DP still works but is slower; know both.</li>
+<li>You need <strong>all</strong> the solutions themselves listed (all partitions, all subsets): that&#39;s backtracking, output is exponential anyway.</li>
+<li>The state would need the full history (which items are used, as a set): then it&#39;s bitmask DP (only for <code>n ≤ 20</code>) or a different idea.</li>
+<li>Two sequences or a grid: the state needs two indices, so it&#39;s 2-D DP (next pattern). Same recipe, bigger table.</li>
+</ul>
+<p><strong>The 10-second mental check:</strong> &quot;If I knew the answers for all smaller inputs, could I get the answer for this one with a few choices?&quot; If yes, write that as a recurrence, and you have DP.</p>
+</details>
+
+<details>
+<summary><b>🧰 Core techniques &amp; Python templates</b></summary>
+
+<p>Every Python block on this page is copied verbatim into <code>_pattern_test.py</code> and checked against brute force (all subsets, all sequences, all cuts) on thousands of random inputs.</p>
+<details>
+<summary>1. From plain recursion to DP: Fibonacci four ways</summary>
+
+<p><strong>The problem:</strong> <code>F(0) = 0</code>, <code>F(1) = 1</code>, <code>F(n) = F(n - 1) + F(n - 2)</code>. So 0, 1, 1, 2, 3, 5, 8, 13, ...</p>
+<p><strong>Why plain recursion is slow:</strong> the call tree for <code>F(5)</code>:</p>
+<pre><code>                    F(5)
+              /              \
+          F(4)                F(3)        &lt;- F(3) computed twice
+        /      \             /    \
+     F(3)      F(2)       F(2)    F(1)    &lt;- F(2) computed three times
+    /   \      /  \       /  \
+  F(2) F(1)  F(1) F(0)  F(1) F(0)
+  /  \
+F(1) F(0)</code></pre>
+<p>The number of calls grows like <code>1.618^n</code> (the golden ratio): <code>F(40)</code> makes about 330 million calls. But there are only <code>n + 1</code> <strong>different</strong> subproblems, <code>F(0)</code> to <code>F(n)</code>. Remember each one the first time, and the work drops to <code>O(n)</code>.</p>
+<pre><code><span class="hljs-keyword">import</span> random
+<span class="hljs-keyword">import</span> sys
+<span class="hljs-keyword">from</span> functools <span class="hljs-keyword">import</span> cache, lru_cache
+
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">fib_naive</span>(<span class="hljs-params">n: <span class="hljs-built_in">int</span></span>) -&gt; <span class="hljs-built_in">int</span>:
+    <span class="hljs-string">&quot;&quot;&quot;Plain recursion: correct, but recomputes the same subproblems. About O(1.618^n) time.&quot;&quot;&quot;</span>
+    <span class="hljs-keyword">if</span> n &lt; <span class="hljs-number">2</span>:
+        <span class="hljs-keyword">return</span> n
+    <span class="hljs-keyword">return</span> fib_naive(n - <span class="hljs-number">1</span>) + fib_naive(n - <span class="hljs-number">2</span>)
+
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">fib_memo</span>(<span class="hljs-params">n: <span class="hljs-built_in">int</span>, memo: <span class="hljs-built_in">dict</span> | <span class="hljs-literal">None</span> = <span class="hljs-literal">None</span></span>) -&gt; <span class="hljs-built_in">int</span>:
+    <span class="hljs-string">&quot;&quot;&quot;Top-down with an explicit dict. O(n) time, O(n) space (memo + call stack).&quot;&quot;&quot;</span>
+    <span class="hljs-keyword">if</span> memo <span class="hljs-keyword">is</span> <span class="hljs-literal">None</span>:          <span class="hljs-comment"># never write memo={} as a default: it is shared between calls</span>
+        memo = {}
+    <span class="hljs-keyword">if</span> n &lt; <span class="hljs-number">2</span>:
+        <span class="hljs-keyword">return</span> n
+    <span class="hljs-keyword">if</span> n <span class="hljs-keyword">not</span> <span class="hljs-keyword">in</span> memo:
+        memo[n] = fib_memo(n - <span class="hljs-number">1</span>, memo) + fib_memo(n - <span class="hljs-number">2</span>, memo)
+    <span class="hljs-keyword">return</span> memo[n]
+
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">fib_cache</span>(<span class="hljs-params">n: <span class="hljs-built_in">int</span></span>) -&gt; <span class="hljs-built_in">int</span>:
+    <span class="hljs-string">&quot;&quot;&quot;Top-down with functools.cache on an inner function: a fresh cache on every call.&quot;&quot;&quot;</span>
+<span class="hljs-meta">    @cache</span>
+    <span class="hljs-keyword">def</span> <span class="hljs-title function_">f</span>(<span class="hljs-params">i: <span class="hljs-built_in">int</span></span>) -&gt; <span class="hljs-built_in">int</span>:
+        <span class="hljs-keyword">if</span> i &lt; <span class="hljs-number">2</span>:
+            <span class="hljs-keyword">return</span> i
+        <span class="hljs-keyword">return</span> f(i - <span class="hljs-number">1</span>) + f(i - <span class="hljs-number">2</span>)
+    <span class="hljs-keyword">return</span> f(n)
+
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">fib_tab</span>(<span class="hljs-params">n: <span class="hljs-built_in">int</span></span>) -&gt; <span class="hljs-built_in">int</span>:
+    <span class="hljs-string">&quot;&quot;&quot;Bottom-up table. O(n) time, O(n) space, no recursion.&quot;&quot;&quot;</span>
+    <span class="hljs-keyword">if</span> n &lt; <span class="hljs-number">2</span>:
+        <span class="hljs-keyword">return</span> n
+    dp = [<span class="hljs-number">0</span>] * (n + <span class="hljs-number">1</span>)        <span class="hljs-comment"># dp[i] = F(i); size n + 1 so that dp[n] exists</span>
+    dp[<span class="hljs-number">1</span>] = <span class="hljs-number">1</span>                 <span class="hljs-comment"># base cases: dp[0] = 0 (already), dp[1] = 1</span>
+    <span class="hljs-keyword">for</span> i <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(<span class="hljs-number">2</span>, n + <span class="hljs-number">1</span>): <span class="hljs-comment"># dp[i] reads dp[i-1], dp[i-2]: smaller i first</span>
+        dp[i] = dp[i - <span class="hljs-number">1</span>] + dp[i - <span class="hljs-number">2</span>]
+    <span class="hljs-keyword">return</span> dp[n]
+
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">fib_rolling</span>(<span class="hljs-params">n: <span class="hljs-built_in">int</span></span>) -&gt; <span class="hljs-built_in">int</span>:
+    <span class="hljs-string">&quot;&quot;&quot;Bottom-up keeping only the last two values. O(n) time, O(1) space.&quot;&quot;&quot;</span>
+    a, b = <span class="hljs-number">0</span>, <span class="hljs-number">1</span>               <span class="hljs-comment"># a = F(i), b = F(i + 1), starting at i = 0</span>
+    <span class="hljs-keyword">for</span> _ <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(n):
+        a, b = b, a + b       <span class="hljs-comment"># tuple assignment: both right-hand sides use the OLD a and b</span>
+    <span class="hljs-keyword">return</span> a</code></pre>
+<p><strong>The table, step by step</strong> (<code>fib_tab(6)</code>):</p>
+<table>
+<thead>
+<tr>
+<th>i</th>
+<th>0</th>
+<th>1</th>
+<th>2</th>
+<th>3</th>
+<th>4</th>
+<th>5</th>
+<th>6</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>dp[i]</td>
+<td>0</td>
+<td>1</td>
+<td>1</td>
+<td>2</td>
+<td>3</td>
+<td>5</td>
+<td>8</td>
+</tr>
+</tbody></table>
+<p><strong>The rolling version</strong> keeps only the two newest cells of that table: after each loop step <code>(a, b)</code> is <code>(0, 1) → (1, 1) → (1, 2) → (2, 3) → (3, 5) → (5, 8) → (8, 13)</code>, and the answer is <code>a</code>.</p>
+<p><strong>Which one to write?</strong> In an interview, say the naive recursion out loud (it <em>is</em> the recurrence), then write either memo or tabulation, then mention or do the rolling version. All three DP versions are <code>O(n)</code> time.</p>
+</details>
+
+<details>
+<summary>2. The 5-step recipe (use it on every DP problem)</summary>
+
+<ol>
+<li><strong>State:</strong> what does <code>dp[i]</code> mean, <strong>in one English sentence</strong>? (&quot;<code>dp[i]</code> = the cheapest way to cover every travel day up to day <code>i</code>.&quot;) If you can&#39;t say it, you can&#39;t code it. Common shapes: &quot;answer for the prefix ending at <code>i</code>&quot;, &quot;answer for the suffix starting at <code>i</code>&quot;, &quot;answer for amount <code>a</code>&quot;, &quot;best that <strong>ends exactly at</strong> <code>i</code>&quot;.</li>
+<li><strong>Recurrence (transition):</strong> how is <code>dp[i]</code> built from smaller states? List the <strong>choices</strong> for the last (or first) step, compute each choice&#39;s value from a smaller state, then combine: <code>min</code> / <code>max</code> for optimization, <code>+</code> for counting, <code>or</code> for &quot;is it possible&quot;.</li>
+<li><strong>Base cases:</strong> the smallest states, set by hand. Check them by plugging in the tiniest input. A wrong base case silently shifts every answer.</li>
+<li><strong>Iteration order:</strong> every state must be computed after the states it reads. If <code>dp[i]</code> reads <code>dp[i - 1]</code>, loop <code>i</code> upward. If it reads <code>dp[i + 1]</code>, loop downward. Top-down recursion finds the order for you.</li>
+<li><strong>Answer location:</strong> where is the final answer? <code>dp[n]</code>, <code>dp[0]</code>, or <strong><code>max(dp)</code></strong> when the state is &quot;best ending at <code>i</code>&quot; (the best could end anywhere).</li>
+</ol>
+<p><strong>Worked example, not in the 150: Minimum Cost For Tickets (LC 983).</strong> You travel on the sorted days in <code>days</code> (from 1 to 365). A 1-day pass costs <code>costs[0]</code>, a 7-day pass <code>costs[1]</code>, a 30-day pass <code>costs[2]</code>. Find the cheapest way to cover every travel day.</p>
+<ul>
+<li><strong>State:</strong> <code>dp[d]</code> = cheapest way to cover every travel day <code>≤ d</code>.</li>
+<li><strong>Recurrence:</strong> if <code>d</code> is not a travel day, <code>dp[d] = dp[d - 1]</code> (nothing new to cover). If it is, the pass covering day <code>d</code> was a 1-, 7- or 30-day pass ending on <code>d</code>: <code>dp[d] = min(dp[d - 1] + costs[0], dp[d - 7] + costs[1], dp[d - 30] + costs[2])</code>, with negative indices clamped to 0.</li>
+<li><strong>Base case:</strong> <code>dp[0] = 0</code> (no days to cover).</li>
+<li><strong>Order:</strong> <code>d</code> from 1 upward.</li>
+<li><strong>Answer:</strong> <code>dp[last travel day]</code>.</li>
+</ul>
+<pre><code><span class="hljs-keyword">from</span> bisect <span class="hljs-keyword">import</span> bisect_left
+
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">mincost_tickets_bottom_up</span>(<span class="hljs-params">days: <span class="hljs-built_in">list</span>[<span class="hljs-built_in">int</span>], costs: <span class="hljs-built_in">list</span>[<span class="hljs-built_in">int</span>]</span>) -&gt; <span class="hljs-built_in">int</span>:
+    <span class="hljs-string">&quot;&quot;&quot;LC 983. dp[d] = cheapest way to cover every travel day &lt;= d. O(last day) time and space.&quot;&quot;&quot;</span>
+    travel = <span class="hljs-built_in">set</span>(days)
+    last = days[-<span class="hljs-number">1</span>]
+    dp = [<span class="hljs-number">0</span>] * (last + <span class="hljs-number">1</span>)                       <span class="hljs-comment"># step 3, base case: dp[0] = 0 (nothing to cover)</span>
+    <span class="hljs-keyword">for</span> d <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(<span class="hljs-number">1</span>, last + <span class="hljs-number">1</span>):                <span class="hljs-comment"># step 4: dp[d] reads only smaller d</span>
+        <span class="hljs-keyword">if</span> d <span class="hljs-keyword">not</span> <span class="hljs-keyword">in</span> travel:
+            dp[d] = dp[d - <span class="hljs-number">1</span>]                   <span class="hljs-comment"># not travelling today: no new cost</span>
+        <span class="hljs-keyword">else</span>:
+            dp[d] = <span class="hljs-built_in">min</span>(dp[d - <span class="hljs-number">1</span>] + costs[<span class="hljs-number">0</span>],               <span class="hljs-comment"># 1-day pass for day d</span>
+                        dp[<span class="hljs-built_in">max</span>(<span class="hljs-number">0</span>, d - <span class="hljs-number">7</span>)] + costs[<span class="hljs-number">1</span>],       <span class="hljs-comment"># 7-day pass for days d-6..d</span>
+                        dp[<span class="hljs-built_in">max</span>(<span class="hljs-number">0</span>, d - <span class="hljs-number">30</span>)] + costs[<span class="hljs-number">2</span>])      <span class="hljs-comment"># 30-day pass for days d-29..d</span>
+    <span class="hljs-keyword">return</span> dp[last]                             <span class="hljs-comment"># step 5: the answer is the last state</span>
+
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">mincost_tickets_top_down</span>(<span class="hljs-params">days: <span class="hljs-built_in">list</span>[<span class="hljs-built_in">int</span>], costs: <span class="hljs-built_in">list</span>[<span class="hljs-built_in">int</span>]</span>) -&gt; <span class="hljs-built_in">int</span>:
+    <span class="hljs-string">&quot;&quot;&quot;Same problem, other state: best(i) = cheapest way to cover days[i:].
+    O(n log n) time for n travel days: n states, 3 choices, a binary search each.&quot;&quot;&quot;</span>
+    n = <span class="hljs-built_in">len</span>(days)
+
+<span class="hljs-meta">    @cache</span>
+    <span class="hljs-keyword">def</span> <span class="hljs-title function_">best</span>(<span class="hljs-params">i: <span class="hljs-built_in">int</span></span>) -&gt; <span class="hljs-built_in">int</span>:
+        <span class="hljs-keyword">if</span> i == n:
+            <span class="hljs-keyword">return</span> <span class="hljs-number">0</span>                            <span class="hljs-comment"># base case: no travel days left</span>
+        result = <span class="hljs-built_in">float</span>(<span class="hljs-string">&quot;inf&quot;</span>)
+        <span class="hljs-keyword">for</span> length, price <span class="hljs-keyword">in</span> <span class="hljs-built_in">zip</span>((<span class="hljs-number">1</span>, <span class="hljs-number">7</span>, <span class="hljs-number">30</span>), costs):
+            j = bisect_left(days, days[i] + length)    <span class="hljs-comment"># first travel day this pass doesn&#x27;t cover</span>
+            result = <span class="hljs-built_in">min</span>(result, price + best(j))
+        <span class="hljs-keyword">return</span> result
+
+    <span class="hljs-keyword">return</span> best(<span class="hljs-number">0</span>)</code></pre>
+<p><strong>Two different states for the same problem</strong>, both correct: &quot;prefix up to day <code>d</code>&quot; (one state per calendar day, 365 states) and &quot;suffix from the <code>i</code>-th travel day&quot; (one state per travel day, with a jump). Choosing the state is the creative part; the rest is mechanical.</p>
+</details>
+
+<details>
+<summary>3. Top-down vs bottom-up vs rolling: how to choose, and Python pitfalls</summary>
+
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Top-down (memoized recursion)</th>
+<th>Bottom-up (table)</th>
+<th>Rolling variables</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>How you write it</td>
+<td>The brute-force recursion + a cache</td>
+<td>Loops filling <code>dp</code> in dependency order</td>
+<td>Bottom-up, keeping only the last few states</td>
+</tr>
+<tr>
+<td>Computes</td>
+<td>Only the states actually reached</td>
+<td>Every state in the table</td>
+<td>Every state</td>
+</tr>
+<tr>
+<td>Order</td>
+<td>Found automatically</td>
+<td>You must choose it</td>
+<td>You must choose it</td>
+</tr>
+<tr>
+<td>Python risk</td>
+<td>Recursion depth (1000 by default)</td>
+<td>None</td>
+<td>Update-order bugs</td>
+</tr>
+<tr>
+<td>Speed</td>
+<td>Slower (function calls, hashing)</td>
+<td>Faster</td>
+<td>Fastest, least memory</td>
+</tr>
+<tr>
+<td>Rebuild the actual choices</td>
+<td>Yes (re-walk the cache)</td>
+<td>Yes (walk the table back)</td>
+<td>Usually no: the old states are gone</td>
+</tr>
+<tr>
+<td>Best when</td>
+<td>The state space is sparse or awkward to order; first draft in an interview</td>
+<td>Default for 1-D DP</td>
+<td>The recurrence looks back a fixed small distance</td>
+</tr>
+</tbody></table>
+<p><strong>dict memo vs <code>functools.cache</code> vs <code>lru_cache</code>:</strong></p>
+<ul>
+<li>A <strong>dict</strong> you manage yourself: works everywhere, easy to inspect, survives deep recursion better (see below), and the key can be anything hashable you choose.</li>
+<li><strong><code>@functools.cache</code></strong> (Python 3.9+): the same as <code>@lru_cache(maxsize=None)</code>, an unbounded dict keyed by the arguments. Shortest code. All arguments must be <strong>hashable</strong>: pass tuples or strings, not lists or sets.</li>
+<li><strong><code>@lru_cache(maxsize=k)</code></strong>: keeps only the <code>k</code> most recently used results. Only useful when memory is tight and you know the access pattern; with a too-small <code>k</code>, a DP silently becomes exponential again. In interviews use <code>maxsize=None</code> or <code>cache</code>.</li>
+<li>Both give <code>f.cache_info()</code> (hits, misses, size) and <code>f.cache_clear()</code>.</li>
+</ul>
+<p><strong>Pitfall 1, a cache that outlives one test case.</strong> A decorated function at module level (or a <code>@cache</code> on a method that reads <code>self.something</code>) caches by its <strong>arguments only</strong>. If the answer also depends on data that is not an argument, the cache returns stale answers for the next input:</p>
+<pre><code>DIVISORS: <span class="hljs-built_in">tuple</span>[<span class="hljs-built_in">int</span>, ...] = (<span class="hljs-number">2</span>, <span class="hljs-number">3</span>)    <span class="hljs-comment"># allowed &quot;divide by d&quot; moves; changes between test cases</span>
+
+<span class="hljs-meta">@cache</span>
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">min_ops_to_one</span>(<span class="hljs-params">n: <span class="hljs-built_in">int</span></span>) -&gt; <span class="hljs-built_in">int</span>:
+    <span class="hljs-string">&quot;&quot;&quot;Fewest moves to turn n into 1, each move is &quot;subtract 1&quot; or &quot;divide by d&quot; (d in DIVISORS,
+    when n is divisible). The answer depends on the global DIVISORS, which is NOT a cache key.&quot;&quot;&quot;</span>
+    <span class="hljs-keyword">if</span> n == <span class="hljs-number">1</span>:
+        <span class="hljs-keyword">return</span> <span class="hljs-number">0</span>
+    best = <span class="hljs-number">1</span> + min_ops_to_one(n - <span class="hljs-number">1</span>)
+    <span class="hljs-keyword">for</span> d <span class="hljs-keyword">in</span> DIVISORS:
+        <span class="hljs-keyword">if</span> n % d == <span class="hljs-number">0</span>:
+            best = <span class="hljs-built_in">min</span>(best, <span class="hljs-number">1</span> + min_ops_to_one(n // d))
+    <span class="hljs-keyword">return</span> best
+
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">solve_many</span>(<span class="hljs-params">cases: <span class="hljs-built_in">list</span>[<span class="hljs-built_in">tuple</span>[<span class="hljs-built_in">tuple</span>[<span class="hljs-built_in">int</span>, ...], <span class="hljs-built_in">int</span>]]</span>) -&gt; <span class="hljs-built_in">list</span>[<span class="hljs-built_in">int</span>]:
+    <span class="hljs-string">&quot;&quot;&quot;Answer several (divisors, n) test cases with the global-state function above.&quot;&quot;&quot;</span>
+    <span class="hljs-keyword">global</span> DIVISORS
+    answers = []
+    <span class="hljs-keyword">for</span> divisors, n <span class="hljs-keyword">in</span> cases:
+        DIVISORS = divisors
+        min_ops_to_one.cache_clear()    <span class="hljs-comment"># forget answers that were computed for the old DIVISORS</span>
+        answers.append(min_ops_to_one(n))
+    <span class="hljs-keyword">return</span> answers</code></pre>
+<p>Safer habit: define the cached helper <strong>inside</strong> the function that receives the input (as in <code>fib_cache</code> and <code>mincost_tickets_top_down</code>), so each call gets a fresh cache and the cache is freed afterwards. On LeetCode, a <code>@cache</code> on a method of <code>class Solution</code> also caches <code>self</code>; it works because LeetCode creates a new object per test, but an inner function is cleaner.</p>
+<p><strong>Pitfall 2, recursion depth.</strong> Python stops at 1000 nested calls by default (<code>sys.getrecursionlimit()</code>), so a memoized recursion over <code>n = 10^4</code> states raises <code>RecursionError</code>. <code>sys.setrecursionlimit(10**6)</code> is the usual patch. Measured on CPython in this environment (a Fibonacci-style memo, so the recursion is <code>n</code> calls deep):</p>
+<table>
+<thead>
+<tr>
+<th>Python</th>
+<th>dict memo, default limit</th>
+<th><code>@cache</code>, default limit</th>
+<th>dict memo, limit raised to <code>10**6</code></th>
+<th><code>@cache</code>, limit raised to <code>10**6</code></th>
+</tr>
+</thead>
+<tbody><tr>
+<td>3.11</td>
+<td>fails just under <code>n = 1000</code></td>
+<td>fails just under <code>n = 500</code> (each level also counts the C cache wrapper)</td>
+<td><code>n = 100 000</code> works</td>
+<td><code>n = 10 000</code> works, <code>n = 15 000</code> <strong>crashes the interpreter</strong> (segfault, no error message; the exact point depends on the OS stack size)</td>
+</tr>
+<tr>
+<td>3.12, 3.13</td>
+<td>fails just under <code>n = 1000</code></td>
+<td>fails just under <code>n = 1000</code> (only Python frames count)</td>
+<td><code>n = 100 000</code> works</td>
+<td><code>RecursionError</code> at about <code>n = 3 300</code>, whatever the limit (a separate C-level limit)</td>
+</tr>
+</tbody></table>
+<p>So: at the default limit, <code>@cache</code> on 3.11 and older reaches only about half as deep as a dict memo; with a raised limit, a decorated cache still can&#39;t go deeper than a few thousand on 3.12+, and raising the limit can kill the process on 3.11. (On 3.10 and older, any very deep recursion with a raised limit can segfault, dict memo included.) When the depth can reach thousands, <strong>write it bottom-up</strong>. That&#39;s one more reason interviewers like seeing the tabulated version.</p>
+<p><strong>Pitfall 3, rolling update order.</strong> <code>a = b; b = a + b</code> uses the <strong>new</strong> <code>a</code>; write <code>a, b = b, a + b</code> (both right sides are evaluated first), or use a temporary.</p>
+<p><strong>Turning a memo into a table:</strong> the memo&#39;s arguments become the table&#39;s indices, the base cases become the first cells, and the recursive calls tell you the order (if <code>f(i)</code> calls <code>f(i + 1)</code>, fill <code>i</code> from high to low).</p>
+</details>
+
+<details>
+<summary>4. Counting the complexity: states × work per state</summary>
+
+<p><strong>Rule:</strong> time = (number of distinct states) × (work to compute one state from the others). Space = number of states stored (plus recursion depth for top-down).</p>
+<table>
+<thead>
+<tr>
+<th>Shape</th>
+<th>States</th>
+<th>Work per state</th>
+<th>Time</th>
+<th>Space (rolled)</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Look back a fixed <code>k</code> steps (Fibonacci, tickets by day)</td>
+<td><code>n</code></td>
+<td><code>O(k)</code></td>
+<td><code>O(n · k)</code></td>
+<td><code>O(k)</code></td>
+</tr>
+<tr>
+<td>Look back at every earlier index (&quot;best ending at <code>i</code>&quot;)</td>
+<td><code>n</code></td>
+<td><code>O(n)</code></td>
+<td><code>O(n²)</code></td>
+<td><code>O(n)</code> (can&#39;t roll)</td>
+</tr>
+<tr>
+<td>Cut the last piece, pieces up to length <code>L</code></td>
+<td><code>n</code></td>
+<td><code>O(L)</code> choices, plus the cost to check a piece</td>
+<td><code>O(n · L · check)</code></td>
+<td><code>O(n)</code></td>
+</tr>
+<tr>
+<td>Knapsack: <code>n</code> items × capacity <code>W</code></td>
+<td><code>n · W</code></td>
+<td><code>O(1)</code></td>
+<td><code>O(n · W)</code></td>
+<td><code>O(W)</code></td>
+</tr>
+<tr>
+<td>Amount <code>T</code> × <code>m</code> coin types</td>
+<td><code>T</code></td>
+<td><code>O(m)</code></td>
+<td><code>O(T · m)</code></td>
+<td><code>O(T)</code></td>
+</tr>
+<tr>
+<td>Interval <code>[i, j]</code> of a string</td>
+<td><code>n²</code></td>
+<td><code>O(1)</code> or <code>O(n)</code></td>
+<td><code>O(n²)</code> or <code>O(n³)</code></td>
+<td><code>O(n²)</code> or <code>O(n)</code></td>
+</tr>
+</tbody></table>
+<p><strong>Hidden costs in Python:</strong> slicing <code>s[j:i]</code> copies <code>i - j</code> characters, so &quot;check a piece&quot; is not <code>O(1)</code>; hashing that slice into a set is another <code>O(length)</code>. Big integers (counts without a modulo) grow to many digits, and each addition costs <code>O(digits)</code>.</p>
+<p><strong>Pseudo-polynomial time:</strong> <code>O(n · W)</code> looks polynomial, but <code>W</code> is a <strong>number</strong> in the input, written with only about <code>log₂ W</code> bits. Each extra decimal digit multiplies <code>W</code> by 10, and the work by 10. So knapsack&#39;s DP is &quot;polynomial in the value, exponential in the input length&quot;. That&#39;s why this fast-looking DP doesn&#39;t contradict 0/1 knapsack being NP-hard: no algorithm polynomial in the bit length is known. Practical rule: <code>n · W ≤ 10^7</code> is fine in Python; <code>W = 10^9</code> needs a different idea (meet in the middle for small <code>n</code>, or DP over values instead of weights).</p>
+</details>
+
+<details>
+<summary>5. Family A: linear recurrences ("look back a fixed number of steps")</summary>
+
+<p><strong>Shape:</strong> <code>dp[i]</code> depends on a fixed window <code>dp[i - 1], ..., dp[i - k]</code>. Combine with <code>+</code> (count ways), <code>min</code> / <code>max</code> (cheapest or best), sometimes adding a cost for position <code>i</code>. Fibonacci is the simplest member. Space rolls down to <code>k</code> variables.</p>
+<p><strong>Example not in the 150: N-th Tribonacci Number (LC 1137):</strong> <code>T(0) = 0</code>, <code>T(1) = T(2) = 1</code>, <code>T(n) = T(n - 1) + T(n - 2) + T(n - 3)</code>.</p>
+<pre><code><span class="hljs-keyword">def</span> <span class="hljs-title function_">tribonacci</span>(<span class="hljs-params">n: <span class="hljs-built_in">int</span></span>) -&gt; <span class="hljs-built_in">int</span>:
+    <span class="hljs-string">&quot;&quot;&quot;LC 1137. Three rolling variables. O(n) time, O(1) space.&quot;&quot;&quot;</span>
+    a, b, c = <span class="hljs-number">0</span>, <span class="hljs-number">1</span>, <span class="hljs-number">1</span>         <span class="hljs-comment"># T(i), T(i+1), T(i+2), starting at i = 0</span>
+    <span class="hljs-keyword">for</span> _ <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(n):
+        a, b, c = b, c, a + b + c
+    <span class="hljs-keyword">return</span> a</code></pre>
+<p><strong>When <code>n</code> is astronomically large</strong> (say <code>10^18</code>, answer modulo <code>10^9 + 7</code>), a loop of <code>n</code> steps is impossible. A linear recurrence can jump: Fibonacci has the <strong>fast doubling</strong> identities <code>F(2k) = F(k) · (2F(k + 1) - F(k))</code> and <code>F(2k + 1) = F(k)² + F(k + 1)²</code>, so <code>F(n)</code> takes <code>O(log n)</code> steps (the general tool is raising the recurrence&#39;s <code>k × k</code> matrix to the <code>n</code>-th power, <code>O(k³ log n)</code>).</p>
+<pre><code><span class="hljs-keyword">def</span> <span class="hljs-title function_">fib_mod_fast</span>(<span class="hljs-params">n: <span class="hljs-built_in">int</span>, mod: <span class="hljs-built_in">int</span> = <span class="hljs-number">10</span>**<span class="hljs-number">9</span> + <span class="hljs-number">7</span></span>) -&gt; <span class="hljs-built_in">int</span>:
+    <span class="hljs-string">&quot;&quot;&quot;F(n) mod `mod` in O(log n) multiplications (fast doubling). Recursion depth is log2(n).&quot;&quot;&quot;</span>
+    <span class="hljs-keyword">def</span> <span class="hljs-title function_">pair</span>(<span class="hljs-params">k: <span class="hljs-built_in">int</span></span>) -&gt; <span class="hljs-built_in">tuple</span>[<span class="hljs-built_in">int</span>, <span class="hljs-built_in">int</span>]:     <span class="hljs-comment"># returns (F(k), F(k + 1)) mod `mod`</span>
+        <span class="hljs-keyword">if</span> k == <span class="hljs-number">0</span>:
+            <span class="hljs-keyword">return</span> <span class="hljs-number">0</span>, <span class="hljs-number">1</span>
+        a, b = pair(k &gt;&gt; <span class="hljs-number">1</span>)                   <span class="hljs-comment"># F(m), F(m + 1) with m = k // 2</span>
+        c = a * (<span class="hljs-number">2</span> * b - a) % mod             <span class="hljs-comment"># F(2m); Python&#x27;s % is never negative here</span>
+        d = (a * a + b * b) % mod             <span class="hljs-comment"># F(2m + 1)</span>
+        <span class="hljs-keyword">return</span> (d, (c + d) % mod) <span class="hljs-keyword">if</span> k &amp; <span class="hljs-number">1</span> <span class="hljs-keyword">else</span> (c, d)
+    <span class="hljs-keyword">return</span> pair(n)[<span class="hljs-number">0</span>]</code></pre>
+<details>
+<summary>🛑 Spoiler for #99 (Climbing Stairs): counting ordered step sequences</summary>
+
+<blockquote>
+<p>🛑 <b>This function solves #99 Climbing Stairs in one line (steps = (1, 2)).</b> It also solves LC 377 Combination Sum IV. Solve #99 first if you want to find it yourself.</p>
+</blockquote>
+<p><strong>Idea:</strong> to stand on step <code>i</code>, your <strong>last</strong> move was one of the allowed step sizes <code>s</code>, from step <code>i - s</code>. Different last moves give different sequences, so add the counts.</p>
+<pre><code><span class="hljs-keyword">def</span> <span class="hljs-title function_">count_ordered_ways</span>(<span class="hljs-params">n: <span class="hljs-built_in">int</span>, steps: <span class="hljs-built_in">tuple</span>[<span class="hljs-built_in">int</span>, ...]</span>) -&gt; <span class="hljs-built_in">int</span>:
+    <span class="hljs-string">&quot;&quot;&quot;Number of ORDERED sequences of moves from `steps` that sum to exactly n.
+    O(n * len(steps)) time, O(n) space.&quot;&quot;&quot;</span>
+    dp = [<span class="hljs-number">0</span>] * (n + <span class="hljs-number">1</span>)
+    dp[<span class="hljs-number">0</span>] = <span class="hljs-number">1</span>                                   <span class="hljs-comment"># one way to make 0: the empty sequence</span>
+    <span class="hljs-keyword">for</span> i <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(<span class="hljs-number">1</span>, n + <span class="hljs-number">1</span>):
+        dp[i] = <span class="hljs-built_in">sum</span>(dp[i - s] <span class="hljs-keyword">for</span> s <span class="hljs-keyword">in</span> steps <span class="hljs-keyword">if</span> s &lt;= i)
+    <span class="hljs-keyword">return</span> dp[n]</code></pre>
+<p>With steps <code>(1, 2)</code> this is <code>dp[i] = dp[i - 1] + dp[i - 2]</code> with <code>dp[0] = dp[1] = 1</code>: the Fibonacci numbers shifted by one, so the rolling version from technique 1 applies. Here the amount is the <strong>outer</strong> loop, which is why order matters (technique 7 explains).</p>
+</details>
+
+</details>
+
+<details>
+<summary>6. Family B: take or skip ("decision making")</summary>
+
+<p><strong>Shape:</strong> walk the items in order; for item <code>i</code> there are two choices: <strong>take</strong> it (gain its value, but taking it limits what you may take next) or <strong>skip</strong> it. <code>dp[i] = max(take_i, skip_i)</code>, where each choice points to a smaller state. With a suffix state (&quot;best from <code>i</code> to the end&quot;) you loop <code>i</code> from right to left; with a prefix state, left to right.</p>
+<p><strong>Example not in the 150: Solving Questions With Brainpower (LC 2140).</strong> <code>questions[i] = [points, brainpower]</code>. Solving question <code>i</code> earns <code>points</code>, but you must skip the next <code>brainpower</code> questions. Skipping costs nothing. Maximize points.</p>
+<pre><code><span class="hljs-keyword">def</span> <span class="hljs-title function_">most_points</span>(<span class="hljs-params">questions: <span class="hljs-built_in">list</span>[<span class="hljs-built_in">list</span>[<span class="hljs-built_in">int</span>]]</span>) -&gt; <span class="hljs-built_in">int</span>:
+    <span class="hljs-string">&quot;&quot;&quot;LC 2140. dp[i] = best score from questions[i:]. O(n) time, O(n) space.&quot;&quot;&quot;</span>
+    n = <span class="hljs-built_in">len</span>(questions)
+    dp = [<span class="hljs-number">0</span>] * (n + <span class="hljs-number">1</span>)                          <span class="hljs-comment"># dp[n] = 0: no questions left</span>
+    <span class="hljs-keyword">for</span> i <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(n - <span class="hljs-number">1</span>, -<span class="hljs-number">1</span>, -<span class="hljs-number">1</span>):              <span class="hljs-comment"># dp[i] reads larger indices: go right to left</span>
+        points, skip = questions[i]
+        take = points + dp[<span class="hljs-built_in">min</span>(n, i + skip + <span class="hljs-number">1</span>)]   <span class="hljs-comment"># solve i, jump past the blocked ones</span>
+        dp[i] = <span class="hljs-built_in">max</span>(take, dp[i + <span class="hljs-number">1</span>])            <span class="hljs-comment"># take it, or skip it</span>
+    <span class="hljs-keyword">return</span> dp[<span class="hljs-number">0</span>]</code></pre>
+<p><strong>Walkthrough</strong> on <code>[[3, 2], [4, 3], [4, 4], [2, 5]]</code> (answer 5):</p>
+<table>
+<thead>
+<tr>
+<th>i</th>
+<th>take = points + dp[jump]</th>
+<th>skip = dp[i + 1]</th>
+<th>dp[i]</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>3</td>
+<td>2 + dp[4] = 2</td>
+<td>dp[4] = 0</td>
+<td>2</td>
+</tr>
+<tr>
+<td>2</td>
+<td>4 + dp[4] = 4</td>
+<td>dp[3] = 2</td>
+<td>4</td>
+</tr>
+<tr>
+<td>1</td>
+<td>4 + dp[4] = 4</td>
+<td>dp[2] = 4</td>
+<td>4</td>
+</tr>
+<tr>
+<td>0</td>
+<td>3 + dp[3] = 5</td>
+<td>dp[1] = 4</td>
+<td><strong>5</strong></td>
+</tr>
+</tbody></table>
+<p><strong>Why greedy fails here:</strong> taking the biggest <code>points</code> first (question 1 or 2, worth 4) blocks everything after it; the best plan takes two smaller ones.</p>
+<p><strong>Adding more state:</strong> if the restriction needs more memory than &quot;where am I&quot;, add it to the state, as a second index or as separate variables: &quot;holding a stock or not&quot;, &quot;in cooldown or not&quot;, &quot;used the one allowed skip or not&quot;. These are <strong>state machines</strong>: a few variables per position, each updated from the previous position&#39;s variables. They appear in 2-D DP (#113 Buy and Sell Stock with Cooldown).</p>
+<details>
+<summary>🛑 Spoiler for #101 (House Robber): take or skip with "no two adjacent"</summary>
+
+<blockquote>
+<p>🛑 <b>This function is the complete solution to #101 House Robber.</b> Solve it first if you want to find it yourself.</p>
+</blockquote>
+<p><strong>Idea:</strong> for item <code>i</code>, taking it means the previous item was not taken, so the best is <code>nums[i] + best up to i - 2</code>; skipping it keeps <code>best up to i - 1</code>. Only the last two &quot;best&quot; values are needed.</p>
+<pre><code><span class="hljs-keyword">def</span> <span class="hljs-title function_">max_non_adjacent_sum</span>(<span class="hljs-params">nums: <span class="hljs-built_in">list</span>[<span class="hljs-built_in">int</span>]</span>) -&gt; <span class="hljs-built_in">int</span>:
+    <span class="hljs-string">&quot;&quot;&quot;Max sum of a selection with no two adjacent elements (values &gt;= 0). O(n) time, O(1) space.&quot;&quot;&quot;</span>
+    prev2, prev1 = <span class="hljs-number">0</span>, <span class="hljs-number">0</span>               <span class="hljs-comment"># best up to i-2, best up to i-1</span>
+    <span class="hljs-keyword">for</span> x <span class="hljs-keyword">in</span> nums:
+        prev2, prev1 = prev1, <span class="hljs-built_in">max</span>(prev1, prev2 + x)   <span class="hljs-comment"># skip x, or take x after best up to i-2</span>
+    <span class="hljs-keyword">return</span> prev1</code></pre>
+</details>
+
+<details>
+<summary>🛑 Spoiler for #102 (House Robber II): the circle</summary>
+
+<blockquote>
+<p>🛑 <b>This is the complete trick for #102 House Robber II.</b> Solve it first if you want to find it yourself.</p>
+</blockquote>
+<p><strong>Idea:</strong> on a circle, the first and last elements are adjacent, so they can&#39;t both be taken. Every valid choice therefore lies entirely in <code>nums[1:]</code> or entirely in <code>nums[:-1]</code>. Solve the line problem twice and take the larger. One element: no neighbor, take it.</p>
+<pre><code><span class="hljs-keyword">def</span> <span class="hljs-title function_">max_non_adjacent_circular</span>(<span class="hljs-params">nums: <span class="hljs-built_in">list</span>[<span class="hljs-built_in">int</span>]</span>) -&gt; <span class="hljs-built_in">int</span>:
+    <span class="hljs-string">&quot;&quot;&quot;Same as max_non_adjacent_sum, but nums[0] and nums[-1] are also adjacent.&quot;&quot;&quot;</span>
+    <span class="hljs-keyword">if</span> <span class="hljs-built_in">len</span>(nums) == <span class="hljs-number">1</span>:
+        <span class="hljs-keyword">return</span> nums[<span class="hljs-number">0</span>]
+    <span class="hljs-keyword">return</span> <span class="hljs-built_in">max</span>(max_non_adjacent_sum(nums[<span class="hljs-number">1</span>:]), max_non_adjacent_sum(nums[:-<span class="hljs-number">1</span>]))</code></pre>
+<p>The general trick: <strong>break a circle by fixing one decision</strong> (here: &quot;the first element is not taken&quot; or &quot;the last one is not taken&quot;) and solve each line.</p>
+</details>
+
+</details>
+
+<details>
+<summary>7. Family C: knapsack (0/1 vs unbounded) and the loop-direction rules</summary>
+
+<p><strong>The classic 0/1 knapsack:</strong> items with <code>weights[i]</code> and <code>values[i]</code>, a bag of capacity <code>cap</code>. Each item can be taken <strong>at most once</strong> (&quot;0/1&quot;: take it zero times or one time). Maximize total value.</p>
+<ul>
+<li><strong>State:</strong> <code>dp[i][c]</code> = best value using only the first <code>i</code> items with capacity <code>c</code>.</li>
+<li><strong>Recurrence:</strong> skip item <code>i - 1</code>: <code>dp[i - 1][c]</code>. Take it (if it fits): <code>dp[i - 1][c - w] + v</code>. <code>dp[i][c]</code> is the max.</li>
+<li><strong>Base:</strong> <code>dp[0][c] = 0</code> (no items, no value).</li>
+<li><strong>Answer:</strong> <code>dp[n][cap]</code>.</li>
+</ul>
+<p><strong>Unbounded knapsack:</strong> each item can be taken <strong>any number of times</strong>. The only change: taking an item leads to <code>dp[i][c - w] + v</code> (same row: the item is still available) instead of <code>dp[i - 1][c - w] + v</code>.</p>
+<p>The code for both versions (full table, one row, unbounded) is in the 🛑 toggle at the end of this technique, because it is very close to one of the 12 problems. You don&#39;t need it to follow the rule below.</p>
+<p><strong>The loop-direction rule, shown on one item</strong> (<code>w = 2</code>, <code>v = 3</code>, <code>cap = 4</code>, starting from all zeros):</p>
+<table>
+<thead>
+<tr>
+<th>Inner loop</th>
+<th>Updates in order</th>
+<th>Final <code>dp[0..4]</code></th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Right to left (0/1)</td>
+<td><code>dp[4] = dp[2] + 3 = 3</code>, <code>dp[3] = dp[1] + 3 = 3</code>, <code>dp[2] = dp[0] + 3 = 3</code></td>
+<td><code>[0, 0, 3, 3, 3]</code></td>
+<td><code>dp[4]</code> read the <strong>old</strong> <code>dp[2]</code> (0): the item counted once</td>
+</tr>
+<tr>
+<td>Left to right (unbounded)</td>
+<td><code>dp[2] = dp[0] + 3 = 3</code>, <code>dp[3] = dp[1] + 3 = 3</code>, <code>dp[4] = dp[2] + 3 = 6</code></td>
+<td><code>[0, 0, 3, 3, 6]</code></td>
+<td><code>dp[4]</code> read the <strong>new</strong> <code>dp[2]</code> (3): the item counted twice</td>
+</tr>
+</tbody></table>
+<p>One sentence to remember: <strong>in a 1-D knapsack, iterating capacity downward means &quot;each item once&quot;, upward means &quot;reuse allowed&quot;.</strong> In the 2-D table the direction doesn&#39;t matter, because the row index already says which items are available.</p>
+<p><strong>Counting: combinations vs permutations (loop order).</strong> When counting the ways to reach a total from parts (each part reusable):</p>
+<ul>
+<li><strong>Parts outer, total inner</strong> → each multiset is counted <strong>once</strong> (combinations): <code>1 + 2</code> and <code>2 + 1</code> are the same. All the 1s are placed before any 2s are considered, so only one order is ever built.</li>
+<li><strong>Total outer, parts inner</strong> → every <strong>order</strong> is counted separately (permutations, compositions): <code>1 + 2</code> and <code>2 + 1</code> are different, because for each total you try every part as the last one.</li>
+</ul>
+<p>Tiny trace, parts <code>{1, 2}</code>, total 3: combinations are <code>{1+1+1, 1+2}</code> = <strong>2</strong>; permutations are <code>{1+1+1, 1+2, 2+1}</code> = <strong>3</strong>. Before coding a counting DP, ask: &quot;does order matter?&quot; The code for each is in the 🛑 toggles (#99 above for ordered counts, #114 below for unordered ones).</p>
+<p><strong>Item reuse × order, the four cases:</strong></p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Order doesn&#39;t matter</th>
+<th>Order matters</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Each part at most once</td>
+<td>0/1 subset count: parts outer, total <strong>downward</strong></td>
+<td>Rare; usually a different DP (or the subsets count times arrangements)</td>
+</tr>
+<tr>
+<td>Parts reusable</td>
+<td>parts outer, total <strong>upward</strong></td>
+<td>total outer, parts inner</td>
+</tr>
+</tbody></table>
+<details>
+<summary>🛑 Close to #110 (Partition Equal Subset Sum): 0/1 and unbounded knapsack code</summary>
+
+<blockquote>
+<p>🛑 <b>With one small idea, the 0/1 functions here solve #110 Partition Equal Subset Sum.</b> Solve #110 first if you want to find it yourself; the loop-direction rule above is all you need until then.</p>
+</blockquote>
+<pre><code><span class="hljs-keyword">def</span> <span class="hljs-title function_">knapsack_01_2d</span>(<span class="hljs-params">weights: <span class="hljs-built_in">list</span>[<span class="hljs-built_in">int</span>], values: <span class="hljs-built_in">list</span>[<span class="hljs-built_in">int</span>], cap: <span class="hljs-built_in">int</span></span>) -&gt; <span class="hljs-built_in">int</span>:
+    <span class="hljs-string">&quot;&quot;&quot;0/1 knapsack, full table. O(n * cap) time and space.&quot;&quot;&quot;</span>
+    n = <span class="hljs-built_in">len</span>(weights)
+    dp = [[<span class="hljs-number">0</span>] * (cap + <span class="hljs-number">1</span>) <span class="hljs-keyword">for</span> _ <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(n + <span class="hljs-number">1</span>)]   <span class="hljs-comment"># dp[i][c]: first i items, capacity c</span>
+    <span class="hljs-keyword">for</span> i <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(<span class="hljs-number">1</span>, n + <span class="hljs-number">1</span>):
+        w, v = weights[i - <span class="hljs-number">1</span>], values[i - <span class="hljs-number">1</span>]
+        <span class="hljs-keyword">for</span> c <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(cap + <span class="hljs-number">1</span>):
+            dp[i][c] = dp[i - <span class="hljs-number">1</span>][c]                <span class="hljs-comment"># skip item i-1</span>
+            <span class="hljs-keyword">if</span> w &lt;= c:
+                dp[i][c] = <span class="hljs-built_in">max</span>(dp[i][c], dp[i - <span class="hljs-number">1</span>][c - w] + v)   <span class="hljs-comment"># take it (once)</span>
+    <span class="hljs-keyword">return</span> dp[n][cap]
+
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">knapsack_01</span>(<span class="hljs-params">weights: <span class="hljs-built_in">list</span>[<span class="hljs-built_in">int</span>], values: <span class="hljs-built_in">list</span>[<span class="hljs-built_in">int</span>], cap: <span class="hljs-built_in">int</span></span>) -&gt; <span class="hljs-built_in">int</span>:
+    <span class="hljs-string">&quot;&quot;&quot;0/1 knapsack, one row. O(n * cap) time, O(cap) space.&quot;&quot;&quot;</span>
+    dp = [<span class="hljs-number">0</span>] * (cap + <span class="hljs-number">1</span>)                           <span class="hljs-comment"># dp[c] = best value with capacity c so far</span>
+    <span class="hljs-keyword">for</span> w, v <span class="hljs-keyword">in</span> <span class="hljs-built_in">zip</span>(weights, values):
+        <span class="hljs-keyword">for</span> c <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(cap, w - <span class="hljs-number">1</span>, -<span class="hljs-number">1</span>):            <span class="hljs-comment"># RIGHT TO LEFT: dp[c - w] is still &quot;without this item&quot;</span>
+            dp[c] = <span class="hljs-built_in">max</span>(dp[c], dp[c - w] + v)
+    <span class="hljs-keyword">return</span> dp[cap]
+
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">knapsack_unbounded</span>(<span class="hljs-params">weights: <span class="hljs-built_in">list</span>[<span class="hljs-built_in">int</span>], values: <span class="hljs-built_in">list</span>[<span class="hljs-built_in">int</span>], cap: <span class="hljs-built_in">int</span></span>) -&gt; <span class="hljs-built_in">int</span>:
+    <span class="hljs-string">&quot;&quot;&quot;Unbounded knapsack (each item any number of times). O(n * cap) time, O(cap) space.&quot;&quot;&quot;</span>
+    dp = [<span class="hljs-number">0</span>] * (cap + <span class="hljs-number">1</span>)
+    <span class="hljs-keyword">for</span> w, v <span class="hljs-keyword">in</span> <span class="hljs-built_in">zip</span>(weights, values):
+        <span class="hljs-keyword">for</span> c <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(w, cap + <span class="hljs-number">1</span>):                <span class="hljs-comment"># LEFT TO RIGHT: dp[c - w] may already use this item</span>
+            dp[c] = <span class="hljs-built_in">max</span>(dp[c], dp[c - w] + v)
+    <span class="hljs-keyword">return</span> dp[cap]</code></pre>
+<p>The comments mark where the loop direction decides &quot;each item once&quot; (right to left) versus &quot;reuse allowed&quot; (left to right), exactly as the trace above shows.</p>
+</details>
+
+<details>
+<summary>🛑 Spoiler for #110 (Partition Equal Subset Sum): subset sums</summary>
+
+<blockquote>
+<p>🛑 <b>This toggle contains the complete solution to #110 Partition Equal Subset Sum.</b> Solve it first if you want to find it yourself.</p>
+</blockquote>
+<p><strong>Idea:</strong> two halves with equal sums means one subset sums to exactly <code>total / 2</code> (the rest is the other half). So the total must be even, and then it&#39;s &quot;can some subset reach <code>target</code>?&quot;: 0/1 knapsack with <code>or</code> instead of <code>max</code>.</p>
+<pre><code><span class="hljs-keyword">def</span> <span class="hljs-title function_">subset_sum_possible</span>(<span class="hljs-params">nums: <span class="hljs-built_in">list</span>[<span class="hljs-built_in">int</span>], target: <span class="hljs-built_in">int</span></span>) -&gt; <span class="hljs-built_in">bool</span>:
+    <span class="hljs-string">&quot;&quot;&quot;Can some subset of nums (each used at most once, nums &gt;= 0) sum to target? O(n * target).&quot;&quot;&quot;</span>
+    reachable = [<span class="hljs-literal">False</span>] * (target + <span class="hljs-number">1</span>)
+    reachable[<span class="hljs-number">0</span>] = <span class="hljs-literal">True</span>                            <span class="hljs-comment"># the empty subset</span>
+    <span class="hljs-keyword">for</span> x <span class="hljs-keyword">in</span> nums:
+        <span class="hljs-keyword">for</span> t <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(target, x - <span class="hljs-number">1</span>, -<span class="hljs-number">1</span>):         <span class="hljs-comment"># downward: x is used at most once</span>
+            <span class="hljs-keyword">if</span> reachable[t - x]:
+                reachable[t] = <span class="hljs-literal">True</span>
+    <span class="hljs-keyword">return</span> reachable[target]
+
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">can_partition_equal</span>(<span class="hljs-params">nums: <span class="hljs-built_in">list</span>[<span class="hljs-built_in">int</span>]</span>) -&gt; <span class="hljs-built_in">bool</span>:
+    total = <span class="hljs-built_in">sum</span>(nums)
+    <span class="hljs-keyword">return</span> total % <span class="hljs-number">2</span> == <span class="hljs-number">0</span> <span class="hljs-keyword">and</span> subset_sum_possible(nums, total // <span class="hljs-number">2</span>)
+
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">subset_sums_bitset</span>(<span class="hljs-params">nums: <span class="hljs-built_in">list</span>[<span class="hljs-built_in">int</span>]</span>) -&gt; <span class="hljs-built_in">int</span>:
+    <span class="hljs-string">&quot;&quot;&quot;All reachable subset sums as bits of one Python int: bit t is 1 if sum t is reachable.
+    Shifting and OR-ing the whole row at once is often 100x+ faster than the list loop.&quot;&quot;&quot;</span>
+    bits = <span class="hljs-number">1</span>                                       <span class="hljs-comment"># only sum 0 is reachable at first</span>
+    <span class="hljs-keyword">for</span> x <span class="hljs-keyword">in</span> nums:
+        bits |= bits &lt;&lt; x                          <span class="hljs-comment"># each old sum s also gives s + x</span>
+    <span class="hljs-keyword">return</span> bits</code></pre>
+<p>With the bitset, the check is <code>(bits &gt;&gt; (total // 2)) &amp; 1</code>. Early exits: an odd total, or a single element larger than half the total, answer False immediately.</p>
+</details>
+
+<details>
+<summary>🛑 Spoiler for #106 (Coin Change): fewest coins</summary>
+
+<blockquote>
+<p>🛑 <b>This function is the complete solution to #106 Coin Change.</b> Solve it first if you want to find it yourself.</p>
+</blockquote>
+<p><strong>Why not greedy:</strong> with coins <code>[1, 3, 4]</code> and amount 6, &quot;biggest coin first&quot; gives <code>4 + 1 + 1</code> (3 coins), but <code>3 + 3</code> uses 2. Greedy is only safe for special (&quot;canonical&quot;) coin systems like real currency.</p>
+<p><strong>Idea:</strong> unbounded knapsack where every coin &quot;weighs&quot; its value, &quot;costs&quot; one coin, and we minimize. <code>dp[a]</code> = fewest coins for amount <code>a</code>; <code>dp[a] = 1 + min(dp[a - c])</code> over coins <code>c ≤ a</code>. Use <code>amount + 1</code> as &quot;impossible&quot; (more coins than any real answer, and it stays an int).</p>
+<pre><code><span class="hljs-keyword">def</span> <span class="hljs-title function_">min_coins</span>(<span class="hljs-params">coins: <span class="hljs-built_in">list</span>[<span class="hljs-built_in">int</span>], amount: <span class="hljs-built_in">int</span></span>) -&gt; <span class="hljs-built_in">int</span>:
+    <span class="hljs-string">&quot;&quot;&quot;Fewest coins (each reusable) summing to amount, or -1. O(amount * len(coins)).&quot;&quot;&quot;</span>
+    impossible = amount + <span class="hljs-number">1</span>
+    dp = [<span class="hljs-number">0</span>] + [impossible] * amount
+    <span class="hljs-keyword">for</span> a <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(<span class="hljs-number">1</span>, amount + <span class="hljs-number">1</span>):
+        <span class="hljs-keyword">for</span> c <span class="hljs-keyword">in</span> coins:
+            <span class="hljs-keyword">if</span> c &lt;= a <span class="hljs-keyword">and</span> dp[a - c] + <span class="hljs-number">1</span> &lt; dp[a]:
+                dp[a] = dp[a - c] + <span class="hljs-number">1</span>
+    <span class="hljs-keyword">return</span> dp[amount] <span class="hljs-keyword">if</span> dp[amount] != impossible <span class="hljs-keyword">else</span> -<span class="hljs-number">1</span></code></pre>
+<p>For a min, the loop order (coins outer or amount outer) doesn&#39;t matter: order of coins can&#39;t change the count of coins. Alternative view: BFS over amounts, where each coin is an edge of weight 1.</p>
+</details>
+
+<details>
+<summary>🛑 Spoiler for #114 (Coin Change II, 2-D DP pattern): counting coin combinations</summary>
+
+<blockquote>
+<p>🛑 <b>This function is the complete solution to #114 Coin Change II</b> (a later pattern, 2-D DP; also the parts-reusable, order-doesn&#39;t-matter cell of the table above). Solve it first if you want to find it yourself.</p>
+</blockquote>
+<pre><code><span class="hljs-keyword">def</span> <span class="hljs-title function_">count_combinations</span>(<span class="hljs-params">coins: <span class="hljs-built_in">list</span>[<span class="hljs-built_in">int</span>], amount: <span class="hljs-built_in">int</span></span>) -&gt; <span class="hljs-built_in">int</span>:
+    <span class="hljs-string">&quot;&quot;&quot;Number of multisets of coins (each reusable) summing to amount. O(amount * len(coins)).&quot;&quot;&quot;</span>
+    ways = [<span class="hljs-number">0</span>] * (amount + <span class="hljs-number">1</span>)
+    ways[<span class="hljs-number">0</span>] = <span class="hljs-number">1</span>                                    <span class="hljs-comment"># one way to make 0: no coins</span>
+    <span class="hljs-keyword">for</span> c <span class="hljs-keyword">in</span> coins:                                <span class="hljs-comment"># coins OUTER: each multiset built in one order only</span>
+        <span class="hljs-keyword">for</span> a <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(c, amount + <span class="hljs-number">1</span>):             <span class="hljs-comment"># upward: coin c is reusable</span>
+            ways[a] += ways[a - c]
+    <span class="hljs-keyword">return</span> ways[amount]</code></pre>
+</details>
+
+</details>
+
+<details>
+<summary>8. Family D: partition / segmentation ("where does the last piece start?")</summary>
+
+<p><strong>Shape:</strong> cut a sequence (a string, a number, an array) into consecutive pieces. <strong>State:</strong> <code>dp[i]</code> = the answer for the prefix of length <code>i</code> (the first <code>i</code> characters). <strong>Recurrence:</strong> try every position <code>j</code> where the <strong>last piece</strong> <code>s[j:i]</code> could start; combine <code>dp[j]</code> with the piece. <strong>Base:</strong> <code>dp[0]</code> = the answer for the empty prefix (1 way for counting, True for &quot;possible&quot;, 0 pieces for min). <strong>Answer:</strong> <code>dp[n]</code>.</p>
+<p>Indexing <code>dp</code> by <strong>prefix length</strong> (size <code>n + 1</code>) instead of by &quot;last index&quot; is what makes the empty prefix a clean base case; it removes most off-by-one bugs.</p>
+<p><strong>Example not in the 150: Integer Break (LC 343).</strong> Split <code>n ≥ 2</code> into at least two positive integers and maximize their product.</p>
+<pre><code><span class="hljs-keyword">def</span> <span class="hljs-title function_">integer_break</span>(<span class="hljs-params">n: <span class="hljs-built_in">int</span></span>) -&gt; <span class="hljs-built_in">int</span>:
+    <span class="hljs-string">&quot;&quot;&quot;LC 343. dp[i] = best product when i is split into at least two parts. O(n^2) time.&quot;&quot;&quot;</span>
+    dp = [<span class="hljs-number">0</span>] * (n + <span class="hljs-number">1</span>)
+    <span class="hljs-keyword">for</span> i <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(<span class="hljs-number">2</span>, n + <span class="hljs-number">1</span>):
+        <span class="hljs-keyword">for</span> first <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(<span class="hljs-number">1</span>, i):                  <span class="hljs-comment"># the first piece has size `first`</span>
+            rest = i - first
+            dp[i] = <span class="hljs-built_in">max</span>(dp[i], first * <span class="hljs-built_in">max</span>(rest, dp[rest]))   <span class="hljs-comment"># keep `rest` whole, or split it too</span>
+    <span class="hljs-keyword">return</span> dp[n]</code></pre>
+<p>Walkthrough: <code>dp[2] = 1·1 = 1</code>, <code>dp[3] = max(1·2, 2·1) = 2</code>, <code>dp[4] = 2·2 = 4</code>, <code>dp[5] = 2·3 = 6</code>, <code>dp[6] = 3·3 = 9</code>, <code>dp[10] = 3·3·4 = 36</code>. (There&#39;s also an <code>O(1)</code> math answer: use as many 3s as possible. A DP interviewer will ask you to prove that, or accept the DP.)</p>
+<p><strong>Cost of the inner loop:</strong> for strings, checking the piece <code>s[j:i]</code> usually means slicing (copying <code>i - j</code> characters) and a set or dict lookup (hashing them), so the naive total is <code>O(n² · L)</code> or <code>O(n³)</code>. Two standard speed-ups: only try pieces up to the longest allowed length <code>L</code> (<code>j ≥ i - L</code>), or walk a trie from position <code>j</code> forward so each piece is checked one character at a time.</p>
+<details>
+<summary>🛑 Spoiler for #105 (Decode Ways) and #108 (Word Break): cutting a string into valid pieces</summary>
+
+<blockquote>
+<p>🛑 <b>This function solves #105 Decode Ways and #108 Word Break, each with a one-line predicate.</b> Solve them first if you want to find it yourself.</p>
+</blockquote>
+<pre><code><span class="hljs-keyword">def</span> <span class="hljs-title function_">count_segmentations</span>(<span class="hljs-params">s: <span class="hljs-built_in">str</span>, is_piece, max_len: <span class="hljs-built_in">int</span></span>) -&gt; <span class="hljs-built_in">int</span>:
+    <span class="hljs-string">&quot;&quot;&quot;Number of ways to cut s into consecutive pieces, each with is_piece(piece) True and at most
+    max_len long. dp[i] = number of ways to cut the prefix s[:i]. O(n * max_len) checks.&quot;&quot;&quot;</span>
+    n = <span class="hljs-built_in">len</span>(s)
+    dp = [<span class="hljs-number">0</span>] * (n + <span class="hljs-number">1</span>)
+    dp[<span class="hljs-number">0</span>] = <span class="hljs-number">1</span>                                      <span class="hljs-comment"># the empty prefix: one way (no pieces)</span>
+    <span class="hljs-keyword">for</span> i <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(<span class="hljs-number">1</span>, n + <span class="hljs-number">1</span>):
+        <span class="hljs-keyword">for</span> j <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(<span class="hljs-built_in">max</span>(<span class="hljs-number">0</span>, i - max_len), i):    <span class="hljs-comment"># the last piece is s[j:i]</span>
+            <span class="hljs-keyword">if</span> dp[j] <span class="hljs-keyword">and</span> is_piece(s[j:i]):
+                dp[i] += dp[j]
+    <span class="hljs-keyword">return</span> dp[n]</code></pre>
+<ul>
+<li>#105: <code>is_piece = lambda p: p[0] != &quot;0&quot; and 1 &lt;= int(p) &lt;= 26</code>, <code>max_len = 2</code>. The zero rules (&quot;0&quot; alone is invalid, &quot;06&quot; is invalid, &quot;10&quot; and &quot;20&quot; are valid) are the whole difficulty. Only two looks back, so it rolls to two variables.</li>
+<li>#108: <code>is_piece = lambda p: p in word_set</code>, <code>max_len = max(map(len, words))</code>, answer <code>count &gt; 0</code>. For a yes/no answer, a boolean <code>dp</code> with <code>break</code> on the first success is faster and avoids huge counts (a string of 1000 &quot;a&quot;s with words &quot;a&quot;, &quot;aa&quot; has about <code>10^208</code> segmentations).</li>
+</ul>
+</details>
+
+</details>
+
+<details>
+<summary>9. Family E: "best ending at i" over all earlier j (subsequence chains, O(n²))</summary>
+
+<p><strong>Shape:</strong> the answer is a subsequence (not contiguous), and the condition only involves <strong>neighboring chosen elements</strong> (<code>a</code> divides <code>b</code>, box <code>a</code> fits inside box <code>b</code>, word <code>a</code> is a predecessor of word <code>b</code>). <strong>State:</strong> <code>dp[i]</code> = best chain that <strong>ends exactly at</strong> element <code>i</code>. <strong>Recurrence:</strong> look at every earlier <code>j &lt; i</code> whose element can come right before element <code>i</code>: <code>dp[i] = 1 + max(dp[j])</code> (or 1 if none). <strong>Answer:</strong> <code>max(dp)</code>, because the best chain can end anywhere. <code>O(n²)</code> time.</p>
+<p>Why &quot;ending exactly at <code>i</code>&quot; and not &quot;best within the first <code>i</code>&quot;? To extend a chain with element <code>i</code>, you must know the chain&#39;s <strong>last</strong> element; &quot;ends at <code>j</code>&quot; stores exactly that.</p>
+<p><strong>Example not in the 150, with the answer rebuilt by parent pointers: Largest Divisible Subset (LC 368).</strong> Return a largest subset where for every pair, one divides the other. After sorting, such a subset is a chain where each element divides the next.</p>
+<details>
+<summary>🛑 Close to #109 (Longest Increasing Subsequence): Largest Divisible Subset code</summary>
+
+<blockquote>
+<p>🛑 <b>Change one condition in this function and it solves #109 Longest Increasing Subsequence (the O(n²) version).</b> Solve #109 first if you want to find it yourself.</p>
+</blockquote>
+<pre><code><span class="hljs-keyword">def</span> <span class="hljs-title function_">largest_divisible_subset</span>(<span class="hljs-params">nums: <span class="hljs-built_in">list</span>[<span class="hljs-built_in">int</span>]</span>) -&gt; <span class="hljs-built_in">list</span>[<span class="hljs-built_in">int</span>]:
+    <span class="hljs-string">&quot;&quot;&quot;LC 368. Distinct positive ints. O(n^2) time, O(n) space.&quot;&quot;&quot;</span>
+    <span class="hljs-keyword">if</span> <span class="hljs-keyword">not</span> nums:
+        <span class="hljs-keyword">return</span> []
+    nums = <span class="hljs-built_in">sorted</span>(nums)
+    n = <span class="hljs-built_in">len</span>(nums)
+    size = [<span class="hljs-number">1</span>] * n               <span class="hljs-comment"># size[i] = longest valid chain ENDING at nums[i]</span>
+    parent = [-<span class="hljs-number">1</span>] * n            <span class="hljs-comment"># parent[i] = previous index in that chain (-1: none)</span>
+    <span class="hljs-keyword">for</span> i <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(n):
+        <span class="hljs-keyword">for</span> j <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(i):
+            <span class="hljs-keyword">if</span> nums[i] % nums[j] == <span class="hljs-number">0</span> <span class="hljs-keyword">and</span> size[j] + <span class="hljs-number">1</span> &gt; size[i]:
+                size[i], parent[i] = size[j] + <span class="hljs-number">1</span>, j
+    i = <span class="hljs-built_in">max</span>(<span class="hljs-built_in">range</span>(n), key=size.__getitem__)    <span class="hljs-comment"># step 5: the best chain can end anywhere</span>
+    chain = []
+    <span class="hljs-keyword">while</span> i != -<span class="hljs-number">1</span>:                             <span class="hljs-comment"># follow parent pointers back to the start</span>
+        chain.append(nums[i])
+        i = parent[i]
+    <span class="hljs-keyword">return</span> chain[::-<span class="hljs-number">1</span>]</code></pre>
+</details>
+
+<p>Some chain conditions allow an <code>O(n log n)</code> speed-up with binary search; it&#39;s explained inside the #109 toggle below, because it is that problem&#39;s optimal answer.</p>
+<details>
+<summary>🛑 Spoiler for #109 (Longest Increasing Subsequence): O(n²), O(n log n), and the sequence itself</summary>
+
+<blockquote>
+<p>🛑 <b>This toggle contains complete solutions to #109 Longest Increasing Subsequence.</b> Solve it first if you want to find it yourself.</p>
+</blockquote>
+<p><strong>Patience sorting (the <code>O(n log n)</code> speed-up, named after the card game):</strong> keep a list <code>tails</code> where <code>tails[k]</code> = the smallest possible last element of an increasing chain of length <code>k + 1</code>. <code>tails</code> stays sorted, so each new element finds its place with binary search (<code>bisect</code>). It works when &quot;can follow&quot; is a plain <code>&lt;</code> or <code>≤</code> comparison; with divisibility (Largest Divisible Subset) it does not.</p>
+<pre><code><span class="hljs-keyword">from</span> bisect <span class="hljs-keyword">import</span> bisect_left, bisect_right
+
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">lis_quadratic</span>(<span class="hljs-params">nums: <span class="hljs-built_in">list</span>[<span class="hljs-built_in">int</span>]</span>) -&gt; <span class="hljs-built_in">int</span>:
+    <span class="hljs-string">&quot;&quot;&quot;dp[i] = length of the longest strictly increasing subsequence ending at i. O(n^2).&quot;&quot;&quot;</span>
+    <span class="hljs-keyword">if</span> <span class="hljs-keyword">not</span> nums:
+        <span class="hljs-keyword">return</span> <span class="hljs-number">0</span>
+    dp = [<span class="hljs-number">1</span>] * <span class="hljs-built_in">len</span>(nums)
+    <span class="hljs-keyword">for</span> i <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(<span class="hljs-built_in">len</span>(nums)):
+        <span class="hljs-keyword">for</span> j <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(i):
+            <span class="hljs-keyword">if</span> nums[j] &lt; nums[i]:
+                dp[i] = <span class="hljs-built_in">max</span>(dp[i], dp[j] + <span class="hljs-number">1</span>)
+    <span class="hljs-keyword">return</span> <span class="hljs-built_in">max</span>(dp)
+
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">lis_patience</span>(<span class="hljs-params">nums: <span class="hljs-built_in">list</span>[<span class="hljs-built_in">int</span>], strict: <span class="hljs-built_in">bool</span> = <span class="hljs-literal">True</span></span>) -&gt; <span class="hljs-built_in">int</span>:
+    <span class="hljs-string">&quot;&quot;&quot;tails[k] = smallest tail of an increasing subsequence of length k + 1. O(n log n).&quot;&quot;&quot;</span>
+    tails = []
+    find = bisect_left <span class="hljs-keyword">if</span> strict <span class="hljs-keyword">else</span> bisect_right   <span class="hljs-comment"># strict: equal values can&#x27;t extend</span>
+    <span class="hljs-keyword">for</span> x <span class="hljs-keyword">in</span> nums:
+        k = find(tails, x)
+        <span class="hljs-keyword">if</span> k == <span class="hljs-built_in">len</span>(tails):
+            tails.append(x)            <span class="hljs-comment"># x extends the longest chain</span>
+        <span class="hljs-keyword">else</span>:
+            tails[k] = x               <span class="hljs-comment"># x is a smaller tail for chains of length k + 1</span>
+    <span class="hljs-keyword">return</span> <span class="hljs-built_in">len</span>(tails)
+
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">lis_sequence</span>(<span class="hljs-params">nums: <span class="hljs-built_in">list</span>[<span class="hljs-built_in">int</span>]</span>) -&gt; <span class="hljs-built_in">list</span>[<span class="hljs-built_in">int</span>]:
+    <span class="hljs-string">&quot;&quot;&quot;One longest strictly increasing subsequence, O(n log n), with parent pointers.&quot;&quot;&quot;</span>
+    tail_idx = []                      <span class="hljs-comment"># tail_idx[k] = index in nums of tails[k]</span>
+    tail_val = []                      <span class="hljs-comment"># the tail values themselves, for bisect</span>
+    parent = [-<span class="hljs-number">1</span>] * <span class="hljs-built_in">len</span>(nums)
+    <span class="hljs-keyword">for</span> i, x <span class="hljs-keyword">in</span> <span class="hljs-built_in">enumerate</span>(nums):
+        k = bisect_left(tail_val, x)
+        <span class="hljs-keyword">if</span> k &gt; <span class="hljs-number">0</span>:
+            parent[i] = tail_idx[k - <span class="hljs-number">1</span>]           <span class="hljs-comment"># x follows the tail of the length-k chain</span>
+        <span class="hljs-keyword">if</span> k == <span class="hljs-built_in">len</span>(tail_val):
+            tail_val.append(x)
+            tail_idx.append(i)
+        <span class="hljs-keyword">else</span>:
+            tail_val[k], tail_idx[k] = x, i
+    out, i = [], tail_idx[-<span class="hljs-number">1</span>] <span class="hljs-keyword">if</span> tail_idx <span class="hljs-keyword">else</span> -<span class="hljs-number">1</span>
+    <span class="hljs-keyword">while</span> i != -<span class="hljs-number">1</span>:
+        out.append(nums[i])
+        i = parent[i]
+    <span class="hljs-keyword">return</span> out[::-<span class="hljs-number">1</span>]</code></pre>
+<p><strong>Trap:</strong> <code>tails</code> is <strong>not</strong> an increasing subsequence of <code>nums</code> (its elements can come from different chains); only its length is the answer. To get a real sequence, keep parent pointers as in <code>lis_sequence</code>.</p>
+</details>
+
+</details>
+
+<details>
+<summary>10. Family F: palindromes: expand around a center vs interval DP</summary>
+
+<p><strong>Two tools:</strong></p>
+<ul>
+<li><strong>Expand around a center:</strong> every palindrome has a center, either one character (odd length) or the gap between two (even length). There are <code>2n - 1</code> centers. From each, grow outward while the two ends match. <code>O(n²)</code> time worst case, <code>O(1)</code> extra space. Usually the best interview answer for <strong>substrings</strong>.</li>
+<li><strong>Interval DP:</strong> <code>dp[i][j]</code> = answer for the substring or range <code>s[i..j]</code>, built from shorter ranges (<code>dp[i + 1][j - 1]</code>, <code>dp[i + 1][j]</code>, <code>dp[i][j - 1]</code>). <code>O(n²)</code> states. <strong>Iteration order:</strong> <code>dp[i][j]</code> reads row <code>i + 1</code>, so loop <code>i</code> <strong>downward</strong> from <code>n - 1</code>, and <code>j</code> upward from <code>i + 1</code> (or loop by increasing length). Needed for <strong>subsequences</strong> and for questions about every range.</li>
+<li><strong>Manacher&#39;s algorithm</strong> finds all palindromic substrings in <code>O(n)</code>; name it as the follow-up answer, rarely expected to be coded.</li>
+</ul>
+<p><strong>Example not in the 150 (and a 2-D DP preview): Longest Palindromic Subsequence (LC 516).</strong></p>
+<pre><code><span class="hljs-keyword">def</span> <span class="hljs-title function_">longest_palindromic_subsequence</span>(<span class="hljs-params">s: <span class="hljs-built_in">str</span></span>) -&gt; <span class="hljs-built_in">int</span>:
+    <span class="hljs-string">&quot;&quot;&quot;LC 516. dp[i][j] = longest palindromic subsequence inside s[i..j]. O(n^2) time and space.&quot;&quot;&quot;</span>
+    n = <span class="hljs-built_in">len</span>(s)
+    <span class="hljs-keyword">if</span> n == <span class="hljs-number">0</span>:
+        <span class="hljs-keyword">return</span> <span class="hljs-number">0</span>
+    dp = [[<span class="hljs-number">0</span>] * n <span class="hljs-keyword">for</span> _ <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(n)]
+    <span class="hljs-keyword">for</span> i <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(n - <span class="hljs-number">1</span>, -<span class="hljs-number">1</span>, -<span class="hljs-number">1</span>):          <span class="hljs-comment"># i DOWN: dp[i][...] reads dp[i + 1][...]</span>
+        dp[i][i] = <span class="hljs-number">1</span>                        <span class="hljs-comment"># base case: one character</span>
+        <span class="hljs-keyword">for</span> j <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(i + <span class="hljs-number">1</span>, n):           <span class="hljs-comment"># j UP: dp[i][j] reads dp[i][j - 1]</span>
+            <span class="hljs-keyword">if</span> s[i] == s[j]:
+                dp[i][j] = dp[i + <span class="hljs-number">1</span>][j - <span class="hljs-number">1</span>] + <span class="hljs-number">2</span>      <span class="hljs-comment"># both ends join the inner answer</span>
+            <span class="hljs-keyword">else</span>:
+                dp[i][j] = <span class="hljs-built_in">max</span>(dp[i + <span class="hljs-number">1</span>][j], dp[i][j - <span class="hljs-number">1</span>])   <span class="hljs-comment"># drop one end</span>
+    <span class="hljs-keyword">return</span> dp[<span class="hljs-number">0</span>][n - <span class="hljs-number">1</span>]</code></pre>
+<p>For <code>&quot;bbbab&quot;</code>: the answer is 4 (<code>&quot;bbbb&quot;</code>). When <code>j = i + 1</code> and the two characters match, <code>dp[i + 1][j - 1]</code> is a cell below the diagonal, still 0, which correctly means &quot;empty middle&quot;.</p>
+<details>
+<summary>🛑 Spoiler for #103 (Longest Palindromic Substring) and #104 (Palindromic Substrings): expanding around centers</summary>
+
+<blockquote>
+<p>🛑 <b>These functions are complete solutions to #103 and #104.</b> Solve them first if you want to find them yourself.</p>
+</blockquote>
+<pre><code><span class="hljs-keyword">def</span> <span class="hljs-title function_">palindromes_by_center</span>(<span class="hljs-params">s: <span class="hljs-built_in">str</span></span>) -&gt; <span class="hljs-built_in">tuple</span>[<span class="hljs-built_in">int</span>, <span class="hljs-built_in">str</span>]:
+    <span class="hljs-string">&quot;&quot;&quot;(number of palindromic substrings, one longest palindromic substring). O(n^2), O(1) extra.&quot;&quot;&quot;</span>
+    count, best_lo, best_hi = <span class="hljs-number">0</span>, <span class="hljs-number">0</span>, <span class="hljs-number">0</span>             <span class="hljs-comment"># best is s[best_lo:best_hi]</span>
+    <span class="hljs-keyword">for</span> center <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(<span class="hljs-number">2</span> * <span class="hljs-built_in">len</span>(s) - <span class="hljs-number">1</span>):
+        lo = center // <span class="hljs-number">2</span>
+        hi = lo + center % <span class="hljs-number">2</span>                       <span class="hljs-comment"># odd center: lo == hi; even center: hi = lo + 1</span>
+        <span class="hljs-keyword">while</span> lo &gt;= <span class="hljs-number">0</span> <span class="hljs-keyword">and</span> hi &lt; <span class="hljs-built_in">len</span>(s) <span class="hljs-keyword">and</span> s[lo] == s[hi]:
+            count += <span class="hljs-number">1</span>                             <span class="hljs-comment"># s[lo..hi] is a palindrome</span>
+            <span class="hljs-keyword">if</span> hi + <span class="hljs-number">1</span> - lo &gt; best_hi - best_lo:
+                best_lo, best_hi = lo, hi + <span class="hljs-number">1</span>
+            lo -= <span class="hljs-number">1</span>
+            hi += <span class="hljs-number">1</span>
+    <span class="hljs-keyword">return</span> count, s[best_lo:best_hi]
+
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">palindrome_table</span>(<span class="hljs-params">s: <span class="hljs-built_in">str</span></span>) -&gt; <span class="hljs-built_in">list</span>[<span class="hljs-built_in">list</span>[<span class="hljs-built_in">bool</span>]]:
+    <span class="hljs-string">&quot;&quot;&quot;is_pal[i][j] for every range: the interval-DP alternative. O(n^2) time and space.&quot;&quot;&quot;</span>
+    n = <span class="hljs-built_in">len</span>(s)
+    is_pal = [[<span class="hljs-literal">False</span>] * n <span class="hljs-keyword">for</span> _ <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(n)]
+    <span class="hljs-keyword">for</span> i <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(n - <span class="hljs-number">1</span>, -<span class="hljs-number">1</span>, -<span class="hljs-number">1</span>):
+        <span class="hljs-keyword">for</span> j <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(i, n):
+            <span class="hljs-comment"># ends match, and the inside (length j - i - 1 &lt;= 1, or a known palindrome) is one too</span>
+            is_pal[i][j] = s[i] == s[j] <span class="hljs-keyword">and</span> (j - i &lt; <span class="hljs-number">3</span> <span class="hljs-keyword">or</span> is_pal[i + <span class="hljs-number">1</span>][j - <span class="hljs-number">1</span>])
+    <span class="hljs-keyword">return</span> is_pal</code></pre>
+<p>The table is worth its <code>O(n²)</code> memory when many later steps ask &quot;is <code>s[i..j]</code> a palindrome?&quot; (LC 131 Palindrome Partitioning, LC 132 minimum cuts).</p>
+</details>
+
+</details>
+
+<details>
+<summary>11. Family G: "best ending here" for contiguous pieces (Kadane-style)</summary>
+
+<p><strong>Shape:</strong> best <strong>contiguous</strong> subarray. <strong>State:</strong> <code>cur</code> = best value of a subarray that <strong>ends exactly at</strong> the current element. Same &quot;ends exactly here&quot; idea as Family E, but contiguity means only element <code>i - 1</code> can come right before element <code>i</code>, so the inner loop disappears: one pass, <code>O(n)</code> time, <code>O(1)</code> space. (The exact recurrence is the answer to #122 and sits in its 🛑 toggle.)</p>
+<p><strong>Related tricks to know:</strong> best subarray in a circle = max(normal best, total minus the worst subarray), unless every element is negative; best subarray with at most one deletion = two states (&quot;deleted already&quot; or not).</p>
+<details>
+<summary>🛑 Spoiler for #122 (Maximum Subarray, Greedy pattern): Kadane's algorithm</summary>
+
+<blockquote>
+<p>🛑 <b>This function is the complete solution to #122 Maximum Subarray</b> (a later pattern, Greedy). Solve it first if you want to find it yourself.</p>
+</blockquote>
+<pre><code><span class="hljs-keyword">def</span> <span class="hljs-title function_">kadane_max_sum</span>(<span class="hljs-params">nums: <span class="hljs-built_in">list</span>[<span class="hljs-built_in">int</span>]</span>) -&gt; <span class="hljs-built_in">int</span>:
+    <span class="hljs-string">&quot;&quot;&quot;Largest sum of a non-empty contiguous subarray. O(n) time, O(1) space.&quot;&quot;&quot;</span>
+    best = cur = nums[<span class="hljs-number">0</span>]
+    <span class="hljs-keyword">for</span> x <span class="hljs-keyword">in</span> nums[<span class="hljs-number">1</span>:]:
+        cur = <span class="hljs-built_in">max</span>(x, cur + x)          <span class="hljs-comment"># extend the best subarray ending at the previous element, or restart</span>
+        best = <span class="hljs-built_in">max</span>(best, cur)
+    <span class="hljs-keyword">return</span> best</code></pre>
+<p><code>best</code> starts at <code>nums[0]</code>, not 0: with all negative numbers the answer is the largest single element, not an empty subarray.</p>
+</details>
+
+<details>
+<summary>🛑 Spoiler for #107 (Maximum Product Subarray): tracking max and min ending here</summary>
+
+<blockquote>
+<p>🛑 <b>This function is the complete solution to #107 Maximum Product Subarray.</b> Solve it first if you want to find it yourself.</p>
+</blockquote>
+<p><strong>When one number isn&#39;t enough:</strong> if the operation can flip the order of values (multiplying by a negative turns the largest into the smallest), the best ending here can come from the <strong>worst</strong> ending at the previous element. Then track both the maximum <strong>and</strong> the minimum ending here. Same trick for anything where &quot;bad&quot; can become &quot;good&quot; later.</p>
+<pre><code><span class="hljs-keyword">def</span> <span class="hljs-title function_">max_product_subarray</span>(<span class="hljs-params">nums: <span class="hljs-built_in">list</span>[<span class="hljs-built_in">int</span>]</span>) -&gt; <span class="hljs-built_in">int</span>:
+    <span class="hljs-string">&quot;&quot;&quot;Largest product of a non-empty contiguous subarray. O(n) time, O(1) space.&quot;&quot;&quot;</span>
+    best = hi = lo = nums[<span class="hljs-number">0</span>]           <span class="hljs-comment"># hi / lo = largest / smallest product ending here</span>
+    <span class="hljs-keyword">for</span> x <span class="hljs-keyword">in</span> nums[<span class="hljs-number">1</span>:]:
+        candidates = (x, hi * x, lo * x)   <span class="hljs-comment"># restart at x, or extend either extreme</span>
+        hi, lo = <span class="hljs-built_in">max</span>(candidates), <span class="hljs-built_in">min</span>(candidates)
+        best = <span class="hljs-built_in">max</span>(best, hi)
+    <span class="hljs-keyword">return</span> best</code></pre>
+<p>A negative <code>x</code> swaps the roles of <code>hi</code> and <code>lo</code>; a 0 resets both to 0 (the &quot;restart at x&quot; candidate takes over next step). Computing both from the same <code>candidates</code> tuple avoids the classic bug of updating <code>hi</code> first and then using the new <code>hi</code> for <code>lo</code>.</p>
+</details>
+
+</details>
+
+<details>
+<summary>12. Rebuilding the actual answer (not just its value)</summary>
+
+<p>Interviewers often follow up with &quot;now return the items / the path / the split&quot;. Three ways:</p>
+<ol>
+<li><strong>Parent pointers:</strong> while filling <code>dp[i]</code>, also store <code>parent[i]</code> = the state (or choice) that gave the best value. Afterwards, start at the answer&#39;s state and follow <code>parent</code> back to a base case, then reverse. Used in <code>largest_divisible_subset</code> (technique 9, inside its 🛑 toggle).</li>
+<li><strong>Re-derive from the table:</strong> keep the full table and walk backwards, asking at each state &quot;which choice produces this value?&quot;. For 0/1 knapsack: if <code>dp[i][c] != dp[i - 1][c]</code>, item <code>i - 1</code> was taken.</li>
+<li><strong>Re-walk a memo:</strong> in top-down DP, call the cached function again for each choice and follow the one whose value matches.</li>
+</ol>
+<p><strong>Space trade-off:</strong> rolling variables throw away the states you&#39;d need to walk back. Keep the full table (or <code>O(n)</code> parent pointers) when the answer itself is required. (Hirschberg&#39;s divide-and-conquer trick rebuilds with linear space for 2-D string DPs; name-drop only.)</p>
+<details>
+<summary>🛑 Close to #110 (Partition Equal Subset Sum): 0/1 knapsack with the items rebuilt</summary>
+
+<blockquote>
+<p>🛑 <b>This is a full 0/1 knapsack table, so with one small idea it also solves #110 Partition Equal Subset Sum.</b> Solve #110 first if you want to find it yourself.</p>
+</blockquote>
+<pre><code><span class="hljs-keyword">def</span> <span class="hljs-title function_">knapsack_01_items</span>(<span class="hljs-params">weights: <span class="hljs-built_in">list</span>[<span class="hljs-built_in">int</span>], values: <span class="hljs-built_in">list</span>[<span class="hljs-built_in">int</span>], cap: <span class="hljs-built_in">int</span></span>) -&gt; <span class="hljs-built_in">tuple</span>[<span class="hljs-built_in">int</span>, <span class="hljs-built_in">list</span>[<span class="hljs-built_in">int</span>]]:
+    <span class="hljs-string">&quot;&quot;&quot;0/1 knapsack: best value AND the indices of the items taken. O(n * cap) time and space.&quot;&quot;&quot;</span>
+    n = <span class="hljs-built_in">len</span>(weights)
+    dp = [[<span class="hljs-number">0</span>] * (cap + <span class="hljs-number">1</span>) <span class="hljs-keyword">for</span> _ <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(n + <span class="hljs-number">1</span>)]
+    <span class="hljs-keyword">for</span> i <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(<span class="hljs-number">1</span>, n + <span class="hljs-number">1</span>):
+        w, v = weights[i - <span class="hljs-number">1</span>], values[i - <span class="hljs-number">1</span>]
+        <span class="hljs-keyword">for</span> c <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(cap + <span class="hljs-number">1</span>):
+            dp[i][c] = dp[i - <span class="hljs-number">1</span>][c]
+            <span class="hljs-keyword">if</span> w &lt;= c <span class="hljs-keyword">and</span> dp[i - <span class="hljs-number">1</span>][c - w] + v &gt; dp[i][c]:
+                dp[i][c] = dp[i - <span class="hljs-number">1</span>][c - w] + v
+    chosen, c = [], cap
+    <span class="hljs-keyword">for</span> i <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(n, <span class="hljs-number">0</span>, -<span class="hljs-number">1</span>):                      <span class="hljs-comment"># walk back from the answer cell</span>
+        <span class="hljs-keyword">if</span> dp[i][c] != dp[i - <span class="hljs-number">1</span>][c]:               <span class="hljs-comment"># the value changed: item i-1 was taken</span>
+            chosen.append(i - <span class="hljs-number">1</span>)
+            c -= weights[i - <span class="hljs-number">1</span>]
+    <span class="hljs-keyword">return</span> dp[n][cap], chosen[::-<span class="hljs-number">1</span>]</code></pre>
+</details>
+
+<p><strong>Counting the optimal answers</strong> (&quot;how many longest chains?&quot;) uses a second array <code>cnt[i]</code>: when a new best for <code>i</code> appears, copy the count; when a tie appears, add it (LC 673).</p>
+</details>
+
+<details>
+<summary>13. Proving greedy wrong (or right) quickly</summary>
+
+<p>Before writing DP, interviewers like hearing &quot;my first idea was greedy; here&#39;s why it fails&quot;. Two methods:</p>
+<p><strong>1. Hand-made counterexamples.</strong> Make the greedy choice look attractive but block better combinations:</p>
+<ul>
+<li>0/1 knapsack, greedy by value per weight: weights <code>[10, 20, 30]</code>, values <code>[60, 100, 120]</code>, capacity 50. Greedy takes items 0 and 1 (value 160, then item 2 doesn&#39;t fit). The best is items 1 and 2: 220.</li>
+<li>Weighted interval scheduling, greedy by earliest end: intervals <code>[0, 2)</code> worth 1 and <code>[1, 10)</code> worth 100. Greedy takes the first and then can&#39;t take the second.</li>
+<li>&quot;Take the largest available value first&quot; with a blocking rule: a huge item that blocks two medium items whose sum is larger.</li>
+</ul>
+<p><strong>2. Random search against a brute force.</strong> Write a tiny exhaustive solver (all subsets, all orders), then try thousands of small random inputs. This finds a counterexample in seconds, and it is exactly how this page&#39;s code is tested.</p>
+<pre><code><span class="hljs-keyword">from</span> itertools <span class="hljs-keyword">import</span> combinations
+
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">knapsack_greedy_by_ratio</span>(<span class="hljs-params">weights: <span class="hljs-built_in">list</span>[<span class="hljs-built_in">int</span>], values: <span class="hljs-built_in">list</span>[<span class="hljs-built_in">int</span>], cap: <span class="hljs-built_in">int</span></span>) -&gt; <span class="hljs-built_in">int</span>:
+    <span class="hljs-string">&quot;&quot;&quot;Tempting but WRONG for 0/1 knapsack: take items by best value/weight first.&quot;&quot;&quot;</span>
+    total = <span class="hljs-number">0</span>
+    <span class="hljs-keyword">for</span> w, v <span class="hljs-keyword">in</span> <span class="hljs-built_in">sorted</span>(<span class="hljs-built_in">zip</span>(weights, values), key=<span class="hljs-keyword">lambda</span> wv: wv[<span class="hljs-number">1</span>] / wv[<span class="hljs-number">0</span>], reverse=<span class="hljs-literal">True</span>):
+        <span class="hljs-keyword">if</span> w &lt;= cap:
+            cap -= w
+            total += v
+    <span class="hljs-keyword">return</span> total
+
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">knapsack_brute</span>(<span class="hljs-params">weights: <span class="hljs-built_in">list</span>[<span class="hljs-built_in">int</span>], values: <span class="hljs-built_in">list</span>[<span class="hljs-built_in">int</span>], cap: <span class="hljs-built_in">int</span></span>) -&gt; <span class="hljs-built_in">int</span>:
+    <span class="hljs-string">&quot;&quot;&quot;Try every subset: O(2^n * n). The ground truth for small n.&quot;&quot;&quot;</span>
+    best, n = <span class="hljs-number">0</span>, <span class="hljs-built_in">len</span>(weights)
+    <span class="hljs-keyword">for</span> r <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(n + <span class="hljs-number">1</span>):
+        <span class="hljs-keyword">for</span> combo <span class="hljs-keyword">in</span> combinations(<span class="hljs-built_in">range</span>(n), r):
+            <span class="hljs-keyword">if</span> <span class="hljs-built_in">sum</span>(weights[i] <span class="hljs-keyword">for</span> i <span class="hljs-keyword">in</span> combo) &lt;= cap:
+                best = <span class="hljs-built_in">max</span>(best, <span class="hljs-built_in">sum</span>(values[i] <span class="hljs-keyword">for</span> i <span class="hljs-keyword">in</span> combo))
+    <span class="hljs-keyword">return</span> best
+
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">find_counterexample</span>(<span class="hljs-params">fast, exact, make_input, tries: <span class="hljs-built_in">int</span> = <span class="hljs-number">10_000</span>, seed: <span class="hljs-built_in">int</span> = <span class="hljs-number">0</span></span>):
+    <span class="hljs-string">&quot;&quot;&quot;First random input (a tuple of arguments) where fast(*args) != exact(*args), or None.&quot;&quot;&quot;</span>
+    rng = random.Random(seed)
+    <span class="hljs-keyword">for</span> _ <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(tries):
+        args = make_input(rng)
+        <span class="hljs-keyword">if</span> fast(*args) != exact(*args):
+            <span class="hljs-keyword">return</span> args
+    <span class="hljs-keyword">return</span> <span class="hljs-literal">None</span></code></pre>
+<p><strong>Proving greedy right</strong> (when it is): the <strong>exchange argument</strong>. Take any optimal answer that differs from greedy&#39;s at the first choice; swap in greedy&#39;s choice and show the answer doesn&#39;t get worse. Repeat until it equals greedy&#39;s. If you can&#39;t make the swap work, suspect DP. (The Greedy pattern, #122 to #129, is full of this.)</p>
+<p><strong>Fractional knapsack</strong> (you may take part of an item) <strong>is</strong> solved by greedy-by-ratio. The 0/1 restriction is what breaks greedy: a good test of whether you understand why.</p>
+</details>
+
+</details>
+
+<details>
+<summary><b>🐍 Python toolkit for this pattern</b></summary>
+
+<p><strong>Building DP tables:</strong></p>
+<table>
+<thead>
+<tr>
+<th>Code</th>
+<th>Cost</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>[0] * (n + 1)</code></td>
+<td><code>O(n)</code></td>
+<td>1-D table; <code>n + 1</code> cells so that <code>dp[n]</code> (the full prefix) exists</td>
+</tr>
+<tr>
+<td><code>[[0] * m for _ in range(n)]</code></td>
+<td><code>O(n · m)</code></td>
+<td>2-D table; each row is a separate list</td>
+</tr>
+<tr>
+<td><code>[[0] * m] * n</code></td>
+<td><code>O(n)</code></td>
+<td><strong>wrong</strong>: <code>n</code> references to ONE row; writing <code>dp[1][0]</code> changes every row</td>
+</tr>
+<tr>
+<td><code>[False] * (t + 1)</code></td>
+<td><code>O(t)</code></td>
+<td>&quot;reachable&quot; table for sums</td>
+</tr>
+<tr>
+<td><code>dp[-1]</code></td>
+<td><code>O(1)</code></td>
+<td>last cell; but <code>dp[i - 1]</code> with <code>i = 0</code> silently reads the last cell too, no error</td>
+</tr>
+<tr>
+<td><code>max(dp)</code> / <code>max(dp, default=0)</code></td>
+<td><code>O(n)</code></td>
+<td>answer for &quot;best ending at i&quot; states; <code>default</code> avoids <code>ValueError</code> on an empty list</td>
+</tr>
+</tbody></table>
+<p><strong>functools:</strong></p>
+<table>
+<thead>
+<tr>
+<th>Tool</th>
+<th>Cost</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>@cache</code></td>
+<td><code>O(1)</code> average per lookup, plus hashing the arguments</td>
+<td>3.9+; unbounded; arguments must be hashable</td>
+</tr>
+<tr>
+<td><code>@lru_cache(maxsize=None)</code></td>
+<td>same</td>
+<td>the pre-3.9 spelling of <code>@cache</code></td>
+</tr>
+<tr>
+<td><code>@lru_cache(maxsize=k)</code></td>
+<td><code>O(1)</code> per call, evicts old entries</td>
+<td>too small a <code>k</code> makes the DP exponential again</td>
+</tr>
+<tr>
+<td><code>f.cache_clear()</code></td>
+<td><code>O(size)</code></td>
+<td>between test cases when the function reads outside data</td>
+</tr>
+<tr>
+<td><code>f.cache_info()</code></td>
+<td><code>O(1)</code></td>
+<td><code>hits</code>, <code>misses</code>, <code>currsize</code>: misses = number of distinct states computed</td>
+</tr>
+</tbody></table>
+<p><strong>bisect</strong> (sorted lists, for patience sorting and &quot;first index ≥ x&quot; jumps):</p>
+<table>
+<thead>
+<tr>
+<th>Call</th>
+<th>Cost</th>
+<th>Returns</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>bisect_left(a, x)</code></td>
+<td><code>O(log n)</code></td>
+<td>first index with <code>a[i] &gt;= x</code></td>
+</tr>
+<tr>
+<td><code>bisect_right(a, x)</code></td>
+<td><code>O(log n)</code></td>
+<td>first index with <code>a[i] &gt; x</code></td>
+</tr>
+<tr>
+<td><code>insort(a, x)</code></td>
+<td><code>O(n)</code> (the list shift)</td>
+<td>inserts in order; not <code>O(log n)</code></td>
+</tr>
+</tbody></table>
+<p><strong>Numbers:</strong></p>
+<ul>
+<li><strong>Python ints never overflow</strong>, so counts can grow to hundreds of digits silently; additions then cost <code>O(digits)</code>. If the problem says &quot;modulo <code>10^9 + 7</code>&quot;, take <code>% MOD</code> after <strong>every</strong> addition or multiplication, not only at the end. Python&#39;s <code>%</code> always returns a non-negative result for a positive modulus (<code>-3 % 7 == 4</code>), so subtraction under a modulus is safe in Python (in C++ or Java it isn&#39;t).</li>
+<li><strong><code>float(&quot;inf&quot;)</code> / <code>math.inf</code></strong> as &quot;impossible&quot; in min-DPs works (<code>inf + 1 == inf</code>, comparisons with ints work), but the result becomes a <code>float</code> if it ever wins, and returning <code>inf</code> instead of <code>-1</code> is a classic wrong answer. An integer sentinel like <code>amount + 1</code> (bigger than any real answer) keeps everything an int. For max-DPs use <code>float(&quot;-inf&quot;)</code> or a very negative int.</li>
+<li><strong><code>pow(base, exp, mod)</code></strong>: fast modular power, <code>O(log exp)</code>. <code>pow(x, -1, mod)</code> gives a modular inverse (3.8+), useful for counting formulas.</li>
+</ul>
+<p><strong>itertools:</strong> <code>accumulate(nums)</code> gives prefix sums in <code>O(n)</code> (range sums in <code>O(1)</code> afterwards); <code>combinations</code> and <code>product</code> write brute-force checkers in two lines.</p>
+<p><strong>sys:</strong> <code>sys.getrecursionlimit()</code> is 1000 by default (and <code>@cache</code> on 3.11 and older reaches only about 500, because its C wrapper counts too). <code>sys.setrecursionlimit</code> helps a hand-written dict memo on 3.11+, but not <code>@cache</code> on 3.12+ (stuck near depth 3 300), and with <code>@cache</code> on 3.11 (or any deep recursion on 3.10 and older) it can crash the interpreter. Technique 3 has the measured table. Iterative tabulation has no such limit.</p>
+<p><strong>Memory:</strong> a list of <code>10^7</code> Python ints is about 80 MB of pointers (small ints are shared objects). A 2-D table of <code>10^4 × 10^4</code> doesn&#39;t fit; that&#39;s when rolling rows is mandatory, not optional.</p>
+</details>
+
+<details>
+<summary><b>⚖️ Trade-offs &amp; complexity cheat sheet</b></summary>
+
+<p><strong>Memo vs table vs rolling (decision rule):</strong></p>
+<ul>
+<li>First draft, or the state space is sparse (only a few states are reachable), or the order is awkward: <strong>top-down</strong>.</li>
+<li>Depth could pass about 1000 in Python, or speed matters: <strong>bottom-up</strong>.</li>
+<li>The recurrence only looks back a fixed distance, and you don&#39;t need to rebuild the answer: <strong>roll it</strong>.</li>
+<li>You must return the choices, not just the value: keep the table or parent pointers.</li>
+</ul>
+<p><strong>Templates on this page:</strong></p>
+<table>
+<thead>
+<tr>
+<th>Technique</th>
+<th>Time</th>
+<th>Extra space</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Fibonacci, memo or table</td>
+<td><code>O(n)</code></td>
+<td><code>O(n)</code></td>
+</tr>
+<tr>
+<td>Fibonacci, rolling</td>
+<td><code>O(n)</code></td>
+<td><code>O(1)</code></td>
+</tr>
+<tr>
+<td>Fibonacci mod p, fast doubling</td>
+<td><code>O(log n)</code></td>
+<td><code>O(log n)</code> (recursion)</td>
+</tr>
+<tr>
+<td>Linear recurrence of order <code>k</code></td>
+<td><code>O(n · k)</code></td>
+<td><code>O(k)</code> rolled</td>
+</tr>
+<tr>
+<td>Min Cost For Tickets (by day)</td>
+<td><code>O(D)</code>, D = last day</td>
+<td><code>O(D)</code></td>
+</tr>
+<tr>
+<td>Take or skip on a line</td>
+<td><code>O(n)</code></td>
+<td><code>O(n)</code>, or <code>O(1)</code> rolled when it looks back a fixed distance</td>
+</tr>
+<tr>
+<td>0/1 knapsack</td>
+<td><code>O(n · W)</code></td>
+<td><code>O(n · W)</code> table, <code>O(W)</code> one row</td>
+</tr>
+<tr>
+<td>Unbounded knapsack / coin problems</td>
+<td><code>O(n · W)</code></td>
+<td><code>O(W)</code></td>
+</tr>
+<tr>
+<td>Subset sums with a Python-int bitset</td>
+<td><code>O(n · S / w)</code> machine-word operations (CPython stores ints in 30-bit digits, so <code>w = 30</code>)</td>
+<td><code>O(S)</code> bits</td>
+</tr>
+<tr>
+<td>Segmentation, pieces up to length <code>L</code></td>
+<td><code>O(n · L)</code> checks, each <code>O(L)</code> for slicing and hashing</td>
+<td><code>O(n)</code></td>
+</tr>
+<tr>
+<td>&quot;Best ending at i&quot; over all <code>j</code></td>
+<td><code>O(n²)</code></td>
+<td><code>O(n)</code></td>
+</tr>
+<tr>
+<td>Patience sorting</td>
+<td><code>O(n log n)</code></td>
+<td><code>O(n)</code></td>
+</tr>
+<tr>
+<td>Expand around center</td>
+<td><code>O(n²)</code> worst</td>
+<td><code>O(1)</code></td>
+</tr>
+<tr>
+<td>Interval DP on a string</td>
+<td><code>O(n²)</code></td>
+<td><code>O(n²)</code></td>
+</tr>
+<tr>
+<td>Kadane (max, or max and min)</td>
+<td><code>O(n)</code></td>
+<td><code>O(1)</code></td>
+</tr>
+<tr>
+<td>Brute force over subsets (for checking)</td>
+<td><code>O(2^n · n)</code></td>
+<td><code>O(n)</code></td>
+</tr>
+</tbody></table>
+<p><strong>What input sizes allow (Python, about 10^7 simple steps per second):</strong> <code>n ≤ 20</code> → <code>O(2^n)</code> brute force is fine; <code>n ≤ 1000</code> to <code>5000</code> → <code>O(n²)</code> DP; <code>n ≤ 10^5</code> or more → <code>O(n)</code> or <code>O(n log n)</code>; <code>n · W ≤ 10^7</code> → knapsack table.</p>
+<p><strong>Say the complexity out loud like this:</strong> &quot;There are <code>n</code> states, each tries at most <code>k</code> choices in <code>O(1)</code>, so <code>O(n · k)</code> time; the table is <code>O(n)</code>, and since each state only reads the previous two, I can roll it to <code>O(1)</code>.&quot;</p>
+</details>
+
+<details>
+<summary><b>🎤 Pattern-level interviewer questions</b></summary>
+
+<details>
+<summary>Q: What is dynamic programming, and how is it different from divide and conquer and from greedy?</summary>
+
+<p>DP solves a problem from the answers of smaller subproblems and stores each answer so it&#39;s computed once. It needs <strong>overlapping subproblems</strong> (the same subproblem is needed many times, otherwise storing is useless) and <strong>optimal substructure</strong> (the best overall answer is built from best sub-answers). <strong>Divide and conquer</strong> (merge sort) also splits into subproblems, but they don&#39;t overlap, so there is nothing to reuse. <strong>Greedy</strong> makes one choice per step and never reconsiders; it&#39;s DP where you can prove only one choice ever needs to be tried. DP tries every choice at every step, but thanks to storage the total work is states × choices instead of exponential.</p>
+</details>
+
+<details>
+<summary>Q: Top-down or bottom-up: which do you write, and why?</summary>
+
+<p>Both have the same complexity. Top-down is the brute-force recursion plus a cache: easiest to derive, computes only reachable states, and finds the evaluation order for you. Bottom-up is faster in Python (no call overhead), has no recursion-depth problem, and makes space optimization (rolling) visible. My habit: state the recurrence, write top-down if it&#39;s quicker to get right, then convert to bottom-up when the interviewer asks or when <code>n</code> can exceed about 1000 (Python&#39;s recursion limit; and <code>@cache</code> can&#39;t go past about 3 300 deep even with a raised limit on 3.12+, or about 500 at the default limit on 3.11).</p>
+</details>
+
+<details>
+<summary>Q: How do you get the time and space complexity of a DP?</summary>
+
+<p>Time = number of distinct states × work per state (the number of choices times the cost of each, including hidden costs like string slicing). Space = number of states stored, plus recursion depth for top-down. Example: amounts <code>0..T</code> with <code>m</code> coin types: <code>T + 1</code> states × <code>m</code> choices = <code>O(T · m)</code> time, <code>O(T)</code> space. With memoization, <code>cache_info().misses</code> is literally the number of states computed, a nice way to check.</p>
+</details>
+
+<details>
+<summary>Q: Knapsack is O(n · W). Why is it called pseudo-polynomial and why is knapsack still NP-hard?</summary>
+
+<p>The input size counts the digits of <code>W</code>, about <code>log W</code> bits, not <code>W</code> itself. <code>O(n · W)</code> is exponential in the number of bits: add one decimal digit to <code>W</code> and the work multiplies by 10. So the DP is only fast when the numbers are small. No algorithm polynomial in the bit length is known (that&#39;s NP-hardness). Workarounds for big <code>W</code>: DP over <strong>values</strong> instead of weights (if values are small), meet in the middle for <code>n ≤ 40</code> (about <code>O(2^(n/2) · n)</code>), or approximation schemes (FPTAS).</p>
+</details>
+
+<details>
+<summary>Q: In a 1-D knapsack, why does the inner loop go downward for 0/1 and upward for unbounded?</summary>
+
+<p>The 1-D array holds two rows at once: cells not yet updated in this pass still mean &quot;without the current item&quot;, cells already updated mean &quot;with it possibly used&quot;. For <code>dp[c] = best(dp[c], dp[c - w] + v)</code> we read the smaller index <code>c - w</code>. Going <strong>downward</strong>, <code>c - w</code> hasn&#39;t been updated yet, so we read the old row: the item is used at most once. Going <strong>upward</strong>, <code>c - w</code> was already updated with this item, so we may add it again: unlimited use. Getting the direction wrong silently changes which problem you solved.</p>
+</details>
+
+<details>
+<summary>Q: When counting ways, why does swapping the two loops change the answer?</summary>
+
+<p>With parts in the outer loop, all uses of part 1 are decided before part 2 is even considered, so each multiset is built in exactly one order: combinations. With the total in the outer loop, <code>ways[t]</code> sums over every possible <strong>last</strong> part, and different last parts give different sequences: permutations (ordered). For parts <code>{1, 2}</code> and total 3: 2 combinations, 3 permutations. Always ask &quot;is <code>1 + 2</code> the same as <code>2 + 1</code> here?&quot; before coding.</p>
+</details>
+
+<details>
+<summary>Q: Your solution uses a table. Can you reduce the space?</summary>
+
+<p>If <code>dp[i]</code> only reads a fixed window (<code>dp[i - 1]</code>, <code>dp[i - 2]</code>), keep just that window: <code>O(1)</code>. If a 2-D table&#39;s row only reads the previous row, keep two rows (or one row with the right loop direction, as in knapsack): <code>O(W)</code> instead of <code>O(n · W)</code>. Costs: you lose the ability to rebuild the actual choices (keep parent pointers, or recompute), and the code is easier to get wrong (update order, tuple assignment). &quot;Best ending at <code>i</code> over all <code>j &lt; i</code>&quot; can&#39;t be rolled, because any earlier state may be needed.</p>
+</details>
+
+<details>
+<summary>Q: Return the actual solution (the items, the subsequence, the split), not just the number.</summary>
+
+<p>Store parent pointers (which earlier state or which choice produced the best value) while filling the table, then walk back from the answer&#39;s state to a base case and reverse. Or keep the full table and, at each state, check which choice reproduces its value (knapsack: <code>dp[i][c] != dp[i - 1][c]</code> means item <code>i - 1</code> was taken). Same time complexity; space becomes the full table or <code>O(n)</code> pointers. If all optimal solutions are wanted, that&#39;s backtracking guided by the table, and the output can be exponential.</p>
+</details>
+
+<details>
+<summary>Q: How do you convince me greedy doesn't work here? And when does it?</summary>
+
+<p>Give a small counterexample where the locally best choice blocks a better combination (0/1 knapsack by ratio: weights <code>[10, 20, 30]</code>, values <code>[60, 100, 120]</code>, capacity 50: greedy 160, best 220). If none comes to mind, a brute force plus a random search finds one in seconds. Greedy is right when an <strong>exchange argument</strong> works: any optimal solution can be changed step by step into the greedy one without getting worse (interval scheduling by earliest end, fractional knapsack). If you can&#39;t prove it, use DP: it&#39;s always correct when the state captures everything the future depends on.</p>
+</details>
+
+<details>
+<summary>Q: n is 10^18 and the answer is a linear recurrence modulo 10^9 + 7. What now?</summary>
+
+<p>An <code>O(n)</code> loop is impossible. A linear recurrence of order <code>k</code> is a <code>k × k</code> matrix applied <code>n</code> times; compute the matrix power by repeated squaring in <code>O(k³ log n)</code>. For Fibonacci, the fast-doubling identities do it with a few multiplications per bit (technique 5, <code>fib_mod_fast</code>). Apply <code>% mod</code> after every multiplication to keep numbers small.</p>
+</details>
+
+<details>
+<summary>Q: Why do problems ask for answers modulo 10^9 + 7, and where do you apply the modulo?</summary>
+
+<p>Counts grow exponentially (the number of ways to climb 1000 stairs has about 209 digits). Languages with fixed-size integers would overflow; the modulus keeps numbers small, and <code>10^9 + 7</code> is prime and fits in 32 bits, and the product of two such values fits in 64 bits. Apply it after <strong>every</strong> addition and multiplication inside the DP, not just at the end: Python wouldn&#39;t overflow, but huge integers make every step slower. Never take the modulo of an intermediate result you then compare with <code>&lt;</code> or <code>max</code> (the modulo breaks ordering): modulo is for counting DPs, not for optimization DPs.</p>
+</details>
+
+<details>
+<summary>Q: How do you choose the state? What if one index isn't enough?</summary>
+
+<p>Ask: &quot;to make the remaining decisions optimally, what do I need to know about the past?&quot; If the future depends only on the position, <code>dp[i]</code> suffices. If it also depends on something else (the last item taken, whether you hold a stock, how many operations remain, the remaining capacity), add that to the state, as a second index or as a few separate variables (a state machine). Keep the state as small as possible: every extra dimension multiplies the work. If the future depends on the full set of earlier choices, the state is a bitmask (only for <code>n ≤ 20</code>) or DP is the wrong tool.</p>
+</details>
+
+<details>
+<summary>Q: Count ways, minimum cost, is it possible: what changes between these versions of one DP?</summary>
+
+<p>Only the &quot;combine&quot; operation and the base values. Counting: <code>+</code> over choices, base 1 for the empty case, 0 for impossible. Minimum: <code>min</code> over choices plus the step&#39;s cost, base 0, impossible = infinity (or a big sentinel). Possible: <code>or</code> over choices, base True. Maximum: <code>max</code>, impossible = minus infinity. The state, transitions and order stay the same. This is a good thing to say out loud: it shows you see the structure, and lets you answer follow-ups like &quot;now count the cheapest ones&quot; (keep a (cost, count) pair per state).</p>
+</details>
+
+<details>
+<summary>Q: Why does the recursion in DP have to be on a DAG? What if the states form a cycle?</summary>
+
+<p>DP computes each state from states that are &quot;smaller&quot; in some order; draw states as vertices and dependencies as edges, and you need a DAG (directed acyclic graph) so there is an order to fill them in (a topological order). Memoized recursion on a cycle recurses forever (or returns a half-computed value). If the &quot;dependencies&quot; have cycles (like shortest paths in a graph with cycles), use a graph algorithm instead: BFS, Dijkstra, or Bellman-Ford (which is itself a DP over &quot;number of edges used&quot;, which breaks the cycle by adding a dimension).</p>
+</details>
+
+<details>
+<summary>Q: Your memoized solution crashes with RecursionError on large inputs. Fix it.</summary>
+
+<p>Python&#39;s limit is 1000 frames. Options: (1) convert to bottom-up, the real fix; (2) <code>sys.setrecursionlimit</code>, which works for a plain dict memo on 3.11+ but not for <code>@cache</code>-decorated functions on 3.12+ (they fail around depth 3 300), and with <code>@cache</code> on 3.11 (or any deep recursion on 3.10 and older) can crash the interpreter; (3) warm up the cache in increasing order (call <code>f(0), f(1), ..., f(n)</code> in a loop so each call is shallow), a neat trick when the order is obvious. Say (1) and mention (3).</p>
+</details>
+
+<details>
+<summary>Q: Your brute force passes a running total down and updates a global best. How do you memoize it?</summary>
+
+<p>You can&#39;t, as written: the result of a call depends on the accumulated arguments (the running total, the path so far) and on a global, so the same position reached with different totals is a different call, and the &quot;answer&quot; isn&#39;t returned at all. Rewrite the recursion so each call <strong>returns</strong> the best answer for the <strong>remaining</strong> problem and takes only what the future depends on: change <code>explore(i, total_so_far)</code> that writes <code>best = max(best, total_so_far)</code> into <code>best_from(i)</code> that returns <code>max(take + best_from(next), best_from(i + 1))</code>, and add the past total at the caller. Now the arguments are the state, the return value is <code>dp[state]</code>, and a cache works. Rule of thumb: fewer arguments means fewer states; an argument that only carries &quot;what happened so far&quot; usually doesn&#39;t belong in the state.</p>
+</details>
+
+<details>
+<summary>Q: Which is faster here, top-down or bottom-up, and can top-down ever win?</summary>
+
+<p>Same big-O. Bottom-up is usually faster in Python by a constant factor (no function calls, no hashing). Top-down wins when only a small part of the state space is reachable from the start: it computes only the states the recursion actually visits, while a table fills every cell (for example, a value <code>T = 10^9</code> where each move replaces <code>t</code> by <code>t // 2</code> or <code>t // 3</code>: only numbers of the form <code>T // (2^a · 3^b)</code> are ever reached, about <code>O(log² T)</code> states, while a table of size <code>T</code> is impossible).</p>
+</details>
+
+<details>
+<summary>Q: How would this DP run on a huge input that doesn't fit in memory, or on many machines?</summary>
+
+<p>Rolling DP is naturally streaming: when <code>dp[i]</code> only needs the last few states, read the input once and keep <code>O(1)</code> or <code>O(k)</code> memory (Kadane-style or Fibonacci-style DPs work on a stream). Tables with <code>n · W</code> cells are split by rows: each row depends only on the previous one, so a row can be computed in parallel across machines (each cell of the row is independent given the previous row), with one synchronization per item. Interval DPs parallelize along diagonals (all ranges of the same length are independent).</p>
+</details>
+
+</details>
+
+<details>
+<summary><b>🪤 Classic traps</b></summary>
+
+<ul>
+<li><strong>Not defining the state in words</strong> → a recurrence that mixes two meanings (&quot;best up to i&quot; vs &quot;best ending at i&quot;). Write the one-sentence definition first; check every line of code against it.</li>
+<li><strong>Off-by-one in the table size</strong> → <code>dp = [0] * n</code> but the answer is <code>dp[n]</code>: <code>IndexError</code>, or worse, reading <code>dp[-1]</code>. When the state is a prefix length or an amount <code>0..T</code>, allocate <code>n + 1</code> or <code>T + 1</code> cells.</li>
+<li><strong>Negative indices read silently</strong> → <code>dp[i - 2]</code> with <code>i = 1</code> reads <code>dp[-1]</code>, the last cell, with no error. Guard with <code>if i &gt;= 2</code> or start the loop after the base cases.</li>
+<li><strong>Wrong base case</strong> → <code>dp[0] = 0</code> for a counting DP (everything becomes 0), or <code>dp[0] = 1</code> where the empty case shouldn&#39;t count. Test on <code>n = 0, 1, 2</code> by hand.</li>
+<li><strong>Answer location</strong> → returning <code>dp[n - 1]</code> when the state is &quot;ends at i&quot; (the best may end earlier: return <code>max(dp)</code>), or returning <code>max(dp)</code> when the answer must use the whole input.</li>
+<li><strong>Wrong iteration order</strong> → reading a state before it&#39;s filled. If <code>dp[i]</code> reads <code>dp[i + 1]</code>, loop from right to left.</li>
+<li><strong>Wrong loop direction in a 1-D knapsack</strong> → upward reuses items (wrong for 0/1), downward forbids reuse (wrong for unbounded).</li>
+<li><strong>Wrong loop nesting when counting</strong> → coins outer counts combinations, amount outer counts permutations. Ask whether order matters.</li>
+<li><strong>Mutable default argument</strong> → <code>def f(n, memo={})</code> shares one memo between all calls (and between test cases): stale or wrong answers. Use <code>memo=None</code>, or an inner function with <code>@cache</code>.</li>
+<li><strong>A recursion that accumulates instead of returning</strong> → <code>explore(i, total_so_far)</code> plus a global best can&#39;t be memoized (the key includes the past). Make each call return the answer for the rest of the input, from the state alone.</li>
+<li><strong>Cache that outlives one input</strong> → module-level <code>@cache</code> reading global or instance data; call <code>cache_clear()</code> or define the cached function inside the solver.</li>
+<li><strong>Unhashable arguments</strong> → <code>@cache</code> on a function taking a list raises <code>TypeError: unhashable type: &#39;list&#39;</code>. Pass indices (best) or tuples.</li>
+<li><strong>Passing slices into the recursion</strong> → <code>f(nums[1:])</code> copies the list at every call: <code>O(n²)</code> time and the cache key is a whole tuple. Pass an index instead.</li>
+<li><strong><code>float(&quot;inf&quot;)</code> leaking into the answer</strong> → returning <code>inf</code> (or a float) where <code>-1</code> was required. Use an integer sentinel bigger than any real answer, and convert at the end.</li>
+<li><strong>Modulo in the wrong place</strong> → only at the end (slow huge ints), or inside a <code>max</code>/<code>min</code> (modulo breaks comparisons), or forgetting it in one branch.</li>
+<li><strong>Rolling update order</strong> → <code>a = b; b = a + b</code> uses the new <code>a</code>. Use tuple assignment or a temporary.</li>
+<li><strong><code>[[0] * m] * n</code> for a 2-D table</strong> → shared rows; one write changes a whole column.</li>
+<li><strong>Greedy that &quot;works on the examples&quot;</strong> → the official examples are often greedy-friendly. Search for a counterexample (technique 13) before trusting it.</li>
+<li><strong>Recursion depth</strong> → memoized recursion over 10^4 states fails in Python; <code>@cache</code> fails near depth 500 at the default limit on 3.11, and around depth 3 300 even with a raised limit on 3.12+. Go bottom-up.</li>
+<li><strong>Mistaking subsequence for subarray</strong> → &quot;best ending at i&quot; over all <code>j &lt; i</code> (subsequence) vs only <code>i - 1</code> (subarray). Re-read the statement.</li>
+<li><strong>Empty input</strong> → <code>max([])</code> raises <code>ValueError</code>; <code>nums[0]</code> raises <code>IndexError</code>. Handle <code>n = 0</code> first or use <code>max(..., default=0)</code>.</li>
+<li><strong>Optimizing too early</strong> → coding the rolled <code>O(1)</code> version first makes bugs hard to find. Write the clear table, test it, then roll it.</li>
+</ul>
+</details>
+
+<details>
+<summary><b>🗺️ Problems in this pattern (NeetCode 150) and what each one teaches</b></summary>
+
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Problem</th>
+<th>Difficulty</th>
+<th>What it teaches (no solution)</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>99</td>
+<td><a href="https://leetcode.com/problems/climbing-stairs/">Climbing Stairs (70)</a></td>
+<td>Easy</td>
+<td>The &quot;hello world&quot; of DP: from a slow recursion to memo, table and rolling variables.</td>
+</tr>
+<tr>
+<td>100</td>
+<td><a href="https://leetcode.com/problems/min-cost-climbing-stairs/">Min Cost Climbing Stairs (746)</a></td>
+<td>Easy</td>
+<td>Same shape, but minimizing a cost; choosing exactly what the start and the &quot;top&quot; mean.</td>
+</tr>
+<tr>
+<td>101</td>
+<td><a href="https://leetcode.com/problems/house-robber/">House Robber (198)</a></td>
+<td>Medium</td>
+<td>Take-or-skip decisions where one choice restricts the next.</td>
+</tr>
+<tr>
+<td>102</td>
+<td><a href="https://leetcode.com/problems/house-robber-ii/">House Robber II (213)</a></td>
+<td>Medium</td>
+<td>Handling a circular constraint by reducing to the line version.</td>
+</tr>
+<tr>
+<td>103</td>
+<td><a href="https://leetcode.com/problems/longest-palindromic-substring/">Longest Palindromic Substring (5)</a></td>
+<td>Medium</td>
+<td>Palindrome structure; when a non-table approach beats the table.</td>
+</tr>
+<tr>
+<td>104</td>
+<td><a href="https://leetcode.com/problems/palindromic-substrings/">Palindromic Substrings (647)</a></td>
+<td>Medium</td>
+<td>Counting over all substrings efficiently; reusing the previous problem&#39;s idea.</td>
+</tr>
+<tr>
+<td>105</td>
+<td><a href="https://leetcode.com/problems/decode-ways/">Decode Ways (91)</a></td>
+<td>Medium</td>
+<td>Counting ways to cut a string; edge cases with zeros decide the whole problem.</td>
+</tr>
+<tr>
+<td>106</td>
+<td><a href="https://leetcode.com/problems/coin-change/">Coin Change (322)</a></td>
+<td>Medium</td>
+<td>Why greedy fails; minimum over reusable choices; signaling &quot;impossible&quot;.</td>
+</tr>
+<tr>
+<td>107</td>
+<td><a href="https://leetcode.com/problems/maximum-product-subarray/">Maximum Product Subarray (152)</a></td>
+<td>Medium</td>
+<td>Contiguous &quot;ending here&quot; states when signs can flip the order of values.</td>
+</tr>
+<tr>
+<td>108</td>
+<td><a href="https://leetcode.com/problems/word-break/">Word Break (139)</a></td>
+<td>Medium</td>
+<td>Prefix states with a dictionary; the hidden cost of string slicing and lookups.</td>
+</tr>
+<tr>
+<td>109</td>
+<td><a href="https://leetcode.com/problems/longest-increasing-subsequence/">Longest Increasing Subsequence (300)</a></td>
+<td>Medium</td>
+<td>Subsequence DP over all earlier positions, and a classic faster follow-up.</td>
+</tr>
+<tr>
+<td>110</td>
+<td><a href="https://leetcode.com/problems/partition-equal-subset-sum/">Partition Equal Subset Sum (416)</a></td>
+<td>Medium</td>
+<td>Reframing a question about two groups into a question about one; deciding over subsets in pseudo-polynomial time.</td>
+</tr>
+</tbody></table>
+<p><strong>Suggested order:</strong> 99, 100 (recipe and space rolling), 101, 102 (take or skip), 106 (choices with reuse), 110 (each item once), 105, 108 (cutting strings), 109 (subsequences), 107 (ending here), 103, 104 (palindromes).</p>
+<p><strong>DP elsewhere in the 150:</strong> 2-D DP (#111 to #121) uses the same recipe with two indices (grids, two strings, knapsack with counting). #122 Maximum Subarray and #123 Jump Game (Greedy) have DP solutions that greedy beats. #117 Longest Increasing Path In a Matrix is memoized DFS on a DAG, combining Graphs and DP. #59 Binary Tree Maximum Path Sum (Trees) is DP on a tree (each node returns its best &quot;ending here&quot; value).</p>
+</details>
+
+<details>
+<summary><b>➕ Beyond the 150: other problems in this pattern worth knowing</b></summary>
+
+<p><strong>Linear recurrences and steps</strong></p>
+<ul>
+<li><a href="https://leetcode.com/problems/fibonacci-number/">Fibonacci Number (509)</a> and <a href="https://leetcode.com/problems/n-th-tribonacci-number/">N-th Tribonacci Number (1137)</a> (Easy): technique 1 and 5.</li>
+<li><a href="https://leetcode.com/problems/domino-and-tromino-tiling/">Domino and Tromino Tiling (790)</a>: a tiling recurrence with an extra &quot;partial&quot; state; modulo.</li>
+<li><a href="https://leetcode.com/problems/count-vowels-permutation/">Count Vowels Permutation (1220)</a> (Hard): five rolling counters as a state machine.</li>
+<li><a href="https://leetcode.com/problems/knight-dialer/">Knight Dialer (935)</a>: counting walks of length <code>n</code> on a tiny graph.</li>
+</ul>
+<p><strong>Take or skip, state machines</strong></p>
+<ul>
+<li><a href="https://leetcode.com/problems/delete-and-earn/">Delete and Earn (740)</a>: reduce to a take-or-skip line after bucketing values.</li>
+<li><a href="https://leetcode.com/problems/solving-questions-with-brainpower/">Solving Questions With Brainpower (2140)</a>: technique 6.</li>
+<li><a href="https://leetcode.com/problems/best-time-to-buy-and-sell-stock-with-transaction-fee/">Best Time to Buy and Sell Stock with Transaction Fee (714)</a>: two-state machine (holding or not).</li>
+<li><a href="https://leetcode.com/problems/paint-house/">Paint House (256)</a> (premium): a few colors as the extra state.</li>
+</ul>
+<p><strong>Knapsack and coins</strong></p>
+<ul>
+<li><a href="https://leetcode.com/problems/combination-sum-iv/">Combination Sum IV (377)</a>: ordered counting (permutations).</li>
+<li><a href="https://leetcode.com/problems/perfect-squares/">Perfect Squares (279)</a>: unbounded knapsack, minimizing the count.</li>
+<li><a href="https://leetcode.com/problems/last-stone-weight-ii/">Last Stone Weight II (1049)</a>: subset sum closest to half the total.</li>
+<li><a href="https://leetcode.com/problems/ones-and-zeroes/">Ones and Zeroes (474)</a>: 0/1 knapsack with two capacities (both loops downward).</li>
+<li><a href="https://leetcode.com/problems/minimum-cost-for-tickets/">Minimum Cost For Tickets (983)</a>: technique 2.</li>
+</ul>
+<p><strong>Segmentation</strong></p>
+<ul>
+<li><a href="https://leetcode.com/problems/integer-break/">Integer Break (343)</a>: technique 8.</li>
+<li><a href="https://leetcode.com/problems/word-break-ii/">Word Break II (140)</a> (Hard): return all segmentations (memoized backtracking; output can be exponential).</li>
+<li><a href="https://leetcode.com/problems/palindrome-partitioning-ii/">Palindrome Partitioning II (132)</a> (Hard): minimum cuts with a palindrome table.</li>
+<li><a href="https://leetcode.com/problems/decode-ways-ii/">Decode Ways II (639)</a> (Hard): wildcards multiply the cases; modulo.</li>
+</ul>
+<p><strong>Subsequences (&quot;ending at i&quot;)</strong></p>
+<ul>
+<li><a href="https://leetcode.com/problems/largest-divisible-subset/">Largest Divisible Subset (368)</a>: technique 9, with reconstruction.</li>
+<li><a href="https://leetcode.com/problems/number-of-longest-increasing-subsequence/">Number of Longest Increasing Subsequence (673)</a>: length and count arrays together.</li>
+<li><a href="https://leetcode.com/problems/russian-doll-envelopes/">Russian Doll Envelopes (354)</a> (Hard): sort cleverly, then patience sorting.</li>
+<li><a href="https://leetcode.com/problems/longest-arithmetic-subsequence-of-given-difference/">Longest Arithmetic Subsequence of Given Difference (1218)</a>: &quot;ending at value v&quot; in a dict, <code>O(n)</code>.</li>
+<li><a href="https://leetcode.com/problems/longest-string-chain/">Longest String Chain (1048)</a>: ending-at DP over words sorted by length.</li>
+</ul>
+<p><strong>Contiguous &quot;ending here&quot;</strong></p>
+<ul>
+<li><a href="https://leetcode.com/problems/maximum-sum-circular-subarray/">Maximum Sum Circular Subarray (918)</a>: total minus the worst subarray.</li>
+<li><a href="https://leetcode.com/problems/maximum-subarray-sum-with-one-deletion/">Maximum Subarray Sum with One Deletion (1186)</a>: two states per position.</li>
+</ul>
+<p><strong>Palindromes and intervals (2-D preview)</strong></p>
+<ul>
+<li><a href="https://leetcode.com/problems/longest-palindromic-subsequence/">Longest Palindromic Subsequence (516)</a>: technique 10.</li>
+<li><a href="https://leetcode.com/problems/palindrome-partitioning/">Palindrome Partitioning (131)</a> (Backtracking, #74 in the 150): uses a palindrome table to speed up the search.</li>
+</ul>
+<p><strong>Greedy vs DP</strong></p>
+<ul>
+<li><a href="https://leetcode.com/problems/jump-game-ii/">Jump Game II (45)</a> (#124, Greedy): <code>O(n²)</code> DP works, the greedy BFS-like scan is <code>O(n)</code>.</li>
+<li><a href="https://leetcode.com/problems/non-overlapping-intervals/">Non-overlapping Intervals (435)</a>: greedy by end beats the LIS-style DP.</li>
+</ul>
+<p><strong>Sources:</strong></p>
+<ul>
+<li><a href="https://techinterviewhandbook.org/algorithms/dynamic-programming">Tech Interview Handbook: Dynamic programming cheatsheet</a>: DP for optimization problems, keeping only the last two values or rows to save space, the essential and recommended practice list (Climbing Stairs, Coin Change, House Robber, LIS, Partition Equal Subset Sum, Word Break, Combination Sum IV, Decode Ways).</li>
+<li><a href="https://www.techinterview.org/post/3233461350/dynamic-programming-knapsack-patterns/">techinterview.org: Dynamic Programming Knapsack Patterns</a>: reverse inner loop for 0/1, forward for unbounded; coins-outer counts combinations, amount-outer counts permutations; subset sum as boolean knapsack; LC 494, 1049, 474 as variants.</li>
+<li><a href="https://github.com/aatalyk/Dynamic-Programming-Patterns">aatalyk: Dynamic Programming Patterns</a> (the well-known LeetCode discuss post): the families &quot;minimum/maximum path to a target&quot;, &quot;distinct ways&quot;, &quot;merging intervals&quot;, &quot;DP on strings&quot;, &quot;decision making&quot;, with their generic recurrences and problem lists.</li>
+<li><a href="https://interviewing.io/dynamic-programming-interview-questions">interviewing.io: Dynamic Programming Interview Questions &amp; Tips</a>: common mistakes (jumping to DP when greedy suffices, global variables and extra arguments that block memoization, keeping the recursive function dependent only on its parameters), acyclic dependencies, and expecting a space-reduction follow-up.</li>
+<li>Measured on CPython 3.11.18, 3.12.3 and 3.13.18 in this environment: at the default limit, a dict memo fails just under depth 1000 everywhere, <code>@cache</code> just under 500 on 3.11 and just under 1000 on 3.12/3.13; with <code>sys.setrecursionlimit(10**6)</code>, <code>@functools.cache</code> raises <code>RecursionError</code> at depth 3332 (3.12, 3.13) and segfaults 3.11 between depth 10 000 and 15 000, while a plain dict memo reaches depth 100 000 on all three.</li>
+<li>Own expertise for the rest (the 5-step recipe, proofs of loop-direction and loop-order rules, patience sorting, expand-around-center, fast doubling, exchange arguments, pseudo-polynomial time). Every code block is verified in <code>_pattern_test.py</code>.</li>
+</ul>
+</details></div>
+  </section>
+
+  <nav class="pager" aria-label="Other patterns">
+    <a href="../advanced-graphs/"><small>← Previous pattern</small>Advanced Graphs</a>
+    <a class="nx" href="../2-d-dp/"><small>Next pattern →</small>2-D Dynamic Programming</a>
+  </nav>
+</div>
+
+</main>
+<footer class="foot"><div class="wrap">
+  <span>NeetCode Visual Lab · 150 problems · 18 patterns · built from Shashank's study notes</span>
+  <span>Problems are from the <a href="https://neetcode.io/roadmap">NeetCode 150 roadmap</a>. Your progress is saved in this browser only.</span>
+</div></footer>
+<script src="../../assets/site.js"></script>
+</body>
+</html>

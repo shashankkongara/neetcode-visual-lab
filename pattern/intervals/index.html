@@ -1,0 +1,1499 @@
+<!DOCTYPE html>
+<html lang="en" data-root="../../" data-up="../../#roadmap">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Intervals · NeetCode Visual Lab</title>
+<meta name="description" content="Intervals: Sort them once, then sweep from left to right. 6 NeetCode problems with step-by-step visual walkthroughs.">
+<meta property="og:title" content="Intervals · NeetCode Visual Lab">
+<meta property="og:description" content="Intervals: Sort them once, then sweep from left to right. 6 NeetCode problems with step-by-step visual walkthroughs.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#0d0f14">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%236b6ef0'/%3E%3Cpath d='M16 9v6M16 15c0 4-7 3-7 8M16 15c0 4 7 3 7 8' fill='none' stroke='white' stroke-width='2.2' stroke-linecap='round'/%3E%3Ccircle cx='16' cy='8' r='2.6' fill='white'/%3E%3Ccircle cx='9' cy='24' r='2.6' fill='white'/%3E%3Ccircle cx='23' cy='24' r='2.6' fill='white'/%3E%3C/svg%3E">
+<link rel="preload" href="../../assets/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/site.css">
+<script>(function(){var t;try{t=localStorage.getItem("lab-theme")}catch(e){}document.documentElement.dataset.theme=(t==="light"||t==="dark")?t:"dark";})();</script>
+</head>
+<body>
+<a class="sr" href="#main">Skip to content</a>
+<header class="nav"><div class="wrap">
+  <a class="brand" href="../../"><svg width="26" height="26" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#6b6ef0"/><path d="M16 9v6M16 15c0 4-7 3-7 8M16 15c0 4 7 3 7 8" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/><circle cx="16" cy="8" r="2.6" fill="#fff"/><circle cx="9" cy="24" r="2.6" fill="#fff"/><circle cx="23" cy="24" r="2.6" fill="#fff"/></svg><span>NeetCode Visual Lab</span></a>
+  <nav class="nav-links" aria-label="Site">
+    <a href="../../#roadmap">Roadmap</a>
+    <a href="../../patterns/">Patterns</a>
+    <a href="../../lab/">Lab</a>
+  </nav>
+  <div class="nav-right">
+    <button class="search-btn" data-search aria-label="Search problems and patterns"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><span class="lbl">Search problems…</span><kbd>/</kbd></button>
+    <button class="icon-btn" data-theme-toggle aria-label="Switch between dark and light"><svg class="only-dark" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><svg class="only-light" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
+  </div>
+</div></header>
+<main id="main">
+
+<div class="wrap">
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../#roadmap">Roadmap</a><span aria-hidden="true">›</span><span>Intervals</span></nav>
+  <header class="phero">
+    <div><span class="eyebrow">Pattern 16 of 18 · problems #130–135</span>
+      <h1>Intervals</h1><p class="lead">Sort them once, then sweep from left to right.</p></div>
+    <div class="ring" id="ring" role="img" aria-label="Your progress in this pattern"><div><b>0/6</b><span>solved</span></div></div>
+  </header>
+  <div class="tiles">
+    <section class="tile"><h2>What it is</h2><p>An interval is a start and an end: a meeting, a booking, a range. Once the intervals are sorted, most questions only need you to compare each interval with the one you are currently building or keeping, instead of with every other interval.</p><p>Builds on <a href="../heap-priority-queue/">Heap / Priority Queue</a>.</p></section>
+    <section class="tile"><h2>Spot it when you see</h2><ul><li>Meetings, schedules, bookings, ranges</li><li>Overlap, merge, insert, conflict</li><li>&quot;Minimum number of rooms&quot; or &quot;remove the fewest&quot;</li><li>Pairs of [start, end]</li></ul></section>
+    <section class="tile"><h2>The key move</h2><p>Sort first, and choose the sort key on purpose. Two intervals overlap when the later one starts before the earlier one ends (decide whether touching ends count).</p></section>
+  </div>
+
+  <section class="block" id="problems" style="padding-top:44px">
+    <div class="block-head"><div><span class="eyebrow">Problems</span><h2>6 problems, in roadmap order</h2>
+      <p>Open a problem to read it, try it, and then step through every approach. Solutions stay locked until you type SHOW ME.</p></div></div>
+    <div class="plist"><div class="prow" data-id="130"><span class="dot" aria-hidden="true"></span><span class="num">#130</span>
+<a class="title" href="../../lab/#/p/130">Insert Interval</a><span class="pill medium">Medium</span>
+<span class="apps">5 approaches</span>
+<span class="links"><a href="https://neetcode.io/problems/insert-new-interval" target="_blank" rel="noopener">NeetCode ↗</a><a href="https://leetcode.com/problems/insert-interval/" target="_blank" rel="noopener">LeetCode ↗</a></span></div><div class="prow" data-id="131"><span class="dot" aria-hidden="true"></span><span class="num">#131</span>
+<a class="title" href="../../lab/#/p/131">Merge Intervals</a><span class="pill medium">Medium</span>
+<span class="apps">5 approaches</span>
+<span class="links"><a href="https://neetcode.io/problems/merge-intervals" target="_blank" rel="noopener">NeetCode ↗</a><a href="https://leetcode.com/problems/merge-intervals/" target="_blank" rel="noopener">LeetCode ↗</a></span></div><div class="prow" data-id="132"><span class="dot" aria-hidden="true"></span><span class="num">#132</span>
+<a class="title" href="../../lab/#/p/132">Non Overlapping Intervals</a><span class="pill medium">Medium</span>
+<span class="apps">5 approaches</span>
+<span class="links"><a href="https://neetcode.io/problems/non-overlapping-intervals" target="_blank" rel="noopener">NeetCode ↗</a><a href="https://leetcode.com/problems/non-overlapping-intervals/" target="_blank" rel="noopener">LeetCode ↗</a></span></div><div class="prow" data-id="133"><span class="dot" aria-hidden="true"></span><span class="num">#133</span>
+<a class="title" href="../../lab/#/p/133">Meeting Rooms</a><span class="pill easy">Easy</span>
+<span class="apps">5 approaches</span>
+<span class="links"><a href="https://neetcode.io/problems/meeting-schedule" target="_blank" rel="noopener">NeetCode ↗</a><a href="https://leetcode.com/problems/meeting-rooms/" target="_blank" rel="noopener">LeetCode ↗</a></span></div><div class="prow" data-id="134"><span class="dot" aria-hidden="true"></span><span class="num">#134</span>
+<a class="title" href="../../lab/#/p/134">Meeting Rooms II</a><span class="pill medium">Medium</span>
+<span class="apps">6 approaches</span>
+<span class="links"><a href="https://neetcode.io/problems/meeting-schedule-ii" target="_blank" rel="noopener">NeetCode ↗</a><a href="https://leetcode.com/problems/meeting-rooms-ii/" target="_blank" rel="noopener">LeetCode ↗</a></span></div><div class="prow" data-id="135"><span class="dot" aria-hidden="true"></span><span class="num">#135</span>
+<a class="title" href="../../lab/#/p/135">Minimum Interval to Include Each Query</a><span class="pill hard">Hard</span>
+<span class="apps">4 approaches</span>
+<span class="links"><a href="https://neetcode.io/problems/minimum-interval-including-query" target="_blank" rel="noopener">NeetCode ↗</a><a href="https://leetcode.com/problems/minimum-interval-to-include-each-query/" target="_blank" rel="noopener">LeetCode ↗</a></span></div></div>
+  </section>
+
+  <section class="block playbook" id="playbook" style="padding-top:44px">
+    <div class="block-head"><div><span class="eyebrow">From your notes</span><h2>Interview playbook</h2>
+      <p>The full pattern guide: how to recognise it, the core techniques with Python templates, trade-offs, and the questions interviewers ask. Each part opens when you click it.</p></div></div>
+    <div class="callout"><p>💡 Interval problems look different on the surface (meetings, bookings, flights, balloons, ranges of numbers) but they reuse a small toolbox: one overlap test, a sort, and then one of a few scans (merge, two pointers, sweep line, heap of end times, difference array, sorted container). This page teaches the vocabulary first (closed vs half-open, the 6 ways two intervals can sit, the overlap test and its ≤ variants), then each tool with a tested template on a problem that is NOT in the 150. The proofs for interval scheduling (&quot;most non-overlapping&quot;, &quot;fewest arrows&quot;) are already on the Greedy page (15-greedy/_pattern.md, techniques 5 and 9), so this page links there instead of repeating them. Spoilers: some generic templates are, line for line, the answer to one of the six problems #130 to #135. Every such piece sits in a collapsed toggle whose title starts with 🛑 and names the problem. Everything else is safe to read before you start.</p>
+</div>
+    <div class="prose"><details>
+<summary><b>🔍 How to recognize it (signals in the problem statement)</b></summary>
+
+<p><strong>Glossary (terms used on this page):</strong></p>
+<ul>
+<li><strong>Interval</strong>: a pair <code>[start, end]</code> meaning &quot;every point from start to end&quot;. Meetings, bookings, ranges of numbers, a car trip from km 3 to km 7.</li>
+<li><strong>Closed interval</strong> <code>[s, e]</code>: includes both ends. <code>[1, 3]</code> contains 1, 2 (and everything in between) and 3.</li>
+<li><strong>Half-open interval</strong> <code>[s, e)</code>: includes <code>s</code>, excludes <code>e</code>. A meeting <code>[9, 10)</code> is over <strong>at</strong> 10, so another meeting can start at 10. Most time and booking problems are half-open, even when LeetCode writes them as <code>[s, e]</code>.</li>
+<li><strong>Touching</strong> (or adjacent): one interval ends exactly where the other starts, like <code>[1, 2]</code> and <code>[2, 3]</code>. Whether that is an overlap is the single most important question to ask.</li>
+<li><strong>Overlap</strong>: the two intervals share at least one point (closed) or a piece of positive length (half-open).</li>
+<li><strong>Disjoint</strong>: no overlap. A <strong>sorted disjoint list</strong> is a list of intervals sorted by start with no two overlapping: the normal form many problems give you or ask you for.</li>
+<li><strong>Merge</strong> (union): replace overlapping intervals by one interval that covers all of them.</li>
+<li><strong>Intersection</strong>: the part two intervals have in common: <code>[max(starts), min(ends)]</code>, if that is not empty.</li>
+<li><strong>Containment</strong> (nesting): one interval lies completely inside the other.</li>
+<li><strong>Event</strong>: one endpoint seen as a moment in time: &quot;at x, one interval starts (+1)&quot; or &quot;at x, one interval ends (−1)&quot;.</li>
+<li><strong>Sweep line</strong>: walk over the events from left to right like a vertical line moving across a timeline, keeping a small state (how many intervals are &quot;active&quot; right now).</li>
+<li><strong>Active interval</strong>: one that has started but not ended at the current sweep position.</li>
+<li><strong>Depth</strong> (overlap count): how many intervals contain a given point.</li>
+<li><strong>Difference array</strong>: an array where you write <code>+v</code> at a range&#39;s start and <code>−v</code> just after its end; a prefix sum then gives the value at every position.</li>
+<li><strong>Prefix sum</strong>: running total: <code>p[i] = a[0] + ... + a[i]</code>.</li>
+<li><strong>Coordinate compression</strong>: replace huge coordinates (up to <code>10^9</code>) by their rank <code>0, 1, 2, ...</code> among the coordinates that matter, so they fit in an array.</li>
+<li><strong>Offline queries</strong>: all queries are known in advance, so you may answer them in any order (for example sorted) and put the answers back in the original order. <strong>Online</strong>: each query must be answered before the next one arrives.</li>
+<li><strong>Heap</strong> (priority queue): gives the smallest item in <code>O(log n)</code> per push or pop (<code>heapq</code>).</li>
+<li><strong>Lazy deletion</strong>: leave stale items in a heap and throw them away only when they reach the top.</li>
+<li><strong>Sorted container</strong>: a list kept sorted under inserts and deletes (<code>SortedList</code> from the <code>sortedcontainers</code> library, or a plain list with <code>bisect</code>).</li>
+<li><strong>Interval tree / segment tree</strong>: trees that answer &quot;which intervals contain x / overlap this range&quot; or &quot;max depth in a range&quot; in <code>O(log n)</code>-ish time (technique 12).</li>
+<li><strong>Amortized</strong>: averaged over many operations. <strong>Stable sort</strong>: equal keys keep their input order (Python&#39;s sort is stable).</li>
+</ul>
+<p><strong>Signals in the problem statement:</strong></p>
+<ul>
+<li>The input is a list of <strong>pairs</strong> called intervals, meetings, bookings, ranges, trips, events, balloons, flowers, <code>[start, end]</code>, <code>[left, right]</code>, <code>[from, to]</code>.</li>
+<li>Words like <strong>overlap, conflict, merge, insert, free time, gap, busy, available, at the same time, simultaneously, cover, intersect, contain, schedule, book, double booking, rooms, platforms, capacity</strong>.</li>
+<li>&quot;<strong>How many at once</strong>&quot; / &quot;the most that overlap at one moment&quot; → depth: sweep line (technique 6) or heap of end times (technique 7).</li>
+<li>&quot;<strong>Can a person attend all</strong>&quot; / &quot;is there any conflict&quot; → the overlap test (technique 1); think about what sorting buys you (technique 2).</li>
+<li>&quot;<strong>Combine / union / simplify</strong>&quot; a set of ranges → merge.</li>
+<li>&quot;<strong>Add a range to a sorted list of ranges</strong>&quot; → insert (one pass, or a sorted container if it repeats).</li>
+<li>&quot;<strong>Common free time / common slots of two people</strong>&quot; → two pointers over two sorted lists (intersection) or a sweep.</li>
+<li>&quot;<strong>Fewest to remove / fewest arrows / points that hit every interval</strong>&quot; → interval scheduling greedy (proof on the Greedy page).</li>
+<li>&quot;<strong>Add v to every element from i to j</strong>, many times, then read the array&quot; → difference array.</li>
+<li>&quot;<strong>For each query point, how many / which smallest interval contains it</strong>&quot; → offline: sort queries and sweep; or binary search on sorted endpoints.</li>
+<li>&quot;<strong>Bookings arrive one at a time; accept or reject</strong>&quot; → sorted container (online).</li>
+<li>Coordinates up to <strong><code>10^9</code></strong> with <code>n ≤ 10^5</code> → don&#39;t build an array over the coordinates: sort events, or compress.</li>
+<li>Hidden intervals: a car&#39;s position and arrival time, the reach of a tap, the range of a sprinkler, <code>[x − r, x + r]</code> for a radius, a clip of a video. If you can turn each item into &quot;a start and an end&quot;, think intervals. (Two NeetCode 150 problems in other patterns hide intervals this way; they are named in the 🛑 toggle at the end of the 🗺️ section.)</li>
+</ul>
+<p><strong>Signals it is a different pattern wearing an interval costume:</strong></p>
+<ul>
+<li><strong>Weights or profits</strong> on intervals (&quot;maximum profit of non-overlapping jobs&quot;) → DP + binary search (Greedy page, interviewer questions: LC 1235).</li>
+<li><strong>Choose an order to merge or burst things, with costs that depend on neighbors</strong> (&quot;interval DP&quot; like Burst Balloons, #120 in 2-D DP) → DP over <code>[i, j]</code> subarrays. The word &quot;interval&quot; there means a subarray, not a time range.</li>
+<li><strong>Sum or minimum over a range of an array</strong> (&quot;range queries&quot;) → prefix sums, sparse table or segment tree: that&#39;s array range queries, a cousin of this pattern.</li>
+<li><strong>2-D rectangles</strong> (area of union, skyline) → a sweep line plus a heap or segment tree: same ideas, harder data structures.</li>
+</ul>
+<p><strong>The 30-second check before coding:</strong> (1) closed or half-open, and do touching intervals overlap? (2) is the input sorted, and may I modify it? (3) can <code>start == end</code> (empty / single point intervals)? (4) how big are <code>n</code> and the coordinates? (5) is it offline (all data given) or online (one at a time)? These five answers pick the technique.</p>
+</details>
+
+<details>
+<summary><b>🧰 Core techniques &amp; Python templates</b></summary>
+
+<p>Every Python block on this page is copied verbatim into <code>_pattern_test.py</code> and checked against a slow, obviously correct reference (usually &quot;mark every integer point&quot; or &quot;try every pair&quot;) on thousands of small random inputs.</p>
+<details>
+<summary>1. Vocabulary: closed vs half-open, touching endpoints, and the overlap test</summary>
+
+<p><strong>Two conventions:</strong></p>
+<table>
+<thead>
+<tr>
+<th>Convention</th>
+<th>Written</th>
+<th>Contains</th>
+<th>Do <code>[1, 2]</code> and <code>[2, 3]</code> overlap?</th>
+<th>Typical problems</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Closed</td>
+<td><code>[s, e]</code></td>
+<td><code>s ≤ x ≤ e</code></td>
+<td><strong>Yes</strong>, they share the point 2</td>
+<td>ranges of integers (Summary Ranges), balloons and arrows (LC 452), interval intersections (LC 986), Merge Intervals</td>
+</tr>
+<tr>
+<td>Half-open</td>
+<td><code>[s, e)</code></td>
+<td><code>s ≤ x &lt; e</code></td>
+<td><strong>No</strong>, the first one is over at 2</td>
+<td>meetings, bookings (My Calendar), car trips (passengers leave at <code>to</code>), Non-overlapping Intervals</td>
+</tr>
+</tbody></table>
+<p>LeetCode almost always writes <code>[s, e]</code> even for half-open data. Read the examples to find out which one is meant, and say it out loud: &quot;I&#39;ll treat these as half-open, so a meeting ending at 10 doesn&#39;t conflict with one starting at 10. Is that right?&quot;</p>
+<p><strong>Length:</strong> half-open <code>[s, e)</code> has length <code>e − s</code>. Closed integer <code>[s, e]</code> contains <code>e − s + 1</code> integers. Mixing these up is a classic off-by-one.</p>
+<p><strong>Converting closed integer intervals to half-open:</strong> <code>[s, e]</code> over integers is the same set as <code>[s, e + 1)</code>. After this, every formula on this page works in its half-open form. (Not for real numbers: there is no &quot;next number&quot; after <code>e</code>.)</p>
+<p><strong>The overlap test.</strong> Two intervals <code>a</code> and <code>b</code> overlap exactly when <strong>each one starts before the other one ends</strong>:</p>
+<ul>
+<li>half-open: <code>a_start &lt; b_end and b_start &lt; a_end</code></li>
+<li>closed: <code>a_start &lt;= b_end and b_start &lt;= a_end</code> (touching counts)</li>
+</ul>
+<p>Why: they do NOT overlap only if <code>a</code> is completely left of <code>b</code> (<code>a_end &lt;= b_start</code> for half-open) or completely right (<code>b_end &lt;= a_start</code>). Negate &quot;left or right&quot; and you get the test above (De Morgan). Same thing in one line: <code>max(a_start, b_start) &lt; min(a_end, b_end)</code> (the later start is before the earlier end). Replace <code>&lt;</code> by <code>&lt;=</code> for closed.</p>
+<p><strong>Fine print:</strong> the half-open test assumes non-empty intervals (<code>s &lt; e</code>). An empty interval like <code>[3, 3)</code> contains no point, yet <code>overlaps([3, 3], [1, 5])</code> returns <code>True</code>. If empty intervals can appear, drop them first or also check <code>s &lt; e</code> for both.</p>
+<p><strong>The ≤ variants in one table:</strong></p>
+<table>
+<thead>
+<tr>
+<th>Question</th>
+<th>Half-open <code>[s, e)</code></th>
+<th>Closed <code>[s, e]</code></th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Overlap?</td>
+<td><code>a0 &lt; b1 and b0 &lt; a1</code></td>
+<td><code>a0 &lt;= b1 and b0 &lt;= a1</code></td>
+</tr>
+<tr>
+<td>Overlap with positive length?</td>
+<td>same as above</td>
+<td><code>a0 &lt; b1 and b0 &lt; a1</code></td>
+</tr>
+<tr>
+<td><code>a</code> entirely before <code>b</code>?</td>
+<td><code>a1 &lt;= b0</code></td>
+<td><code>a1 &lt; b0</code></td>
+</tr>
+<tr>
+<td><code>a</code> contains <code>b</code>?</td>
+<td><code>a0 &lt;= b0 and b1 &lt;= a1</code></td>
+<td><code>a0 &lt;= b0 and b1 &lt;= a1</code></td>
+</tr>
+<tr>
+<td>Intersection (if not empty)</td>
+<td><code>[max(a0, b0), min(a1, b1))</code>, empty if <code>lo &gt;= hi</code></td>
+<td><code>[max(a0, b0), min(a1, b1)]</code>, empty if <code>lo &gt; hi</code></td>
+</tr>
+<tr>
+<td>Overlap length</td>
+<td><code>max(0, min(a1, b1) - max(a0, b0))</code></td>
+<td>for integers: <code>max(0, min(a1, b1) - max(a0, b0) + 1)</code></td>
+</tr>
+<tr>
+<td>Can be merged into one?</td>
+<td>overlap <strong>or touching</strong>: <code>a0 &lt;= b1 and b0 &lt;= a1</code></td>
+<td>overlap: <code>a0 &lt;= b1 and b0 &lt;= a1</code> (for integers, also <code>a1 + 1 == b0</code> if &quot;adjacent integers&quot; should merge, like Summary Ranges)</td>
+</tr>
+</tbody></table>
+<p>Note the last row: even for half-open data, <code>[1, 2)</code> and <code>[2, 3)</code> can be <strong>merged</strong> into <code>[1, 3)</code> (their union has no gap), although they don&#39;t <strong>overlap</strong>. Read which question the problem asks.</p>
+<p>This first block also holds the imports used by the whole page.</p>
+<pre><code><span class="hljs-keyword">import</span> heapq
+<span class="hljs-keyword">import</span> random
+<span class="hljs-keyword">from</span> bisect <span class="hljs-keyword">import</span> bisect_left, bisect_right
+<span class="hljs-keyword">from</span> collections <span class="hljs-keyword">import</span> defaultdict
+<span class="hljs-keyword">from</span> itertools <span class="hljs-keyword">import</span> accumulate
+<span class="hljs-keyword">from</span> typing <span class="hljs-keyword">import</span> <span class="hljs-type">Optional</span>
+
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">overlaps</span>(<span class="hljs-params">a: <span class="hljs-built_in">list</span>[<span class="hljs-built_in">int</span>], b: <span class="hljs-built_in">list</span>[<span class="hljs-built_in">int</span>], closed: <span class="hljs-built_in">bool</span> = <span class="hljs-literal">False</span></span>) -&gt; <span class="hljs-built_in">bool</span>:
+    <span class="hljs-string">&quot;&quot;&quot;Do intervals a and b share at least one point?
+    Half-open [s, e) (closed=False): touching, like [1, 2) and [2, 3), is NOT an overlap.
+    Closed [s, e] (closed=True): touching IS an overlap (both contain the shared point).&quot;&quot;&quot;</span>
+    <span class="hljs-keyword">if</span> closed:
+        <span class="hljs-keyword">return</span> a[<span class="hljs-number">0</span>] &lt;= b[<span class="hljs-number">1</span>] <span class="hljs-keyword">and</span> b[<span class="hljs-number">0</span>] &lt;= a[<span class="hljs-number">1</span>]
+    <span class="hljs-keyword">return</span> a[<span class="hljs-number">0</span>] &lt; b[<span class="hljs-number">1</span>] <span class="hljs-keyword">and</span> b[<span class="hljs-number">0</span>] &lt; a[<span class="hljs-number">1</span>]
+
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">intersection</span>(<span class="hljs-params">a: <span class="hljs-built_in">list</span>[<span class="hljs-built_in">int</span>], b: <span class="hljs-built_in">list</span>[<span class="hljs-built_in">int</span>]</span>) -&gt; <span class="hljs-type">Optional</span>[<span class="hljs-built_in">list</span>[<span class="hljs-built_in">int</span>]]:
+    <span class="hljs-string">&quot;&quot;&quot;Common part of two CLOSED intervals, or None: the later start and the earlier end.
+    (For half-open intervals use lo &lt; hi instead of lo &lt;= hi.)&quot;&quot;&quot;</span>
+    lo, hi = <span class="hljs-built_in">max</span>(a[<span class="hljs-number">0</span>], b[<span class="hljs-number">0</span>]), <span class="hljs-built_in">min</span>(a[<span class="hljs-number">1</span>], b[<span class="hljs-number">1</span>])
+    <span class="hljs-keyword">return</span> [lo, hi] <span class="hljs-keyword">if</span> lo &lt;= hi <span class="hljs-keyword">else</span> <span class="hljs-literal">None</span></code></pre>
+</details>
+
+<details>
+<summary>2. The 6 relative positions of two intervals (with a picture)</summary>
+
+<p>Draw any two intervals <code>a</code> and <code>b</code> on a line. If no endpoints are equal, there are exactly <strong>6</strong> ways they can sit (3, and the same 3 with <code>a</code> and <code>b</code> swapped). (If endpoints may be equal, the full list has <strong>13</strong> cases, called Allen&#39;s interval relations: the extra 7 are &quot;touching&quot; both ways, same start both ways, same end both ways, and identical. You don&#39;t need the names; the boundary list below covers them.)</p>
+<pre><code>1. a before b                 a: [=====)
+   (no overlap)               b:          [=====)
+
+2. a overlaps the start of b  a: [========)
+   (partial overlap)          b:      [========)
+
+3. a contains b               a: [===============)
+   (nesting)                  b:     [=====)
+
+4. b before a                 a:          [=====)
+                              b: [=====)
+
+5. b overlaps the start of a  a:      [========)
+                              b: [========)
+
+6. b contains a               a:     [=====)
+                              b: [===============)</code></pre>
+<p><strong>Why this picture matters:</strong> almost every interval bug is a case you forgot. When you write a condition, run through all 6 (plus the boundary cases below) in your head. After sorting by start (so <code>a</code> starts first), only cases 1, 2 and 3 can happen, which is <strong>why sorting simplifies everything</strong>: one comparison of <code>b_start</code> with <code>a_end</code> separates &quot;no overlap&quot; (case 1) from &quot;overlap&quot; (cases 2 and 3), and case 3 is the reason you must write <code>max(a_end, b_end)</code> when merging, not just <code>b_end</code>.</p>
+<p><strong>Boundary cases (equal endpoints) to test every time:</strong></p>
+<ul>
+<li><strong>Touching:</strong> <code>a_end == b_start</code>. Case 1 for half-open, an overlap of one point for closed.</li>
+<li><strong>Same start:</strong> <code>[1, 5)</code> and <code>[1, 3)</code>. Sorting by start puts them in either order (by end as a tie-break if you sort tuples), and then case 3 or 6.</li>
+<li><strong>Same end:</strong> <code>[1, 5)</code> and <code>[3, 5)</code>. Containment.</li>
+<li><strong>Identical intervals:</strong> containment both ways.</li>
+<li><strong>Empty or single-point intervals</strong> <code>[3, 3)</code> / <code>[3, 3]</code>: ask whether they can appear.</li>
+</ul>
+<pre><code><span class="hljs-keyword">def</span> <span class="hljs-title function_">relation</span>(<span class="hljs-params">a: <span class="hljs-built_in">list</span>[<span class="hljs-built_in">int</span>], b: <span class="hljs-built_in">list</span>[<span class="hljs-built_in">int</span>]</span>) -&gt; <span class="hljs-built_in">str</span>:
+    <span class="hljs-string">&quot;&quot;&quot;Which of the 6 positions? Half-open [s, e): touching counts as &#x27;before&#x27;.
+    Equal intervals are reported as &#x27;a contains b&#x27;.&quot;&quot;&quot;</span>
+    <span class="hljs-keyword">if</span> a[<span class="hljs-number">1</span>] &lt;= b[<span class="hljs-number">0</span>]:
+        <span class="hljs-keyword">return</span> <span class="hljs-string">&quot;a before b&quot;</span>
+    <span class="hljs-keyword">if</span> b[<span class="hljs-number">1</span>] &lt;= a[<span class="hljs-number">0</span>]:
+        <span class="hljs-keyword">return</span> <span class="hljs-string">&quot;b before a&quot;</span>
+    <span class="hljs-keyword">if</span> a[<span class="hljs-number">0</span>] &lt;= b[<span class="hljs-number">0</span>] <span class="hljs-keyword">and</span> b[<span class="hljs-number">1</span>] &lt;= a[<span class="hljs-number">1</span>]:
+        <span class="hljs-keyword">return</span> <span class="hljs-string">&quot;a contains b&quot;</span>
+    <span class="hljs-keyword">if</span> b[<span class="hljs-number">0</span>] &lt;= a[<span class="hljs-number">0</span>] <span class="hljs-keyword">and</span> a[<span class="hljs-number">1</span>] &lt;= b[<span class="hljs-number">1</span>]:
+        <span class="hljs-keyword">return</span> <span class="hljs-string">&quot;b contains a&quot;</span>
+    <span class="hljs-keyword">if</span> a[<span class="hljs-number">0</span>] &lt; b[<span class="hljs-number">0</span>]:
+        <span class="hljs-keyword">return</span> <span class="hljs-string">&quot;a overlaps the start of b&quot;</span>     <span class="hljs-comment"># a0 &lt; b0 &lt; a1 &lt; b1</span>
+    <span class="hljs-keyword">return</span> <span class="hljs-string">&quot;b overlaps the start of a&quot;</span>         <span class="hljs-comment"># b0 &lt; a0 &lt; b1 &lt; a1</span></code></pre>
+</details>
+
+<details>
+<summary>3. Sort by start vs sort by end (and sorting tuples vs objects)</summary>
+
+<p>Sorting is the first line of most interval solutions: it costs <code>O(n log n)</code> and turns a &quot;compare every pair&quot; <code>O(n²)</code> problem into a single left-to-right scan. <strong>Which key</strong> you sort by depends on the question:</p>
+<table>
+<thead>
+<tr>
+<th>Question</th>
+<th>Sort by</th>
+<th>Why</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Union / merge, any conflict at all, insert, gaps and free time, covering a range with few intervals, &quot;process in time order&quot; (rooms, simulations)</td>
+<td><strong>start</strong></td>
+<td>Scanning by start time is &quot;walking forward in time&quot;: once you pass a point, no later interval can start before it, so the current block&#39;s end is all you need to remember</td>
+</tr>
+<tr>
+<td>Choose the most non-overlapping intervals, fewest to remove, fewest arrows / points that hit all intervals</td>
+<td>see the 🛑 toggle below</td>
+<td>it&#39;s the key idea of #132</td>
+</tr>
+<tr>
+<td>Remove covered intervals (LC 1288)</td>
+<td>start ascending, then <strong>end descending</strong> for ties</td>
+<td>a tie-break that puts the longer one first, so the shorter one is seen as &quot;covered&quot;</td>
+</tr>
+<tr>
+<td>Two sorted lists (intersection, LC 986)</td>
+<td>already sorted: no sort, two pointers</td>
+<td></td>
+</tr>
+<tr>
+<td>Queries (&quot;for each point&quot;)</td>
+<td>intervals by start <strong>and</strong> queries by value</td>
+<td>offline sweep (technique 9)</td>
+</tr>
+</tbody></table>
+<p><strong>Ties.</strong> Python sorts lists and tuples <strong>element by element</strong>: <code>sorted([[1, 5], [1, 3], [0, 9]])</code> gives <code>[[0, 9], [1, 3], [1, 5]]</code> (start first, then end). With <code>key=lambda iv: iv[0]</code> ties keep their input order (stable). Usually any tie order works; when it doesn&#39;t (LC 1288, the sweep line in technique 6), write the tie-break explicitly in the key, e.g. <code>key=lambda iv: (iv[0], -iv[1])</code>.</p>
+<p><strong>Tuples vs objects.</strong> LeetCode gives <code>List[List[int]]</code>, which sorts directly. NeetCode&#39;s versions of Meeting Rooms (#133, #134) give a list of <code>Interval</code> <strong>objects</strong> with <code>.start</code> and <code>.end</code>. Objects don&#39;t support <code>&lt;</code> unless their class defines it, so <code>sorted(intervals)</code> raises <code>TypeError: &#39;&lt;&#39; not supported</code>. Always pass a key: <code>sorted(intervals, key=lambda iv: iv.start)</code>. The same problem hits <code>heapq</code>: push <code>(iv.end, i, iv)</code> with a unique index <code>i</code> in front of the object, never the bare object.</p>
+<pre><code><span class="hljs-keyword">class</span> <span class="hljs-title class_">Interval</span>:
+    <span class="hljs-string">&quot;&quot;&quot;The shape NeetCode uses for the Meeting Rooms problems (no comparison methods).&quot;&quot;&quot;</span>
+
+    <span class="hljs-keyword">def</span> <span class="hljs-title function_">__init__</span>(<span class="hljs-params">self, start: <span class="hljs-built_in">int</span>, end: <span class="hljs-built_in">int</span></span>) -&gt; <span class="hljs-literal">None</span>:
+        <span class="hljs-variable language_">self</span>.start, <span class="hljs-variable language_">self</span>.end = start, end
+
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">sort_by_start</span>(<span class="hljs-params">intervals: <span class="hljs-built_in">list</span>[Interval]</span>) -&gt; <span class="hljs-built_in">list</span>[Interval]:
+    <span class="hljs-string">&quot;&quot;&quot;sorted(intervals) would raise TypeError: objects need an explicit key.&quot;&quot;&quot;</span>
+    <span class="hljs-keyword">return</span> <span class="hljs-built_in">sorted</span>(intervals, key=<span class="hljs-keyword">lambda</span> iv: (iv.start, iv.end))</code></pre>
+<details>
+<summary>🛑 Spoiler for #132 (Non-overlapping Intervals): which key for "most non-overlapping"</summary>
+
+<blockquote>
+<p>🛑 <b>This names the key idea of #132 Non-overlapping Intervals</b> (and of LC 452, Minimum Number of Arrows). Solve #132 first if you want to find it yourself.</p>
+</blockquote>
+<p>Sort by <strong>end</strong>. Take an interval if it doesn&#39;t overlap the last one taken. The one that ends first leaves the most room for the rest (&quot;greedy stays ahead&quot;). The proof, the code (<code>max_non_overlapping</code>) and the counterexamples for &quot;sort by start&quot; and &quot;sort by length&quot; are on the Greedy page: 15-greedy/_pattern.md, technique 3 (counterexamples), technique 5 (the stays-ahead proof) and technique 9 (the 🛑 toggle with the code). #132&#39;s answer is <code>n</code> minus that count. LC 452 (arrows) is the same loop where touching balloons can share an arrow, so the comparison becomes strict (<code>start &gt; last_end</code> to need a new arrow). Sorting by start also works for these problems, but only with an extra rule (when two overlap, keep the one that ends first), which is the same idea in disguise.</p>
+</details>
+
+</details>
+
+<details>
+<summary>4. Merging and inserting (the sorted disjoint normal form)</summary>
+
+<p>Many problems want the answer as a <strong>sorted disjoint list</strong>: sorted by start, no two overlapping (and usually no two touching either). Two operations produce it:</p>
+<ul>
+<li><strong>Merge:</strong> from any list of intervals, in any order. This operation is exactly #131, so how to do it is in the 🛑 toggle below.</li>
+<li><strong>Insert:</strong> one new interval into a list that is <strong>already</strong> sorted and disjoint. No sort needed: <code>O(n)</code>, because the output has to be written anyway. Binary search can find where the new interval goes in <code>O(log n)</code>, but copying the result is still <code>O(n)</code> (in Python, slicing a list copies it).</li>
+</ul>
+<p><strong>Normal form, per problem:</strong> ask whether touching intervals should be merged in the output (<code>[1, 2]</code> and <code>[2, 3]</code> into <code>[1, 3]</code>). For Merge Intervals and Insert Interval on LeetCode they are. For integer ranges like Summary Ranges and Data Stream as Disjoint Intervals (technique 10), even <code>[1, 2]</code> and <code>[3, 4]</code> merge, because no integer is missing between them.</p>
+<details>
+<summary>🛑 Spoiler for #131 (Merge Intervals): the merge template</summary>
+
+<blockquote>
+<p>🛑 <b>This function solves #131 Merge Intervals.</b> Solve it first if you want to find it yourself. (The same code is also behind a 🛑 toggle on the Greedy page.)</p>
+</blockquote>
+<p>Sort by start, then walk once and either extend the last block or start a new one: <code>O(n log n)</code> for the sort, <code>O(n)</code> for the walk. The two decisions inside (the same two appear in #130&#39;s insert): (1) the overlap-or-touch test against the <strong>last block</strong>, from technique 1 (<code>&lt;</code> or <code>&lt;=</code>); (2) the new end is the <strong>max</strong> of the two ends, because of case 3 (containment) in technique 2.</p>
+<pre><code><span class="hljs-keyword">def</span> <span class="hljs-title function_">merge_intervals</span>(<span class="hljs-params">intervals: <span class="hljs-built_in">list</span>[<span class="hljs-built_in">list</span>[<span class="hljs-built_in">int</span>]]</span>) -&gt; <span class="hljs-built_in">list</span>[<span class="hljs-built_in">list</span>[<span class="hljs-built_in">int</span>]]:
+    <span class="hljs-string">&quot;&quot;&quot;Union of closed intervals [s, e]. Sort by start; extend the last block while they overlap.&quot;&quot;&quot;</span>
+    merged: <span class="hljs-built_in">list</span>[<span class="hljs-built_in">list</span>[<span class="hljs-built_in">int</span>]] = []
+    <span class="hljs-keyword">for</span> s, e <span class="hljs-keyword">in</span> <span class="hljs-built_in">sorted</span>(intervals):
+        <span class="hljs-keyword">if</span> merged <span class="hljs-keyword">and</span> s &lt;= merged[-<span class="hljs-number">1</span>][<span class="hljs-number">1</span>]:           <span class="hljs-comment"># overlaps (or touches) the last block</span>
+            merged[-<span class="hljs-number">1</span>][<span class="hljs-number">1</span>] = <span class="hljs-built_in">max</span>(merged[-<span class="hljs-number">1</span>][<span class="hljs-number">1</span>], e)   <span class="hljs-comment"># max: the new one may end inside it</span>
+        <span class="hljs-keyword">else</span>:
+            merged.append([s, e])                   <span class="hljs-comment"># a new list: never alias the input&#x27;s lists</span>
+    <span class="hljs-keyword">return</span> merged</code></pre>
+</details>
+
+<details>
+<summary>🛑 Spoiler for #130 (Insert Interval): the three-phase insert</summary>
+
+<blockquote>
+<p>🛑 <b>This function solves #130 Insert Interval.</b> Solve it first if you want to find it yourself.</p>
+</blockquote>
+<p>Three phases over the sorted disjoint list: copy every interval that ends <strong>before</strong> the new one starts; absorb every interval that starts <strong>at or before</strong> the new one&#39;s end (grow the new one with min / max); copy the rest.</p>
+<pre><code><span class="hljs-keyword">def</span> <span class="hljs-title function_">insert_interval</span>(<span class="hljs-params">intervals: <span class="hljs-built_in">list</span>[<span class="hljs-built_in">list</span>[<span class="hljs-built_in">int</span>]], new: <span class="hljs-built_in">list</span>[<span class="hljs-built_in">int</span>]</span>) -&gt; <span class="hljs-built_in">list</span>[<span class="hljs-built_in">list</span>[<span class="hljs-built_in">int</span>]]:
+    <span class="hljs-string">&quot;&quot;&quot;intervals: sorted by start, disjoint, closed. Returns a new sorted disjoint list. O(n).&quot;&quot;&quot;</span>
+    out: <span class="hljs-built_in">list</span>[<span class="hljs-built_in">list</span>[<span class="hljs-built_in">int</span>]] = []
+    i, n = <span class="hljs-number">0</span>, <span class="hljs-built_in">len</span>(intervals)
+    s, e = new
+    <span class="hljs-keyword">while</span> i &lt; n <span class="hljs-keyword">and</span> intervals[i][<span class="hljs-number">1</span>] &lt; s:            <span class="hljs-comment"># entirely left of new (touching merges)</span>
+        out.append(<span class="hljs-built_in">list</span>(intervals[i]))
+        i += <span class="hljs-number">1</span>
+    <span class="hljs-keyword">while</span> i &lt; n <span class="hljs-keyword">and</span> intervals[i][<span class="hljs-number">0</span>] &lt;= e:           <span class="hljs-comment"># overlaps or touches new: absorb it</span>
+        s = <span class="hljs-built_in">min</span>(s, intervals[i][<span class="hljs-number">0</span>])
+        e = <span class="hljs-built_in">max</span>(e, intervals[i][<span class="hljs-number">1</span>])
+        i += <span class="hljs-number">1</span>
+    out.append([s, e])
+    out.extend(<span class="hljs-built_in">list</span>(iv) <span class="hljs-keyword">for</span> iv <span class="hljs-keyword">in</span> intervals[i:])    <span class="hljs-comment"># entirely right of new</span>
+    <span class="hljs-keyword">return</span> out</code></pre>
+</details>
+
+<details>
+<summary>🛑 Spoiler for #133 (Meeting Rooms): any conflict at all?</summary>
+
+<blockquote>
+<p>🛑 <b>This function solves #133 Meeting Rooms</b> (on NeetCode, pass key=lambda iv: iv.start because the input is Interval objects). Solve it first if you want to find it yourself.</p>
+</blockquote>
+<p>After sorting by start, if any two intervals overlap then some <strong>neighboring</strong> pair does (if <code>a</code> overlaps a later <code>c</code>, the interval <code>b</code> sorted between them starts before <code>c</code> starts, which is before <code>a</code> ends, so <code>a</code> and <code>b</code>, or <code>b</code> and <code>c</code>, already clash). So only neighbors need checking.</p>
+<pre><code><span class="hljs-keyword">def</span> <span class="hljs-title function_">can_attend_all</span>(<span class="hljs-params">intervals: <span class="hljs-built_in">list</span>[<span class="hljs-built_in">list</span>[<span class="hljs-built_in">int</span>]]</span>) -&gt; <span class="hljs-built_in">bool</span>:
+    <span class="hljs-string">&quot;&quot;&quot;True if no two half-open intervals overlap. Sort by start, check neighbors. O(n log n).&quot;&quot;&quot;</span>
+    iv = <span class="hljs-built_in">sorted</span>(intervals)
+    <span class="hljs-keyword">return</span> <span class="hljs-built_in">all</span>(iv[k][<span class="hljs-number">1</span>] &lt;= iv[k + <span class="hljs-number">1</span>][<span class="hljs-number">0</span>] <span class="hljs-keyword">for</span> k <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(<span class="hljs-built_in">len</span>(iv) - <span class="hljs-number">1</span>))</code></pre>
+</details>
+
+</details>
+
+<details>
+<summary>5. Intersecting two sorted lists: two pointers (LC 986)</summary>
+
+<p><strong>Problem (not in the 150):</strong> Interval List Intersections (LC 986). <code>A</code> and <code>B</code> are each sorted and disjoint (closed intervals). Return all intersections. Think &quot;free slots of two people&quot;: a meeting is possible in the intersection of their free lists (Meeting Scheduler, LC 1229, is the same idea).</p>
+<p><strong>Idea:</strong> look at the current interval of each list. Their intersection is <code>[max(starts), min(ends)]</code> if not empty. Then <strong>drop the one that ends first</strong>. Say <code>A[i]</code> ends first, at <code>x</code>, and <code>B[j]</code> ends at <code>x</code> or later. Every later interval of <code>B</code> starts after <code>B[j]</code> ends (the list is disjoint), so after <code>x</code>: <code>A[i]</code> can&#39;t meet any of them. <code>B[j]</code> stays, because it may still meet <code>A[i + 1]</code>.</p>
+<p><strong>Walkthrough:</strong> <code>A = [[0,2],[5,10]]</code>, <code>B = [[1,5],[8,12]]</code>.</p>
+<table>
+<thead>
+<tr>
+<th>Step</th>
+<th>A[i]</th>
+<th>B[j]</th>
+<th>Intersection</th>
+<th>Who ends first → move</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>1</td>
+<td>[0,2]</td>
+<td>[1,5]</td>
+<td>[1,2]</td>
+<td>A (2 &lt; 5)</td>
+</tr>
+<tr>
+<td>2</td>
+<td>[5,10]</td>
+<td>[1,5]</td>
+<td>[5,5] (a single point: closed)</td>
+<td>B (5 &lt; 10)</td>
+</tr>
+<tr>
+<td>3</td>
+<td>[5,10]</td>
+<td>[8,12]</td>
+<td>[8,10]</td>
+<td>A (10 &lt; 12)</td>
+</tr>
+<tr>
+<td>4</td>
+<td>done</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody></table>
+<p>Answer <code>[[1,2],[5,5],[8,10]]</code>. <code>O(m + n)</code> time, <code>O(1)</code> extra space besides the output. No sort: the inputs are already sorted (if not, merge each list first, technique 4).</p>
+<pre><code><span class="hljs-keyword">def</span> <span class="hljs-title function_">interval_intersection</span>(<span class="hljs-params">A: <span class="hljs-built_in">list</span>[<span class="hljs-built_in">list</span>[<span class="hljs-built_in">int</span>]], B: <span class="hljs-built_in">list</span>[<span class="hljs-built_in">list</span>[<span class="hljs-built_in">int</span>]]</span>) -&gt; <span class="hljs-built_in">list</span>[<span class="hljs-built_in">list</span>[<span class="hljs-built_in">int</span>]]:
+    <span class="hljs-string">&quot;&quot;&quot;LC 986. A and B are each sorted and pairwise disjoint (closed intervals).
+    Two pointers: intersect the current pair, then drop the one that ends first. O(m + n).&quot;&quot;&quot;</span>
+    i = j = <span class="hljs-number">0</span>
+    out: <span class="hljs-built_in">list</span>[<span class="hljs-built_in">list</span>[<span class="hljs-built_in">int</span>]] = []
+    <span class="hljs-keyword">while</span> i &lt; <span class="hljs-built_in">len</span>(A) <span class="hljs-keyword">and</span> j &lt; <span class="hljs-built_in">len</span>(B):
+        lo = <span class="hljs-built_in">max</span>(A[i][<span class="hljs-number">0</span>], B[j][<span class="hljs-number">0</span>])
+        hi = <span class="hljs-built_in">min</span>(A[i][<span class="hljs-number">1</span>], B[j][<span class="hljs-number">1</span>])
+        <span class="hljs-keyword">if</span> lo &lt;= hi:                        <span class="hljs-comment"># closed: a single shared point counts</span>
+            out.append([lo, hi])
+        <span class="hljs-keyword">if</span> A[i][<span class="hljs-number">1</span>] &lt; B[j][<span class="hljs-number">1</span>]:               <span class="hljs-comment"># A[i] ends first: it can&#x27;t meet anything later in B</span>
+            i += <span class="hljs-number">1</span>
+        <span class="hljs-keyword">else</span>:
+            j += <span class="hljs-number">1</span>
+    <span class="hljs-keyword">return</span> out</code></pre>
+<p><strong>Generalizes to k lists:</strong> intersection of k people&#39;s free time = intersect pairwise, or a sweep over all events counting &quot;how many are free&quot; (technique 6).</p>
+</details>
+
+<details>
+<summary>6. Sweep line: events, the active count, and tie-breaking rules</summary>
+
+<p><strong>Idea:</strong> turn each interval <code>[s, e)</code> into two <strong>events</strong>: <code>(s, +1)</code> &quot;one more active&quot; and <code>(e, −1)</code> &quot;one fewer active&quot;. Sort the events by coordinate and walk through them, keeping <code>active</code>, the number of intervals that cover the current position. Between two consecutive event coordinates nothing changes, so the whole line is described by the list of <code>(x, active)</code> pairs (the &quot;coverage profile&quot;). <code>O(n log n)</code> for the sort, <code>O(n)</code> for the walk, and it never looks at coordinates between events, so <code>10^9</code> coordinates are fine.</p>
+<p><strong>Walkthrough:</strong> <code>[1, 4)</code>, <code>[2, 5)</code>, <code>[4, 6)</code>.</p>
+<table>
+<thead>
+<tr>
+<th>Event (sorted)</th>
+<th>active after</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>(1, +1)</td>
+<td>1</td>
+<td>from 1, one interval</td>
+</tr>
+<tr>
+<td>(2, +1)</td>
+<td>2</td>
+<td>from 2, two</td>
+</tr>
+<tr>
+<td>(4, −1)</td>
+<td>1</td>
+<td><code>[1, 4)</code> is over at 4...</td>
+</tr>
+<tr>
+<td>(4, +1)</td>
+<td>2</td>
+<td>...and <code>[4, 6)</code> starts at 4: still two from 4</td>
+</tr>
+<tr>
+<td>(5, −1)</td>
+<td>1</td>
+<td>from 5, one</td>
+</tr>
+<tr>
+<td>(6, −1)</td>
+<td>0</td>
+<td>from 6, none</td>
+</tr>
+</tbody></table>
+<p><strong>Tie-breaking at the same coordinate</strong> (the classic bug). At <code>x = 4</code> an interval ends and another starts. If you <strong>read the count after each single event</strong> (for a running maximum, say), the order inside the tie decides the answer:</p>
+<table>
+<thead>
+<tr>
+<th>Data</th>
+<th>Do touching intervals overlap?</th>
+<th>At equal x, process</th>
+<th>Python encoding</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Half-open <code>[s, e)</code> (meetings, bookings, trips)</td>
+<td>No</td>
+<td><strong>ends first</strong></td>
+<td><code>(x, -1)</code> before <code>(x, +1)</code>: plain tuple sort does it, since −1 &lt; +1</td>
+</tr>
+<tr>
+<td>Closed <code>[s, e]</code> (integer ranges, balloons)</td>
+<td>Yes</td>
+<td><strong>starts first</strong></td>
+<td><code>(x, 0)</code> for start, <code>(x, 1)</code> for end; or convert to half-open <code>[s, e + 1)</code></td>
+</tr>
+<tr>
+<td>Weighted, half-open (passengers in Car Pooling)</td>
+<td>No</td>
+<td><strong>ends first</strong></td>
+<td><code>(x, delta)</code>: negative deltas (leaving) sort before positive ones (joining). For <strong>closed</strong> weighted data this plain sort is wrong: use <code>(x, 0, delta)</code> for starts and <code>(x, 1, delta)</code> for ends</td>
+</tr>
+<tr>
+<td>Skyline (LC 218)</td>
+<td>n/a (heights, not counts)</td>
+<td>starts before ends, taller starts first, shorter ends first</td>
+<td>starts as <code>(x, -height)</code>, ends as <code>(x, +height)</code>: one tuple sort gives all three rules</td>
+</tr>
+</tbody></table>
+<p><strong>The safer way:</strong> process <strong>all events at the same coordinate as one group</strong>, then read the count. Then the order inside the group doesn&#39;t matter at all. The template below does that (it also works if you use a <code>dict</code> of net changes per coordinate, as in technique 11).</p>
+<p><strong>Closed intervals with a sweep:</strong> for integers, convert <code>[s, e]</code> to <code>[s, e + 1)</code> and use the half-open template. For real numbers, use the &quot;starts first&quot; tie-break.</p>
+<pre><code><span class="hljs-keyword">def</span> <span class="hljs-title function_">events_sweep</span>(<span class="hljs-params">intervals: <span class="hljs-built_in">list</span>[<span class="hljs-built_in">list</span>[<span class="hljs-built_in">int</span>]]</span>) -&gt; <span class="hljs-built_in">list</span>[<span class="hljs-built_in">tuple</span>[<span class="hljs-built_in">int</span>, <span class="hljs-built_in">int</span>]]:
+    <span class="hljs-string">&quot;&quot;&quot;Half-open intervals [s, e). Returns [(x, active)] sorted by x, one entry per distinct
+    coordinate: from x up to the next entry&#x27;s x, exactly `active` intervals cover the line.&quot;&quot;&quot;</span>
+    events: <span class="hljs-built_in">list</span>[<span class="hljs-built_in">tuple</span>[<span class="hljs-built_in">int</span>, <span class="hljs-built_in">int</span>]] = []
+    <span class="hljs-keyword">for</span> s, e <span class="hljs-keyword">in</span> intervals:
+        events.append((s, +<span class="hljs-number">1</span>))
+        events.append((e, -<span class="hljs-number">1</span>))
+    events.sort()                       <span class="hljs-comment"># same x: (x, -1) sorts before (x, +1), so ends go first</span>
+    profile: <span class="hljs-built_in">list</span>[<span class="hljs-built_in">tuple</span>[<span class="hljs-built_in">int</span>, <span class="hljs-built_in">int</span>]] = []
+    active = <span class="hljs-number">0</span>
+    <span class="hljs-keyword">for</span> x, delta <span class="hljs-keyword">in</span> events:
+        active += delta
+        <span class="hljs-keyword">if</span> profile <span class="hljs-keyword">and</span> profile[-<span class="hljs-number">1</span>][<span class="hljs-number">0</span>] == x:
+            profile[-<span class="hljs-number">1</span>] = (x, active)   <span class="hljs-comment"># several events at one x: keep the count after all of them</span>
+        <span class="hljs-keyword">else</span>:
+            profile.append((x, active))
+    <span class="hljs-keyword">return</span> profile
+
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">employee_free_time</span>(<span class="hljs-params">schedule: <span class="hljs-built_in">list</span>[<span class="hljs-built_in">list</span>[<span class="hljs-built_in">list</span>[<span class="hljs-built_in">int</span>]]]</span>) -&gt; <span class="hljs-built_in">list</span>[<span class="hljs-built_in">list</span>[<span class="hljs-built_in">int</span>]]:
+    <span class="hljs-string">&quot;&quot;&quot;LC 759 (premium). schedule[p] = person p&#x27;s working intervals. Return the finite gaps of
+    positive length when nobody works: where the active count drops to 0, up to the next event.&quot;&quot;&quot;</span>
+    profile = events_sweep([iv <span class="hljs-keyword">for</span> person <span class="hljs-keyword">in</span> schedule <span class="hljs-keyword">for</span> iv <span class="hljs-keyword">in</span> person])
+    <span class="hljs-keyword">return</span> [[x, profile[k + <span class="hljs-number">1</span>][<span class="hljs-number">0</span>]]
+            <span class="hljs-keyword">for</span> k, (x, active) <span class="hljs-keyword">in</span> <span class="hljs-built_in">enumerate</span>(profile[:-<span class="hljs-number">1</span>]) <span class="hljs-keyword">if</span> active == <span class="hljs-number">0</span>]</code></pre>
+<p><strong>What the profile answers:</strong> gaps (<code>active == 0</code>, as above), total length covered at least <code>k</code> times (add up the segment lengths where <code>active &gt;= k</code>), &quot;how many are active at time t&quot; (binary search the profile), and the busiest moment (which is a 🛑 #134 idea; see technique 7).</p>
+<p><strong>Alternative without events:</strong> two sorted arrays, <code>starts</code> and <code>ends</code>, and two pointers (the &quot;chronological ordering&quot; trick). It is the same sweep with the starts and ends kept apart. Technique 9 uses it for queries.</p>
+</details>
+
+<details>
+<summary>7. Min-heap of end times (who frees up first?)</summary>
+
+<p><strong>Idea:</strong> process intervals by <strong>start</strong>, and keep a min-heap of the <strong>end times</strong> of intervals that are still running (or of the resources they hold). The top of the heap is the one that finishes first: when the next interval starts, pop everything that has ended by then. The heap size is always the number of active intervals, and each interval is pushed and popped at most once: <code>O(n log n)</code> total, <code>O(n)</code> space.</p>
+<p>The heap answers &quot;<strong>which</strong> resource frees up first&quot;, which a plain counter (technique 6) can&#39;t. Use it when the identity matters: which room, which server, which machine.</p>
+<p><strong>Worked example (not in the 150): Meeting Rooms III (LC 2402, Hard).</strong> Rooms <code>0..n−1</code>. Meetings (unique starts, half-open) are handled in order of start. A meeting takes the free room with the <strong>lowest number</strong>. If none is free, it waits for the room that frees <strong>first</strong> (lowest number on ties) and keeps its duration. Return the room that held the most meetings. Two heaps: free room numbers, and busy rooms as <code>(end time, room)</code>; tuple order breaks ties by room number for free.</p>
+<pre><code><span class="hljs-keyword">def</span> <span class="hljs-title function_">most_booked</span>(<span class="hljs-params">n: <span class="hljs-built_in">int</span>, meetings: <span class="hljs-built_in">list</span>[<span class="hljs-built_in">list</span>[<span class="hljs-built_in">int</span>]]</span>) -&gt; <span class="hljs-built_in">int</span>:
+    <span class="hljs-string">&quot;&quot;&quot;LC 2402. Two min-heaps: free room numbers, and (end time, room) for busy rooms.
+    O(m log m + m log n) for m meetings.&quot;&quot;&quot;</span>
+    free = <span class="hljs-built_in">list</span>(<span class="hljs-built_in">range</span>(n))                     <span class="hljs-comment"># already a valid heap (sorted)</span>
+    busy: <span class="hljs-built_in">list</span>[<span class="hljs-built_in">tuple</span>[<span class="hljs-built_in">int</span>, <span class="hljs-built_in">int</span>]] = []          <span class="hljs-comment"># (end time, room)</span>
+    count = [<span class="hljs-number">0</span>] * n
+    <span class="hljs-keyword">for</span> s, e <span class="hljs-keyword">in</span> <span class="hljs-built_in">sorted</span>(meetings):
+        <span class="hljs-keyword">while</span> busy <span class="hljs-keyword">and</span> busy[<span class="hljs-number">0</span>][<span class="hljs-number">0</span>] &lt;= s:       <span class="hljs-comment"># rooms that ended by s are free again</span>
+            _, room = heapq.heappop(busy)
+            heapq.heappush(free, room)
+        <span class="hljs-keyword">if</span> free:
+            room = heapq.heappop(free)
+            heapq.heappush(busy, (e, room))
+        <span class="hljs-keyword">else</span>:
+            end, room = heapq.heappop(busy)   <span class="hljs-comment"># earliest end; ties go to the lower room number</span>
+            heapq.heappush(busy, (end + e - s, room))   <span class="hljs-comment"># delayed start, same duration</span>
+        count[room] += <span class="hljs-number">1</span>
+    <span class="hljs-keyword">return</span> count.index(<span class="hljs-built_in">max</span>(count))            <span class="hljs-comment"># index() returns the lowest room on ties</span></code></pre>
+<p><strong>Why pop all ended rooms first, not just one:</strong> a meeting needs the lowest-numbered free room, and several rooms may have freed up by <code>s</code>. Popping only the earliest-ending one would ignore a lower-numbered room that freed a bit later but still before <code>s</code>.</p>
+<p><strong>Smallest Unoccupied Chair (LC 1942)</strong> is the same two-heap skeleton.</p>
+<details>
+<summary>🛑 Spoiler for #134 (Meeting Rooms II): rooms needed, with a heap or with a sweep</summary>
+
+<blockquote>
+<p>🛑 <b>These functions solve #134 Meeting Rooms II</b> (on NeetCode, sort with key=lambda iv: iv.start because the input is Interval objects). The difference-array and calendar code at the end are the same idea on LC 1094 Car Pooling and LC 732 My Calendar III. Solve #134 first if you want to find it yourself.</p>
+</blockquote>
+<p>The number of rooms needed equals the <strong>maximum depth</strong>: the most intervals active at one moment (you need at least that many, and greedily reusing the room that frees first never needs more). Heap version: the heap of end times grows only when no room is free. Sweep version: the maximum of the coverage profile.</p>
+<pre><code><span class="hljs-keyword">def</span> <span class="hljs-title function_">min_rooms_heap</span>(<span class="hljs-params">intervals: <span class="hljs-built_in">list</span>[<span class="hljs-built_in">list</span>[<span class="hljs-built_in">int</span>]]</span>) -&gt; <span class="hljs-built_in">int</span>:
+    <span class="hljs-string">&quot;&quot;&quot;Half-open meetings. The heap holds the end times of rooms in use. O(n log n).&quot;&quot;&quot;</span>
+    ends: <span class="hljs-built_in">list</span>[<span class="hljs-built_in">int</span>] = []
+    <span class="hljs-keyword">for</span> s, e <span class="hljs-keyword">in</span> <span class="hljs-built_in">sorted</span>(intervals):
+        <span class="hljs-keyword">if</span> ends <span class="hljs-keyword">and</span> ends[<span class="hljs-number">0</span>] &lt;= s:           <span class="hljs-comment"># the room that frees first is free by s: reuse it</span>
+            heapq.heapreplace(ends, e)
+        <span class="hljs-keyword">else</span>:
+            heapq.heappush(ends, e)         <span class="hljs-comment"># all rooms busy: open a new one</span>
+    <span class="hljs-keyword">return</span> <span class="hljs-built_in">len</span>(ends)
+
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">min_rooms_sweep</span>(<span class="hljs-params">intervals: <span class="hljs-built_in">list</span>[<span class="hljs-built_in">list</span>[<span class="hljs-built_in">int</span>]]</span>) -&gt; <span class="hljs-built_in">int</span>:
+    <span class="hljs-string">&quot;&quot;&quot;Maximum depth = the largest active count of the coverage profile (technique 6).&quot;&quot;&quot;</span>
+    <span class="hljs-keyword">return</span> <span class="hljs-built_in">max</span>((active <span class="hljs-keyword">for</span> _, active <span class="hljs-keyword">in</span> events_sweep(intervals)), default=<span class="hljs-number">0</span>)
+
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">car_pooling</span>(<span class="hljs-params">trips: <span class="hljs-built_in">list</span>[<span class="hljs-built_in">list</span>[<span class="hljs-built_in">int</span>]], capacity: <span class="hljs-built_in">int</span></span>) -&gt; <span class="hljs-built_in">bool</span>:
+    <span class="hljs-string">&quot;&quot;&quot;LC 1094. trips[i] = [passengers, from, to] with 0 &lt;= from &lt; to &lt;= 1000; they leave at `to`.
+    Difference array over the small coordinates, then a running sum (technique 8).&quot;&quot;&quot;</span>
+    diff = [<span class="hljs-number">0</span>] * <span class="hljs-number">1001</span>
+    <span class="hljs-keyword">for</span> num, frm, to <span class="hljs-keyword">in</span> trips:
+        diff[frm] += num
+        diff[to] -= num                     <span class="hljs-comment"># half-open: seats are free again at `to`</span>
+    <span class="hljs-keyword">return</span> <span class="hljs-built_in">all</span>(load &lt;= capacity <span class="hljs-keyword">for</span> load <span class="hljs-keyword">in</span> accumulate(diff))
+
+<span class="hljs-keyword">class</span> <span class="hljs-title class_">MyCalendarThree</span>:
+    <span class="hljs-string">&quot;&quot;&quot;LC 732. After each booking, the largest number of bookings that overlap at one time.
+    A dict of net changes per time, swept in sorted order: O(n log n) per call (n &lt;= 400).&quot;&quot;&quot;</span>
+
+    <span class="hljs-keyword">def</span> <span class="hljs-title function_">__init__</span>(<span class="hljs-params">self</span>) -&gt; <span class="hljs-literal">None</span>:
+        <span class="hljs-variable language_">self</span>.delta: defaultdict[<span class="hljs-built_in">int</span>, <span class="hljs-built_in">int</span>] = defaultdict(<span class="hljs-built_in">int</span>)
+
+    <span class="hljs-keyword">def</span> <span class="hljs-title function_">book</span>(<span class="hljs-params">self, startTime: <span class="hljs-built_in">int</span>, endTime: <span class="hljs-built_in">int</span></span>) -&gt; <span class="hljs-built_in">int</span>:
+        <span class="hljs-variable language_">self</span>.delta[startTime] += <span class="hljs-number">1</span>
+        <span class="hljs-variable language_">self</span>.delta[endTime] -= <span class="hljs-number">1</span>
+        active = best = <span class="hljs-number">0</span>
+        <span class="hljs-keyword">for</span> t <span class="hljs-keyword">in</span> <span class="hljs-built_in">sorted</span>(<span class="hljs-variable language_">self</span>.delta):        <span class="hljs-comment"># net change per time: ties are already grouped</span>
+            active += <span class="hljs-variable language_">self</span>.delta[t]
+            best = <span class="hljs-built_in">max</span>(best, active)
+        <span class="hljs-keyword">return</span> best</code></pre>
+<p>Faster for LC 732: a segment tree over compressed times with &quot;range add, global max&quot; (technique 12) gives <code>O(log n)</code> per booking.</p>
+</details>
+
+</details>
+
+<details>
+<summary>8. Difference arrays and prefix sums (small coordinates)</summary>
+
+<p><strong>Idea:</strong> to add <code>v</code> to every position from <code>i</code> to <code>j</code> (inclusive), write <code>diff[i] += v</code> and <code>diff[j + 1] -= v</code>. After all updates, one prefix sum turns <code>diff</code> into the real array: <code>O(1)</code> per update, <code>O(n)</code> once at the end, instead of <code>O(j − i + 1)</code> per update.</p>
+<p><strong>Walkthrough</strong> (5 positions, add 10 to 1..3, add 5 to 2..4):</p>
+<table>
+<thead>
+<tr>
+<th>Index</th>
+<th>0</th>
+<th>1</th>
+<th>2</th>
+<th>3</th>
+<th>4</th>
+<th>5</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>diff after update 1</td>
+<td>0</td>
+<td>+10</td>
+<td>0</td>
+<td>0</td>
+<td>−10</td>
+<td>0</td>
+</tr>
+<tr>
+<td>diff after update 2</td>
+<td>0</td>
+<td>+10</td>
+<td>+5</td>
+<td>0</td>
+<td>−10</td>
+<td>−5</td>
+</tr>
+<tr>
+<td>prefix sum = values</td>
+<td>0</td>
+<td>10</td>
+<td>15</td>
+<td>15</td>
+<td>5</td>
+<td>0</td>
+</tr>
+</tbody></table>
+<p><strong>When it fits:</strong> all updates come before all reads (offline), and the coordinates are small (up to about <code>10^6</code>) or can be compressed (technique 9). Interval depth is the special case <code>v = 1</code>.</p>
+<p><strong>Watch the end index:</strong> closed <code>[i, j]</code> → cancel at <code>j + 1</code>, so the array needs one extra slot. Half-open <code>[i, j)</code> → cancel at <code>j</code>.</p>
+<p><strong>Example (not in the 150): Corporate Flight Bookings (LC 1109).</strong> <code>bookings[k] = [first, last, seats]</code> reserves <code>seats</code> on every flight from <code>first</code> to <code>last</code> (1-indexed, inclusive). Return the total per flight.</p>
+<pre><code><span class="hljs-keyword">def</span> <span class="hljs-title function_">corp_flight_bookings</span>(<span class="hljs-params">bookings: <span class="hljs-built_in">list</span>[<span class="hljs-built_in">list</span>[<span class="hljs-built_in">int</span>]], n: <span class="hljs-built_in">int</span></span>) -&gt; <span class="hljs-built_in">list</span>[<span class="hljs-built_in">int</span>]:
+    <span class="hljs-string">&quot;&quot;&quot;LC 1109. Flights 1..n. Difference array: O(1) per booking, one prefix sum. O(n + k).&quot;&quot;&quot;</span>
+    diff = [<span class="hljs-number">0</span>] * (n + <span class="hljs-number">2</span>)                <span class="hljs-comment"># index 0 unused; last + 1 can be n + 1</span>
+    <span class="hljs-keyword">for</span> first, last, seats <span class="hljs-keyword">in</span> bookings:
+        diff[first] += seats
+        diff[last + <span class="hljs-number">1</span>] -= seats         <span class="hljs-comment"># closed range: stop right after `last`</span>
+    <span class="hljs-keyword">return</span> <span class="hljs-built_in">list</span>(accumulate(diff))[<span class="hljs-number">1</span> : n + <span class="hljs-number">1</span>]</code></pre>
+<p><strong>2-D version:</strong> add to a rectangle with 4 corner updates, then 2-D prefix sums (LC 2536, Increment Submatrices by One).</p>
+</details>
+
+<details>
+<summary>9. Coordinate compression and offline query sorting</summary>
+
+<p><strong>Coordinate compression.</strong> Coordinates up to <code>10^9</code> don&#39;t fit in an array, but only the <code>O(n)</code> coordinates that actually appear matter. Sort the distinct values, and use each value&#39;s <strong>rank</strong> (position in that sorted list) instead. Order is kept, so every comparison gives the same answer on ranks. Cost: <code>O(n log n)</code>. Include <strong>every</strong> coordinate you&#39;ll ever look up (interval endpoints <strong>and</strong> query points), or a lookup will fail. You need it for array-based tools (difference arrays, segment trees, Fenwick trees). The event sweep (technique 6) and binary search don&#39;t need it.</p>
+<pre><code><span class="hljs-keyword">def</span> <span class="hljs-title function_">compress</span>(<span class="hljs-params">values: <span class="hljs-built_in">list</span>[<span class="hljs-built_in">int</span>]</span>) -&gt; <span class="hljs-built_in">tuple</span>[<span class="hljs-built_in">list</span>[<span class="hljs-built_in">int</span>], <span class="hljs-built_in">dict</span>[<span class="hljs-built_in">int</span>, <span class="hljs-built_in">int</span>]]:
+    <span class="hljs-string">&quot;&quot;&quot;Sorted distinct values, and value -&gt; rank (0, 1, 2, ...). Order is kept.&quot;&quot;&quot;</span>
+    xs = <span class="hljs-built_in">sorted</span>(<span class="hljs-built_in">set</span>(values))
+    <span class="hljs-keyword">return</span> xs, {x: i <span class="hljs-keyword">for</span> i, x <span class="hljs-keyword">in</span> <span class="hljs-built_in">enumerate</span>(xs)}
+
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">coverage_at_points</span>(<span class="hljs-params">intervals: <span class="hljs-built_in">list</span>[<span class="hljs-built_in">list</span>[<span class="hljs-built_in">int</span>]], points: <span class="hljs-built_in">list</span>[<span class="hljs-built_in">int</span>]</span>) -&gt; <span class="hljs-built_in">list</span>[<span class="hljs-built_in">int</span>]:
+    <span class="hljs-string">&quot;&quot;&quot;How many closed intervals [s, e] contain each point? Coordinates up to 10^9.
+    Compress every coordinate that matters, then a difference array over ranks.&quot;&quot;&quot;</span>
+    xs, rank = compress([c <span class="hljs-keyword">for</span> s, e <span class="hljs-keyword">in</span> intervals <span class="hljs-keyword">for</span> c <span class="hljs-keyword">in</span> (s, e)] + points)
+    diff = [<span class="hljs-number">0</span>] * (<span class="hljs-built_in">len</span>(xs) + <span class="hljs-number">1</span>)
+    <span class="hljs-keyword">for</span> s, e <span class="hljs-keyword">in</span> intervals:
+        diff[rank[s]] += <span class="hljs-number">1</span>
+        diff[rank[e] + <span class="hljs-number">1</span>] -= <span class="hljs-number">1</span>          <span class="hljs-comment"># closed: e is covered; stop right after its rank</span>
+    cover = <span class="hljs-built_in">list</span>(accumulate(diff))      <span class="hljs-comment"># cover[r] = number of intervals containing xs[r]</span>
+    <span class="hljs-keyword">return</span> [cover[rank[p]] <span class="hljs-keyword">for</span> p <span class="hljs-keyword">in</span> points]</code></pre>
+<p><strong>Offline query sorting.</strong> When all queries are known up front, answer them in <strong>sorted</strong> order, so a pointer (or a heap) only moves forward: each interval is added once, each query costs a little. Remember each query&#39;s original index: <code>sorted((q, idx) for idx, q in enumerate(queries))</code>, then write <code>ans[idx]</code>.</p>
+<p><strong>Example (not in the 150): Number of Flowers in Full Bloom (LC 2251).</strong> Flower <code>i</code> blooms on the closed range <code>[s_i, e_i]</code>. For each person&#39;s arrival time <code>t</code>, how many flowers are in bloom? A flower is in bloom at <code>t</code> if it started by <code>t</code> (<code>s &lt;= t</code>) and has not ended before <code>t</code> (not <code>e &lt; t</code>). Every flower that ended before <code>t</code> also started before <code>t</code>, so the answer is <code>(# starts &lt;= t) − (# ends &lt; t)</code>. Two ways:</p>
+<ol>
+<li><strong>Online with binary search:</strong> sort <code>starts</code> and <code>ends</code> once; each query is two <code>bisect</code> calls. <code>O((n + q) log n)</code>. Works even if queries arrive one at a time.</li>
+<li><strong>Offline sweep:</strong> sort the queries and move two pointers forward. <code>O((n + q) log(n + q))</code> for the sorts, then linear.</li>
+</ol>
+<p>Note <code>bisect_right(starts, t)</code> counts <code>&lt;= t</code> and <code>bisect_left(ends, t)</code> counts <code>&lt; t</code>: that&#39;s the closed-interval rule written with the two bisects.</p>
+<pre><code><span class="hljs-keyword">def</span> <span class="hljs-title function_">full_bloom_bisect</span>(<span class="hljs-params">flowers: <span class="hljs-built_in">list</span>[<span class="hljs-built_in">list</span>[<span class="hljs-built_in">int</span>]], people: <span class="hljs-built_in">list</span>[<span class="hljs-built_in">int</span>]</span>) -&gt; <span class="hljs-built_in">list</span>[<span class="hljs-built_in">int</span>]:
+    <span class="hljs-string">&quot;&quot;&quot;LC 2251. In bloom at t: started by t (s &lt;= t) minus already ended (e &lt; t).&quot;&quot;&quot;</span>
+    starts = <span class="hljs-built_in">sorted</span>(s <span class="hljs-keyword">for</span> s, _ <span class="hljs-keyword">in</span> flowers)
+    ends = <span class="hljs-built_in">sorted</span>(e <span class="hljs-keyword">for</span> _, e <span class="hljs-keyword">in</span> flowers)
+    <span class="hljs-keyword">return</span> [bisect_right(starts, t) - bisect_left(ends, t) <span class="hljs-keyword">for</span> t <span class="hljs-keyword">in</span> people]
+
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">full_bloom_offline</span>(<span class="hljs-params">flowers: <span class="hljs-built_in">list</span>[<span class="hljs-built_in">list</span>[<span class="hljs-built_in">int</span>]], people: <span class="hljs-built_in">list</span>[<span class="hljs-built_in">int</span>]</span>) -&gt; <span class="hljs-built_in">list</span>[<span class="hljs-built_in">int</span>]:
+    <span class="hljs-string">&quot;&quot;&quot;Same answers, offline: sort the queries (keeping their positions) and sweep two pointers
+    that only move forward.&quot;&quot;&quot;</span>
+    starts = <span class="hljs-built_in">sorted</span>(s <span class="hljs-keyword">for</span> s, _ <span class="hljs-keyword">in</span> flowers)
+    ends = <span class="hljs-built_in">sorted</span>(e <span class="hljs-keyword">for</span> _, e <span class="hljs-keyword">in</span> flowers)
+    ans = [<span class="hljs-number">0</span>] * <span class="hljs-built_in">len</span>(people)
+    i = j = <span class="hljs-number">0</span>
+    <span class="hljs-keyword">for</span> t, idx <span class="hljs-keyword">in</span> <span class="hljs-built_in">sorted</span>((t, idx) <span class="hljs-keyword">for</span> idx, t <span class="hljs-keyword">in</span> <span class="hljs-built_in">enumerate</span>(people)):
+        <span class="hljs-keyword">while</span> i &lt; <span class="hljs-built_in">len</span>(starts) <span class="hljs-keyword">and</span> starts[i] &lt;= t:
+            i += <span class="hljs-number">1</span>                      <span class="hljs-comment"># flowers started by t</span>
+        <span class="hljs-keyword">while</span> j &lt; <span class="hljs-built_in">len</span>(ends) <span class="hljs-keyword">and</span> ends[j] &lt; t:
+            j += <span class="hljs-number">1</span>                      <span class="hljs-comment"># flowers that ended before t</span>
+        ans[idx] = i - j
+    <span class="hljs-keyword">return</span> ans</code></pre>
+<p><strong>When offline needs more than a count</strong> (for example &quot;the best interval among those containing each query&quot;), the counting trick above is not enough: you need to know <strong>which</strong> intervals are active, not how many. How to do that is the whole of #135, so it is in the 🛑 toggle.</p>
+<details>
+<summary>🛑 Spoiler for #135 (Minimum Interval to Include Each Query): offline queries + heap + lazy deletion</summary>
+
+<blockquote>
+<p>🛑 <b>This function solves #135 Minimum Interval to Include Each Query.</b> Solve it first if you want to find it yourself.</p>
+</blockquote>
+<p>General recipe: add intervals as the sorted queries pass their starts, keep the active ones in a <strong>heap</strong> ordered by what you want, and <strong>lazily</strong> pop the ones that have already ended.</p>
+<p>Sort intervals by start and queries by value. For each query <code>q</code> in increasing order: push every interval with <code>start &lt;= q</code> as <code>(size, end)</code>; pop from the top while its <code>end &lt; q</code> (it can&#39;t contain <code>q</code>, nor any later, larger query, so deleting it is safe forever); the top is then the smallest interval containing <code>q</code>. Each interval is pushed and popped at most once: <code>O(n log n + q log q)</code>.</p>
+<pre><code><span class="hljs-keyword">def</span> <span class="hljs-title function_">min_interval_per_query</span>(<span class="hljs-params">intervals: <span class="hljs-built_in">list</span>[<span class="hljs-built_in">list</span>[<span class="hljs-built_in">int</span>]], queries: <span class="hljs-built_in">list</span>[<span class="hljs-built_in">int</span>]</span>) -&gt; <span class="hljs-built_in">list</span>[<span class="hljs-built_in">int</span>]:
+    <span class="hljs-string">&quot;&quot;&quot;For each query q: size (e - s + 1) of the smallest closed interval with s &lt;= q &lt;= e, or -1.&quot;&quot;&quot;</span>
+    iv = <span class="hljs-built_in">sorted</span>(intervals)
+    heap: <span class="hljs-built_in">list</span>[<span class="hljs-built_in">tuple</span>[<span class="hljs-built_in">int</span>, <span class="hljs-built_in">int</span>]] = []                <span class="hljs-comment"># (size, end) of intervals started by q</span>
+    ans = [-<span class="hljs-number">1</span>] * <span class="hljs-built_in">len</span>(queries)
+    i = <span class="hljs-number">0</span>
+    <span class="hljs-keyword">for</span> q, idx <span class="hljs-keyword">in</span> <span class="hljs-built_in">sorted</span>((q, idx) <span class="hljs-keyword">for</span> idx, q <span class="hljs-keyword">in</span> <span class="hljs-built_in">enumerate</span>(queries)):
+        <span class="hljs-keyword">while</span> i &lt; <span class="hljs-built_in">len</span>(iv) <span class="hljs-keyword">and</span> iv[i][<span class="hljs-number">0</span>] &lt;= q:
+            s, e = iv[i]
+            heapq.heappush(heap, (e - s + <span class="hljs-number">1</span>, e))
+            i += <span class="hljs-number">1</span>
+        <span class="hljs-keyword">while</span> heap <span class="hljs-keyword">and</span> heap[<span class="hljs-number">0</span>][<span class="hljs-number">1</span>] &lt; q:              <span class="hljs-comment"># ended before q: useless from now on</span>
+            heapq.heappop(heap)
+        <span class="hljs-keyword">if</span> heap:
+            ans[idx] = heap[<span class="hljs-number">0</span>][<span class="hljs-number">0</span>]
+    <span class="hljs-keyword">return</span> ans</code></pre>
+</details>
+
+</details>
+
+<details>
+<summary>10. Sorted containers: online bookings and ranges (bisect vs SortedList)</summary>
+
+<p>When intervals <strong>arrive one at a time</strong> and you must answer after each one (accept a booking? what are the ranges now?), re-sorting every time is too slow. Keep the accepted intervals <strong>sorted and disjoint</strong>, and use binary search to find the neighbors of a new interval: in a sorted disjoint list, only the interval just before and the one just after can clash.</p>
+<p><strong>Two ways to keep a sorted list in Python:</strong></p>
+<table>
+<thead>
+<tr>
+<th>Tool</th>
+<th>Find position</th>
+<th>Insert / delete</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>list</code> + <code>bisect</code></td>
+<td><code>O(log n)</code></td>
+<td><code>O(n)</code>: <code>list.insert</code> / <code>pop(i)</code> / <code>del a[i:j]</code> shift everything after the position</td>
+<td>Stdlib, always available. The shifting is a fast memory move in C, so for <code>n</code> up to a few <code>10^4</code> it is usually fine in practice. Total for <code>n</code> inserts: <code>O(n²)</code></td>
+</tr>
+<tr>
+<td><code>sortedcontainers.SortedList</code></td>
+<td>about <code>O(log n)</code></td>
+<td>about <code>O(log n)</code> per <code>add</code> / <code>remove</code> (the library documents these as &quot;O(log(n)) – approximate&quot;; internally it is a list of sorted sublists, so it is fast in practice but not a balanced tree)</td>
+<td><strong>Not</strong> in the standard library. LeetCode&#39;s Python 3 environment <strong>does</strong> include it: LeetCode&#39;s own help page on language environments says &quot;For Map/TreeMap data structure, you may use sortedcontainers library&quot;. Other interview platforms may not have it: ask, and be ready to fall back to <code>bisect</code></td>
+</tr>
+<tr>
+<td><code>SortedDict</code></td>
+<td><code>O(log n)</code> key search</td>
+<td>about <code>O(log n)</code></td>
+<td>Python&#39;s closest thing to Java&#39;s <code>TreeMap</code> (sorted keys, floor and ceiling via <code>bisect_left</code> / <code>bisect_right</code> on the keys)</td>
+</tr>
+</tbody></table>
+<p><code>bisect.insort(a, x)</code> is <code>O(log n)</code> to search but still <code>O(n)</code> to insert. Python has no built-in balanced binary search tree (no <code>TreeMap</code> / <code>std::set</code>), which is why these questions come up.</p>
+<p><strong>Example (not in the 150): My Calendar I (LC 729).</strong> Accept a booking <code>[start, end)</code> only if it overlaps no accepted booking.</p>
+<pre><code><span class="hljs-keyword">class</span> <span class="hljs-title class_">MyCalendar</span>:
+    <span class="hljs-string">&quot;&quot;&quot;LC 729 with the stdlib. Accepted bookings are disjoint, so sorted by start they are also
+    sorted by end: only the neighbor on each side can clash. bisect finds them in O(log n);
+    list.insert shifts elements, O(n). So O(n) per booking, O(n^2) for n bookings.&quot;&quot;&quot;</span>
+
+    <span class="hljs-keyword">def</span> <span class="hljs-title function_">__init__</span>(<span class="hljs-params">self</span>) -&gt; <span class="hljs-literal">None</span>:
+        <span class="hljs-variable language_">self</span>.starts: <span class="hljs-built_in">list</span>[<span class="hljs-built_in">int</span>] = []
+        <span class="hljs-variable language_">self</span>.ends: <span class="hljs-built_in">list</span>[<span class="hljs-built_in">int</span>] = []
+
+    <span class="hljs-keyword">def</span> <span class="hljs-title function_">book</span>(<span class="hljs-params">self, startTime: <span class="hljs-built_in">int</span>, endTime: <span class="hljs-built_in">int</span></span>) -&gt; <span class="hljs-built_in">bool</span>:
+        i = bisect_right(<span class="hljs-variable language_">self</span>.starts, startTime)        <span class="hljs-comment"># bookings 0..i-1 start at or before us</span>
+        <span class="hljs-keyword">if</span> i &gt; <span class="hljs-number">0</span> <span class="hljs-keyword">and</span> <span class="hljs-variable language_">self</span>.ends[i - <span class="hljs-number">1</span>] &gt; startTime:      <span class="hljs-comment"># the left neighbor runs past our start</span>
+            <span class="hljs-keyword">return</span> <span class="hljs-literal">False</span>
+        <span class="hljs-keyword">if</span> i &lt; <span class="hljs-built_in">len</span>(<span class="hljs-variable language_">self</span>.starts) <span class="hljs-keyword">and</span> <span class="hljs-variable language_">self</span>.starts[i] &lt; endTime:   <span class="hljs-comment"># the right one starts before our end</span>
+            <span class="hljs-keyword">return</span> <span class="hljs-literal">False</span>
+        <span class="hljs-variable language_">self</span>.starts.insert(i, startTime)
+        <span class="hljs-variable language_">self</span>.ends.insert(i, endTime)
+        <span class="hljs-keyword">return</span> <span class="hljs-literal">True</span></code></pre>
+<p>The same with <code>SortedList</code> (works on LeetCode; the test file supplies a small stand-in, because the tests use the standard library only):</p>
+<pre><code><span class="hljs-keyword">from</span> sortedcontainers <span class="hljs-keyword">import</span> SortedList     <span class="hljs-comment"># on LeetCode; not in the standard library</span>
+
+<span class="hljs-keyword">class</span> <span class="hljs-title class_">MyCalendarSorted</span>:
+    <span class="hljs-string">&quot;&quot;&quot;LC 729 with SortedList: bisect and add are about O(log n) each.&quot;&quot;&quot;</span>
+
+    <span class="hljs-keyword">def</span> <span class="hljs-title function_">__init__</span>(<span class="hljs-params">self</span>) -&gt; <span class="hljs-literal">None</span>:
+        <span class="hljs-variable language_">self</span>.booked = SortedList()                          <span class="hljs-comment"># (start, end) pairs, by start</span>
+
+    <span class="hljs-keyword">def</span> <span class="hljs-title function_">book</span>(<span class="hljs-params">self, startTime: <span class="hljs-built_in">int</span>, endTime: <span class="hljs-built_in">int</span></span>) -&gt; <span class="hljs-built_in">bool</span>:
+        i = <span class="hljs-variable language_">self</span>.booked.bisect_left((endTime, endTime))     <span class="hljs-comment"># bookings 0..i-1 start before our end</span>
+        <span class="hljs-keyword">if</span> i &gt; <span class="hljs-number">0</span> <span class="hljs-keyword">and</span> <span class="hljs-variable language_">self</span>.booked[i - <span class="hljs-number">1</span>][<span class="hljs-number">1</span>] &gt; startTime:     <span class="hljs-comment"># the last of them still runs at our start</span>
+            <span class="hljs-keyword">return</span> <span class="hljs-literal">False</span>
+        <span class="hljs-variable language_">self</span>.booked.add((startTime, endTime))
+        <span class="hljs-keyword">return</span> <span class="hljs-literal">True</span></code></pre>
+<p><strong>Example (not in the 150): My Calendar II (LC 731).</strong> Double bookings are allowed, triple ones are not. Keep two lists: all bookings, and the <strong>double-booked pieces</strong> (pairwise intersections). A new booking makes a triple booking exactly when it overlaps a double-booked piece. <code>O(n)</code> per call, fine for <code>n ≤ 1000</code>. (A coverage profile with &quot;max depth ≤ 2&quot; also works.)</p>
+<pre><code><span class="hljs-keyword">class</span> <span class="hljs-title class_">MyCalendarTwo</span>:
+    <span class="hljs-string">&quot;&quot;&quot;LC 731. Reject a booking that would cause a triple booking. O(n) per call.&quot;&quot;&quot;</span>
+
+    <span class="hljs-keyword">def</span> <span class="hljs-title function_">__init__</span>(<span class="hljs-params">self</span>) -&gt; <span class="hljs-literal">None</span>:
+        <span class="hljs-variable language_">self</span>.booked: <span class="hljs-built_in">list</span>[<span class="hljs-built_in">tuple</span>[<span class="hljs-built_in">int</span>, <span class="hljs-built_in">int</span>]] = []
+        <span class="hljs-variable language_">self</span>.doubles: <span class="hljs-built_in">list</span>[<span class="hljs-built_in">tuple</span>[<span class="hljs-built_in">int</span>, <span class="hljs-built_in">int</span>]] = []           <span class="hljs-comment"># pieces covered twice</span>
+
+    <span class="hljs-keyword">def</span> <span class="hljs-title function_">book</span>(<span class="hljs-params">self, startTime: <span class="hljs-built_in">int</span>, endTime: <span class="hljs-built_in">int</span></span>) -&gt; <span class="hljs-built_in">bool</span>:
+        <span class="hljs-keyword">for</span> s, e <span class="hljs-keyword">in</span> <span class="hljs-variable language_">self</span>.doubles:
+            <span class="hljs-keyword">if</span> s &lt; endTime <span class="hljs-keyword">and</span> startTime &lt; e:               <span class="hljs-comment"># half-open overlap test</span>
+                <span class="hljs-keyword">return</span> <span class="hljs-literal">False</span>
+        <span class="hljs-keyword">for</span> s, e <span class="hljs-keyword">in</span> <span class="hljs-variable language_">self</span>.booked:
+            <span class="hljs-keyword">if</span> s &lt; endTime <span class="hljs-keyword">and</span> startTime &lt; e:
+                <span class="hljs-variable language_">self</span>.doubles.append((<span class="hljs-built_in">max</span>(s, startTime), <span class="hljs-built_in">min</span>(e, endTime)))
+        <span class="hljs-variable language_">self</span>.booked.append((startTime, endTime))
+        <span class="hljs-keyword">return</span> <span class="hljs-literal">True</span></code></pre>
+<p><strong>Example (not in the 150): Data Stream as Disjoint Intervals (LC 352).</strong> Integers arrive one by one; report them as sorted disjoint closed intervals (<code>1, 2, 3, 7</code> → <code>[[1,3],[7,7]]</code>). Keep the starts in a sorted list and each start&#39;s end in a dict. A new value can be inside the left neighbor (ignore), extend the left neighbor, extend the right neighbor, <strong>glue both</strong> together, or start a new interval: four cases, check them in that order.</p>
+<pre><code><span class="hljs-keyword">class</span> <span class="hljs-title class_">SummaryRanges</span>:
+    <span class="hljs-string">&quot;&quot;&quot;LC 352. starts: sorted interval starts; end_of: start -&gt; end (closed).
+    addNum: O(log n) search + O(n) list insert/pop. getIntervals: O(n).&quot;&quot;&quot;</span>
+
+    <span class="hljs-keyword">def</span> <span class="hljs-title function_">__init__</span>(<span class="hljs-params">self</span>) -&gt; <span class="hljs-literal">None</span>:
+        <span class="hljs-variable language_">self</span>.starts: <span class="hljs-built_in">list</span>[<span class="hljs-built_in">int</span>] = []
+        <span class="hljs-variable language_">self</span>.end_of: <span class="hljs-built_in">dict</span>[<span class="hljs-built_in">int</span>, <span class="hljs-built_in">int</span>] = {}
+
+    <span class="hljs-keyword">def</span> <span class="hljs-title function_">addNum</span>(<span class="hljs-params">self, value: <span class="hljs-built_in">int</span></span>) -&gt; <span class="hljs-literal">None</span>:
+        i = bisect_right(<span class="hljs-variable language_">self</span>.starts, value)            <span class="hljs-comment"># starts[i-1] &lt;= value &lt; starts[i]</span>
+        <span class="hljs-keyword">if</span> i &gt; <span class="hljs-number">0</span> <span class="hljs-keyword">and</span> <span class="hljs-variable language_">self</span>.end_of[<span class="hljs-variable language_">self</span>.starts[i - <span class="hljs-number">1</span>]] &gt;= value:
+            <span class="hljs-keyword">return</span>                                      <span class="hljs-comment"># already inside the left interval</span>
+        joins_left = i &gt; <span class="hljs-number">0</span> <span class="hljs-keyword">and</span> <span class="hljs-variable language_">self</span>.end_of[<span class="hljs-variable language_">self</span>.starts[i - <span class="hljs-number">1</span>]] == value - <span class="hljs-number">1</span>
+        joins_right = i &lt; <span class="hljs-built_in">len</span>(<span class="hljs-variable language_">self</span>.starts) <span class="hljs-keyword">and</span> <span class="hljs-variable language_">self</span>.starts[i] == value + <span class="hljs-number">1</span>
+        <span class="hljs-keyword">if</span> joins_left <span class="hljs-keyword">and</span> joins_right:                  <span class="hljs-comment"># value glues two intervals together</span>
+            right_start = <span class="hljs-variable language_">self</span>.starts.pop(i)
+            <span class="hljs-variable language_">self</span>.end_of[<span class="hljs-variable language_">self</span>.starts[i - <span class="hljs-number">1</span>]] = <span class="hljs-variable language_">self</span>.end_of.pop(right_start)
+        <span class="hljs-keyword">elif</span> joins_left:
+            <span class="hljs-variable language_">self</span>.end_of[<span class="hljs-variable language_">self</span>.starts[i - <span class="hljs-number">1</span>]] = value
+        <span class="hljs-keyword">elif</span> joins_right:
+            right_start = <span class="hljs-variable language_">self</span>.starts[i]
+            <span class="hljs-variable language_">self</span>.starts[i] = value                      <span class="hljs-comment"># same position: order is kept</span>
+            <span class="hljs-variable language_">self</span>.end_of[value] = <span class="hljs-variable language_">self</span>.end_of.pop(right_start)
+        <span class="hljs-keyword">else</span>:
+            <span class="hljs-variable language_">self</span>.starts.insert(i, value)
+            <span class="hljs-variable language_">self</span>.end_of[value] = value
+
+    <span class="hljs-keyword">def</span> <span class="hljs-title function_">getIntervals</span>(<span class="hljs-params">self</span>) -&gt; <span class="hljs-built_in">list</span>[<span class="hljs-built_in">list</span>[<span class="hljs-built_in">int</span>]]:
+        <span class="hljs-keyword">return</span> [[s, <span class="hljs-variable language_">self</span>.end_of[s]] <span class="hljs-keyword">for</span> s <span class="hljs-keyword">in</span> <span class="hljs-variable language_">self</span>.starts]</code></pre>
+<p><strong>Follow-up LeetCode asks for 352:</strong> &quot;lots of merges, few distinct intervals compared to the stream&quot;: then the list stays short and the <code>O(n)</code> insert is cheap; with <code>SortedList</code> every operation is about <code>O(log n)</code>.</p>
+<details>
+<summary>🛑 Close to #130 (Insert Interval): Range Module (LC 715) with a flat list of boundaries</summary>
+
+<blockquote>
+<p>🛑 <b>addRange below inserts one interval into a sorted disjoint set, which is what #130 Insert Interval asks</b> (with a different, binary-search technique). Solve #130 first if you want to find its linear-scan solution yourself.</p>
+</blockquote>
+<p><strong>Range Module (LC 715, Hard):</strong> track half-open ranges with <code>addRange</code>, <code>removeRange</code>, <code>queryRange</code> (is all of <code>[left, right)</code> tracked?). Trick: store the sorted disjoint ranges as one <strong>flat list of boundaries</strong> <code>[s0, e0, s1, e1, ...]</code>. A point <code>x</code> is tracked exactly when <code>bisect_right(track, x)</code> is <strong>odd</strong> (it falls after a start and before that range&#39;s end). An update finds the slice of boundaries strictly inside <code>[left, right]</code> with two bisects and replaces it with <code>left</code> and/or <code>right</code>, depending on whether each one falls in a gap (even position) or inside a range (odd position).</p>
+<pre><code><span class="hljs-keyword">class</span> <span class="hljs-title class_">RangeModule</span>:
+    <span class="hljs-string">&quot;&quot;&quot;LC 715. Half-open ranges. track = [s0, e0, s1, e1, ...], sorted, disjoint, no touching.
+    Each call: O(log n) to find the slice + O(n) to replace it (slice assignment shifts).&quot;&quot;&quot;</span>
+
+    <span class="hljs-keyword">def</span> <span class="hljs-title function_">__init__</span>(<span class="hljs-params">self</span>) -&gt; <span class="hljs-literal">None</span>:
+        <span class="hljs-variable language_">self</span>.track: <span class="hljs-built_in">list</span>[<span class="hljs-built_in">int</span>] = []
+
+    <span class="hljs-keyword">def</span> <span class="hljs-title function_">addRange</span>(<span class="hljs-params">self, left: <span class="hljs-built_in">int</span>, right: <span class="hljs-built_in">int</span></span>) -&gt; <span class="hljs-literal">None</span>:
+        i = bisect_left(<span class="hljs-variable language_">self</span>.track, left)
+        j = bisect_right(<span class="hljs-variable language_">self</span>.track, right)
+        new = []
+        <span class="hljs-keyword">if</span> i % <span class="hljs-number">2</span> == <span class="hljs-number">0</span>:
+            new.append(left)                <span class="hljs-comment"># left is in a gap: it becomes a start</span>
+        <span class="hljs-keyword">if</span> j % <span class="hljs-number">2</span> == <span class="hljs-number">0</span>:
+            new.append(right)               <span class="hljs-comment"># right is in a gap: it becomes an end</span>
+        <span class="hljs-variable language_">self</span>.track[i:j] = new               <span class="hljs-comment"># touching ranges merge (bisect_left / bisect_right)</span>
+
+    <span class="hljs-keyword">def</span> <span class="hljs-title function_">removeRange</span>(<span class="hljs-params">self, left: <span class="hljs-built_in">int</span>, right: <span class="hljs-built_in">int</span></span>) -&gt; <span class="hljs-literal">None</span>:
+        i = bisect_left(<span class="hljs-variable language_">self</span>.track, left)
+        j = bisect_right(<span class="hljs-variable language_">self</span>.track, right)
+        new = []
+        <span class="hljs-keyword">if</span> i % <span class="hljs-number">2</span> == <span class="hljs-number">1</span>:
+            new.append(left)                <span class="hljs-comment"># left is inside a range: it becomes an end</span>
+        <span class="hljs-keyword">if</span> j % <span class="hljs-number">2</span> == <span class="hljs-number">1</span>:
+            new.append(right)               <span class="hljs-comment"># right is inside a range: it becomes a start</span>
+        <span class="hljs-variable language_">self</span>.track[i:j] = new
+
+    <span class="hljs-keyword">def</span> <span class="hljs-title function_">queryRange</span>(<span class="hljs-params">self, left: <span class="hljs-built_in">int</span>, right: <span class="hljs-built_in">int</span></span>) -&gt; <span class="hljs-built_in">bool</span>:
+        i = bisect_right(<span class="hljs-variable language_">self</span>.track, left)
+        j = bisect_left(<span class="hljs-variable language_">self</span>.track, right)
+        <span class="hljs-keyword">return</span> i == j <span class="hljs-keyword">and</span> i % <span class="hljs-number">2</span> == <span class="hljs-number">1</span>        <span class="hljs-comment"># no boundary inside, and left is inside a range</span></code></pre>
+</details>
+
+</details>
+
+<details>
+<summary>11. Choosing between sweep, heap, difference array and sorted container</summary>
+
+<p>They overlap a lot. A quick guide:</p>
+<table>
+<thead>
+<tr>
+<th>Situation</th>
+<th>Best tool</th>
+<th>Cost</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>All intervals known, need counts over the line (depth, gaps, length covered k times)</td>
+<td>Event sweep (technique 6)</td>
+<td><code>O(n log n)</code></td>
+</tr>
+<tr>
+<td>Same, but coordinates small (≤ about <code>10^6</code>)</td>
+<td>Difference array (technique 8)</td>
+<td><code>O(n + C)</code>, <code>C</code> = coordinate range</td>
+</tr>
+<tr>
+<td>Same, with large coordinates but you want an array (segment tree, Fenwick)</td>
+<td>Compress, then array (technique 9)</td>
+<td><code>O(n log n)</code></td>
+</tr>
+<tr>
+<td>Need <strong>which</strong> resource is free / ends first</td>
+<td>Heap of end times (technique 7)</td>
+<td><code>O(n log n)</code></td>
+</tr>
+<tr>
+<td>Many point queries, all known</td>
+<td>Offline: sort queries + sweep, or bisect on sorted starts/ends (technique 9)</td>
+<td><code>O((n + q) log(n + q))</code></td>
+</tr>
+<tr>
+<td>Many point queries, arriving online, intervals fixed</td>
+<td>Bisect on sorted starts / ends, or a segment tree</td>
+<td><code>O(log n)</code> per query</td>
+</tr>
+<tr>
+<td>Intervals arrive online, keep disjoint set / accept or reject</td>
+<td>Sorted container (technique 10)</td>
+<td><code>O(log n)</code> search, <code>O(n)</code> or about <code>O(log n)</code> insert</td>
+</tr>
+<tr>
+<td>Intervals arrive online <strong>and</strong> you need depth / max over ranges</td>
+<td>Segment tree with lazy updates over compressed or dynamic coordinates (technique 12)</td>
+<td><code>O(log C)</code> per operation</td>
+</tr>
+<tr>
+<td>Online &quot;which stored intervals overlap this one&quot;, with deletes</td>
+<td>Interval tree (technique 12)</td>
+<td><code>O(log n + k)</code> for <code>k</code> answers</td>
+</tr>
+</tbody></table>
+<p><strong>A dict of net changes</strong> (<code>delta[t] += 1</code>, <code>delta[e] -= 1</code>, then <code>sorted(delta)</code>) is a difference array for large coordinates: no compression needed, and same-coordinate ties are already combined.</p>
+</details>
+
+<details>
+<summary>12. Interval trees and segment trees (high level: know when, not how)</summary>
+
+<p>Rarely coded in a 45-minute interview, but naming them correctly in a follow-up (&quot;what if there are a million queries online?&quot;) scores points.</p>
+<ul>
+<li><strong>Interval tree</strong> (augmented binary search tree): a balanced BST keyed by start, where every node also stores the <strong>maximum end</strong> in its subtree. To find intervals overlapping <code>[l, r)</code>: skip any subtree whose max end is <code>&lt;= l</code> (nothing there reaches <code>l</code>), and stop going right once starts reach <code>r</code>. Insert / delete <code>O(log n)</code>, &quot;find one overlap&quot; <code>O(log n)</code>, &quot;report all <code>k</code> overlaps&quot; <code>O(log n + k)</code>. Used in calendars, genome browsers, databases (range locks). In Python you&#39;d build it on a treap or similar; nobody expects that in an interview.</li>
+<li><strong>Segment tree</strong> over coordinates (compressed, or created on demand: a &quot;dynamic&quot; segment tree): each node covers a range of coordinates and stores an aggregate (max depth, sum, covered length). <strong>Lazy propagation</strong> postpones a range update (&quot;+1 on <code>[l, r)</code>&quot;) at the highest nodes that fully cover it, so range update and range query are both <code>O(log C)</code>. Classic uses: My Calendar III online in <code>O(log C)</code> per booking, Rectangle Area II (LC 850, union area of rectangles: sweep in x, segment tree over compressed y storing covered length), Falling Squares (LC 699), Count Integers in Intervals (LC 2276).</li>
+<li><strong>Fenwick tree</strong> (binary indexed tree): prefix sums with point updates in <code>O(log n)</code>. With a difference-array trick it does &quot;range add, point query&quot;. Simpler than a segment tree, but only for sums.</li>
+<li><strong>Sorted list of disjoint intervals</strong> (technique 10) covers most interview needs where intervals don&#39;t overlap each other (they get merged).</li>
+</ul>
+<p><strong>What to say:</strong> &quot;With all data up front I&#39;d sort and sweep, <code>O(n log n)</code>. If updates and queries interleave online, I&#39;d keep a segment tree over the compressed coordinates with lazy range add, giving <code>O(log n)</code> per operation; if I need to list the overlapping intervals themselves, an interval tree gives <code>O(log n + k)</code>.&quot;</p>
+</details>
+
+</details>
+
+<details>
+<summary><b>🐍 Python toolkit for this pattern</b></summary>
+
+<table>
+<thead>
+<tr>
+<th>Tool</th>
+<th>Cost</th>
+<th>Interval use and gotchas</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>sorted(a)</code> / <code>a.sort()</code></td>
+<td><code>O(n log n)</code> time, up to <code>O(n)</code> extra space (Timsort)</td>
+<td>Lists and tuples compare element by element: start, then end. <code>.sort()</code> changes the caller&#39;s list and returns <code>None</code>. Already sorted input: Timsort is <code>O(n)</code></td>
+</tr>
+<tr>
+<td><code>key=lambda iv: (iv[0], -iv[1])</code></td>
+<td>same</td>
+<td>Explicit tie-break: start ascending, end descending (Remove Covered Intervals)</td>
+</tr>
+<tr>
+<td><code>key=lambda iv: iv.start</code></td>
+<td>same</td>
+<td>Required for objects (NeetCode&#39;s <code>Interval</code>); without it, <code>TypeError</code></td>
+</tr>
+<tr>
+<td><code>operator.itemgetter(1)</code></td>
+<td>same</td>
+<td>Slightly faster than a lambda for &quot;sort by end&quot;</td>
+</tr>
+<tr>
+<td><code>heapq.heappush</code> / <code>heappop</code></td>
+<td><code>O(log n)</code></td>
+<td>Min-heap of end times. Push <code>(end, i, obj)</code> with a unique <code>i</code> when objects are involved. <code>heap[0]</code> peeks in <code>O(1)</code></td>
+</tr>
+<tr>
+<td><code>heapq.heapreplace(h, x)</code></td>
+<td><code>O(log n)</code></td>
+<td>Pop the smallest and push <code>x</code> in one sift: &quot;reuse the room that frees first&quot;</td>
+</tr>
+<tr>
+<td><code>heapq.heapify(a)</code></td>
+<td><code>O(n)</code></td>
+<td>In place</td>
+</tr>
+<tr>
+<td><code>bisect_left(a, x)</code> / <code>bisect_right(a, x)</code></td>
+<td><code>O(log n)</code></td>
+<td>Count of items <code>&lt; x</code> / <code>&lt;= x</code> in a sorted list. Use them for &quot;started by t&quot; (<code>&lt;=</code>) vs &quot;ended before t&quot; (<code>&lt;</code>). Both accept <code>lo</code>, <code>hi</code>, and (Python 3.10+) <code>key=</code></td>
+</tr>
+<tr>
+<td><code>bisect.insort(a, x)</code></td>
+<td><code>O(log n)</code> search + <code>O(n)</code> insert</td>
+<td>Not <code>O(log n)</code> overall</td>
+</tr>
+<tr>
+<td><code>list.insert(i, x)</code> / <code>list.pop(i)</code> / <code>del a[i:j]</code> / <code>a[i:j] = new</code></td>
+<td><code>O(n)</code></td>
+<td>Shifts the tail. <code>pop()</code> from the end is <code>O(1)</code></td>
+</tr>
+<tr>
+<td><code>itertools.accumulate(diff)</code></td>
+<td><code>O(n)</code></td>
+<td>Prefix sums for difference arrays; <code>accumulate(a, max)</code> gives running maxima</td>
+</tr>
+<tr>
+<td><code>collections.defaultdict(int)</code></td>
+<td><code>O(1)</code> average per update</td>
+<td>A difference &quot;array&quot; keyed by coordinate; <code>sorted(d)</code> sorts the keys, <code>O(k log k)</code></td>
+</tr>
+<tr>
+<td><code>sortedcontainers.SortedList</code></td>
+<td>about <code>O(log n)</code> add / remove / bisect / index access (documented as approximate), <code>O(log n)</code> for <code>x in sl</code></td>
+<td>On LeetCode, not stdlib. <code>SortedDict</code> for TreeMap-style floor / ceiling</td>
+</tr>
+<tr>
+<td><code>max(..., default=0)</code></td>
+<td><code>O(n)</code></td>
+<td>Avoids <code>ValueError</code> on empty input</td>
+</tr>
+<tr>
+<td><code>float(&quot;inf&quot;)</code></td>
+<td></td>
+<td>Initial &quot;last end&quot; (<code>-inf</code>) or &quot;earliest free time&quot;</td>
+</tr>
+<tr>
+<td><code>zip(*intervals)</code></td>
+<td><code>O(n)</code></td>
+<td>Split into starts and ends: <code>starts, ends = map(sorted, zip(*intervals))</code> (fails on empty input: guard it)</td>
+</tr>
+</tbody></table>
+<p><strong>Rule of thumb:</strong> a <code>list.insert</code>, <code>x in list</code>, <code>min(list)</code> or <code>list.pop(0)</code> inside the main loop makes the solution <code>O(n²)</code>. Fine for <code>n ≤ 1000</code> (My Calendar), too slow for <code>10^5</code>.</p>
+</details>
+
+<details>
+<summary><b>⚖️ Trade-offs &amp; complexity cheat sheet</b></summary>
+
+<table>
+<thead>
+<tr>
+<th>Technique</th>
+<th>Time</th>
+<th>Extra space</th>
+<th>Needs</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Overlap test / intersection of two intervals</td>
+<td><code>O(1)</code></td>
+<td><code>O(1)</code></td>
+<td>the convention (closed or half-open)</td>
+</tr>
+<tr>
+<td>Check all pairs (brute force)</td>
+<td><code>O(n²)</code></td>
+<td><code>O(1)</code></td>
+<td>nothing; the baseline to mention first</td>
+</tr>
+<tr>
+<td>Sort + one scan (merge, any conflict, gaps)</td>
+<td><code>O(n log n)</code></td>
+<td><code>O(n)</code> (sort buffer / output)</td>
+<td>offline data</td>
+</tr>
+<tr>
+<td>Insert into a sorted disjoint list</td>
+<td><code>O(n)</code></td>
+<td><code>O(n)</code> output</td>
+<td>input already sorted and disjoint</td>
+</tr>
+<tr>
+<td>Two pointers on two sorted lists</td>
+<td><code>O(m + n)</code></td>
+<td><code>O(1)</code> + output</td>
+<td>both sorted</td>
+</tr>
+<tr>
+<td>Event sweep</td>
+<td><code>O(n log n)</code></td>
+<td><code>O(n)</code> events</td>
+<td>offline data</td>
+</tr>
+<tr>
+<td>Difference array</td>
+<td><code>O(n + C)</code></td>
+<td><code>O(C)</code></td>
+<td>small coordinates, updates before reads</td>
+</tr>
+<tr>
+<td>Coordinate compression</td>
+<td><code>O(n log n)</code></td>
+<td><code>O(n)</code></td>
+<td>all coordinates known up front</td>
+</tr>
+<tr>
+<td>Heap of end times</td>
+<td><code>O(n log n)</code></td>
+<td><code>O(n)</code> (heap size = current depth)</td>
+<td>process by start</td>
+</tr>
+<tr>
+<td>Offline queries (sort + sweep / heap)</td>
+<td><code>O((n + q) log(n + q))</code></td>
+<td><code>O(n + q)</code></td>
+<td>all queries known</td>
+</tr>
+<tr>
+<td>Bisect on sorted starts / ends per query</td>
+<td><code>O(log n)</code> per query after <code>O(n log n)</code></td>
+<td><code>O(n)</code></td>
+<td>fixed intervals, counting queries</td>
+</tr>
+<tr>
+<td>Sorted list + bisect (online)</td>
+<td><code>O(log n)</code> search, <code>O(n)</code> insert</td>
+<td><code>O(n)</code></td>
+<td>stdlib only</td>
+</tr>
+<tr>
+<td><code>SortedList</code> (online)</td>
+<td>about <code>O(log n)</code> per operation</td>
+<td><code>O(n)</code></td>
+<td><code>sortedcontainers</code> (LeetCode has it)</td>
+</tr>
+<tr>
+<td>Segment tree with lazy propagation</td>
+<td><code>O(log C)</code> per operation</td>
+<td><code>O(n)</code> nodes (dynamic) to <code>O(C)</code></td>
+<td>online range updates and queries</td>
+</tr>
+<tr>
+<td>Interval tree</td>
+<td><code>O(log n)</code> insert / delete, <code>O(log n + k)</code> report</td>
+<td><code>O(n)</code></td>
+<td>online overlap reporting</td>
+</tr>
+</tbody></table>
+<p><strong>Lower bound to quote:</strong> deciding whether any two of <code>n</code> intervals overlap needs <code>Ω(n log n)</code> comparisons in the comparison model (it is at least as hard as &quot;are any two numbers equal?&quot;, element distinctness: give each number <code>x</code> the single-point closed interval <code>[x, x]</code>; two of them overlap exactly when two numbers are equal; the <code>Ω(n log n)</code> bound for element distinctness holds in the algebraic decision tree model, which includes comparisons). So &quot;sort first&quot; is optimal there unless the coordinates are small integers (difference array / counting) or the input is already sorted.</p>
+</details>
+
+<details>
+<summary><b>🎤 Pattern-level interviewer questions</b></summary>
+
+<details>
+<summary>Q: Do intervals that touch, like [1, 2] and [2, 3], overlap?</summary>
+
+<p>It depends on the problem, so <strong>ask</strong>. Meetings and bookings are half-open: one ending at 2 and one starting at 2 don&#39;t clash. Integer ranges, balloons and arrows, and LC 986 are closed: they share the point 2. On LeetCode the examples usually tell you (Merge Intervals merges <code>[1,4]</code> and <code>[4,5]</code>; Non-overlapping Intervals treats <code>[1,2]</code> and <code>[2,3]</code> as fine). The answer flips exactly one <code>&lt;</code> to <code>&lt;=</code> (technique 1), and the sweep-line tie-break (technique 6). Then put a touching pair in your test cases.</p>
+</details>
+
+<details>
+<summary>Q: Why do you sort first? Can you do better than O(n log n)?</summary>
+
+<p>Sorting by start means that when you look at an interval, every earlier one starts no later, so only one fact about the past matters (the current block&#39;s end, or a heap of ends). Without sorting you&#39;d compare pairs: <code>O(n²)</code>. Better than <code>O(n log n)</code> is impossible in general (comparison model: detecting any overlap is as hard as element distinctness, see the cheat sheet). Exceptions: input already sorted (<code>O(n)</code>, e.g. Insert Interval, LC 986), or small integer coordinates (difference array or counting sort, <code>O(n + C)</code>).</p>
+</details>
+
+<details>
+<summary>Q: Sort by start or by end? How do you decide?</summary>
+
+<p>By start when you process time in order and merge or count what&#39;s active (merge, insert, conflicts, gaps, rooms, covering). For &quot;keep as many non-overlapping as possible&quot; type questions, the other key is the classic choice; see the 🛑 toggle in technique 3 and the proof on the Greedy page. Either way, check the key on 3 tiny intervals where the choices disagree (for example <code>[0, 10)</code>, <code>[1, 2)</code>, <code>[3, 4)</code>): one example usually kills the wrong key.</p>
+</details>
+
+<details>
+<summary>Q: What if the input is already sorted? What if I can't modify it?</summary>
+
+<p>Already sorted (and disjoint): skip the sort; many operations become <code>O(n)</code> (insert) or <code>O(m + n)</code> (intersection of two lists), and a single lookup is <code>O(log n)</code> with <code>bisect</code>. Read-only input: use <code>sorted(intervals)</code> (a copy) instead of <code>intervals.sort()</code>, and build output with new lists (<code>[s, e]</code>, not the input&#39;s list objects), so later mutations (like <code>merged[-1][1] = ...</code>) don&#39;t change the caller&#39;s data.</p>
+</details>
+
+<details>
+<summary>Q: Can you do it in O(1) extra space?</summary>
+
+<p>Partly. Sort in place (<code>intervals.sort()</code>), then merge by writing results into the front of the same list with a write index <code>w</code> (like &quot;remove duplicates in place&quot;), and truncate with <code>del intervals[w + 1:]</code>. Be honest about the fine print: Python&#39;s Timsort uses up to <code>n / 2</code> extra slots, so it&#39;s <code>O(n)</code> auxiliary space in the worst case; heapsort would be <code>O(1)</code>, but Python doesn&#39;t expose one (the <code>heapq</code> module builds a heap, it doesn&#39;t sort in place). The output itself usually doesn&#39;t count as extra space.</p>
+</details>
+
+<details>
+<summary>Q: Intervals arrive one at a time (a stream). What changes?</summary>
+
+<p>You can&#39;t sort everything up front. Keep a <strong>sorted disjoint list</strong> and insert each new interval at its place with binary search (technique 10): <code>O(log n)</code> to find, <code>O(n)</code> to insert into a Python list, about <code>O(log n)</code> with <code>SortedList</code>. For &quot;how many active at time t&quot; with interleaved updates and queries, a segment tree (or Fenwick tree) over compressed or dynamic coordinates gives <code>O(log C)</code> per operation. If intervals arrive <strong>in order of start time</strong> (a live event log), a heap of end times works online (technique 7). Memory: you only need what&#39;s still active or still disjoint.</p>
+</details>
+
+<details>
+<summary>Q: Coordinates go up to 10^9 (or are real numbers). Does your approach still work?</summary>
+
+<p>An event sweep, sorting and binary search only compare coordinates, so they don&#39;t care about size or about real numbers. A difference array indexed by coordinate needs <code>O(C)</code> memory: compress first (technique 9) or use a <code>dict</code> of net changes. Real numbers: you can&#39;t convert <code>[s, e]</code> to <code>[s, e + 1)</code>; use the explicit tie-break instead (starts before ends for closed intervals). Floating-point endpoints that should be equal may not be: ask whether to compare with a tolerance, or use integers (minutes, milliseconds).</p>
+</details>
+
+<details>
+<summary>Q: There are many queries. How do you answer them fast?</summary>
+
+<p>If all queries are known: sort them and sweep (offline, technique 9), <code>O((n + q) log(n + q))</code>. If they arrive online but the intervals are fixed: sorted starts and ends plus <code>bisect</code> answer &quot;how many contain t&quot; in <code>O(log n)</code>; &quot;which is the smallest containing t&quot; online needs a segment tree or a persistent structure (rarely expected). If intervals also change online: segment tree with lazy propagation, or an interval tree to list the matches.</p>
+</details>
+
+<details>
+<summary>Q: The data doesn't fit in memory / is spread over many machines.</summary>
+
+<p>External sort (sort chunks that fit, write them, then k-way merge the sorted chunks with a heap, which streams) followed by the same one-pass scan, which needs <code>O(1)</code> memory beyond the current block. Distributed merge: partition by start time into ranges, merge inside each partition in parallel, then fix up the boundaries between neighboring partitions (an interval can spill into the next partition: merge the last block of one with the first block of the next). Depth counting: each machine emits <code>(coordinate, delta)</code> events, a global sort by coordinate (MapReduce shuffle), then a prefix sum.</p>
+</details>
+
+<details>
+<summary>Q: Return which original intervals (indices) are involved, not just values.</summary>
+
+<p>Sorting loses positions, so carry the index along: <code>sorted(range(n), key=lambda i: intervals[i][0])</code>, or sort tuples <code>(start, end, i)</code>. For queries, sort <code>(q, idx)</code> and write <code>ans[idx]</code> (technique 9). In a heap, <code>(end, idx)</code> keeps both the ordering and the identity (and the index also breaks ties safely).</p>
+</details>
+
+<details>
+<summary>Q: What if intervals have weights or profits?</summary>
+
+<p>The structure-only greedies stop working. Maximum total profit of non-overlapping jobs is weighted interval scheduling: DP over intervals sorted by end, with <code>bisect</code> to find the last compatible job, <code>O(n log n)</code>. The code (LC 1235) is on the Greedy page, interviewer questions. Weighted <strong>depth</strong> (passengers, bandwidth) is easy: the sweep or the difference array just adds the weight instead of 1.</p>
+</details>
+
+<details>
+<summary>Q: Your interval tree / segment tree: why would you pick one over the other?</summary>
+
+<p>Segment tree: aggregates over <strong>coordinates</strong> (max depth on a range, covered length, sum), with range updates via lazy propagation. Interval tree: stores the <strong>intervals themselves</strong> and reports which ones overlap a query (<code>O(log n + k)</code>), with inserts and deletes. Sorted disjoint list: when stored intervals never overlap each other (they&#39;re merged on insert). In Python interviews, say the trade-off and code the sorted list or the sweep unless asked.</p>
+</details>
+
+<details>
+<summary>Q: Where are intervals used in real systems?</summary>
+
+<p>Calendars and room booking (conflict detection, free/busy), resource scheduling (cloud VMs, CPU reservations, Meeting Rooms III is literally a scheduler), memory allocators (free lists of address ranges, merged on free), databases (range locks, B-tree range scans, time-series downtime windows), networking (IP address ranges in firewall rules and routing tables, TCP&#39;s selective acknowledgments as sets of byte ranges), genomics (gene ranges on a chromosome; interval trees in genome browsers), video and audio editing (clips on a timeline), and observability (overlapping request spans in distributed tracing).</p>
+</details>
+
+<details>
+<summary>Q: What is the total length covered by at least one interval? And how many pairs overlap?</summary>
+
+<p>Both fall out of the event sweep (technique 6), with no merging needed.</p>
+<ul>
+<li><strong>Covered length</strong> (the length of the union): add up <code>next_x − x</code> over the profile segments where <code>active &gt; 0</code>. More generally, <code>active &gt;= k</code> gives the length covered at least <code>k</code> times.</li>
+<li><strong>Number of overlapping pairs:</strong> walk the sorted events; each time an interval <strong>starts</strong>, it overlaps every interval that is active right now, so add <code>active</code> to the count before adding 1. With ends sorted before starts at the same <code>x</code>, touching half-open intervals are correctly not counted. The brute force checks all pairs in <code>O(n²)</code>; this is <code>O(n log n)</code>.</li>
+</ul>
+<pre><code><span class="hljs-keyword">def</span> <span class="hljs-title function_">covered_length</span>(<span class="hljs-params">intervals: <span class="hljs-built_in">list</span>[<span class="hljs-built_in">list</span>[<span class="hljs-built_in">int</span>]], k: <span class="hljs-built_in">int</span> = <span class="hljs-number">1</span></span>) -&gt; <span class="hljs-built_in">int</span>:
+    <span class="hljs-string">&quot;&quot;&quot;Total length of the line covered by at least k half-open intervals [s, e).&quot;&quot;&quot;</span>
+    profile = events_sweep(intervals)
+    <span class="hljs-keyword">return</span> <span class="hljs-built_in">sum</span>(profile[i + <span class="hljs-number">1</span>][<span class="hljs-number">0</span>] - x
+               <span class="hljs-keyword">for</span> i, (x, active) <span class="hljs-keyword">in</span> <span class="hljs-built_in">enumerate</span>(profile[:-<span class="hljs-number">1</span>]) <span class="hljs-keyword">if</span> active &gt;= k)
+
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">count_overlapping_pairs</span>(<span class="hljs-params">intervals: <span class="hljs-built_in">list</span>[<span class="hljs-built_in">list</span>[<span class="hljs-built_in">int</span>]]</span>) -&gt; <span class="hljs-built_in">int</span>:
+    <span class="hljs-string">&quot;&quot;&quot;How many pairs of half-open intervals overlap? O(n log n).&quot;&quot;&quot;</span>
+    real = [(s, e) <span class="hljs-keyword">for</span> s, e <span class="hljs-keyword">in</span> intervals <span class="hljs-keyword">if</span> s &lt; e]     <span class="hljs-comment"># [x, x) is empty: it overlaps nothing</span>
+    events = <span class="hljs-built_in">sorted</span>([(s, +<span class="hljs-number">1</span>) <span class="hljs-keyword">for</span> s, e <span class="hljs-keyword">in</span> real] + [(e, -<span class="hljs-number">1</span>) <span class="hljs-keyword">for</span> s, e <span class="hljs-keyword">in</span> real])
+    active = pairs = <span class="hljs-number">0</span>
+    <span class="hljs-keyword">for</span> _, delta <span class="hljs-keyword">in</span> events:             <span class="hljs-comment"># same x: ends (-1) come before starts (+1)</span>
+        <span class="hljs-keyword">if</span> delta == +<span class="hljs-number">1</span>:
+            pairs += active             <span class="hljs-comment"># the new interval overlaps everything active now</span>
+        active += delta
+    <span class="hljs-keyword">return</span> pairs</code></pre>
+<p>(The pair counter drops zero-length intervals <code>[x, x)</code> first: they contain no point, and their own end event, sorted before their start, would upset the count.)</p>
+</details>
+
+<details>
+<summary>Q: The times wrap around midnight (a night shift from 22:00 to 02:00). What changes?</summary>
+
+<p>A circular timeline breaks &quot;sort by start&quot; (22 comes after 2, yet the shift covers 1:00). The standard fix: <strong>split</strong> every interval that wraps into two ordinary ones, <code>[22, 24)</code> and <code>[0, 2)</code>, and solve the problem on the straight line <code>[0, 24)</code>. For &quot;is there any conflict&quot; or &quot;max overlap&quot; this is exact, because a point is covered by the circular interval exactly when it is covered by one of the two pieces. For questions that count <strong>intervals</strong> (not points), remember that one original interval became two pieces: for example, when you merge, glue a piece ending at 24 to one starting at 0 at the end if the output must be circular too. An alternative is to &quot;unroll&quot; the circle, the same trick as for circular arrays: write a wrapping shift as <code>[22, 26)</code> (end + 24), add a copy of every interval shifted by +24, and look only at the window <code>[24, 48)</code>, where every hour of the day appears exactly once.</p>
+</details>
+
+<details>
+<summary>Q: Real calendar times: time zones, daylight saving, different machines' clocks?</summary>
+
+<p>Convert every timestamp to one timeline first (UTC, or seconds since the epoch) and do all comparisons there; keep the time zone only for display. Around daylight-saving changes a local time can be ambiguous (it happens twice) or not exist, so &quot;01:30 to 02:30 local&quot; may not be one hour long. Clocks on different machines can disagree by some milliseconds, so ask which clock is the source of truth. In a coding round, say this in one or two sentences and then assume plain integers.</p>
+</details>
+
+<details>
+<summary>Q: How would you test interval code?</summary>
+
+<p>Use the 6 positions (technique 2) plus touching, identical, nested, same start, same end, single interval, empty input, and an empty or single-point interval if allowed. Then compare against a brute force that <strong>marks every integer point</strong> on small coordinates (for half-open <code>[s, e)</code>, mark <code>s .. e - 1</code>): that&#39;s how every block on this page is tested. Cheap extra checks for a union (merge) result: it is sorted and pairwise disjoint; it covers the same total length as the input; running it twice gives the same answer (idempotent); shuffling the input doesn&#39;t change the answer.</p>
+</details>
+
+</details>
+
+<details>
+<summary><b>🪤 Classic traps</b></summary>
+
+<ul>
+<li><strong>Off-by-one at touching endpoints</strong> → decide closed vs half-open first; <code>&lt;</code> vs <code>&lt;=</code> appears in exactly one or two places. Test <code>[1, 2]</code> with <code>[2, 3]</code>.</li>
+<li><strong>Overlap test written as &quot;a starts inside b&quot;</strong> (<code>b0 &lt;= a0 &lt;= b1</code>) → misses case 3 when <code>a</code> contains <code>b</code>. Use &quot;each starts before the other ends&quot;.</li>
+<li><strong>Forgetting containment when combining two overlapping intervals</strong> → the combined end is <code>max(a_end, b_end)</code>, not <code>b_end</code>: <code>[1, 10]</code> and <code>[2, 3]</code> give <code>[1, 10]</code>.</li>
+<li><strong>Not sorting</strong> (or assuming the input is sorted when the problem doesn&#39;t say so) → read the statement; Merge Intervals input is NOT sorted, Insert Interval input IS.</li>
+<li><strong>Sorting objects without a key</strong> → <code>TypeError: &#39;&lt;&#39; not supported</code> on NeetCode&#39;s <code>Interval</code> objects. Use <code>key=lambda iv: iv.start</code>.</li>
+<li><strong>Heap of objects or of lists with ties</strong> → <code>(end, obj)</code> crashes when two ends are equal. Push <code>(end, idx, obj)</code>.</li>
+<li><strong>Mutating the input</strong> → <code>intervals.sort()</code> reorders the caller&#39;s list; <code>merged.append(iv)</code> followed by <code>merged[-1][1] = ...</code> changes the caller&#39;s inner list. Use <code>sorted()</code> and append new lists <code>[s, e]</code>.</li>
+<li><strong>Sweep line tie order</strong> → at the same coordinate, half-open needs ends before starts; closed needs starts before ends. Safer: group all events at one coordinate (technique 6).</li>
+<li><strong>Difference array end index</strong> → closed <code>[i, j]</code> cancels at <code>j + 1</code> (array needs one more slot); half-open cancels at <code>j</code>.</li>
+<li><strong>Interval length</strong> → <code>e − s</code> for half-open, <code>e − s + 1</code> integers for closed (Minimum Interval to Include Each Query uses the closed size).</li>
+<li><strong>Compressing only the interval endpoints</strong> and then looking up a query point → <code>KeyError</code>. Compress every coordinate you will look up.</li>
+<li><strong>Losing the query order</strong> → when sorting queries, keep <code>(value, original_index)</code> and fill <code>ans[idx]</code>.</li>
+<li><strong>Empty input</strong> → <code>max(...)</code> of nothing raises <code>ValueError</code>; <code>zip(*[])</code> gives nothing to unpack. Use <code>default=0</code> and guards.</li>
+<li><strong><code>bisect.insort</code> thought to be <code>O(log n)</code></strong> → the insert is <code>O(n)</code>. Fine for <code>n ≤ 10^4</code>, not for <code>10^5</code> inserts in a tight time limit.</li>
+<li><strong>Using <code>sortedcontainers</code> where it&#39;s not installed</strong> → available on LeetCode, not in the standard library. Ask, or use <code>bisect</code>.</li>
+<li><strong>Counting intervals ended before t with <code>bisect_right</code></strong> → for closed intervals an interval ending exactly at <code>t</code> still contains <code>t</code>: &quot;ended before t&quot; is <code>bisect_left(ends, t)</code>.</li>
+<li><strong>Only popping one ended item from a heap</strong> → several may have ended by the current time; use <code>while</code>, not <code>if</code>, when the identity or the order of freed items matters (technique 7).</li>
+<li><strong>Two pointers advancing the wrong list</strong> (LC 986) → advance the interval that ends first; on equal ends either works.</li>
+<li><strong>Assuming <code>start &lt; end</code></strong> → ask whether zero-length intervals exist; a zero-length half-open interval <code>[3, 3)</code> covers nothing.</li>
+<li><strong>Reversed input like <code>[5, 1]</code></strong> → ask whether it can happen. Usually the statement rules it out; in real code, reject it (raise an error) rather than silently swapping, which can hide bad data.</li>
+<li><strong>Converting closed <code>[s, e]</code> to <code>[s, e + 1)</code> in another language</strong> → <code>e + 1</code> can overflow a 32-bit int at the maximum value. Python integers never overflow, but say it if the interviewer works in Java or C++.</li>
+<li><strong>Tied events read one at a time</strong> → a sweep that records the count after each single event can report a spike (or a zero) that exists for zero time. Group all events at one coordinate first (technique 6).</li>
+</ul>
+</details>
+
+<details>
+<summary><b>🗺️ Problems in this pattern (NeetCode 150) and what each one teaches</b></summary>
+
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Problem</th>
+<th>Difficulty</th>
+<th>What it teaches (no solution)</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>130</td>
+<td><a href="https://leetcode.com/problems/insert-interval/">Insert Interval (57)</a></td>
+<td>Medium</td>
+<td>Working with input that is already sorted and disjoint, and getting every boundary case (touching, containment, empty list) right.</td>
+</tr>
+<tr>
+<td>131</td>
+<td><a href="https://leetcode.com/problems/merge-intervals/">Merge Intervals (56)</a></td>
+<td>Medium</td>
+<td>The canonical union-of-intervals problem; containment and touching as the edge cases.</td>
+</tr>
+<tr>
+<td>132</td>
+<td><a href="https://leetcode.com/problems/non-overlapping-intervals/">Non-overlapping Intervals (435)</a></td>
+<td>Medium</td>
+<td>Choosing the right sort key and proving a greedy choice correct (Greedy page).</td>
+</tr>
+<tr>
+<td>133</td>
+<td><a href="https://leetcode.com/problems/meeting-rooms/">Meeting Rooms (252)</a></td>
+<td>Easy</td>
+<td>The overlap test with touching endpoints, and beating &quot;check all pairs&quot;. Premium on LeetCode, free on NeetCode (as Interval objects).</td>
+</tr>
+<tr>
+<td>134</td>
+<td><a href="https://leetcode.com/problems/meeting-rooms-ii/">Meeting Rooms II (253)</a></td>
+<td>Medium</td>
+<td>Counting how many things happen at once, and tie-breaking at equal times. Premium on LeetCode, free on NeetCode.</td>
+</tr>
+<tr>
+<td>135</td>
+<td><a href="https://leetcode.com/problems/minimum-interval-to-include-each-query/">Minimum Interval to Include Each Query (1851)</a></td>
+<td>Hard</td>
+<td>Answering many queries at once, choosing a processing order, and combining two tools from earlier patterns.</td>
+</tr>
+</tbody></table>
+<p><strong>Suggested order:</strong> 133 (the overlap test), 131 (union), 130 (insert into sorted input), 132 (scheduling greedy, read the Greedy page proof after), 134 (depth: after solving, find a second approach), 135 (the hardest: combines several techniques).</p>
+<p><strong>Interval ideas elsewhere in the 150:</strong> #120 Burst Balloons (2-D DP) is &quot;interval DP&quot;, a different meaning of the word (a subarray, not a time range).</p>
+<details>
+<summary>🛑 Spoiler for #128 (Partition Labels) and #124 (Jump Game II): hidden intervals in the Greedy pattern</summary>
+
+<blockquote>
+<p>🛑 <b>This names the key view of #128 Partition Labels and #124 Jump Game II</b> (Greedy pattern). Solve them first if you want to find it yourself.</p>
+</blockquote>
+<p>#128: each letter&#39;s first and last index form an interval, and the pieces are the merged blocks of those intervals. #124: from index <code>i</code> you can reach <code>[i + 1, i + nums[i]]</code>, so the problem is covering a range with as few intervals as possible (the reach idea, Greedy page, technique 10).</p>
+</details>
+
+</details>
+
+<details>
+<summary><b>➕ Beyond the 150: other problems in this pattern worth knowing</b></summary>
+
+<p><strong>Must-know (from the requested list)</strong></p>
+<ul>
+<li><a href="https://leetcode.com/problems/interval-list-intersections/">Interval List Intersections (986)</a>: two pointers over two sorted lists, technique 5.</li>
+<li><a href="https://leetcode.com/problems/employee-free-time/">Employee Free Time (759)</a> (Hard, premium): gaps in a union; sweep (technique 6), or merge all then read the gaps, or a heap k-way merge since each person&#39;s list is sorted.</li>
+<li><a href="https://leetcode.com/problems/minimum-number-of-arrows-to-burst-balloons/">Minimum Number of Arrows to Burst Balloons (452)</a>: the #132 greedy with closed intervals (touching balloons share an arrow). Greedy page, technique 9.</li>
+<li><a href="https://leetcode.com/problems/car-pooling/">Car Pooling (1094)</a>: weighted depth with small coordinates; code in the 🛑 #134 toggle (technique 7).</li>
+<li><a href="https://leetcode.com/problems/my-calendar-i/">My Calendar I (729)</a>, <a href="https://leetcode.com/problems/my-calendar-ii/">My Calendar II (731)</a>, <a href="https://leetcode.com/problems/my-calendar-iii/">My Calendar III (732)</a> (Hard): online bookings; sorted container, double-booked pieces, depth with a delta map or segment tree. Techniques 10 and 7.</li>
+<li><a href="https://leetcode.com/problems/range-module/">Range Module (715)</a> (Hard): add / remove / query ranges online; flat boundary list with bisect (technique 10, 🛑 toggle) or a segment tree.</li>
+<li><a href="https://leetcode.com/problems/data-stream-as-disjoint-intervals/">Data Stream as Disjoint Intervals (352)</a> (Hard): sorted container with neighbor merging, technique 10.</li>
+<li><a href="https://leetcode.com/problems/maximum-profit-in-job-scheduling/">Maximum Profit in Job Scheduling (1235)</a> (Hard): weighted intervals, DP + binary search; code on the Greedy page.</li>
+<li><a href="https://leetcode.com/problems/meeting-rooms-iii/">Meeting Rooms III (2402)</a> (Hard): two heaps (free rooms, busy rooms by end time), technique 7.</li>
+</ul>
+<p><strong>More practice, by technique</strong></p>
+<ul>
+<li>Merge / insert / normal form: <a href="https://leetcode.com/problems/summary-ranges/">Summary Ranges (228)</a>, <a href="https://leetcode.com/problems/remove-interval/">Remove Interval (1272)</a> (premium), <a href="https://leetcode.com/problems/remove-covered-intervals/">Remove Covered Intervals (1288)</a> (tie-break sort), <a href="https://leetcode.com/problems/count-integers-in-intervals/">Count Integers in Intervals (2276)</a> (Hard, online merge with a count).</li>
+<li>Two pointers: <a href="https://leetcode.com/problems/meeting-scheduler/">Meeting Scheduler (1229)</a> (premium).</li>
+<li>Sweep / depth: <a href="https://leetcode.com/problems/divide-intervals-into-minimum-number-of-groups/">Divide Intervals Into Minimum Number of Groups (2406)</a> (a closed-interval twin of #134), <a href="https://leetcode.com/problems/maximum-population-year/">Maximum Population Year (1854)</a>, <a href="https://leetcode.com/problems/the-skyline-problem/">The Skyline Problem (218)</a> (Hard, sweep + max-heap with lazy deletion), <a href="https://leetcode.com/problems/rectangle-area-ii/">Rectangle Area II (850)</a> (Hard, sweep + segment tree).</li>
+<li>Difference arrays: <a href="https://leetcode.com/problems/corporate-flight-bookings/">Corporate Flight Bookings (1109)</a>, <a href="https://leetcode.com/problems/range-addition/">Range Addition (370)</a> (premium), <a href="https://leetcode.com/problems/increment-submatrices-by-one/">Increment Submatrices by One (2536)</a> (2-D).</li>
+<li>Heaps over time: <a href="https://leetcode.com/problems/the-number-of-the-smallest-unoccupied-chair/">Smallest Unoccupied Chair (1942)</a>, <a href="https://leetcode.com/problems/single-threaded-cpu/">Single-Threaded CPU (1834)</a>.</li>
+<li>Queries and binary search: <a href="https://leetcode.com/problems/number-of-flowers-in-full-bloom/">Number of Flowers in Full Bloom (2251)</a> (Hard, technique 9), <a href="https://leetcode.com/problems/find-right-interval/">Find Right Interval (436)</a> (bisect on sorted starts).</li>
+<li>Covering a range: <a href="https://leetcode.com/problems/video-stitching/">Video Stitching (1024)</a>, <a href="https://leetcode.com/problems/minimum-number-of-taps-to-open-to-water-a-garden/">Minimum Number of Taps to Open to Water a Garden (1326)</a> (Hard): Greedy page, technique 10.</li>
+</ul>
+<p><strong>Sources (pages actually opened):</strong></p>
+<ul>
+<li><a href="https://support.leetcode.com/hc/en-us/articles/360011833974-What-are-the-environments-for-the-programming-languages">LeetCode Help Center: What are the environments for the programming languages?</a>: Python 3 on LeetCode auto-imports common modules (array, bisect, collections) and &quot;for Map/TreeMap data structure, you may use sortedcontainers library&quot;.</li>
+<li><a href="https://techinterviewhandbook.org/algorithms/interval/">Tech Interview Handbook: Interval cheatsheet</a>: corner cases (touching, containment, duplicates), clarifying questions, sort by start.</li>
+<li><a href="https://www.techinterview.org/post/3233474289/coding-interview-interval-sweep-line-patterns-meeting-rooms-skyline-problem-event-processing-coordinate-compression/">Coding Interview: Interval and Sweep Line Patterns (techinterview.org)</a>: event tie-breaking (ends before starts for rooms; skyline encoding), coordinate compression, difference arrays, segment trees for Rectangle Area II, recognition signals.</li>
+<li><a href="https://grantjenks.com/docs/sortedcontainers/sortedlist.html">sortedcontainers SortedList API docs</a>: add, remove, bisect and indexing are documented as &quot;O(log(n)) – approximate&quot;.</li>
+<li><a href="https://prachub.com/resources/interval-coding-interview-questions-boundary-rules-sweeps-and-concurrent-events">PracHub: Interval coding interview questions (boundary rules, sweeps, concurrent events)</a>: grouping tied events to avoid zero-length spikes, reversed endpoints, overflow of <code>e + 1</code>, time zones and DST, property checks for merge output.</li>
+<li>Everything else is from standard material (CLRS chapter 14.3 on interval trees; competitive-programming notes on sweep lines, segment trees and offline queries) and from the problem statements, and every code block was checked by the tests in <code>_pattern_test.py</code>.</li>
+</ul>
+</details></div>
+  </section>
+
+  <nav class="pager" aria-label="Other patterns">
+    <a href="../greedy/"><small>← Previous pattern</small>Greedy</a>
+    <a class="nx" href="../math-geometry/"><small>Next pattern →</small>Math &amp; Geometry</a>
+  </nav>
+</div>
+
+</main>
+<footer class="foot"><div class="wrap">
+  <span>NeetCode Visual Lab · 150 problems · 18 patterns · built from Shashank's study notes</span>
+  <span>Problems are from the <a href="https://neetcode.io/roadmap">NeetCode 150 roadmap</a>. Your progress is saved in this browser only.</span>
+</div></footer>
+<script src="../../assets/site.js"></script>
+</body>
+</html>

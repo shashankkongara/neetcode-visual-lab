@@ -1,0 +1,1513 @@
+<!DOCTYPE html>
+<html lang="en" data-root="../../" data-up="../../#roadmap">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Math &amp; Geometry · NeetCode Visual Lab</title>
+<meta name="description" content="Math &amp; Geometry: Careful index work on grids and digits. 8 NeetCode problems with step-by-step visual walkthroughs.">
+<meta property="og:title" content="Math &amp; Geometry · NeetCode Visual Lab">
+<meta property="og:description" content="Math &amp; Geometry: Careful index work on grids and digits. 8 NeetCode problems with step-by-step visual walkthroughs.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#0d0f14">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%236b6ef0'/%3E%3Cpath d='M16 9v6M16 15c0 4-7 3-7 8M16 15c0 4 7 3 7 8' fill='none' stroke='white' stroke-width='2.2' stroke-linecap='round'/%3E%3Ccircle cx='16' cy='8' r='2.6' fill='white'/%3E%3Ccircle cx='9' cy='24' r='2.6' fill='white'/%3E%3Ccircle cx='23' cy='24' r='2.6' fill='white'/%3E%3C/svg%3E">
+<link rel="preload" href="../../assets/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/site.css">
+<script>(function(){var t;try{t=localStorage.getItem("lab-theme")}catch(e){}document.documentElement.dataset.theme=(t==="light"||t==="dark")?t:"dark";})();</script>
+</head>
+<body>
+<a class="sr" href="#main">Skip to content</a>
+<header class="nav"><div class="wrap">
+  <a class="brand" href="../../"><svg width="26" height="26" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#6b6ef0"/><path d="M16 9v6M16 15c0 4-7 3-7 8M16 15c0 4 7 3 7 8" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/><circle cx="16" cy="8" r="2.6" fill="#fff"/><circle cx="9" cy="24" r="2.6" fill="#fff"/><circle cx="23" cy="24" r="2.6" fill="#fff"/></svg><span>NeetCode Visual Lab</span></a>
+  <nav class="nav-links" aria-label="Site">
+    <a href="../../#roadmap">Roadmap</a>
+    <a href="../../patterns/">Patterns</a>
+    <a href="../../lab/">Lab</a>
+  </nav>
+  <div class="nav-right">
+    <button class="search-btn" data-search aria-label="Search problems and patterns"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><span class="lbl">Search problems…</span><kbd>/</kbd></button>
+    <button class="icon-btn" data-theme-toggle aria-label="Switch between dark and light"><svg class="only-dark" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><svg class="only-light" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
+  </div>
+</div></header>
+<main id="main">
+
+<div class="wrap">
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../#roadmap">Roadmap</a><span aria-hidden="true">›</span><span>Math &amp; Geometry</span></nav>
+  <header class="phero">
+    <div><span class="eyebrow">Pattern 17 of 18 · problems #136–143</span>
+      <h1>Math &amp; Geometry</h1><p class="lead">Careful index work on grids and digits.</p></div>
+    <div class="ring" id="ring" role="img" aria-label="Your progress in this pattern"><div><b>0/8</b><span>solved</span></div></div>
+  </header>
+  <div class="tiles">
+    <section class="tile"><h2>What it is</h2><p>These problems have no new data structure. They test whether you can turn a rule (rotate, spiral, carry a digit, multiply by hand) into exact index arithmetic without off-by-one mistakes. Drawing a small example and tracking the boundaries is the whole method.</p><p>Builds on <a href="../2-d-dp/">2-D Dynamic Programming</a> and <a href="../bit-manipulation/">Bit Manipulation</a>.</p></section>
+    <section class="tile"><h2>Spot it when you see</h2><ul><li>Rotate, spiral or zero out a matrix</li><li>Digits handled one at a time: add, multiply, power</li><li>Detect a loop in a number sequence</li><li>Points and squares on a plane</li></ul></section>
+    <section class="tile"><h2>The key move</h2><p>Draw a small example (a 3x3 grid, a 3-digit number) and write down the exact indexes you touch. Check the first, last and middle cases by hand before you code.</p></section>
+  </div>
+
+  <section class="block" id="problems" style="padding-top:44px">
+    <div class="block-head"><div><span class="eyebrow">Problems</span><h2>8 problems, in roadmap order</h2>
+      <p>Open a problem to read it, try it, and then step through every approach. Solutions stay locked until you type SHOW ME.</p></div></div>
+    <div class="plist"><div class="prow" data-id="136"><span class="dot" aria-hidden="true"></span><span class="num">#136</span>
+<a class="title" href="../../lab/#/p/136">Rotate Image</a><span class="pill medium">Medium</span>
+<span class="apps">4 approaches</span>
+<span class="links"><a href="https://neetcode.io/problems/rotate-matrix" target="_blank" rel="noopener">NeetCode ↗</a><a href="https://leetcode.com/problems/rotate-image/" target="_blank" rel="noopener">LeetCode ↗</a></span></div><div class="prow" data-id="137"><span class="dot" aria-hidden="true"></span><span class="num">#137</span>
+<a class="title" href="../../lab/#/p/137">Spiral Matrix</a><span class="pill medium">Medium</span>
+<span class="apps">4 approaches</span>
+<span class="links"><a href="https://neetcode.io/problems/spiral-matrix" target="_blank" rel="noopener">NeetCode ↗</a><a href="https://leetcode.com/problems/spiral-matrix/" target="_blank" rel="noopener">LeetCode ↗</a></span></div><div class="prow" data-id="138"><span class="dot" aria-hidden="true"></span><span class="num">#138</span>
+<a class="title" href="../../lab/#/p/138">Set Matrix Zeroes</a><span class="pill medium">Medium</span>
+<span class="apps">4 approaches</span>
+<span class="links"><a href="https://neetcode.io/problems/set-zeroes-in-matrix" target="_blank" rel="noopener">NeetCode ↗</a><a href="https://leetcode.com/problems/set-matrix-zeroes/" target="_blank" rel="noopener">LeetCode ↗</a></span></div><div class="prow" data-id="139"><span class="dot" aria-hidden="true"></span><span class="num">#139</span>
+<a class="title" href="../../lab/#/p/139">Happy Number</a><span class="pill easy">Easy</span>
+<span class="apps">5 approaches</span>
+<span class="links"><a href="https://neetcode.io/problems/non-cyclical-number" target="_blank" rel="noopener">NeetCode ↗</a><a href="https://leetcode.com/problems/happy-number/" target="_blank" rel="noopener">LeetCode ↗</a></span></div><div class="prow" data-id="140"><span class="dot" aria-hidden="true"></span><span class="num">#140</span>
+<a class="title" href="../../lab/#/p/140">Plus One</a><span class="pill easy">Easy</span>
+<span class="apps">4 approaches</span>
+<span class="links"><a href="https://neetcode.io/problems/plus-one" target="_blank" rel="noopener">NeetCode ↗</a><a href="https://leetcode.com/problems/plus-one/" target="_blank" rel="noopener">LeetCode ↗</a></span></div><div class="prow" data-id="141"><span class="dot" aria-hidden="true"></span><span class="num">#141</span>
+<a class="title" href="../../lab/#/p/141">Pow(x, n)</a><span class="pill medium">Medium</span>
+<span class="apps">6 approaches</span>
+<span class="links"><a href="https://neetcode.io/problems/pow-x-n" target="_blank" rel="noopener">NeetCode ↗</a><a href="https://leetcode.com/problems/powx-n/" target="_blank" rel="noopener">LeetCode ↗</a></span></div><div class="prow" data-id="142"><span class="dot" aria-hidden="true"></span><span class="num">#142</span>
+<a class="title" href="../../lab/#/p/142">Multiply Strings</a><span class="pill medium">Medium</span>
+<span class="apps">7 approaches</span>
+<span class="links"><a href="https://neetcode.io/problems/multiply-strings" target="_blank" rel="noopener">NeetCode ↗</a><a href="https://leetcode.com/problems/multiply-strings/" target="_blank" rel="noopener">LeetCode ↗</a></span></div><div class="prow" data-id="143"><span class="dot" aria-hidden="true"></span><span class="num">#143</span>
+<a class="title" href="../../lab/#/p/143">Detect Squares</a><span class="pill medium">Medium</span>
+<span class="apps">5 approaches</span>
+<span class="links"><a href="https://neetcode.io/problems/count-squares" target="_blank" rel="noopener">NeetCode ↗</a><a href="https://leetcode.com/problems/detect-squares/" target="_blank" rel="noopener">LeetCode ↗</a></span></div></div>
+  </section>
+
+  <section class="block playbook" id="playbook" style="padding-top:44px">
+    <div class="block-head"><div><span class="eyebrow">From your notes</span><h2>Interview playbook</h2>
+      <p>The full pattern guide: how to recognise it, the core techniques with Python templates, trade-offs, and the questions interviewers ask. Each part opens when you click it.</p></div></div>
+    <div class="callout"><p>💡 &quot;Math &amp; Geometry&quot; is not one algorithm. It is a toolbox of small, exact techniques that interviewers use to test care: index math on matrices (transpose, flip, layers, direction arrays), doing O(1)-space work by hiding markers inside the input, digit-by-digit arithmetic with carries, integer division and modulo with negative numbers (Python differs from C/Java!), fast exponentiation, modular arithmetic, gcd, primes, cycle detection on number sequences, overflow, floating-point pitfalls, and a little computational geometry (cross products, squared distances, hashing points). This page teaches each tool with a tested template on problems that are NOT in the 150. Spoilers: some tools are, almost line for line, the answer to one of the eight problems #136 to #143. Every such piece sits in a collapsed toggle whose title starts with 🛑 and names the problem. Everything else is safe to read before you start.</p>
+</div>
+    <div class="prose"><details>
+<summary><b>🔍 How to recognize it (signals in the problem statement)</b></summary>
+
+<p><strong>Glossary (terms used on this page):</strong></p>
+<ul>
+<li><strong>Matrix / grid:</strong> a list of rows, <code>m[r][c]</code> is row <code>r</code>, column <code>c</code>. <code>rows = len(m)</code>, <code>cols = len(m[0])</code>.</li>
+<li><strong>Square matrix:</strong> <code>rows == cols</code> (<code>n × n</code>).</li>
+<li><strong>Transpose:</strong> swap rows and columns: <code>t[c][r] = m[r][c]</code>. The main diagonal (<code>r == c</code>) stays.</li>
+<li><strong>Flip (mirror):</strong> reverse each row (left-right mirror) or reverse the order of rows (up-down mirror).</li>
+<li><strong>Layer / ring:</strong> the outer border of a matrix is layer 0, the border just inside it is layer 1, and so on.</li>
+<li><strong>Direction array:</strong> a list like <code>[(0, 1), (1, 0), (0, -1), (-1, 0)]</code> of row/column steps, so &quot;move&quot; and &quot;turn&quot; become <code>r + dr, c + dc</code> and <code>d = (d + 1) % 4</code>.</li>
+<li><strong>In place:</strong> changing the input itself instead of building a new one, using <code>O(1)</code> extra memory.</li>
+<li><strong>Marker:</strong> a value written into the input to remember something (a sign, a bit, a special value) instead of using a separate array.</li>
+<li><strong>Digit / base:</strong> in base 10 a number is a list of digits 0–9; <code>divmod(n, 10)</code> splits off the last digit.</li>
+<li><strong>Carry:</strong> what overflows to the next digit when a column sum is ≥ the base.</li>
+<li><strong>Floor division:</strong> rounds down (toward −∞). Python&#39;s <code>//</code>. <strong>Truncating division:</strong> rounds toward 0. C, C++, Java, JavaScript&#39;s integer division.</li>
+<li><strong>Modulo / remainder:</strong> <code>a % m</code>. In Python it has the sign of <code>m</code> (so it&#39;s never negative for <code>m &gt; 0</code>); in C/Java it has the sign of <code>a</code>.</li>
+<li><strong>Modular arithmetic:</strong> doing all math &quot;mod m&quot;, i.e. keeping only remainders. <code>10^9 + 7</code> is the usual <code>m</code>.</li>
+<li><strong>Modular inverse:</strong> the number <code>x</code> with <code>a·x ≡ 1 (mod m)</code>. It exists iff <code>gcd(a, m) = 1</code>. Division mod <code>m</code> = multiplying by the inverse.</li>
+<li><strong>gcd / lcm:</strong> greatest common divisor / least common multiple.</li>
+<li><strong>Prime:</strong> an integer ≥ 2 whose only divisors are 1 and itself. <strong>Sieve of Eratosthenes:</strong> cross out multiples to find all primes up to <code>n</code>.</li>
+<li><strong>Fast exponentiation (binary exponentiation, exponentiation by squaring):</strong> computing <code>x^n</code> with <code>O(log n)</code> multiplications.</li>
+<li><strong>Overflow:</strong> a result too big for a fixed-size integer type (32-bit <code>int</code> holds <code>−2^31 .. 2^31 − 1</code>, about ±2.1 · 10^9). Python&#39;s <code>int</code> never overflows.</li>
+<li><strong>Floating point:</strong> how computers store real numbers (IEEE 754 doubles); most decimals, like <code>0.1</code>, are stored only approximately.</li>
+<li><strong>Epsilon / tolerance:</strong> a small allowed error when comparing floats.</li>
+<li><strong>Cross product (2-D):</strong> <code>(a − o) × (b − o) = (ax − ox)(by − oy) − (ay − oy)(bx − ox)</code>. Its sign says whether <code>o → a → b</code> turns left (&gt; 0), right (&lt; 0), or goes straight (= 0).</li>
+<li><strong>Cycle detection:</strong> finding that a sequence <code>x, f(x), f(f(x)), ...</code> repeats. <strong>Floyd&#39;s algorithm (tortoise and hare):</strong> one pointer moves 1 step, one moves 2; they meet inside the cycle.</li>
+<li><strong>Pigeonhole principle:</strong> if you put more than <code>k</code> items into <code>k</code> boxes, some box gets two. It&#39;s why sequences over a finite set must repeat.</li>
+</ul>
+<p><strong>Signals in the problem statement:</strong></p>
+<ul>
+<li><strong>&quot;Rotate / transpose / mirror / flip the matrix&quot;, &quot;in place&quot;, &quot;spiral order&quot;, &quot;layer by layer&quot;, &quot;diagonal order&quot;, &quot;do not allocate another matrix&quot;</strong> → matrix index tricks (techniques 1 to 3).</li>
+<li><strong>&quot;Set the whole row and column&quot;, &quot;using O(1) extra space&quot;, &quot;mark&quot;, &quot;without extra memory&quot;</strong> → in-place markers (technique 4).</li>
+<li><strong>A number given as an array or string of digits, &quot;add one&quot;, &quot;add two numbers&quot;, &quot;multiply&quot;, &quot;without converting to integer&quot;, &quot;without BigInteger&quot;</strong> → digit manipulation with carries (techniques 5 and 6).</li>
+<li><strong>&quot;Reverse the digits&quot;, &quot;sum of digits&quot;, &quot;palindrome number&quot;, &quot;the 32-bit signed integer range&quot;</strong> → <code>divmod</code> loops and overflow checks (techniques 5 and 12).</li>
+<li><strong>&quot;Compute <code>x^n</code>&quot;, huge exponents, &quot;<code>n</code> up to <code>2^31</code>&quot;, &quot;return the answer modulo 10^9 + 7&quot;</strong> → fast exponentiation and modular arithmetic (techniques 7 and 8).</li>
+<li><strong>&quot;Divisible&quot;, &quot;multiple of&quot;, &quot;fractions&quot;, &quot;simplest form&quot;, &quot;slope&quot;, &quot;jugs&quot;</strong> → gcd / lcm (technique 9).</li>
+<li><strong>&quot;Primes&quot;, &quot;count primes less than n&quot;, &quot;factorize&quot;</strong> → trial division or a sieve (technique 10).</li>
+<li><strong>&quot;Repeat the process until... or it loops forever&quot;, &quot;endless loop&quot;, &quot;eventually&quot;</strong> on a number → cycle detection (technique 11).</li>
+<li><strong>Points, lines, squares, rectangles, &quot;collinear&quot;, &quot;distance&quot;, &quot;closest&quot;, &quot;area&quot;, &quot;intersect&quot;</strong> → geometry basics (technique 14) and counting with hash maps (technique 15).</li>
+<li><strong>Answers that are &quot;exact&quot; decimals, money, &quot;within 10^-5 of the true answer&quot;</strong> → floating-point care (technique 13).</li>
+</ul>
+<p><strong>Signals it is really another pattern:</strong></p>
+<ul>
+<li>A grid of <code>0/1</code> with &quot;islands&quot;, &quot;shortest path&quot;, &quot;flood&quot; → <strong>Graphs</strong> (BFS/DFS on a grid), even though it uses direction arrays.</li>
+<li>&quot;Number of ways&quot; with a modulo → usually <strong>DP</strong>; the modulo is just technique 8 inside it.</li>
+<li><code>x^n</code> with <code>n</code> hidden as &quot;repeat an operation n times on a state&quot; → <strong>matrix exponentiation</strong> (technique 7).</li>
+<li>Bits (<code>&amp;</code>, <code>|</code>, <code>^</code>, shifts, &quot;without + or −&quot;) → <strong>Bit Manipulation</strong> (next pattern).</li>
+</ul>
+<p><strong>The 30-second check before coding:</strong> (1) Can the numbers be negative or zero? (2) Could anything overflow 32 or 64 bits in another language? (3) Integers or floats, and is an exact answer required? (4) May I modify the input (in place) or must I return a new one? (5) For matrices: square or rectangular, can it be empty or 1 × n?</p>
+</details>
+
+<details>
+<summary><b>🧰 Core techniques &amp; Python templates</b></summary>
+
+<p>Every Python block on this page is copied verbatim into <code>_pattern_test.py</code> and checked against a slow, obviously correct reference (or Python&#39;s own <code>math</code> functions) on thousands of random inputs. Shared imports:</p>
+<pre><code><span class="hljs-keyword">import</span> math
+<span class="hljs-keyword">from</span> collections <span class="hljs-keyword">import</span> Counter, defaultdict
+<span class="hljs-keyword">from</span> fractions <span class="hljs-keyword">import</span> Fraction
+<span class="hljs-keyword">from</span> typing <span class="hljs-keyword">import</span> <span class="hljs-type">List</span>, <span class="hljs-type">Tuple</span></code></pre>
+<details>
+<summary>1. Matrix basics: creating grids, direction arrays, neighbors</summary>
+
+<p><strong>Create a grid correctly.</strong> <code>[[0] * cols] * rows</code> makes <code>rows</code> references to the <strong>same</strong> row: changing one cell changes the whole column. Always build each row separately.</p>
+<p><strong>Direction arrays</strong> turn &quot;move right / down / left / up&quot; into data, so movement and turning are one line each. Keep the list in clockwise order (right, down, left, up), so &quot;turn right&quot; is <code>d = (d + 1) % 4</code>.</p>
+<pre><code>DIRS4 = [(<span class="hljs-number">0</span>, <span class="hljs-number">1</span>), (<span class="hljs-number">1</span>, <span class="hljs-number">0</span>), (<span class="hljs-number">0</span>, -<span class="hljs-number">1</span>), (-<span class="hljs-number">1</span>, <span class="hljs-number">0</span>)]       <span class="hljs-comment"># right, down, left, up (clockwise)</span>
+DIRS8 = [(dr, dc) <span class="hljs-keyword">for</span> dr <span class="hljs-keyword">in</span> (-<span class="hljs-number">1</span>, <span class="hljs-number">0</span>, <span class="hljs-number">1</span>) <span class="hljs-keyword">for</span> dc <span class="hljs-keyword">in</span> (-<span class="hljs-number">1</span>, <span class="hljs-number">0</span>, <span class="hljs-number">1</span>) <span class="hljs-keyword">if</span> (dr, dc) != (<span class="hljs-number">0</span>, <span class="hljs-number">0</span>)]
+
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">make_grid</span>(<span class="hljs-params">rows: <span class="hljs-built_in">int</span>, cols: <span class="hljs-built_in">int</span>, fill: <span class="hljs-built_in">int</span> = <span class="hljs-number">0</span></span>) -&gt; <span class="hljs-type">List</span>[<span class="hljs-type">List</span>[<span class="hljs-built_in">int</span>]]:
+    <span class="hljs-keyword">return</span> [[fill] * cols <span class="hljs-keyword">for</span> _ <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(rows)]  <span class="hljs-comment"># NOT [[fill] * cols] * rows (shared rows)</span>
+
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">neighbors</span>(<span class="hljs-params">grid: <span class="hljs-type">List</span>[<span class="hljs-type">List</span>[<span class="hljs-built_in">int</span>]], r: <span class="hljs-built_in">int</span>, c: <span class="hljs-built_in">int</span>, dirs=DIRS4</span>):
+    <span class="hljs-string">&quot;&quot;&quot;Yield the in-bounds neighbors of cell (r, c).&quot;&quot;&quot;</span>
+    rows, cols = <span class="hljs-built_in">len</span>(grid), <span class="hljs-built_in">len</span>(grid[<span class="hljs-number">0</span>])
+    <span class="hljs-keyword">for</span> dr, dc <span class="hljs-keyword">in</span> dirs:
+        nr, nc = r + dr, c + dc
+        <span class="hljs-keyword">if</span> <span class="hljs-number">0</span> &lt;= nr &lt; rows <span class="hljs-keyword">and</span> <span class="hljs-number">0</span> &lt;= nc &lt; cols:   <span class="hljs-comment"># bounds check BEFORE indexing</span>
+            <span class="hljs-keyword">yield</span> nr, nc</code></pre>
+<p><strong>Flattening:</strong> cell <code>(r, c)</code> ↔ index <code>r · cols + c</code>; back with <code>divmod(i, cols)</code>. This lets you binary search a sorted matrix as one array or use a 1-D visited array.</p>
+<p><strong>Python negative indexes:</strong> <code>m[-1]</code> is the last row, so a bug like <code>m[r - 1]</code> at <code>r = 0</code> silently reads the last row instead of crashing. Always bounds check explicitly.</p>
+</details>
+
+<details>
+<summary>2. Transpose, flips, diagonals: the building blocks of rotation</summary>
+
+<p>Three cheap operations generate every rotation and reflection of a matrix:</p>
+<table>
+<thead>
+<tr>
+<th>Operation</th>
+<th>Cell <code>(r, c)</code> goes to</th>
+<th>Python (new matrix)</th>
+<th>In place?</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Transpose</td>
+<td><code>(c, r)</code></td>
+<td><code>[list(row) for row in zip(*m)]</code></td>
+<td>only for square: swap <code>m[r][c]</code> and <code>m[c][r]</code> for <code>c &gt; r</code></td>
+</tr>
+<tr>
+<td>Mirror left-right</td>
+<td><code>(r, cols−1−c)</code></td>
+<td><code>[row[::-1] for row in m]</code></td>
+<td><code>row.reverse()</code> for each row</td>
+</tr>
+<tr>
+<td>Mirror up-down</td>
+<td><code>(rows−1−r, c)</code></td>
+<td><code>m[::-1]</code> (copy of the row list)</td>
+<td><code>m.reverse()</code></td>
+</tr>
+</tbody></table>
+<p><code>zip(*m)</code> passes each row as an argument to <code>zip</code>, which then yields the columns as tuples. It works for rectangular matrices too (a <code>2 × 3</code> becomes <code>3 × 2</code>).</p>
+<pre><code><span class="hljs-keyword">def</span> <span class="hljs-title function_">transpose</span>(<span class="hljs-params">m: <span class="hljs-type">List</span>[<span class="hljs-type">List</span>[<span class="hljs-built_in">int</span>]]</span>) -&gt; <span class="hljs-type">List</span>[<span class="hljs-type">List</span>[<span class="hljs-built_in">int</span>]]:
+    <span class="hljs-keyword">return</span> [<span class="hljs-built_in">list</span>(col) <span class="hljs-keyword">for</span> col <span class="hljs-keyword">in</span> <span class="hljs-built_in">zip</span>(*m)]        <span class="hljs-comment"># works for any rows x cols</span>
+
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">transpose_square_in_place</span>(<span class="hljs-params">m: <span class="hljs-type">List</span>[<span class="hljs-type">List</span>[<span class="hljs-built_in">int</span>]]</span>) -&gt; <span class="hljs-literal">None</span>:
+    n = <span class="hljs-built_in">len</span>(m)
+    <span class="hljs-keyword">for</span> r <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(n):
+        <span class="hljs-keyword">for</span> c <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(r + <span class="hljs-number">1</span>, n):                <span class="hljs-comment"># only above the diagonal, or you swap twice</span>
+            m[r][c], m[c][r] = m[c][r], m[r][c]
+
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">mirror_left_right</span>(<span class="hljs-params">m: <span class="hljs-type">List</span>[<span class="hljs-type">List</span>[<span class="hljs-built_in">int</span>]]</span>) -&gt; <span class="hljs-type">List</span>[<span class="hljs-type">List</span>[<span class="hljs-built_in">int</span>]]:
+    <span class="hljs-keyword">return</span> [row[::-<span class="hljs-number">1</span>] <span class="hljs-keyword">for</span> row <span class="hljs-keyword">in</span> m]</code></pre>
+<p>How to combine these into a 90° rotation is the whole of #136, so it is in this toggle:</p>
+<details>
+<summary>🛑 Spoiler for #136 (Rotate Image): rotations from transpose + mirror</summary>
+
+<blockquote>
+<p>🛑 <b>This solves #136 Rotate Image.</b> Solve it first if you want to find it yourself.</p>
+</blockquote>
+<p>Clockwise 90° sends <code>(r, c)</code> to <code>(c, n−1−r)</code>. That is &quot;transpose, then mirror left-right&quot;. Counterclockwise sends <code>(r, c)</code> to <code>(n−1−c, r)</code>: &quot;transpose, then mirror up-down&quot; (or mirror left-right first, then transpose). 180° is &quot;mirror up-down, then mirror left-right&quot;. In place for an <code>n × n</code> matrix: <code>O(n²)</code> time, <code>O(1)</code> space. The other classic way is to rotate four cells at a time, ring by ring (<code>m[r][c] ← m[n−1−c][r] ← m[n−1−r][n−1−c] ← m[c][n−1−r]</code>).</p>
+<pre><code><span class="hljs-keyword">def</span> <span class="hljs-title function_">rotate_clockwise_in_place</span>(<span class="hljs-params">m: <span class="hljs-type">List</span>[<span class="hljs-type">List</span>[<span class="hljs-built_in">int</span>]]</span>) -&gt; <span class="hljs-literal">None</span>:
+    transpose_square_in_place(m)
+    <span class="hljs-keyword">for</span> row <span class="hljs-keyword">in</span> m:
+        row.reverse()                            <span class="hljs-comment"># transpose + mirror left-right</span>
+
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">rotate_clockwise_copy</span>(<span class="hljs-params">m: <span class="hljs-type">List</span>[<span class="hljs-type">List</span>[<span class="hljs-built_in">int</span>]]</span>) -&gt; <span class="hljs-type">List</span>[<span class="hljs-type">List</span>[<span class="hljs-built_in">int</span>]]:
+    <span class="hljs-keyword">return</span> [<span class="hljs-built_in">list</span>(row) <span class="hljs-keyword">for</span> row <span class="hljs-keyword">in</span> <span class="hljs-built_in">zip</span>(*m[::-<span class="hljs-number">1</span>])]  <span class="hljs-comment"># mirror up-down, then transpose; any rows x cols</span>
+
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">rotate_counterclockwise_copy</span>(<span class="hljs-params">m: <span class="hljs-type">List</span>[<span class="hljs-type">List</span>[<span class="hljs-built_in">int</span>]]</span>) -&gt; <span class="hljs-type">List</span>[<span class="hljs-type">List</span>[<span class="hljs-built_in">int</span>]]:
+    <span class="hljs-keyword">return</span> [<span class="hljs-built_in">list</span>(row) <span class="hljs-keyword">for</span> row <span class="hljs-keyword">in</span> <span class="hljs-built_in">zip</span>(*m)][::-<span class="hljs-number">1</span>]  <span class="hljs-comment"># transpose, then mirror up-down</span>
+
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">rotate_by_layers</span>(<span class="hljs-params">m: <span class="hljs-type">List</span>[<span class="hljs-type">List</span>[<span class="hljs-built_in">int</span>]]</span>) -&gt; <span class="hljs-literal">None</span>:
+    <span class="hljs-string">&quot;&quot;&quot;Clockwise in place, ring by ring, moving 4 cells at a time with one temp.&quot;&quot;&quot;</span>
+    n = <span class="hljs-built_in">len</span>(m)
+    <span class="hljs-keyword">for</span> layer <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(n // <span class="hljs-number">2</span>):
+        first, last = layer, n - <span class="hljs-number">1</span> - layer
+        <span class="hljs-keyword">for</span> i <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(first, last):
+            off = i - first
+            top = m[first][i]                                   <span class="hljs-comment"># save top</span>
+            m[first][i] = m[last - off][first]                  <span class="hljs-comment"># left   -&gt; top</span>
+            m[last - off][first] = m[last][last - off]          <span class="hljs-comment"># bottom -&gt; left</span>
+            m[last][last - off] = m[i][last]                    <span class="hljs-comment"># right  -&gt; bottom</span>
+            m[i][last] = top                                    <span class="hljs-comment"># top    -&gt; right</span></code></pre>
+<p><strong>Layers vs transpose + reverse:</strong> both are <code>O(n²)</code> time and <code>O(1)</code> space. Transpose + reverse reads every cell twice but is hard to get wrong and easy to explain; the layer version touches each cell once with one temporary but its index math (<code>last - off</code>) is the classic bug. Interviewers accept either; many ask for the other one as a follow-up. Only the layer version generalizes to &quot;rotate just the outer ring&quot; or &quot;rotate ring <code>k</code> by one step&quot; (LC 1914, Cyclically Rotating a Grid).</p>
+</details>
+
+<p><strong>Diagonals.</strong> Cells on the same &quot;&quot; diagonal share <code>r − c</code>; cells on the same &quot;/&quot; anti-diagonal share <code>r + c</code> (<code>0 .. rows + cols − 2</code>). This is how N-Queens checks diagonals and how Diagonal Traverse (LC 498) groups cells.</p>
+<pre><code><span class="hljs-keyword">def</span> <span class="hljs-title function_">anti_diagonals</span>(<span class="hljs-params">m: <span class="hljs-type">List</span>[<span class="hljs-type">List</span>[<span class="hljs-built_in">int</span>]]</span>) -&gt; <span class="hljs-type">List</span>[<span class="hljs-type">List</span>[<span class="hljs-built_in">int</span>]]:
+    <span class="hljs-string">&quot;&quot;&quot;Group cells by r + c, each group top to bottom.&quot;&quot;&quot;</span>
+    groups = defaultdict(<span class="hljs-built_in">list</span>)
+    <span class="hljs-keyword">for</span> r, row <span class="hljs-keyword">in</span> <span class="hljs-built_in">enumerate</span>(m):
+        <span class="hljs-keyword">for</span> c, v <span class="hljs-keyword">in</span> <span class="hljs-built_in">enumerate</span>(row):
+            groups[r + c].append(v)
+    <span class="hljs-keyword">return</span> [groups[k] <span class="hljs-keyword">for</span> k <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(<span class="hljs-built_in">len</span>(m) + <span class="hljs-built_in">len</span>(m[<span class="hljs-number">0</span>]) - <span class="hljs-number">1</span>)]</code></pre>
+</details>
+
+<details>
+<summary>3. Layers (rings) and boundary walks</summary>
+
+<p>A <code>rows × cols</code> matrix has <code>(min(rows, cols) + 1) // 2</code> layers. Layer <code>k</code> uses rows <code>k .. rows−1−k</code> and columns <code>k .. cols−1−k</code>. A cell&#39;s layer is its distance to the nearest edge.</p>
+<pre><code><span class="hljs-keyword">def</span> <span class="hljs-title function_">layer_of</span>(<span class="hljs-params">r: <span class="hljs-built_in">int</span>, c: <span class="hljs-built_in">int</span>, rows: <span class="hljs-built_in">int</span>, cols: <span class="hljs-built_in">int</span></span>) -&gt; <span class="hljs-built_in">int</span>:
+    <span class="hljs-keyword">return</span> <span class="hljs-built_in">min</span>(r, c, rows - <span class="hljs-number">1</span> - r, cols - <span class="hljs-number">1</span> - c)
+
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">number_of_layers</span>(<span class="hljs-params">rows: <span class="hljs-built_in">int</span>, cols: <span class="hljs-built_in">int</span></span>) -&gt; <span class="hljs-built_in">int</span>:
+    <span class="hljs-keyword">return</span> (<span class="hljs-built_in">min</span>(rows, cols) + <span class="hljs-number">1</span>) // <span class="hljs-number">2</span></code></pre>
+<p>Two ways to walk a boundary: <strong>(a) four shrinking boundaries</strong> <code>top, bottom, left, right</code>, walk one side, then move that boundary inward; <strong>(b) simulate with a direction array</strong>: keep going, and turn right when the next cell is out of bounds or already visited. Both are <code>O(rows · cols)</code>. The dangerous cases are a single row, a single column, and the middle of an odd-sized matrix (walking the same cells twice). Walking the whole spiral is #137:</p>
+<details>
+<summary>🛑 Spoiler for #137 (Spiral Matrix): both spiral walks</summary>
+
+<blockquote>
+<p>🛑 <b>This solves #137 Spiral Matrix.</b> Solve it first if you want to find it yourself.</p>
+</blockquote>
+<p>Version (a): after walking the top row and the right column, the bottom row and left column must only be walked if the boundaries haven&#39;t crossed (the <code>if top &lt;= bottom</code> and <code>if left &lt;= right</code> checks); otherwise a single remaining row or column is walked twice. Version (b): marks visited cells, so it needs <code>O(rows · cols)</code> extra space (or a sentinel written into the matrix).</p>
+<pre><code><span class="hljs-keyword">def</span> <span class="hljs-title function_">spiral_boundaries</span>(<span class="hljs-params">m: <span class="hljs-type">List</span>[<span class="hljs-type">List</span>[<span class="hljs-built_in">int</span>]]</span>) -&gt; <span class="hljs-type">List</span>[<span class="hljs-built_in">int</span>]:
+    out = []
+    top, bottom, left, right = <span class="hljs-number">0</span>, <span class="hljs-built_in">len</span>(m) - <span class="hljs-number">1</span>, <span class="hljs-number">0</span>, <span class="hljs-built_in">len</span>(m[<span class="hljs-number">0</span>]) - <span class="hljs-number">1</span>
+    <span class="hljs-keyword">while</span> top &lt;= bottom <span class="hljs-keyword">and</span> left &lt;= right:
+        out.extend(m[top][c] <span class="hljs-keyword">for</span> c <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(left, right + <span class="hljs-number">1</span>))           <span class="hljs-comment"># top row, left to right</span>
+        top += <span class="hljs-number">1</span>
+        out.extend(m[r][right] <span class="hljs-keyword">for</span> r <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(top, bottom + <span class="hljs-number">1</span>))         <span class="hljs-comment"># right column, down</span>
+        right -= <span class="hljs-number">1</span>
+        <span class="hljs-keyword">if</span> top &lt;= bottom:
+            out.extend(m[bottom][c] <span class="hljs-keyword">for</span> c <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(right, left - <span class="hljs-number">1</span>, -<span class="hljs-number">1</span>))  <span class="hljs-comment"># bottom row, right to left</span>
+            bottom -= <span class="hljs-number">1</span>
+        <span class="hljs-keyword">if</span> left &lt;= right:
+            out.extend(m[r][left] <span class="hljs-keyword">for</span> r <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(bottom, top - <span class="hljs-number">1</span>, -<span class="hljs-number">1</span>))    <span class="hljs-comment"># left column, up</span>
+            left += <span class="hljs-number">1</span>
+    <span class="hljs-keyword">return</span> out
+
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">spiral_directions</span>(<span class="hljs-params">m: <span class="hljs-type">List</span>[<span class="hljs-type">List</span>[<span class="hljs-built_in">int</span>]]</span>) -&gt; <span class="hljs-type">List</span>[<span class="hljs-built_in">int</span>]:
+    rows, cols = <span class="hljs-built_in">len</span>(m), <span class="hljs-built_in">len</span>(m[<span class="hljs-number">0</span>])
+    seen = [[<span class="hljs-literal">False</span>] * cols <span class="hljs-keyword">for</span> _ <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(rows)]
+    out, r, c, d = [], <span class="hljs-number">0</span>, <span class="hljs-number">0</span>, <span class="hljs-number">0</span>
+    <span class="hljs-keyword">for</span> _ <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(rows * cols):
+        out.append(m[r][c])
+        seen[r][c] = <span class="hljs-literal">True</span>
+        nr, nc = r + DIRS4[d][<span class="hljs-number">0</span>], c + DIRS4[d][<span class="hljs-number">1</span>]
+        <span class="hljs-keyword">if</span> <span class="hljs-keyword">not</span> (<span class="hljs-number">0</span> &lt;= nr &lt; rows <span class="hljs-keyword">and</span> <span class="hljs-number">0</span> &lt;= nc &lt; cols) <span class="hljs-keyword">or</span> seen[nr][nc]:
+            d = (d + <span class="hljs-number">1</span>) % <span class="hljs-number">4</span>                      <span class="hljs-comment"># turn right</span>
+            nr, nc = r + DIRS4[d][<span class="hljs-number">0</span>], c + DIRS4[d][<span class="hljs-number">1</span>]
+        r, c = nr, nc
+    <span class="hljs-keyword">return</span> out</code></pre>
+</details>
+
+</details>
+
+<details>
+<summary>4. In-place markers: remembering things inside the input</summary>
+
+<p>&quot;Use <code>O(1)</code> extra space&quot; on an array or matrix almost always means: <strong>store your notes in the input itself</strong>. Three classic ways:</p>
+<table>
+<thead>
+<tr>
+<th>Marker</th>
+<th>How</th>
+<th>Needs</th>
+<th>Example (not in the 150)</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Sign flip</td>
+<td>make <code>nums[i]</code> negative to mean &quot;seen <code>i + 1</code>&quot;</td>
+<td>values positive</td>
+<td>Find All Numbers Disappeared in an Array (LC 448), First Missing Positive (LC 41)</td>
+</tr>
+<tr>
+<td>Extra bits</td>
+<td>keep the old value in bit 0 and the new one in bit 1, then shift</td>
+<td>small values (like 0/1)</td>
+<td>Game of Life (LC 289)</td>
+</tr>
+<tr>
+<td>Reuse part of the input as the &quot;extra array&quot;</td>
+<td>some cells you will overwrite anyway hold the flags for the rest</td>
+<td>care about which flags you read before you overwrite them</td>
+<td>🛑 #138 (in the toggle below)</td>
+</tr>
+<tr>
+<td>Sentinel value</td>
+<td>write a value that can&#39;t appear, like <code>None</code> or <code>&#39;#&#39;</code></td>
+<td>a value outside the input domain</td>
+<td>marking visited cells in a grid DFS</td>
+</tr>
+</tbody></table>
+<p><strong>The rule that makes markers safe:</strong> whenever you read a cell, read its <strong>original</strong> information (<code>abs(x)</code>, <code>x &amp; 1</code>), because it may already carry a marker. And decide whether you must restore the input at the end (ask the interviewer; it is polite to).</p>
+<pre><code><span class="hljs-keyword">def</span> <span class="hljs-title function_">find_disappeared</span>(<span class="hljs-params">nums: <span class="hljs-type">List</span>[<span class="hljs-built_in">int</span>]</span>) -&gt; <span class="hljs-type">List</span>[<span class="hljs-built_in">int</span>]:
+    <span class="hljs-string">&quot;&quot;&quot;LC 448: values in 1..n; return the values that never appear. O(n) time, O(1) extra.&quot;&quot;&quot;</span>
+    <span class="hljs-keyword">for</span> x <span class="hljs-keyword">in</span> nums:
+        i = <span class="hljs-built_in">abs</span>(x) - <span class="hljs-number">1</span>                           <span class="hljs-comment"># abs: nums[i] may already be negated</span>
+        <span class="hljs-keyword">if</span> nums[i] &gt; <span class="hljs-number">0</span>:
+            nums[i] = -nums[i]                   <span class="hljs-comment"># mark &quot;value i + 1 was seen&quot;</span>
+    missing = [i + <span class="hljs-number">1</span> <span class="hljs-keyword">for</span> i, x <span class="hljs-keyword">in</span> <span class="hljs-built_in">enumerate</span>(nums) <span class="hljs-keyword">if</span> x &gt; <span class="hljs-number">0</span>]
+    <span class="hljs-keyword">for</span> i <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(<span class="hljs-built_in">len</span>(nums)):
+        nums[i] = <span class="hljs-built_in">abs</span>(nums[i])                   <span class="hljs-comment"># restore the caller&#x27;s data</span>
+    <span class="hljs-keyword">return</span> missing
+
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">game_of_life</span>(<span class="hljs-params">board: <span class="hljs-type">List</span>[<span class="hljs-type">List</span>[<span class="hljs-built_in">int</span>]]</span>) -&gt; <span class="hljs-literal">None</span>:
+    <span class="hljs-string">&quot;&quot;&quot;LC 289 in place: bit 0 = current state, bit 1 = next state.&quot;&quot;&quot;</span>
+    <span class="hljs-keyword">for</span> r <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(<span class="hljs-built_in">len</span>(board)):
+        <span class="hljs-keyword">for</span> c <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(<span class="hljs-built_in">len</span>(board[<span class="hljs-number">0</span>])):
+            live = <span class="hljs-built_in">sum</span>(board[nr][nc] &amp; <span class="hljs-number">1</span> <span class="hljs-keyword">for</span> nr, nc <span class="hljs-keyword">in</span> neighbors(board, r, c, DIRS8))
+            <span class="hljs-keyword">if</span> live == <span class="hljs-number">3</span> <span class="hljs-keyword">or</span> (live == <span class="hljs-number">2</span> <span class="hljs-keyword">and</span> board[r][c] &amp; <span class="hljs-number">1</span>):
+                board[r][c] |= <span class="hljs-number">2</span>                 <span class="hljs-comment"># will be alive; bit 0 still holds &quot;now&quot;</span>
+    <span class="hljs-keyword">for</span> row <span class="hljs-keyword">in</span> board:
+        <span class="hljs-keyword">for</span> c <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(<span class="hljs-built_in">len</span>(row)):
+            row[c] &gt;&gt;= <span class="hljs-number">1</span>                         <span class="hljs-comment"># next state becomes the state</span></code></pre>
+<details>
+<summary>🛑 Spoiler for #138 (Set Matrix Zeroes): the first row and column as marker storage</summary>
+
+<blockquote>
+<p>🛑 <b>This solves #138 Set Matrix Zeroes.</b> Solve it first if you want to find it yourself.</p>
+</blockquote>
+<p>Use row 0 as &quot;this column must become zero&quot; flags and column 0 as &quot;this row must become zero&quot; flags. Cell <code>(0, 0)</code> would have to mean both, so keep one extra boolean for row 0 (or column 0). Order matters: mark first, then zero the inner cells (rows/cols ≥ 1) from the flags, and only <strong>at the end</strong> zero row 0 and column 0, or the flags get destroyed before they are read. <code>O(rows · cols)</code> time, <code>O(1)</code> extra space.</p>
+<pre><code><span class="hljs-keyword">def</span> <span class="hljs-title function_">set_zeroes</span>(<span class="hljs-params">m: <span class="hljs-type">List</span>[<span class="hljs-type">List</span>[<span class="hljs-built_in">int</span>]]</span>) -&gt; <span class="hljs-literal">None</span>:
+    rows, cols = <span class="hljs-built_in">len</span>(m), <span class="hljs-built_in">len</span>(m[<span class="hljs-number">0</span>])
+    first_row_zero = <span class="hljs-built_in">any</span>(m[<span class="hljs-number">0</span>][c] == <span class="hljs-number">0</span> <span class="hljs-keyword">for</span> c <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(cols))
+    <span class="hljs-keyword">for</span> r <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(<span class="hljs-number">1</span>, rows):
+        <span class="hljs-keyword">for</span> c <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(cols):
+            <span class="hljs-keyword">if</span> m[r][c] == <span class="hljs-number">0</span>:
+                m[r][<span class="hljs-number">0</span>] = <span class="hljs-number">0</span>                      <span class="hljs-comment"># row r must be zeroed</span>
+                m[<span class="hljs-number">0</span>][c] = <span class="hljs-number">0</span>                      <span class="hljs-comment"># column c must be zeroed</span>
+    <span class="hljs-keyword">for</span> r <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(<span class="hljs-number">1</span>, rows):
+        <span class="hljs-keyword">for</span> c <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(<span class="hljs-number">1</span>, cols):
+            <span class="hljs-keyword">if</span> m[r][<span class="hljs-number">0</span>] == <span class="hljs-number">0</span> <span class="hljs-keyword">or</span> m[<span class="hljs-number">0</span>][c] == <span class="hljs-number">0</span>:
+                m[r][c] = <span class="hljs-number">0</span>
+    <span class="hljs-keyword">if</span> m[<span class="hljs-number">0</span>][<span class="hljs-number">0</span>] == <span class="hljs-number">0</span>:                             <span class="hljs-comment"># column 0 itself must be zeroed</span>
+        <span class="hljs-keyword">for</span> r <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(rows):
+            m[r][<span class="hljs-number">0</span>] = <span class="hljs-number">0</span>
+    <span class="hljs-keyword">if</span> first_row_zero:
+        <span class="hljs-keyword">for</span> c <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(cols):
+            m[<span class="hljs-number">0</span>][c] = <span class="hljs-number">0</span></code></pre>
+<p>Why the <code>m[0][0]</code> check works as &quot;column 0 is zeroed&quot;: in the marking loop (rows ≥ 1), <code>m[0][c]</code> gets set for <code>c = 0</code> exactly when some row ≥ 1 has a zero in column 0; and if row 0 itself had a zero at <code>(0, 0)</code>, the cell already is 0. Row 0&#39;s own zeros are captured by <code>first_row_zero</code> before anything is written.</p>
+</details>
+
+</details>
+
+<details>
+<summary>5. Digits: divmod loops, and division with negative numbers (Python is different!)</summary>
+
+<p><strong>Peel digits off the right</strong> with <code>n, d = divmod(n, 10)</code>: <code>d</code> is the last digit, <code>n</code> is the rest. <strong>Build a number from digits</strong> with Horner&#39;s rule: <code>n = n · 10 + d</code>. Both are <code>O(number of digits) = O(log n)</code>.</p>
+<pre><code><span class="hljs-keyword">def</span> <span class="hljs-title function_">digits_of</span>(<span class="hljs-params">n: <span class="hljs-built_in">int</span>, base: <span class="hljs-built_in">int</span> = <span class="hljs-number">10</span></span>) -&gt; <span class="hljs-type">List</span>[<span class="hljs-built_in">int</span>]:
+    <span class="hljs-string">&quot;&quot;&quot;Digits of n &gt;= 0, most significant first.&quot;&quot;&quot;</span>
+    <span class="hljs-keyword">if</span> n == <span class="hljs-number">0</span>:
+        <span class="hljs-keyword">return</span> [<span class="hljs-number">0</span>]
+    out = []
+    <span class="hljs-keyword">while</span> n:
+        n, d = <span class="hljs-built_in">divmod</span>(n, base)                   <span class="hljs-comment"># d = last digit, n = the rest</span>
+        out.append(d)
+    <span class="hljs-keyword">return</span> out[::-<span class="hljs-number">1</span>]
+
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">from_digits</span>(<span class="hljs-params">ds: <span class="hljs-type">List</span>[<span class="hljs-built_in">int</span>], base: <span class="hljs-built_in">int</span> = <span class="hljs-number">10</span></span>) -&gt; <span class="hljs-built_in">int</span>:
+    n = <span class="hljs-number">0</span>
+    <span class="hljs-keyword">for</span> d <span class="hljs-keyword">in</span> ds:
+        n = n * base + d                         <span class="hljs-comment"># Horner&#x27;s rule</span>
+    <span class="hljs-keyword">return</span> n
+
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">digit_sum</span>(<span class="hljs-params">n: <span class="hljs-built_in">int</span></span>) -&gt; <span class="hljs-built_in">int</span>:
+    n, total = <span class="hljs-built_in">abs</span>(n), <span class="hljs-number">0</span>
+    <span class="hljs-keyword">while</span> n:
+        n, d = <span class="hljs-built_in">divmod</span>(n, <span class="hljs-number">10</span>)
+        total += d
+    <span class="hljs-keyword">return</span> total</code></pre>
+<p><strong>Negative numbers: the most important difference between Python and C/C++/Java/JavaScript.</strong></p>
+<p>Python&#39;s <code>//</code> is <strong>floor</strong> division (rounds toward −∞), and <code>%</code> returns a result with the <strong>sign of the divisor</strong>, so that <code>a == (a // b) * b + a % b</code> always holds. C, C++, Java (and <code>Math.trunc(a / b)</code> in JavaScript) <strong>truncate</strong> toward 0, and their <code>%</code> has the <strong>sign of the dividend</strong>.</p>
+<table>
+<thead>
+<tr>
+<th>Expression</th>
+<th>Python</th>
+<th>C / Java</th>
+<th>Why</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>7 // 2</code>, <code>7 % 2</code></td>
+<td><code>3</code>, <code>1</code></td>
+<td><code>3</code>, <code>1</code></td>
+<td>same for non-negative numbers</td>
+</tr>
+<tr>
+<td><code>-7 // 2</code></td>
+<td><strong><code>-4</code></strong></td>
+<td><code>-3</code></td>
+<td>floor(−3.5) = −4; truncate(−3.5) = −3</td>
+</tr>
+<tr>
+<td><code>-7 % 2</code></td>
+<td><strong><code>1</code></strong></td>
+<td><code>-1</code></td>
+<td>Python: sign of 2; C: sign of −7</td>
+</tr>
+<tr>
+<td><code>7 // -2</code>, <code>7 % -2</code></td>
+<td><code>-4</code>, <code>-1</code></td>
+<td><code>-3</code>, <code>1</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>int(-7 / 2)</code></td>
+<td><code>-3</code></td>
+<td></td>
+<td>float division, then truncate; OK for small numbers only</td>
+</tr>
+<tr>
+<td><code>math.fmod(-7, 2)</code></td>
+<td><code>-1.0</code></td>
+<td></td>
+<td>C-style remainder, as a float</td>
+</tr>
+</tbody></table>
+<p>Consequences you&#39;ll meet:</p>
+<ul>
+<li><strong>Last digit of a negative number:</strong> <code>-123 % 10</code> is <code>7</code> in Python, not <code>3</code>. Work on <code>abs(n)</code> and put the sign back at the end.</li>
+<li><strong>Python&#39;s <code>%</code> is great for wrap-around:</strong> <code>(i - 1) % n</code> is never negative, so circular indexes &quot;just work&quot; (in Java you&#39;d write <code>((i - 1) % n + n) % n</code>).</li>
+<li><strong>Simulating C&#39;s behavior</strong> (needed for problems like Evaluate Reverse Polish Notation, LC 150, which specify truncation): use the helpers below. Don&#39;t use <code>int(a / b)</code> for big numbers: <code>a / b</code> goes through a float and loses precision above about <code>2^53</code>.</li>
+</ul>
+<pre><code><span class="hljs-keyword">def</span> <span class="hljs-title function_">trunc_div</span>(<span class="hljs-params">a: <span class="hljs-built_in">int</span>, b: <span class="hljs-built_in">int</span></span>) -&gt; <span class="hljs-built_in">int</span>:
+    <span class="hljs-string">&quot;&quot;&quot;C/Java-style integer division: rounds toward zero. Exact for any size.&quot;&quot;&quot;</span>
+    q = <span class="hljs-built_in">abs</span>(a) // <span class="hljs-built_in">abs</span>(b)
+    <span class="hljs-keyword">return</span> q <span class="hljs-keyword">if</span> (a &lt; <span class="hljs-number">0</span>) == (b &lt; <span class="hljs-number">0</span>) <span class="hljs-keyword">else</span> -q
+
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">c_mod</span>(<span class="hljs-params">a: <span class="hljs-built_in">int</span>, b: <span class="hljs-built_in">int</span></span>) -&gt; <span class="hljs-built_in">int</span>:
+    <span class="hljs-string">&quot;&quot;&quot;C/Java-style remainder: has the sign of a (or is 0).&quot;&quot;&quot;</span>
+    <span class="hljs-keyword">return</span> a - b * trunc_div(a, b)</code></pre>
+</details>
+
+<details>
+<summary>6. Carry handling: adding digit by digit</summary>
+
+<p>Adding two numbers stored as digits (strings, lists, linked lists) is always the same loop: walk from the <strong>least significant</strong> digit, add both digits and the carry, write <code>total % base</code>, carry <code>total // base</code>, and keep going <strong>while either number has digits left or the carry is non-zero</strong>. Forgetting the last carry (<code>&quot;9&quot; + &quot;1&quot;</code> must give <code>&quot;10&quot;</code>) is the classic bug.</p>
+<p>Here is the loop on binary strings (Add Binary, LC 67); for base 10 replace 2 by 10.</p>
+<pre><code><span class="hljs-keyword">def</span> <span class="hljs-title function_">add_binary</span>(<span class="hljs-params">a: <span class="hljs-built_in">str</span>, b: <span class="hljs-built_in">str</span></span>) -&gt; <span class="hljs-built_in">str</span>:
+    i, j, carry, out = <span class="hljs-built_in">len</span>(a) - <span class="hljs-number">1</span>, <span class="hljs-built_in">len</span>(b) - <span class="hljs-number">1</span>, <span class="hljs-number">0</span>, []
+    <span class="hljs-keyword">while</span> i &gt;= <span class="hljs-number">0</span> <span class="hljs-keyword">or</span> j &gt;= <span class="hljs-number">0</span> <span class="hljs-keyword">or</span> carry:             <span class="hljs-comment"># don&#x27;t stop while a carry is pending</span>
+        total = carry
+        <span class="hljs-keyword">if</span> i &gt;= <span class="hljs-number">0</span>:
+            total += <span class="hljs-built_in">ord</span>(a[i]) - <span class="hljs-built_in">ord</span>(<span class="hljs-string">&quot;0&quot;</span>)
+            i -= <span class="hljs-number">1</span>
+        <span class="hljs-keyword">if</span> j &gt;= <span class="hljs-number">0</span>:
+            total += <span class="hljs-built_in">ord</span>(b[j]) - <span class="hljs-built_in">ord</span>(<span class="hljs-string">&quot;0&quot;</span>)
+            j -= <span class="hljs-number">1</span>
+        carry, bit = <span class="hljs-built_in">divmod</span>(total, <span class="hljs-number">2</span>)
+        out.append(<span class="hljs-built_in">str</span>(bit))
+    <span class="hljs-keyword">return</span> <span class="hljs-string">&quot;&quot;</span>.join(<span class="hljs-built_in">reversed</span>(out))                <span class="hljs-comment"># built least significant first</span></code></pre>
+<p><strong>Why &quot;reverse at the end&quot;:</strong> appending to a list is <code>O(1)</code> amortized; inserting at the front (<code>out.insert(0, x)</code> or <code>s = ch + s</code>) is <code>O(length)</code> each time, <code>O(n²)</code> total.</p>
+<details>
+<summary>🛑 Spoiler for #140 (Plus One): the carry loop on a digit list, and the "trailing 9s" shortcut</summary>
+
+<blockquote>
+<p>🛑 <b>This solves #140 Plus One.</b> Solve it first if you want to find it yourself.</p>
+</blockquote>
+<p>The general digit-list adder solves it with <code>b = [1]</code>. The shortcut: scan from the right; a 9 becomes 0 and the carry continues; the first non-9 digit is increased and you stop. If every digit was 9, the answer is <code>[1, 0, 0, ..., 0]</code> (one digit longer). <code>O(n)</code> worst case, <code>O(1)</code> extra besides the output, and usually stops early.</p>
+<pre><code><span class="hljs-keyword">def</span> <span class="hljs-title function_">add_digit_lists</span>(<span class="hljs-params">a: <span class="hljs-type">List</span>[<span class="hljs-built_in">int</span>], b: <span class="hljs-type">List</span>[<span class="hljs-built_in">int</span>], base: <span class="hljs-built_in">int</span> = <span class="hljs-number">10</span></span>) -&gt; <span class="hljs-type">List</span>[<span class="hljs-built_in">int</span>]:
+    <span class="hljs-string">&quot;&quot;&quot;Add two numbers given as digit lists (most significant first).&quot;&quot;&quot;</span>
+    i, j, carry, out = <span class="hljs-built_in">len</span>(a) - <span class="hljs-number">1</span>, <span class="hljs-built_in">len</span>(b) - <span class="hljs-number">1</span>, <span class="hljs-number">0</span>, []
+    <span class="hljs-keyword">while</span> i &gt;= <span class="hljs-number">0</span> <span class="hljs-keyword">or</span> j &gt;= <span class="hljs-number">0</span> <span class="hljs-keyword">or</span> carry:
+        total = carry + (a[i] <span class="hljs-keyword">if</span> i &gt;= <span class="hljs-number">0</span> <span class="hljs-keyword">else</span> <span class="hljs-number">0</span>) + (b[j] <span class="hljs-keyword">if</span> j &gt;= <span class="hljs-number">0</span> <span class="hljs-keyword">else</span> <span class="hljs-number">0</span>)
+        carry, digit = <span class="hljs-built_in">divmod</span>(total, base)
+        out.append(digit)
+        i, j = i - <span class="hljs-number">1</span>, j - <span class="hljs-number">1</span>
+    <span class="hljs-keyword">return</span> out[::-<span class="hljs-number">1</span>]
+
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">plus_one</span>(<span class="hljs-params">digits: <span class="hljs-type">List</span>[<span class="hljs-built_in">int</span>]</span>) -&gt; <span class="hljs-type">List</span>[<span class="hljs-built_in">int</span>]:
+    digits = digits[:]                           <span class="hljs-comment"># don&#x27;t modify the caller&#x27;s list</span>
+    <span class="hljs-keyword">for</span> i <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(<span class="hljs-built_in">len</span>(digits) - <span class="hljs-number">1</span>, -<span class="hljs-number">1</span>, -<span class="hljs-number">1</span>):
+        <span class="hljs-keyword">if</span> digits[i] &lt; <span class="hljs-number">9</span>:
+            digits[i] += <span class="hljs-number">1</span>                       <span class="hljs-comment"># no carry left: done</span>
+            <span class="hljs-keyword">return</span> digits
+        digits[i] = <span class="hljs-number">0</span>                            <span class="hljs-comment"># 9 + 1 = 10: write 0, carry 1</span>
+    <span class="hljs-keyword">return</span> [<span class="hljs-number">1</span>] + digits                          <span class="hljs-comment"># all nines: 999 + 1 = 1000</span></code></pre>
+</details>
+
+<details>
+<summary>🛑 Spoiler for #142 (Multiply Strings): where each digit product goes</summary>
+
+<blockquote>
+<p>🛑 <b>This names the key idea of #142 Multiply Strings.</b> Solve it first if you want to find it yourself.</p>
+</blockquote>
+<p>The product of an <code>m</code>-digit and an <code>n</code>-digit number has at most <code>m + n</code> digits. With both strings indexed from the left and a result array of length <code>m + n</code>, the product <code>num1[i] · num2[j]</code> adds its ones digit at index <code>i + j + 1</code> and its carry at <code>i + j</code>; loop from the right so carries are absorbed later. Equivalent: add all products into column <code>i + j</code> of little-endian lists without carrying, then do one carry pass (a convolution, which FFT speeds up for huge inputs). Full code, proofs and Karatsuba/FFT are on the #142 page.</p>
+</details>
+
+</details>
+
+<details>
+<summary>7. Fast exponentiation (and why it's O(log n))</summary>
+
+<p>Multiplying <code>x</code> by itself <code>n</code> times is <code>O(n)</code>: with <code>n = 2^31</code> that&#39;s 2 billion steps. <strong>Exponentiation by squaring</strong> uses <code>x^n = (x^2)^(n/2)</code> for even <code>n</code> and <code>x^n = x · x^(n−1)</code> for odd <code>n</code>: each step halves <code>n</code>, so it takes <code>O(log n)</code> multiplications.</p>
+<p>Another way to see it: write <code>n</code> in binary. <code>x^13 = x^(8+4+1) = x^8 · x^4 · x^1</code>. Square <code>x</code> repeatedly to get <code>x, x^2, x^4, x^8, ...</code> and multiply together those whose bit is 1 in <code>n</code>.</p>
+<table>
+<thead>
+<tr>
+<th>bit of 13 (from the right)</th>
+<th>current power of x</th>
+<th>bit is 1?</th>
+<th>result</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>1</td>
+<td><code>x</code></td>
+<td>yes</td>
+<td><code>x</code></td>
+</tr>
+<tr>
+<td>0</td>
+<td><code>x^2</code></td>
+<td>no</td>
+<td><code>x</code></td>
+</tr>
+<tr>
+<td>1</td>
+<td><code>x^4</code></td>
+<td>yes</td>
+<td><code>x^5</code></td>
+</tr>
+<tr>
+<td>1</td>
+<td><code>x^8</code></td>
+<td>yes</td>
+<td><code>x^13</code></td>
+</tr>
+</tbody></table>
+<p><strong>In Python you rarely code it for integers:</strong> the built-in <code>pow(a, b, m)</code> does modular exponentiation in <code>O(log b)</code> multiplications, and <code>a ** b</code> for integers also uses squaring internally. You still must know how to write it (interviewers ask, and it generalizes to matrices). Two things to handle: <strong>negative exponents</strong> (<code>x^(−n) = 1 / x^n</code>) and the <strong>most negative 32-bit value</strong> (<code>−2^31</code> has no positive 32-bit counterpart, a trap in Java/C++). The cost of each multiplication also matters: big Python integers get longer every squaring unless you reduce mod <code>m</code>.</p>
+<p><strong>Matrix exponentiation:</strong> the same loop works for any associative multiplication. Fibonacci: <code>[[1, 1], [1, 0]]^n = [[F(n+1), F(n)], [F(n), F(n−1)]]</code>, so <code>F(n)</code> takes <code>O(log n)</code> 2 × 2 multiplications. Any linear recurrence of order <code>k</code> becomes a <code>k × k</code> matrix power: <code>O(k³ log n)</code>.</p>
+<details>
+<summary>🛑 Spoiler for #141 (Pow(x, n)): the iterative squaring loop, modular power and matrix power</summary>
+
+<blockquote>
+<p>🛑 <b>This solves #141 Pow(x, n).</b> Solve it first if you want to find it yourself.</p>
+</blockquote>
+<pre><code><span class="hljs-keyword">def</span> <span class="hljs-title function_">fast_pow</span>(<span class="hljs-params">x: <span class="hljs-built_in">float</span>, n: <span class="hljs-built_in">int</span></span>) -&gt; <span class="hljs-built_in">float</span>:
+    <span class="hljs-string">&quot;&quot;&quot;x ** n with O(log |n|) multiplications, n may be negative.&quot;&quot;&quot;</span>
+    <span class="hljs-keyword">if</span> n &lt; <span class="hljs-number">0</span>:
+        x, n = <span class="hljs-number">1</span> / x, -n                         <span class="hljs-comment"># x^(-n) = (1/x)^n; Python ints can&#x27;t overflow on -n</span>
+    result = <span class="hljs-number">1.0</span>
+    <span class="hljs-keyword">while</span> n:
+        <span class="hljs-keyword">if</span> n &amp; <span class="hljs-number">1</span>:                                <span class="hljs-comment"># lowest bit set: this power of x is used</span>
+            result *= x
+        x *= x                                   <span class="hljs-comment"># x, x^2, x^4, x^8, ...</span>
+        n &gt;&gt;= <span class="hljs-number">1</span>
+    <span class="hljs-keyword">return</span> result
+
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">mod_pow</span>(<span class="hljs-params">a: <span class="hljs-built_in">int</span>, e: <span class="hljs-built_in">int</span>, m: <span class="hljs-built_in">int</span></span>) -&gt; <span class="hljs-built_in">int</span>:
+    <span class="hljs-string">&quot;&quot;&quot;Same loop with every product reduced mod m (what pow(a, e, m) does).&quot;&quot;&quot;</span>
+    result, a = <span class="hljs-number">1</span> % m, a % m
+    <span class="hljs-keyword">while</span> e:
+        <span class="hljs-keyword">if</span> e &amp; <span class="hljs-number">1</span>:
+            result = result * a % m
+        a = a * a % m
+        e &gt;&gt;= <span class="hljs-number">1</span>
+    <span class="hljs-keyword">return</span> result
+
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">mat_mult</span>(<span class="hljs-params">A: <span class="hljs-type">List</span>[<span class="hljs-type">List</span>[<span class="hljs-built_in">int</span>]], B: <span class="hljs-type">List</span>[<span class="hljs-type">List</span>[<span class="hljs-built_in">int</span>]], m: <span class="hljs-built_in">int</span></span>) -&gt; <span class="hljs-type">List</span>[<span class="hljs-type">List</span>[<span class="hljs-built_in">int</span>]]:
+    <span class="hljs-keyword">return</span> [[<span class="hljs-built_in">sum</span>(A[i][k] * B[k][j] <span class="hljs-keyword">for</span> k <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(<span class="hljs-built_in">len</span>(B))) % m <span class="hljs-keyword">for</span> j <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(<span class="hljs-built_in">len</span>(B[<span class="hljs-number">0</span>]))]
+            <span class="hljs-keyword">for</span> i <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(<span class="hljs-built_in">len</span>(A))]
+
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">fib_mod</span>(<span class="hljs-params">n: <span class="hljs-built_in">int</span>, m: <span class="hljs-built_in">int</span> = <span class="hljs-number">10</span>**<span class="hljs-number">9</span> + <span class="hljs-number">7</span></span>) -&gt; <span class="hljs-built_in">int</span>:
+    <span class="hljs-string">&quot;&quot;&quot;F(n) mod m in O(log n): [[1,1],[1,0]]^n = [[F(n+1), F(n)], [F(n), F(n-1)]].&quot;&quot;&quot;</span>
+    result, base = [[<span class="hljs-number">1</span>, <span class="hljs-number">0</span>], [<span class="hljs-number">0</span>, <span class="hljs-number">1</span>]], [[<span class="hljs-number">1</span>, <span class="hljs-number">1</span>], [<span class="hljs-number">1</span>, <span class="hljs-number">0</span>]]
+    <span class="hljs-keyword">while</span> n:
+        <span class="hljs-keyword">if</span> n &amp; <span class="hljs-number">1</span>:
+            result = mat_mult(result, base, m)
+        base = mat_mult(base, base, m)
+        n &gt;&gt;= <span class="hljs-number">1</span>
+    <span class="hljs-keyword">return</span> result[<span class="hljs-number">0</span>][<span class="hljs-number">1</span>]</code></pre>
+<p>Recursive version: <code>half = pow(x, n // 2)</code>, then <code>half * half</code> (times <code>x</code> if <code>n</code> is odd). Calling <code>pow(x, n // 2)</code> <strong>twice</strong> instead of storing <code>half</code> makes it <code>O(n)</code> again.</p>
+</details>
+
+</details>
+
+<details>
+<summary>8. Modular arithmetic: 10^9 + 7, inverses, nCr mod p</summary>
+
+<p><strong>Why &quot;return the answer mod 10^9 + 7&quot;?</strong> The true answer is astronomically big. <code>10^9 + 7</code> is prime (so inverses exist for every non-multiple), and any two remainders multiply to less than <code>2^63</code>, so in Java/C++ <code>a * b % MOD</code> fits in a 64-bit integer.</p>
+<p><strong>The rules:</strong> <code>+</code>, <code>−</code> and <code>·</code> can be reduced at every step: <code>(a + b) % m = ((a % m) + (b % m)) % m</code>, same for <code>·</code>. Python&#39;s <code>%</code> keeps results in <code>0 .. m−1</code> even after a subtraction (in Java you add <code>m</code> first: <code>((a − b) % m + m) % m</code>). <strong>Division is NOT allowed directly:</strong> <code>(a / b) % m</code> must be computed as <code>a · inverse(b) % m</code>.</p>
+<p><strong>Modular inverse in Python 3.8+:</strong> <code>pow(b, -1, m)</code>. It raises <code>ValueError</code> if <code>gcd(b, m) ≠ 1</code>. For a prime <code>m</code>, Fermat&#39;s little theorem gives the same: <code>pow(b, m − 2, m)</code>. In other languages, use the extended Euclidean algorithm:</p>
+<pre><code>MOD = <span class="hljs-number">10</span>**<span class="hljs-number">9</span> + <span class="hljs-number">7</span>
+
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">ext_gcd</span>(<span class="hljs-params">a: <span class="hljs-built_in">int</span>, b: <span class="hljs-built_in">int</span></span>) -&gt; <span class="hljs-type">Tuple</span>[<span class="hljs-built_in">int</span>, <span class="hljs-built_in">int</span>, <span class="hljs-built_in">int</span>]:
+    <span class="hljs-string">&quot;&quot;&quot;Return (g, x, y) with a*x + b*y == g == gcd(a, b).&quot;&quot;&quot;</span>
+    <span class="hljs-keyword">if</span> b == <span class="hljs-number">0</span>:
+        <span class="hljs-keyword">return</span> a, <span class="hljs-number">1</span>, <span class="hljs-number">0</span>
+    g, x1, y1 = ext_gcd(b, a % b)
+    <span class="hljs-keyword">return</span> g, y1, x1 - (a // b) * y1
+
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">mod_inverse</span>(<span class="hljs-params">a: <span class="hljs-built_in">int</span>, m: <span class="hljs-built_in">int</span></span>) -&gt; <span class="hljs-built_in">int</span>:
+    <span class="hljs-string">&quot;&quot;&quot;Inverse of a modulo m via extended Euclid (same result as pow(a, -1, m)).&quot;&quot;&quot;</span>
+    g, x, _ = ext_gcd(a % m, m)
+    <span class="hljs-keyword">if</span> g != <span class="hljs-number">1</span>:
+        <span class="hljs-keyword">raise</span> ValueError(<span class="hljs-string">&quot;no inverse: gcd(a, m) != 1&quot;</span>)
+    <span class="hljs-keyword">return</span> x % m
+
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">make_ncr</span>(<span class="hljs-params">n_max: <span class="hljs-built_in">int</span>, p: <span class="hljs-built_in">int</span> = MOD</span>):
+    <span class="hljs-string">&quot;&quot;&quot;Precompute factorials once; then C(n, r) mod p in O(1). p must be a prime &gt; n_max.&quot;&quot;&quot;</span>
+    fact = [<span class="hljs-number">1</span>] * (n_max + <span class="hljs-number">1</span>)
+    <span class="hljs-keyword">for</span> i <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(<span class="hljs-number">1</span>, n_max + <span class="hljs-number">1</span>):
+        fact[i] = fact[i - <span class="hljs-number">1</span>] * i % p
+    inv_fact = [<span class="hljs-number">1</span>] * (n_max + <span class="hljs-number">1</span>)
+    inv_fact[n_max] = <span class="hljs-built_in">pow</span>(fact[n_max], p - <span class="hljs-number">2</span>, p)          <span class="hljs-comment"># one inverse (Fermat) ...</span>
+    <span class="hljs-keyword">for</span> i <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(n_max, <span class="hljs-number">0</span>, -<span class="hljs-number">1</span>):
+        inv_fact[i - <span class="hljs-number">1</span>] = inv_fact[i] * i % p             <span class="hljs-comment"># ... then all others by walking down</span>
+
+    <span class="hljs-keyword">def</span> <span class="hljs-title function_">ncr</span>(<span class="hljs-params">n: <span class="hljs-built_in">int</span>, r: <span class="hljs-built_in">int</span></span>) -&gt; <span class="hljs-built_in">int</span>:
+        <span class="hljs-keyword">if</span> r &lt; <span class="hljs-number">0</span> <span class="hljs-keyword">or</span> r &gt; n:
+            <span class="hljs-keyword">return</span> <span class="hljs-number">0</span>
+        <span class="hljs-keyword">return</span> fact[n] * inv_fact[r] % p * inv_fact[n - r] % p
+    <span class="hljs-keyword">return</span> ncr</code></pre>
+<p>For exact (not modular) binomials Python has <code>math.comb(n, k)</code> (3.8+), using big integers.</p>
+</details>
+
+<details>
+<summary>9. gcd and lcm (Euclid), and normalizing fractions and slopes</summary>
+
+<p><strong>Euclid&#39;s algorithm:</strong> <code>gcd(a, b) = gcd(b, a mod b)</code>, and <code>gcd(a, 0) = a</code>. Each two steps at least halve the larger number, so it takes <code>O(log min(a, b))</code> steps. <code>lcm(a, b) = a / gcd(a, b) · b</code> (divide first to keep numbers small; matters in fixed-size integers).</p>
+<p>Python: <code>math.gcd(*ints)</code> (any number of arguments since 3.9, always non-negative), <code>math.lcm(*ints)</code> (3.9+), <code>fractions.Fraction</code> (exact rationals, always reduced).</p>
+<p><strong>Normalizing a direction / slope</strong> for hashing (Max Points on a Line, LC 149): never use a float slope <code>dy / dx</code> as a key (precision, and <code>dx = 0</code>). Divide <code>(dx, dy)</code> by their gcd and fix the sign so that opposite directions get the same key.</p>
+<pre><code><span class="hljs-keyword">def</span> <span class="hljs-title function_">gcd</span>(<span class="hljs-params">a: <span class="hljs-built_in">int</span>, b: <span class="hljs-built_in">int</span></span>) -&gt; <span class="hljs-built_in">int</span>:
+    <span class="hljs-keyword">while</span> b:
+        a, b = b, a % b                          <span class="hljs-comment"># Euclid</span>
+    <span class="hljs-keyword">return</span> <span class="hljs-built_in">abs</span>(a)
+
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">lcm</span>(<span class="hljs-params">a: <span class="hljs-built_in">int</span>, b: <span class="hljs-built_in">int</span></span>) -&gt; <span class="hljs-built_in">int</span>:
+    <span class="hljs-keyword">return</span> <span class="hljs-number">0</span> <span class="hljs-keyword">if</span> a == <span class="hljs-number">0</span> <span class="hljs-keyword">or</span> b == <span class="hljs-number">0</span> <span class="hljs-keyword">else</span> <span class="hljs-built_in">abs</span>(a // gcd(a, b) * b)
+
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">direction_key</span>(<span class="hljs-params">dx: <span class="hljs-built_in">int</span>, dy: <span class="hljs-built_in">int</span></span>) -&gt; <span class="hljs-type">Tuple</span>[<span class="hljs-built_in">int</span>, <span class="hljs-built_in">int</span>]:
+    <span class="hljs-string">&quot;&quot;&quot;Same key for all non-zero vectors on the same line through the origin.&quot;&quot;&quot;</span>
+    g = math.gcd(dx, dy)                         <span class="hljs-comment"># &gt; 0 because (dx, dy) != (0, 0)</span>
+    dx, dy = dx // g, dy // g
+    <span class="hljs-keyword">if</span> dx &lt; <span class="hljs-number">0</span> <span class="hljs-keyword">or</span> (dx == <span class="hljs-number">0</span> <span class="hljs-keyword">and</span> dy &lt; <span class="hljs-number">0</span>):           <span class="hljs-comment"># make (−1, −2) and (1, 2) the same</span>
+        dx, dy = -dx, -dy
+    <span class="hljs-keyword">return</span> dx, dy</code></pre>
+<p>Other uses: Water and Jug Problem (LC 365: target reachable iff divisible by <code>gcd(x, y)</code>), Fraction Addition (LC 592), &quot;smallest repeating unit&quot; of a string (LC 1071, Greatest Common Divisor of Strings).</p>
+</details>
+
+<details>
+<summary>10. Primes: trial division and the Sieve of Eratosthenes</summary>
+
+<p><strong>Is <code>n</code> prime?</strong> If <code>n = a · b</code> with <code>a ≤ b</code>, then <code>a ≤ √n</code>. So test divisors only up to <code>√n</code>: <code>O(√n)</code>. Use <code>math.isqrt(n)</code> (exact integer square root, 3.8+), never <code>int(math.sqrt(n))</code> (float rounding on big <code>n</code>).</p>
+<p><strong>All primes up to <code>n</code>:</strong> the <strong>Sieve of Eratosthenes</strong>. For each prime <code>p</code>, cross out <code>p², p² + p, p² + 2p, ...</code> (smaller multiples were already crossed out by smaller primes). Total work <code>n/2 + n/3 + n/5 + ... = O(n log log n)</code> (the sum of <code>1/p</code> over primes up to <code>n</code> grows like <code>log log n</code>), memory <code>O(n)</code>. For <code>n = 5 · 10^6</code> (Count Primes, LC 204) that&#39;s fast with slice assignment.</p>
+<pre><code><span class="hljs-keyword">def</span> <span class="hljs-title function_">is_prime</span>(<span class="hljs-params">n: <span class="hljs-built_in">int</span></span>) -&gt; <span class="hljs-built_in">bool</span>:
+    <span class="hljs-keyword">if</span> n &lt; <span class="hljs-number">2</span>:
+        <span class="hljs-keyword">return</span> <span class="hljs-literal">False</span>
+    <span class="hljs-keyword">if</span> n % <span class="hljs-number">2</span> == <span class="hljs-number">0</span>:
+        <span class="hljs-keyword">return</span> n == <span class="hljs-number">2</span>
+    <span class="hljs-keyword">for</span> d <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(<span class="hljs-number">3</span>, math.isqrt(n) + <span class="hljs-number">1</span>, <span class="hljs-number">2</span>):     <span class="hljs-comment"># odd divisors up to sqrt(n)</span>
+        <span class="hljs-keyword">if</span> n % d == <span class="hljs-number">0</span>:
+            <span class="hljs-keyword">return</span> <span class="hljs-literal">False</span>
+    <span class="hljs-keyword">return</span> <span class="hljs-literal">True</span>
+
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">sieve</span>(<span class="hljs-params">n: <span class="hljs-built_in">int</span></span>) -&gt; <span class="hljs-type">List</span>[<span class="hljs-built_in">bool</span>]:
+    <span class="hljs-string">&quot;&quot;&quot;is_p[k] is True iff k is prime, for 0 &lt;= k &lt;= n. O(n log log n) time, O(n) space.&quot;&quot;&quot;</span>
+    is_p = [<span class="hljs-literal">True</span>] * (n + <span class="hljs-number">1</span>)
+    <span class="hljs-keyword">for</span> k <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(<span class="hljs-built_in">min</span>(<span class="hljs-number">2</span>, n + <span class="hljs-number">1</span>)):
+        is_p[k] = <span class="hljs-literal">False</span>                          <span class="hljs-comment"># 0 and 1 are not prime</span>
+    p = <span class="hljs-number">2</span>
+    <span class="hljs-keyword">while</span> p * p &lt;= n:
+        <span class="hljs-keyword">if</span> is_p[p]:
+            is_p[p * p::p] = [<span class="hljs-literal">False</span>] * <span class="hljs-built_in">len</span>(<span class="hljs-built_in">range</span>(p * p, n + <span class="hljs-number">1</span>, p))   <span class="hljs-comment"># cross out in one slice</span>
+        p += <span class="hljs-number">1</span>
+    <span class="hljs-keyword">return</span> is_p
+
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">prime_factors</span>(<span class="hljs-params">n: <span class="hljs-built_in">int</span></span>) -&gt; <span class="hljs-type">List</span>[<span class="hljs-built_in">int</span>]:
+    <span class="hljs-string">&quot;&quot;&quot;Prime factors of n &gt;= 1 with repetition, smallest first. O(sqrt(n)).&quot;&quot;&quot;</span>
+    out, d = [], <span class="hljs-number">2</span>
+    <span class="hljs-keyword">while</span> d * d &lt;= n:
+        <span class="hljs-keyword">while</span> n % d == <span class="hljs-number">0</span>:
+            out.append(d)
+            n //= d
+        d += <span class="hljs-number">1</span>
+    <span class="hljs-keyword">if</span> n &gt; <span class="hljs-number">1</span>:
+        out.append(n)                            <span class="hljs-comment"># what&#x27;s left is a prime &gt; sqrt(original n)</span>
+    <span class="hljs-keyword">return</span> out</code></pre>
+<p><strong>Counting primes below <code>n</code> with a sieve:</strong> <code>sum(sieve(n − 1))</code> (LC 204 says &quot;less than <code>n</code>&quot;).</p>
+</details>
+
+<details>
+<summary>11. Cycle detection on number sequences (Floyd and hash sets)</summary>
+
+<p>If a function <code>f</code> maps a <strong>finite</strong> set to itself, the sequence <code>x0, f(x0), f(f(x0)), ...</code> must repeat (pigeonhole), so it looks like the Greek letter ρ: a <strong>tail</strong> of <code>μ</code> steps, then a <strong>cycle</strong> of length <code>λ</code>. Two ways to find it:</p>
+<ul>
+<li><strong>Hash set:</strong> store every value; the first value seen twice is the cycle start. <code>O(μ + λ)</code> time and memory.</li>
+<li><strong>Floyd&#39;s tortoise and hare:</strong> move one pointer 1 step and one 2 steps until they meet (inside the cycle); restart one at <code>x0</code> and move both 1 step: they meet at the cycle start. <code>O(μ + λ)</code> time, <code>O(1)</code> memory. The same algorithm finds the start of a linked-list cycle (LC 142) and the duplicate in Find the Duplicate Number (LC 287, <code>f(i) = nums[i]</code>).</li>
+</ul>
+<p>Even without a stated finite set, many digit processes shrink big numbers fast and then live in a small range, so they must cycle. Recognize the phrase &quot;<strong>or it loops endlessly</strong>&quot;.</p>
+<pre><code><span class="hljs-keyword">def</span> <span class="hljs-title function_">floyd</span>(<span class="hljs-params">f, x0</span>) -&gt; <span class="hljs-type">Tuple</span>[<span class="hljs-built_in">int</span>, <span class="hljs-built_in">int</span>]:
+    <span class="hljs-string">&quot;&quot;&quot;Return (mu, lam): index where the cycle starts, and the cycle length.&quot;&quot;&quot;</span>
+    tortoise, hare = f(x0), f(f(x0))
+    <span class="hljs-keyword">while</span> tortoise != hare:                      <span class="hljs-comment"># phase 1: meet somewhere inside the cycle</span>
+        tortoise, hare = f(tortoise), f(f(hare))
+    mu, tortoise = <span class="hljs-number">0</span>, x0
+    <span class="hljs-keyword">while</span> tortoise != hare:                      <span class="hljs-comment"># phase 2: both at speed 1 meet at the start</span>
+        tortoise, hare = f(tortoise), f(hare)
+        mu += <span class="hljs-number">1</span>
+    lam, hare = <span class="hljs-number">1</span>, f(tortoise)
+    <span class="hljs-keyword">while</span> tortoise != hare:                      <span class="hljs-comment"># phase 3: walk once around the cycle</span>
+        hare = f(hare)
+        lam += <span class="hljs-number">1</span>
+    <span class="hljs-keyword">return</span> mu, lam
+
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">cycle_with_set</span>(<span class="hljs-params">f, x0</span>) -&gt; <span class="hljs-type">Tuple</span>[<span class="hljs-built_in">int</span>, <span class="hljs-built_in">int</span>]:
+    first_seen, x, i = {}, x0, <span class="hljs-number">0</span>
+    <span class="hljs-keyword">while</span> x <span class="hljs-keyword">not</span> <span class="hljs-keyword">in</span> first_seen:
+        first_seen[x] = i
+        x, i = f(x), i + <span class="hljs-number">1</span>
+    <span class="hljs-keyword">return</span> first_seen[x], i - first_seen[x]      <span class="hljs-comment"># (mu, lam)</span></code></pre>
+<p><strong>Remainders cycle too:</strong> in long division, the remainder after each step is in <code>0 .. d−1</code>, so the digits must repeat (Fraction to Recurring Decimal, LC 166). Store the position where each remainder first appeared:</p>
+<pre><code><span class="hljs-keyword">def</span> <span class="hljs-title function_">fraction_to_decimal</span>(<span class="hljs-params">num: <span class="hljs-built_in">int</span>, den: <span class="hljs-built_in">int</span></span>) -&gt; <span class="hljs-built_in">str</span>:
+    <span class="hljs-string">&quot;&quot;&quot;LC 166: e.g. 1/6 -&gt; &#x27;0.1(6)&#x27;.&quot;&quot;&quot;</span>
+    <span class="hljs-keyword">if</span> num == <span class="hljs-number">0</span>:
+        <span class="hljs-keyword">return</span> <span class="hljs-string">&quot;0&quot;</span>
+    sign = <span class="hljs-string">&quot;-&quot;</span> <span class="hljs-keyword">if</span> (num &lt; <span class="hljs-number">0</span>) != (den &lt; <span class="hljs-number">0</span>) <span class="hljs-keyword">else</span> <span class="hljs-string">&quot;&quot;</span>
+    num, den = <span class="hljs-built_in">abs</span>(num), <span class="hljs-built_in">abs</span>(den)
+    whole, rem = <span class="hljs-built_in">divmod</span>(num, den)
+    <span class="hljs-keyword">if</span> rem == <span class="hljs-number">0</span>:
+        <span class="hljs-keyword">return</span> sign + <span class="hljs-built_in">str</span>(whole)
+    digits, seen = [], {}
+    <span class="hljs-keyword">while</span> rem <span class="hljs-keyword">and</span> rem <span class="hljs-keyword">not</span> <span class="hljs-keyword">in</span> seen:
+        seen[rem] = <span class="hljs-built_in">len</span>(digits)                  <span class="hljs-comment"># this remainder produces the next digit</span>
+        d, rem = <span class="hljs-built_in">divmod</span>(rem * <span class="hljs-number">10</span>, den)
+        digits.append(<span class="hljs-built_in">str</span>(d))
+    <span class="hljs-keyword">if</span> rem:                                      <span class="hljs-comment"># remainder repeated: digits from seen[rem] repeat</span>
+        i = seen[rem]
+        digits = digits[:i] + [<span class="hljs-string">&quot;(&quot;</span>] + digits[i:] + [<span class="hljs-string">&quot;)&quot;</span>]
+    <span class="hljs-keyword">return</span> sign + <span class="hljs-built_in">str</span>(whole) + <span class="hljs-string">&quot;.&quot;</span> + <span class="hljs-string">&quot;&quot;</span>.join(digits)</code></pre>
+<details>
+<summary>🛑 Spoiler for #139 (Happy Number): applying cycle detection</summary>
+
+<blockquote>
+<p>🛑 <b>This solves #139 Happy Number.</b> Solve it first if you want to find it yourself.</p>
+</blockquote>
+<p><code>f(n)</code> = sum of the squares of the digits. A number with <code>d</code> digits maps to at most <code>81 · d</code>, so after a step or two every value is below 1000 and the sequence must cycle. <code>1</code> maps to itself, so the number is happy iff the cycle it falls into is <code>{1}</code>. Run Floyd and check where they meet (or use a set). <code>O(log n)</code> per step; the number of steps before the cycle is small.</p>
+<pre><code><span class="hljs-keyword">def</span> <span class="hljs-title function_">square_digit_sum</span>(<span class="hljs-params">n: <span class="hljs-built_in">int</span></span>) -&gt; <span class="hljs-built_in">int</span>:
+    total = <span class="hljs-number">0</span>
+    <span class="hljs-keyword">while</span> n:
+        n, d = <span class="hljs-built_in">divmod</span>(n, <span class="hljs-number">10</span>)
+        total += d * d
+    <span class="hljs-keyword">return</span> total
+
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">is_happy</span>(<span class="hljs-params">n: <span class="hljs-built_in">int</span></span>) -&gt; <span class="hljs-built_in">bool</span>:
+    slow, fast = n, square_digit_sum(n)
+    <span class="hljs-keyword">while</span> fast != <span class="hljs-number">1</span> <span class="hljs-keyword">and</span> slow != fast:
+        slow = square_digit_sum(slow)
+        fast = square_digit_sum(square_digit_sum(fast))
+    <span class="hljs-keyword">return</span> fast == <span class="hljs-number">1</span></code></pre>
+</details>
+
+</details>
+
+<details>
+<summary>12. Big integers in Python vs overflow everywhere else ("what about 32-bit?")</summary>
+
+<p>Python&#39;s <code>int</code> has <strong>arbitrary precision</strong>: <code>2 ** 1000</code> is exact. That hides bugs interviewers care about, so expect: <em>&quot;What if this were Java/C++ with 32-bit ints?&quot;</em></p>
+<table>
+<thead>
+<tr>
+<th>Type</th>
+<th>Range</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>32-bit signed (<code>int</code> in Java/C++)</td>
+<td><code>−2^31 .. 2^31 − 1</code> = <code>−2,147,483,648 .. 2,147,483,647</code> (about ±2.1 · 10^9)</td>
+</tr>
+<tr>
+<td>64-bit signed (<code>long</code>)</td>
+<td><code>−2^63 .. 2^63 − 1</code> (about ±9.2 · 10^18)</td>
+</tr>
+<tr>
+<td>Python <code>int</code></td>
+<td>unlimited (memory)</td>
+</tr>
+</tbody></table>
+<p>Where overflow hides: <code>mid = (lo + hi) / 2</code> (use <code>lo + (hi − lo) / 2</code>), <code>a * b</code> before <code>% MOD</code>, <code>abs(INT_MIN)</code> and <code>-n</code> for <code>n = −2^31</code> (no positive counterpart), summing many values, reversing digits, <code>x * x</code> in square-root search, factorials. <strong>Detect overflow before it happens:</strong> check <code>res &gt; (LIMIT − d) // 10</code> before computing <code>res · 10 + d</code>.</p>
+<pre><code>INT_MIN, INT_MAX = -<span class="hljs-number">2</span>**<span class="hljs-number">31</span>, <span class="hljs-number">2</span>**<span class="hljs-number">31</span> - <span class="hljs-number">1</span>
+
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">to_int32</span>(<span class="hljs-params">x: <span class="hljs-built_in">int</span></span>) -&gt; <span class="hljs-built_in">int</span>:
+    <span class="hljs-string">&quot;&quot;&quot;Wrap an int like a 32-bit two&#x27;s-complement machine integer would.&quot;&quot;&quot;</span>
+    <span class="hljs-keyword">return</span> (x + <span class="hljs-number">2</span>**<span class="hljs-number">31</span>) % <span class="hljs-number">2</span>**<span class="hljs-number">32</span> - <span class="hljs-number">2</span>**<span class="hljs-number">31</span>
+
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">reverse_int32</span>(<span class="hljs-params">x: <span class="hljs-built_in">int</span></span>) -&gt; <span class="hljs-built_in">int</span>:
+    <span class="hljs-string">&quot;&quot;&quot;LC 7: reverse the digits; return 0 if the result leaves the 32-bit range.
+    Checks before each step, as you must in a language without big integers.&quot;&quot;&quot;</span>
+    sign = -<span class="hljs-number">1</span> <span class="hljs-keyword">if</span> x &lt; <span class="hljs-number">0</span> <span class="hljs-keyword">else</span> <span class="hljs-number">1</span>
+    limit = INT_MAX <span class="hljs-keyword">if</span> sign &gt; <span class="hljs-number">0</span> <span class="hljs-keyword">else</span> -INT_MIN    <span class="hljs-comment"># 2^31 - 1 or 2^31</span>
+    x, res = <span class="hljs-built_in">abs</span>(x), <span class="hljs-number">0</span>
+    <span class="hljs-keyword">while</span> x:
+        x, d = <span class="hljs-built_in">divmod</span>(x, <span class="hljs-number">10</span>)
+        <span class="hljs-keyword">if</span> res &gt; (limit - d) // <span class="hljs-number">10</span>:              <span class="hljs-comment"># res * 10 + d would exceed limit</span>
+            <span class="hljs-keyword">return</span> <span class="hljs-number">0</span>
+        res = res * <span class="hljs-number">10</span> + d
+    <span class="hljs-keyword">return</span> sign * res</code></pre>
+<p><strong>Python&#39;s own limits and costs:</strong> big-int arithmetic is not <code>O(1)</code>: adding <code>k</code>-digit numbers is <code>O(k)</code>, multiplying them is <code>O(k²)</code> or Karatsuba <code>O(k^1.585)</code>. Since Python 3.11 (also backported to the security releases 3.10.7, 3.9.14, 3.8.14, 3.7.14), <code>int(s)</code> and <code>str(n)</code> refuse numbers with more than 4300 decimal digits (<code>ValueError</code>) unless you call <code>sys.set_int_max_str_digits</code> (0 = no limit). Only non-power-of-2 bases are limited: <code>hex(n)</code>, <code>bin(n)</code> and <code>int(s, 16)</code> have no limit, and arithmetic itself is never limited. <code>float(n)</code> raises <code>OverflowError</code> above about <code>1.8 · 10^308</code>.</p>
+</details>
+
+<details>
+<summary>13. Floating-point pitfalls</summary>
+
+<p>A Python <code>float</code> is an IEEE-754 double: 53 bits of precision (about 15–16 significant decimal digits). Most decimal fractions are stored approximately.</p>
+<table>
+<thead>
+<tr>
+<th>Expression</th>
+<th>Result</th>
+<th>Lesson</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>0.1 + 0.2 == 0.3</code></td>
+<td><code>False</code> (<code>0.30000000000000004</code>)</td>
+<td>never compare floats with <code>==</code></td>
+</tr>
+<tr>
+<td><code>round(2.5)</code>, <code>round(0.5)</code></td>
+<td><code>2</code>, <code>0</code></td>
+<td>Python rounds half to <strong>even</strong> (&quot;banker&#39;s rounding&quot;)</td>
+</tr>
+<tr>
+<td><code>int(-3.7)</code>, <code>math.floor(-3.7)</code></td>
+<td><code>-3</code>, <code>-4</code></td>
+<td><code>int()</code> truncates toward 0</td>
+</tr>
+<tr>
+<td><code>int(math.sqrt(9999999999999999))</code></td>
+<td><code>100000000</code> (wrong)</td>
+<td>use <code>math.isqrt</code> (exact)</td>
+</tr>
+<tr>
+<td><code>int(10**18 / 3)</code></td>
+<td><code>333333333333333312</code></td>
+<td><code>/</code> makes a float; use <code>//</code></td>
+</tr>
+<tr>
+<td><code>float(2**53 + 1) == 2**53</code></td>
+<td><code>True</code></td>
+<td>integers above <code>2^53</code> are not all representable</td>
+</tr>
+<tr>
+<td><code>float(&quot;nan&quot;) == float(&quot;nan&quot;)</code></td>
+<td><code>False</code></td>
+<td>NaN equals nothing, even itself</td>
+</tr>
+</tbody></table>
+<p><strong>What to do instead:</strong></p>
+<ul>
+<li><strong>Stay in integers</strong> whenever possible: money in cents, compare <code>a · d == b · c</code> instead of <code>a / b == c / d</code>, compare squared distances instead of distances, <code>isqrt</code> instead of <code>sqrt</code>, cross products instead of angles, <code>Fraction</code> for exact rationals.</li>
+<li><strong>If floats are unavoidable</strong>, compare with a tolerance: <code>math.isclose(a, b, rel_tol=1e-9, abs_tol=...)</code>. The default <code>abs_tol</code> is <code>0.0</code>, so comparing against <code>0</code> with the defaults only succeeds for exactly 0: pass <code>abs_tol</code> when values can be near zero.</li>
+<li><strong>Binary search on reals:</strong> loop a fixed number of times (e.g. 100) instead of <code>while hi − lo &gt; eps</code> (which can loop forever if <code>eps</code> is below the float spacing).</li>
+<li><strong>Summing many floats:</strong> <code>math.fsum</code> is exactly rounded; plain <code>sum</code> of floats is compensated since Python 3.12 but an explicit loop with <code>+=</code> accumulates error.</li>
+</ul>
+<pre><code><span class="hljs-keyword">def</span> <span class="hljs-title function_">is_perfect_square</span>(<span class="hljs-params">n: <span class="hljs-built_in">int</span></span>) -&gt; <span class="hljs-built_in">bool</span>:
+    <span class="hljs-string">&quot;&quot;&quot;Exact for any size (LC 367 forbids sqrt, but in real code isqrt is the right tool).&quot;&quot;&quot;</span>
+    <span class="hljs-keyword">if</span> n &lt; <span class="hljs-number">0</span>:
+        <span class="hljs-keyword">return</span> <span class="hljs-literal">False</span>
+    r = math.isqrt(n)
+    <span class="hljs-keyword">return</span> r * r == n
+
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">close</span>(<span class="hljs-params">a: <span class="hljs-built_in">float</span>, b: <span class="hljs-built_in">float</span></span>) -&gt; <span class="hljs-built_in">bool</span>:
+    <span class="hljs-keyword">return</span> math.isclose(a, b, rel_tol=<span class="hljs-number">1e-9</span>, abs_tol=<span class="hljs-number">1e-12</span>)   <span class="hljs-comment"># abs_tol handles values near 0</span></code></pre>
+</details>
+
+<details>
+<summary>14. Geometry basics: cross product, squared distances, areas, overlaps</summary>
+
+<p>Almost every interview geometry question is solved with <strong>integers and the cross product</strong>: no angles, no square roots, no division.</p>
+<ul>
+<li><strong>Orientation</strong> of <code>o → a → b</code>: sign of <code>cross(o, a, b)</code>. Positive = counterclockwise (left turn), negative = clockwise, zero = collinear. Collinearity check for three points: <code>cross == 0</code> (no slopes, no division by zero).</li>
+<li><strong>Distance comparisons:</strong> compare <code>dx² + dy²</code> (squared Euclidean distance), never <code>sqrt</code>. K Closest Points (LC 973) sorts by squared distance. <strong>Manhattan distance</strong> <code>|dx| + |dy|</code> for grid walking.</li>
+<li><strong>Polygon area (shoelace formula):</strong> <code>area = |Σ (x_i · y_{i+1} − x_{i+1} · y_i)| / 2</code>; keep twice the area as an integer.</li>
+<li><strong>Axis-aligned rectangles overlap</strong> iff they overlap on both axes: <code>ax1 &lt; bx2 and bx1 &lt; ax2 and ay1 &lt; by2 and by1 &lt; ay2</code> (strict <code>&lt;</code> = positive area; touching doesn&#39;t count). Intersection area = <code>max(0, min(right) − max(left)) · max(0, min(top) − max(bottom))</code>. This is the interval overlap test (Intervals page) on each axis.</li>
+<li><strong>Segment intersection:</strong> two segments intersect iff each one&#39;s endpoints are on different sides of the other (opposite orientation signs), plus the collinear special cases.</li>
+<li><strong>Hashing points:</strong> use tuples <code>(x, y)</code> as dict/set keys (lists aren&#39;t hashable). For small non-negative coordinates <code>x · W + y</code> with <code>W</code> &gt; max <code>y</code> works too.</li>
+</ul>
+<pre><code>Point = <span class="hljs-type">Tuple</span>[<span class="hljs-built_in">int</span>, <span class="hljs-built_in">int</span>]
+
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">cross</span>(<span class="hljs-params">o: Point, a: Point, b: Point</span>) -&gt; <span class="hljs-built_in">int</span>:
+    <span class="hljs-string">&quot;&quot;&quot;(a - o) x (b - o): &gt; 0 left turn, &lt; 0 right turn, 0 collinear.&quot;&quot;&quot;</span>
+    <span class="hljs-keyword">return</span> (a[<span class="hljs-number">0</span>] - o[<span class="hljs-number">0</span>]) * (b[<span class="hljs-number">1</span>] - o[<span class="hljs-number">1</span>]) - (a[<span class="hljs-number">1</span>] - o[<span class="hljs-number">1</span>]) * (b[<span class="hljs-number">0</span>] - o[<span class="hljs-number">0</span>])
+
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">dist2</span>(<span class="hljs-params">p: Point, q: Point</span>) -&gt; <span class="hljs-built_in">int</span>:
+    <span class="hljs-keyword">return</span> (p[<span class="hljs-number">0</span>] - q[<span class="hljs-number">0</span>]) ** <span class="hljs-number">2</span> + (p[<span class="hljs-number">1</span>] - q[<span class="hljs-number">1</span>]) ** <span class="hljs-number">2</span>   <span class="hljs-comment"># squared: exact, no sqrt</span>
+
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">on_segment</span>(<span class="hljs-params">p: Point, q: Point, r: Point</span>) -&gt; <span class="hljs-built_in">bool</span>:
+    <span class="hljs-string">&quot;&quot;&quot;Is r on segment pq, given that p, q, r are collinear?&quot;&quot;&quot;</span>
+    <span class="hljs-keyword">return</span> <span class="hljs-built_in">min</span>(p[<span class="hljs-number">0</span>], q[<span class="hljs-number">0</span>]) &lt;= r[<span class="hljs-number">0</span>] &lt;= <span class="hljs-built_in">max</span>(p[<span class="hljs-number">0</span>], q[<span class="hljs-number">0</span>]) <span class="hljs-keyword">and</span> <span class="hljs-built_in">min</span>(p[<span class="hljs-number">1</span>], q[<span class="hljs-number">1</span>]) &lt;= r[<span class="hljs-number">1</span>] &lt;= <span class="hljs-built_in">max</span>(p[<span class="hljs-number">1</span>], q[<span class="hljs-number">1</span>])
+
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">segments_intersect</span>(<span class="hljs-params">p1: Point, p2: Point, p3: Point, p4: Point</span>) -&gt; <span class="hljs-built_in">bool</span>:
+    d1, d2 = cross(p3, p4, p1), cross(p3, p4, p2)
+    d3, d4 = cross(p1, p2, p3), cross(p1, p2, p4)
+    <span class="hljs-keyword">if</span> ((d1 &gt; <span class="hljs-number">0</span>) != (d2 &gt; <span class="hljs-number">0</span>) <span class="hljs-keyword">and</span> d1 != <span class="hljs-number">0</span> <span class="hljs-keyword">and</span> d2 != <span class="hljs-number">0</span> <span class="hljs-keyword">and</span>
+            (d3 &gt; <span class="hljs-number">0</span>) != (d4 &gt; <span class="hljs-number">0</span>) <span class="hljs-keyword">and</span> d3 != <span class="hljs-number">0</span> <span class="hljs-keyword">and</span> d4 != <span class="hljs-number">0</span>):
+        <span class="hljs-keyword">return</span> <span class="hljs-literal">True</span>                              <span class="hljs-comment"># proper crossing</span>
+    <span class="hljs-keyword">return</span> ((d1 == <span class="hljs-number">0</span> <span class="hljs-keyword">and</span> on_segment(p3, p4, p1)) <span class="hljs-keyword">or</span> (d2 == <span class="hljs-number">0</span> <span class="hljs-keyword">and</span> on_segment(p3, p4, p2)) <span class="hljs-keyword">or</span>
+            (d3 == <span class="hljs-number">0</span> <span class="hljs-keyword">and</span> on_segment(p1, p2, p3)) <span class="hljs-keyword">or</span> (d4 == <span class="hljs-number">0</span> <span class="hljs-keyword">and</span> on_segment(p1, p2, p4)))
+
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">polygon_area2</span>(<span class="hljs-params">pts: <span class="hljs-type">List</span>[Point]</span>) -&gt; <span class="hljs-built_in">int</span>:
+    <span class="hljs-string">&quot;&quot;&quot;Twice the area of a simple polygon (vertices in order), shoelace formula.&quot;&quot;&quot;</span>
+    s = <span class="hljs-number">0</span>
+    <span class="hljs-keyword">for</span> i <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(<span class="hljs-built_in">len</span>(pts)):
+        x1, y1 = pts[i]
+        x2, y2 = pts[(i + <span class="hljs-number">1</span>) % <span class="hljs-built_in">len</span>(pts)]
+        s += x1 * y2 - x2 * y1
+    <span class="hljs-keyword">return</span> <span class="hljs-built_in">abs</span>(s)
+
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">rect_overlap_area</span>(<span class="hljs-params">a: <span class="hljs-type">Tuple</span>[<span class="hljs-built_in">int</span>, <span class="hljs-built_in">int</span>, <span class="hljs-built_in">int</span>, <span class="hljs-built_in">int</span>], b: <span class="hljs-type">Tuple</span>[<span class="hljs-built_in">int</span>, <span class="hljs-built_in">int</span>, <span class="hljs-built_in">int</span>, <span class="hljs-built_in">int</span>]</span>) -&gt; <span class="hljs-built_in">int</span>:
+    <span class="hljs-string">&quot;&quot;&quot;Rectangles as (x1, y1, x2, y2) with x1 &lt; x2, y1 &lt; y2.&quot;&quot;&quot;</span>
+    w = <span class="hljs-built_in">min</span>(a[<span class="hljs-number">2</span>], b[<span class="hljs-number">2</span>]) - <span class="hljs-built_in">max</span>(a[<span class="hljs-number">0</span>], b[<span class="hljs-number">0</span>])
+    h = <span class="hljs-built_in">min</span>(a[<span class="hljs-number">3</span>], b[<span class="hljs-number">3</span>]) - <span class="hljs-built_in">max</span>(a[<span class="hljs-number">1</span>], b[<span class="hljs-number">1</span>])
+    <span class="hljs-keyword">return</span> <span class="hljs-built_in">max</span>(<span class="hljs-number">0</span>, w) * <span class="hljs-built_in">max</span>(<span class="hljs-number">0</span>, h)</code></pre>
+<p><strong>Beyond the basics (know the names):</strong> convex hull (Andrew&#39;s monotone chain, <code>O(n log n)</code>, built on <code>cross</code>; Erect the Fence LC 587), closest pair of points (<code>O(n log n)</code> divide and conquer), line sweep for rectangle union area (Rectangle Area II LC 850).</p>
+</details>
+
+<details>
+<summary>15. Counting with Counter: rule of product and pairs</summary>
+
+<p>Geometry and number problems often ask &quot;how many ways&quot;. Two counting facts:</p>
+<ul>
+<li><strong>Rule of product:</strong> if a choice has <code>a</code> options and an independent second choice has <code>b</code> options, together they have <code>a · b</code>. With duplicates stored as counts, &quot;pick one copy of each corner&quot; = product of the counts.</li>
+<li><strong>Pairs:</strong> <code>c</code> equal items form <code>c · (c − 1) / 2</code> unordered pairs, or <code>c · (c − 1)</code> ordered pairs.</li>
+</ul>
+<p>Fix one object, hash the others by the property that must match, and count within each bucket. Example (Number of Boomerangs, LC 447): for each point <code>i</code>, count ordered pairs <code>(j, k)</code> at the same distance from <code>i</code>.</p>
+<pre><code><span class="hljs-keyword">def</span> <span class="hljs-title function_">number_of_boomerangs</span>(<span class="hljs-params">points: <span class="hljs-type">List</span>[<span class="hljs-type">List</span>[<span class="hljs-built_in">int</span>]]</span>) -&gt; <span class="hljs-built_in">int</span>:
+    total = <span class="hljs-number">0</span>
+    <span class="hljs-keyword">for</span> p <span class="hljs-keyword">in</span> points:
+        by_dist = Counter(dist2(p, q) <span class="hljs-keyword">for</span> q <span class="hljs-keyword">in</span> points)   <span class="hljs-comment"># q == p lands in bucket 0 alone</span>
+        total += <span class="hljs-built_in">sum</span>(c * (c - <span class="hljs-number">1</span>) <span class="hljs-keyword">for</span> c <span class="hljs-keyword">in</span> by_dist.values())  <span class="hljs-comment"># ordered pairs (j, k) in a bucket</span>
+    <span class="hljs-keyword">return</span> total
+
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">max_points_on_line</span>(<span class="hljs-params">points: <span class="hljs-type">List</span>[<span class="hljs-type">List</span>[<span class="hljs-built_in">int</span>]]</span>) -&gt; <span class="hljs-built_in">int</span>:
+    <span class="hljs-string">&quot;&quot;&quot;LC 149 (distinct points): fix one point, bucket the others by direction.&quot;&quot;&quot;</span>
+    best = <span class="hljs-built_in">min</span>(<span class="hljs-built_in">len</span>(points), <span class="hljs-number">1</span>)
+    <span class="hljs-keyword">for</span> i, (x1, y1) <span class="hljs-keyword">in</span> <span class="hljs-built_in">enumerate</span>(points):
+        dirs = Counter(direction_key(x2 - x1, y2 - y1) <span class="hljs-keyword">for</span> x2, y2 <span class="hljs-keyword">in</span> points[i + <span class="hljs-number">1</span>:])
+        best = <span class="hljs-built_in">max</span>(best, <span class="hljs-number">1</span> + <span class="hljs-built_in">max</span>(dirs.values(), default=<span class="hljs-number">0</span>))
+    <span class="hljs-keyword">return</span> best</code></pre>
+<p><strong><code>Counter</code> vs <code>defaultdict(int)</code> when reading a missing key:</strong> <code>Counter()[k]</code> returns 0 <strong>without inserting</strong> <code>k</code>; <code>defaultdict(int)[k]</code> <strong>inserts</strong> <code>k</code>. Inserting while iterating over the same dict raises <code>RuntimeError: dictionary changed size during iteration</code>.</p>
+<details>
+<summary>🛑 Spoiler for #143 (Detect Squares): which corner to fix</summary>
+
+<blockquote>
+<p>🛑 <b>This names the key idea of #143 Detect Squares.</b> Solve it first if you want to find it yourself.</p>
+</blockquote>
+<p>Store points in a <code>Counter</code>. For a query, fix either the <strong>diagonal</strong> corner (any stored <code>(x, y)</code> with <code>|x − qx| = |y − qy| &gt; 0</code>; the other two corners are then <code>(x, qy)</code> and <code>(qx, y)</code>) or a corner <strong>in the same column</strong> (<code>(qx, y)</code>, side <code>y − qy</code>, try both <code>qx ± side</code>). Multiply the counts of the three corners (rule of product) and add up. Skip side 0. Full code and follow-ups are on the #143 page.</p>
+</details>
+
+</details>
+
+</details>
+
+<details>
+<summary><b>🐍 Python toolkit for this pattern</b></summary>
+
+<table>
+<thead>
+<tr>
+<th>Tool</th>
+<th>Cost</th>
+<th>Use and gotchas</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>divmod(a, b)</code></td>
+<td><code>O(1)</code> for small ints, <code>O(k²)</code>-ish for <code>k</code>-digit ints</td>
+<td><code>(a // b, a % b)</code> in one call; floor semantics for negatives</td>
+</tr>
+<tr>
+<td><code>a // b</code>, <code>a % b</code></td>
+<td>same</td>
+<td>floor division; <code>%</code> has the sign of <code>b</code>. <code>-7 // 2 == -4</code>, <code>-7 % 2 == 1</code></td>
+</tr>
+<tr>
+<td><code>int(x)</code> on a float, <code>math.trunc(x)</code></td>
+<td><code>O(1)</code></td>
+<td>truncate toward 0. <code>int(-3.7) == -3</code></td>
+</tr>
+<tr>
+<td><code>math.floor</code>, <code>math.ceil</code></td>
+<td><code>O(1)</code></td>
+<td>return <code>int</code>. Ceil of a positive fraction in integers: <code>(a + b - 1) // b</code> or <code>-(-a // b)</code></td>
+</tr>
+<tr>
+<td><code>math.fmod(a, b)</code></td>
+<td><code>O(1)</code></td>
+<td>C-style remainder (sign of <code>a</code>), returns a float</td>
+</tr>
+<tr>
+<td><code>abs(x)</code></td>
+<td><code>O(1)</code></td>
+<td>Python ints: <code>abs(-2**31)</code> is fine (no overflow)</td>
+</tr>
+<tr>
+<td><code>pow(a, b, m)</code></td>
+<td><code>O(log b)</code> multiplications</td>
+<td>modular power. <code>pow(a, -1, m)</code> = modular inverse (3.8+), <code>ValueError</code> if none exists</td>
+</tr>
+<tr>
+<td><code>a ** b</code></td>
+<td><code>O(log b)</code> multiplications of growing numbers</td>
+<td>for floats, may raise <code>OverflowError</code>; <code>0 ** 0 == 1</code></td>
+</tr>
+<tr>
+<td><code>math.gcd(*ints)</code>, <code>math.lcm(*ints)</code></td>
+<td><code>O(log min)</code> per pair</td>
+<td>multi-argument gcd and <code>lcm</code> need 3.9+; gcd is always ≥ 0; <code>gcd(0, 0) == 0</code></td>
+</tr>
+<tr>
+<td><code>math.isqrt(n)</code></td>
+<td><code>O(log n)</code>-ish</td>
+<td>exact floor square root for ints (3.8+); never <code>int(math.sqrt(n))</code> for big <code>n</code></td>
+</tr>
+<tr>
+<td><code>math.comb(n, k)</code>, <code>math.perm(n, k)</code>, <code>math.factorial(n)</code></td>
+<td>big-int arithmetic</td>
+<td>exact (3.8+ for comb/perm); can be huge, reduce mod <code>p</code> yourself if required</td>
+</tr>
+<tr>
+<td><code>math.isclose(a, b, rel_tol=1e-9, abs_tol=0.0)</code></td>
+<td><code>O(1)</code></td>
+<td>float comparison; set <code>abs_tol</code> near zero</td>
+</tr>
+<tr>
+<td><code>math.inf</code>, <code>float(&quot;inf&quot;)</code></td>
+<td></td>
+<td>sentinel for min/max; <code>math.inf - math.inf</code> is NaN</td>
+</tr>
+<tr>
+<td><code>math.hypot</code>, <code>math.dist(p, q)</code></td>
+<td><code>O(dims)</code></td>
+<td>Euclidean distance as a float; prefer squared integer distances for comparisons</td>
+</tr>
+<tr>
+<td><code>math.prod(iterable)</code></td>
+<td><code>O(n)</code> multiplications</td>
+<td>product of a list (3.8+)</td>
+</tr>
+<tr>
+<td><code>fractions.Fraction(a, b)</code></td>
+<td>big-int arithmetic</td>
+<td>exact rationals, auto-reduced; slow-ish but exact</td>
+</tr>
+<tr>
+<td><code>decimal.Decimal</code></td>
+<td></td>
+<td>base-10 floats with chosen precision (money)</td>
+</tr>
+<tr>
+<td><code>int.bit_length()</code></td>
+<td><code>O(1)</code></td>
+<td>number of bits; <code>n.bit_length() - 1 == floor(log2(n))</code> for <code>n ≥ 1</code> (exact, unlike <code>math.log2</code>)</td>
+</tr>
+<tr>
+<td><code>zip(*m)</code></td>
+<td><code>O(rows · cols)</code></td>
+<td>transpose (tuples); <code>[list(r) for r in zip(*m)]</code> for lists</td>
+</tr>
+<tr>
+<td><code>row[::-1]</code>, <code>m[::-1]</code>, <code>list.reverse()</code></td>
+<td><code>O(n)</code></td>
+<td>copies vs in place (<code>reverse()</code> returns <code>None</code>)</td>
+</tr>
+<tr>
+<td><code>collections.Counter</code></td>
+<td><code>O(1)</code> average per update</td>
+<td>counts; missing key reads 0 without inserting; <code>most_common(k)</code> is <code>O(n log k)</code></td>
+</tr>
+<tr>
+<td><code>sys.set_int_max_str_digits(n)</code></td>
+<td></td>
+<td>lift the 4300-digit <code>int</code>/<code>str</code> conversion limit (3.11+)</td>
+</tr>
+</tbody></table>
+<p>Python 3.15 note: its documentation lists <code>gcd</code>, <code>lcm</code>, <code>comb</code>, <code>perm</code>, <code>factorial</code> and <code>isqrt</code> as soft-deprecated aliases of a new <code>math.integer</code> module. &quot;Soft deprecated&quot; means they keep working; no removal is planned. Interview platforms run older versions, so use <code>math.gcd</code> and friends.</p>
+</details>
+
+<details>
+<summary><b>⚖️ Trade-offs &amp; complexity cheat sheet</b></summary>
+
+<table>
+<thead>
+<tr>
+<th>Task</th>
+<th>Method</th>
+<th>Time</th>
+<th>Extra space</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Transpose / flip / rotate an <code>n × n</code> matrix</td>
+<td>index swaps in place</td>
+<td><code>O(n²)</code></td>
+<td><code>O(1)</code></td>
+<td>a copy with <code>zip</code> is <code>O(n²)</code> space but one line</td>
+</tr>
+<tr>
+<td>Walk a matrix in spiral / diagonal / layer order</td>
+<td>boundaries or direction array</td>
+<td><code>O(rows · cols)</code></td>
+<td><code>O(1)</code> or <code>O(rows · cols)</code> for a visited grid</td>
+<td></td>
+</tr>
+<tr>
+<td>Remember flags while scanning</td>
+<td>separate arrays vs markers in the input</td>
+<td><code>O(rows · cols)</code></td>
+<td><code>O(rows + cols)</code> vs <code>O(1)</code></td>
+<td>markers need a value outside the input domain or spare bits</td>
+</tr>
+<tr>
+<td>Digits of <code>n</code></td>
+<td><code>divmod</code> loop</td>
+<td><code>O(log n)</code></td>
+<td><code>O(1)</code></td>
+<td><code>str(n)</code> is also <code>O(log n)</code>-ish and often simpler</td>
+</tr>
+<tr>
+<td>Add / multiply <code>k</code>-digit numbers</td>
+<td>schoolbook</td>
+<td><code>O(k)</code> / <code>O(k²)</code></td>
+<td><code>O(k)</code></td>
+<td>Karatsuba <code>O(k^1.585)</code>, FFT <code>O(k log k)</code> for huge <code>k</code></td>
+</tr>
+<tr>
+<td><code>x^n</code></td>
+<td>squaring</td>
+<td><code>O(log n)</code> multiplications</td>
+<td><code>O(1)</code> (iterative) / <code>O(log n)</code> stack (recursive)</td>
+<td></td>
+</tr>
+<tr>
+<td>Linear recurrence, <code>n</code>-th term</td>
+<td><code>k × k</code> matrix power</td>
+<td><code>O(k³ log n)</code></td>
+<td><code>O(k²)</code></td>
+<td>vs DP <code>O(n · k)</code></td>
+</tr>
+<tr>
+<td><code>gcd(a, b)</code></td>
+<td>Euclid</td>
+<td><code>O(log min(a, b))</code></td>
+<td><code>O(1)</code></td>
+<td></td>
+</tr>
+<tr>
+<td>Modular inverse</td>
+<td><code>pow(a, -1, m)</code> / extended Euclid / Fermat (<code>m</code> prime)</td>
+<td><code>O(log m)</code></td>
+<td><code>O(1)</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>C(n, r) mod p</code> for many queries</td>
+<td>factorial tables</td>
+<td><code>O(n)</code> precompute, <code>O(1)</code> per query</td>
+<td><code>O(n)</code></td>
+<td><code>p</code> prime and <code>&gt; n</code></td>
+</tr>
+<tr>
+<td>Is <code>n</code> prime?</td>
+<td>trial division to <code>√n</code></td>
+<td><code>O(√n)</code></td>
+<td><code>O(1)</code></td>
+<td>Miller-Rabin <code>O(k log³ n)</code> for huge <code>n</code></td>
+</tr>
+<tr>
+<td>All primes <code>≤ n</code></td>
+<td>sieve</td>
+<td><code>O(n log log n)</code></td>
+<td><code>O(n)</code></td>
+<td></td>
+</tr>
+<tr>
+<td>Cycle in <code>x, f(x), ...</code></td>
+<td>hash set vs Floyd</td>
+<td><code>O(μ + λ)</code> both</td>
+<td><code>O(μ + λ)</code> vs <code>O(1)</code></td>
+<td></td>
+</tr>
+<tr>
+<td>Distances</td>
+<td>squared integer distance</td>
+<td><code>O(1)</code></td>
+<td><code>O(1)</code></td>
+<td>exact; <code>sqrt</code> only for the final printed answer</td>
+</tr>
+<tr>
+<td>Collinear / turn direction</td>
+<td>cross product</td>
+<td><code>O(1)</code></td>
+<td><code>O(1)</code></td>
+<td>no division, no special case for vertical lines</td>
+</tr>
+<tr>
+<td>Points on a line / squares / rectangles</td>
+<td>hash points, fix one, count others</td>
+<td><code>O(n²)</code> typical</td>
+<td><code>O(n)</code></td>
+<td>vs <code>O(n³)</code> or <code>O(n⁴)</code> brute force</td>
+</tr>
+</tbody></table>
+<p><strong>Rule of thumb:</strong> most problems here are <code>O(input size)</code> or <code>O(log n)</code> arithmetic; the hard part is exactness (overflow, negatives, floats, boundaries), not speed. Say the edge cases out loud before coding.</p>
+</details>
+
+<details>
+<summary><b>🎤 Pattern-level interviewer questions</b></summary>
+
+<details>
+<summary>Q: "Your code is in Python. What if this were Java or C++ with 32-bit integers?"</summary>
+
+<p>Go through every arithmetic expression and say where it could exceed <code>2^31 − 1</code>: products (<code>a * b</code> before <code>% MOD</code> → use 64-bit), sums of many values, <code>x * x</code> in a square-root search (compare <code>x &lt;= n / x</code> instead), <code>lo + hi</code> in binary search, <code>-n</code> and <code>abs(n)</code> for <code>n = −2^31</code> (no positive counterpart → use 64-bit or handle it first), digit reversal (check <code>res &gt; (MAX − d) / 10</code> before multiplying), factorials and powers. Then say how you&#39;d handle it: a wider type, a pre-check, or modular reduction. Python hides all of this, which is exactly why the question is asked.</p>
+</details>
+
+<details>
+<summary>Q: Why is -7 // 2 equal to -4 in Python but -3 in Java? Which one do I need?</summary>
+
+<p>Python&#39;s <code>//</code> rounds toward −∞ (floor) and <code>%</code> follows the divisor&#39;s sign, so <code>a == (a // b) * b + a % b</code> and <code>0 &lt;= a % b &lt; b</code> for <code>b &gt; 0</code>. Java/C truncate toward 0 and <code>%</code> follows the dividend&#39;s sign. You need truncation when the problem says so (Evaluate Reverse Polish Notation, Divide Two Integers): use <code>trunc_div</code> from technique 5, or <code>int(a / b)</code> only for small numbers. Python&#39;s floor behavior is convenient for circular indexes (<code>(i − 1) % n</code>) and for &quot;last digit&quot; only when <code>n ≥ 0</code>, so take <code>abs</code> first for digit problems.</p>
+</details>
+
+<details>
+<summary>Q: How do you compare floating-point numbers? Why not ==?</summary>
+
+<p>Most decimals aren&#39;t exactly representable (<code>0.1 + 0.2 = 0.30000000000000004</code>), so results of different computations differ in the last bits. Compare with a tolerance (<code>math.isclose</code>, with an <code>abs_tol</code> for values near 0) or, better, avoid floats: integers, squared distances, cross products, <code>Fraction</code>, cents for money, <code>isqrt</code>. When the answer itself is real (like <code>Pow(x, n)</code>), the judge accepts a small relative error.</p>
+</details>
+
+<details>
+<summary>Q: Why is fast exponentiation O(log n)? Recursive or iterative?</summary>
+
+<p>Each step halves the exponent (or removes its lowest bit), so there are <code>⌊log2 n⌋ + 1</code> steps, each with at most two multiplications. Recursive (<code>half = f(n // 2); return half * half (· x)</code>) is the easiest to explain but uses <code>O(log n)</code> stack (fine, ~31 levels for 32-bit <code>n</code>). Iterative (scan the bits) uses <code>O(1)</code> space. The bug to avoid: computing <code>f(n // 2)</code> twice, which brings it back to <code>O(n)</code>. Caveat: with big integers (no modulus), the numbers double in length every squaring, so the multiplications are not <code>O(1)</code>.</p>
+</details>
+
+<details>
+<summary>Q: Why can't you divide under a modulus? How do you compute (a / b) mod p?</summary>
+
+<p>Remainders don&#39;t preserve division: <code>6 / 2 = 3</code>, but <code>6 mod 4 = 2</code>, and <code>2 / 2 = 1 ≠ 3 mod 4</code>. Instead multiply by the modular inverse of <code>b</code>, which exists iff <code>gcd(b, p) = 1</code>: <code>a · pow(b, -1, p) % p</code> (Python 3.8+), or <code>pow(b, p − 2, p)</code> when <code>p</code> is prime (Fermat), or extended Euclid. That&#39;s how <code>C(n, r) mod p</code> is computed from factorials (technique 8).</p>
+</details>
+
+<details>
+<summary>Q: Why does the sieve run in O(n log log n)? Can you make it use less memory?</summary>
+
+<p>Prime <code>p</code> crosses out about <code>n / p</code> numbers, and the sum of <code>1 / p</code> over primes <code>≤ n</code> is about <code>ln ln n</code> (Mertens&#39; theorem), so the total is <code>O(n log log n)</code>. Starting at <code>p²</code> and stopping at <code>√n</code> are constant-factor improvements. Memory: store only odd numbers (half), use a <code>bytearray</code> instead of a list of bools (1 byte per entry instead of a pointer), or a <strong>segmented sieve</strong> that processes blocks of size <code>√n</code> using the primes up to <code>√n</code>, <code>O(√n)</code> memory.</p>
+</details>
+
+<details>
+<summary>Q: The problem says "in place / O(1) extra space" for a matrix. What are your options?</summary>
+
+<p>Reuse the input: (1) a transformation that is a composition of swaps (transpose, reverse) needs no buffer; (2) rotate 4 cells at a time with one temporary; (3) store flags in a part of the input you process last, in spare bits (<code>x | 2</code>, then <code>&gt;&gt; 1</code>), in signs, or as a sentinel value outside the input domain. Always state whether you restore the input, and remember that strings in Python are immutable (an &quot;in place&quot; string algorithm needs a list).</p>
+</details>
+
+<details>
+<summary>Q: The input is a rectangle, not a square. What changes?</summary>
+
+<p>Rotation can&#39;t be in place anymore (the shape changes from <code>r × c</code> to <code>c × r</code>), so you build a new <code>c × r</code> matrix (the one-liner is in the 🛑 #136 toggle of technique 2). Layers: there are <code>(min(r, c) + 1) // 2</code> of them, and the innermost may be a single row or column, which is where boundary walks double-count. Transposes and diagonal groupings work unchanged with <code>zip(*m)</code> and <code>r ± c</code>.</p>
+</details>
+
+<details>
+<summary>Q: How do you detect a cycle in a number sequence without extra memory?</summary>
+
+<p>Floyd&#39;s tortoise and hare (technique 11): <code>O(μ + λ)</code> time, <code>O(1)</code> memory. Proof sketch: once both are in the cycle, the distance between them shrinks by 1 each step, so they meet within <code>λ</code> steps. Then moving one pointer back to the start and advancing both by 1 meets at the cycle start, because the meeting point is <code>μ</code> steps (mod <code>λ</code>) before the start along the cycle. A hash set is simpler and fine unless memory is the point. Brent&#39;s algorithm is a faster variant (fewer function calls).</p>
+</details>
+
+<details>
+<summary>Q: How do you hash a point or a slope? Why not use a float slope?</summary>
+
+<p>Points: tuples <code>(x, y)</code> (immutable, hashable); or an integer key <code>x · W + y</code> when coordinates are bounded; strings like <code>f&quot;{x},{y}&quot;</code> work but are slower. Slopes: a float <code>dy / dx</code> loses precision (two different slopes can collide, equal slopes can differ) and breaks on vertical lines. Use the reduced pair <code>(dx / g, dy / g)</code> with a fixed sign (<code>direction_key</code> in technique 9).</p>
+</details>
+
+<details>
+<summary>Q: How expensive are Python's big integers? When does it matter?</summary>
+
+<p>Add/subtract <code>O(k)</code>, multiply <code>O(k²)</code> up to about 70 internal 30-bit digits, then Karatsuba <code>O(k^1.585)</code>; division <code>O(k²)</code>. Converting a huge int to a decimal string was quadratic for a long time and since 3.11 is capped at 4300 digits by default (<code>ValueError</code> above that). It matters when you build numbers like <code>10^n</code> or <code>n!</code> for big <code>n</code> and pretend each step is <code>O(1)</code>. Reduce mod <code>p</code> early when the problem allows it.</p>
+</details>
+
+<details>
+<summary>Q: The answer must be modulo 10^9 + 7. Where do you take the modulo?</summary>
+
+<p>After every addition and multiplication that could grow (in loops, DP transitions, combinatorics), not only at the end: in Python delaying it is &quot;only&quot; slow (huge integers), in Java it overflows. Be careful with subtraction (<code>(a − b) % MOD</code> is fine in Python, needs <code>+ MOD</code> in Java), with comparisons (you can&#39;t compare values after reducing them: <code>max</code> of remainders is meaningless), and with division (use the inverse).</p>
+</details>
+
+<details>
+<summary>Q: Can a closed-form formula replace the loop? (sum 1..n, missing number, digital root)</summary>
+
+<p>Often yes, and interviewers like it: <code>1 + 2 + ... + n = n(n + 1) / 2</code>, the sum of a geometric series <code>1 + r + ... + r^(k−1) = (r^k − 1) / (r − 1)</code>, the digital root of <code>n &gt; 0</code> is <code>1 + (n − 1) % 9</code>, and the number of trailing zeros of <code>n!</code> is <code>n // 5 + n // 25 + n // 125 + ...</code>. Missing Number (LC 268): the expected sum minus the actual sum. The follow-up is overflow: in Java <code>n(n + 1) / 2</code> can overflow, so either use 64-bit or use XOR, which never grows (<code>x ^ x = 0</code>, so XOR of <code>0..n</code> and all values leaves the missing one).</p>
+<pre><code><span class="hljs-keyword">def</span> <span class="hljs-title function_">missing_number</span>(<span class="hljs-params">nums: <span class="hljs-type">List</span>[<span class="hljs-built_in">int</span>]</span>) -&gt; <span class="hljs-built_in">int</span>:
+    <span class="hljs-string">&quot;&quot;&quot;LC 268: nums holds n distinct values from 0..n; return the missing one.&quot;&quot;&quot;</span>
+    n = <span class="hljs-built_in">len</span>(nums)
+    <span class="hljs-keyword">return</span> n * (n + <span class="hljs-number">1</span>) // <span class="hljs-number">2</span> - <span class="hljs-built_in">sum</span>(nums)          <span class="hljs-comment"># // keeps it an int; XOR variant avoids overflow</span>
+
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">missing_number_xor</span>(<span class="hljs-params">nums: <span class="hljs-type">List</span>[<span class="hljs-built_in">int</span>]</span>) -&gt; <span class="hljs-built_in">int</span>:
+    x = <span class="hljs-built_in">len</span>(nums)
+    <span class="hljs-keyword">for</span> i, v <span class="hljs-keyword">in</span> <span class="hljs-built_in">enumerate</span>(nums):
+        x ^= i ^ v                               <span class="hljs-comment"># every present value cancels with its index</span>
+    <span class="hljs-keyword">return</span> x</code></pre>
+</details>
+
+<details>
+<summary>Q: In a typed language, how do you check whether a · b or a + b overflows before computing it?</summary>
+
+<p>For non-negative <code>a, b</code> and the limit <code>MAX</code>: <code>a + b</code> overflows iff <code>a &gt; MAX − b</code>; <code>a · b</code> overflows iff <code>b != 0 and a &gt; MAX / b</code> (integer division). With signs, handle the four sign cases or widen to 64 bits (or 128 bits / <code>Math.multiplyExact</code> in Java, which throws on overflow). Never test <code>a + b &lt; 0</code> after the fact in C/C++: signed overflow is undefined behavior there, so the compiler may delete the check. In Python none of this happens, so say it out loud.</p>
+</details>
+
+</details>
+
+<details>
+<summary><b>🪤 Classic traps</b></summary>
+
+<ul>
+<li><strong><code>[[0] * cols] * rows</code></strong> → every row is the same list object. Use a comprehension.</li>
+<li><strong>Negative indexes</strong> silently wrap (<code>m[-1]</code>) → explicit bounds checks before indexing.</li>
+<li><strong>Transposing in place with a full double loop</strong> (swapping <code>m[r][c]</code> with <code>m[c][r]</code> for all <code>r, c</code>) → every pair is swapped twice, so nothing changes. Only <code>c &gt; r</code>.</li>
+<li><strong>Odd-sized and single-row/column matrices</strong> in layer and spiral walks → the middle cell or the last row is visited twice or skipped. Test <code>1 × 1</code>, <code>1 × n</code>, <code>n × 1</code>, <code>3 × 3</code>, <code>3 × 4</code>.</li>
+<li><strong>Overwriting data you still need</strong> in in-place algorithms → read the original information (<code>abs</code>, <code>&amp; 1</code>), and overwrite the cells that hold markers last.</li>
+<li><strong>Negative numbers with <code>%</code> and <code>//</code></strong> → Python floors; C/Java truncate. <code>-123 % 10 == 7</code> in Python. Work on <code>abs(n)</code> and reattach the sign.</li>
+<li><strong><code>int(a / b)</code> for big numbers</strong> → goes through a float. Use <code>//</code> (or <code>trunc_div</code>).</li>
+<li><strong>Forgetting the final carry</strong> → <code>999 + 1</code> must grow by one digit.</li>
+<li><strong>Building strings by <code>s = ch + s</code></strong> → <code>O(n²)</code>. Append to a list and reverse once.</li>
+<li><strong>Fast power with a negative exponent</strong> → <code>x^(−n) = (1/x)^n</code>; and <code>x = 0</code> with negative <code>n</code> is undefined (ask). In Java/C++, <code>−n</code> overflows for <code>n = −2^31</code>.</li>
+<li><strong>Calling the recursive half-power twice</strong> → back to <code>O(n)</code>.</li>
+<li><strong>Modulo applied only at the end</strong> → overflow in other languages, slow huge ints in Python. Also, never compare or take <code>max</code> of values after reducing them.</li>
+<li><strong>Dividing under a modulus</strong> → use the modular inverse; it doesn&#39;t exist if <code>gcd(b, m) ≠ 1</code>.</li>
+<li><strong><code>int(math.sqrt(n))</code></strong> for large <code>n</code> → off by one. Use <code>math.isqrt</code>.</li>
+<li><strong>Comparing floats with <code>==</code></strong>, or using float slopes as dict keys → tolerances, integers, reduced fractions.</li>
+<li><strong><code>round()</code> is banker&#39;s rounding</strong> (<code>round(2.5) == 2</code>) → for &quot;round half up&quot; use <code>math.floor(x + 0.5)</code> (positive <code>x</code>) or <code>Decimal</code> with <code>ROUND_HALF_UP</code>.</li>
+<li><strong><code>math.isclose(x, 0.0)</code> is False for tiny non-zero <code>x</code></strong> with the default <code>abs_tol = 0.0</code> → pass <code>abs_tol</code>.</li>
+<li><strong><code>0</code> and <code>1</code> in prime checks</strong>, and the sieve&#39;s array size (<code>n + 1</code> entries for &quot;≤ n&quot;, <code>n</code> for &quot;&lt; n&quot;).</li>
+<li><strong>Missing the zero-area / degenerate case</strong> in geometry (a &quot;square&quot; of side 0, collinear points as a &quot;triangle&quot;, a segment that is a single point).</li>
+<li><strong>Lists as dict keys</strong> → <code>TypeError: unhashable type: &#39;list&#39;</code>; convert points to tuples.</li>
+<li><strong><code>defaultdict</code> reads inside a loop over the same dict</strong> → keys get inserted → <code>RuntimeError</code>. Use <code>Counter</code> or <code>.get</code>.</li>
+</ul>
+</details>
+
+<details>
+<summary><b>🗺️ Problems in this pattern (NeetCode 150) and what each one teaches</b></summary>
+
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Problem</th>
+<th>Difficulty</th>
+<th>What it teaches (no solution)</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>136</td>
+<td><a href="https://leetcode.com/problems/rotate-image/">Rotate Image (48)</a></td>
+<td>Medium</td>
+<td>Index mapping on a square matrix and doing a transformation in place with <code>O(1)</code> memory.</td>
+</tr>
+<tr>
+<td>137</td>
+<td><a href="https://leetcode.com/problems/spiral-matrix/">Spiral Matrix (54)</a></td>
+<td>Medium</td>
+<td>Walking boundaries / simulating movement with a direction array, and getting single-row, single-column and odd-size cases right.</td>
+</tr>
+<tr>
+<td>138</td>
+<td><a href="https://leetcode.com/problems/set-matrix-zeroes/">Set Matrix Zeroes (73)</a></td>
+<td>Medium</td>
+<td>Going from <code>O(rows · cols)</code> to <code>O(rows + cols)</code> to <code>O(1)</code> extra space with in-place markers, and the order of updates.</td>
+</tr>
+<tr>
+<td>139</td>
+<td><a href="https://leetcode.com/problems/happy-number/">Happy Number (202)</a></td>
+<td>Easy</td>
+<td>Digit manipulation plus recognizing that a process must eventually repeat (cycle detection).</td>
+</tr>
+<tr>
+<td>140</td>
+<td><a href="https://leetcode.com/problems/plus-one/">Plus One (66)</a></td>
+<td>Easy</td>
+<td>Carry propagation on a digit array, including the case where the number grows by one digit.</td>
+</tr>
+<tr>
+<td>141</td>
+<td><a href="https://leetcode.com/problems/powx-n/">Pow(x, n) (50)</a></td>
+<td>Medium</td>
+<td>Exponentiation by squaring, negative exponents, and the 32-bit edge case.</td>
+</tr>
+<tr>
+<td>142</td>
+<td><a href="https://leetcode.com/problems/multiply-strings/">Multiply Strings (43)</a></td>
+<td>Medium</td>
+<td>Schoolbook arithmetic on digit strings without big integers; positions and carries.</td>
+</tr>
+<tr>
+<td>143</td>
+<td><a href="https://leetcode.com/problems/detect-squares/">Detect Squares (2013)</a></td>
+<td>Medium</td>
+<td>Hashing points with counts and counting geometric shapes by fixing one corner (a small design problem).</td>
+</tr>
+</tbody></table>
+<p><strong>Suggested order:</strong> 140 (carries) → 139 (digits + cycles) → 136 (index mapping) → 137 (boundaries) → 138 (in-place markers) → 141 (fast power) → 142 (digit multiplication) → 143 (geometry + hashing).</p>
+<p><strong>Math ideas elsewhere in the 150:</strong> Floyd&#39;s cycle detection in #41 Linked List Cycle and #42 Find The Duplicate Number (an array seen as a function <code>i → nums[i]</code>); squared distances in #63 K Closest Points to Origin (Heap); <code>r + c</code> / <code>r − c</code> diagonals in #76 N-Queens (Backtracking); flattening <code>r · cols + c</code> in #29 Search a 2D Matrix (Binary Search); truncating division in #23 Evaluate Reverse Polish Notation (Stack); carries on linked lists in #40 Add Two Numbers; bit tricks in the Bit Manipulation pattern (next page).</p>
+</details>
+
+<details>
+<summary><b>➕ Beyond the 150: other problems in this pattern worth knowing</b></summary>
+
+<p><strong>Matrices</strong></p>
+<ul>
+<li><a href="https://leetcode.com/problems/transpose-matrix/">Transpose Matrix (867)</a>, <a href="https://leetcode.com/problems/flipping-an-image/">Flipping an Image (832)</a>: the building blocks of technique 2.</li>
+<li><a href="https://leetcode.com/problems/spiral-matrix-ii/">Spiral Matrix II (59)</a>, <a href="https://leetcode.com/problems/spiral-matrix-iii/">Spiral Matrix III (885)</a>: generate a spiral; walk a spiral partly outside the grid.</li>
+<li><a href="https://leetcode.com/problems/diagonal-traverse/">Diagonal Traverse (498)</a>, <a href="https://leetcode.com/problems/diagonal-traverse-ii/">Diagonal Traverse II (1424)</a>: <code>r + c</code> groups.</li>
+<li><a href="https://leetcode.com/problems/game-of-life/">Game of Life (289)</a>: bit markers (technique 4).</li>
+<li><a href="https://leetcode.com/problems/determine-whether-matrix-can-be-obtained-by-rotation/">Determine Whether Matrix Can Be Obtained By Rotation (1886)</a>, <a href="https://leetcode.com/problems/rotating-the-box/">Rotating the Box (1861)</a>.</li>
+</ul>
+<p><strong>Digits, carries and big numbers</strong></p>
+<ul>
+<li><a href="https://leetcode.com/problems/add-binary/">Add Binary (67)</a>, <a href="https://leetcode.com/problems/add-strings/">Add Strings (415)</a>, <a href="https://leetcode.com/problems/add-to-array-form-of-integer/">Add to Array-Form of Integer (989)</a>.</li>
+<li><a href="https://leetcode.com/problems/reverse-integer/">Reverse Integer (7)</a>, <a href="https://leetcode.com/problems/string-to-integer-atoi/">String to Integer (atoi) (8)</a>, <a href="https://leetcode.com/problems/palindrome-number/">Palindrome Number (9)</a>: 32-bit overflow checks, digit loops.</li>
+<li><a href="https://leetcode.com/problems/divide-two-integers/">Divide Two Integers (29)</a>: truncation, the <code>−2^31 / −1</code> overflow, doubling.</li>
+<li><a href="https://leetcode.com/problems/add-digits/">Add Digits (258)</a> (digital root <code>1 + (n − 1) % 9</code>), <a href="https://leetcode.com/problems/excel-sheet-column-title/">Excel Sheet Column Title (168)</a> and <a href="https://leetcode.com/problems/excel-sheet-column-number/">Column Number (171)</a> (base 26 with no zero digit), <a href="https://leetcode.com/problems/integer-to-roman/">Integer to Roman (12)</a>, <a href="https://leetcode.com/problems/integer-to-english-words/">Integer to English Words (273)</a> (Hard, chunks of 3 digits).</li>
+<li><a href="https://leetcode.com/problems/fraction-to-recurring-decimal/">Fraction to Recurring Decimal (166)</a>: remainder cycles (technique 11).</li>
+<li><a href="https://leetcode.com/problems/factorial-trailing-zeroes/">Factorial Trailing Zeroes (172)</a>: count factors of 5.</li>
+</ul>
+<p><strong>Powers, modular arithmetic, number theory</strong></p>
+<ul>
+<li><a href="https://leetcode.com/problems/sqrtx/">Sqrt(x) (69)</a>, <a href="https://leetcode.com/problems/valid-perfect-square/">Valid Perfect Square (367)</a>: binary search on integers, no floats.</li>
+<li><a href="https://leetcode.com/problems/super-pow/">Super Pow (372)</a>: <code>a^b mod 1337</code> with <code>b</code> as a digit array.</li>
+<li><a href="https://leetcode.com/problems/count-good-numbers/">Count Good Numbers (1922)</a>: <code>pow(5, ⌈n/2⌉, MOD) · pow(4, ⌊n/2⌋, MOD)</code>.</li>
+<li><a href="https://leetcode.com/problems/fibonacci-number/">Fibonacci Number (509)</a>, <a href="https://leetcode.com/problems/n-th-tribonacci-number/">N-th Tribonacci Number (1137)</a>: matrix power as a follow-up.</li>
+<li><a href="https://leetcode.com/problems/count-primes/">Count Primes (204)</a>: the sieve. <a href="https://leetcode.com/problems/ugly-number-ii/">Ugly Number II (264)</a>: multiples with three pointers or a heap.</li>
+<li><a href="https://leetcode.com/problems/water-and-jug-problem/">Water and Jug Problem (365)</a>, <a href="https://leetcode.com/problems/greatest-common-divisor-of-strings/">Greatest Common Divisor of Strings (1071)</a>, <a href="https://leetcode.com/problems/fraction-addition-and-subtraction/">Fraction Addition and Subtraction (592)</a>: gcd.</li>
+<li><a href="https://leetcode.com/problems/smallest-integer-divisible-by-k/">Smallest Integer Divisible by K (1015)</a>: remainders + pigeonhole.</li>
+<li><a href="https://leetcode.com/problems/implement-rand10-using-rand7/">Implement Rand10() Using Rand7() (470)</a>: rejection sampling (probability).</li>
+</ul>
+<p><strong>Geometry</strong></p>
+<ul>
+<li><a href="https://leetcode.com/problems/max-points-on-a-line/">Max Points on a Line (149)</a> (Hard): gcd-normalized directions + Counter (technique 15).</li>
+<li><a href="https://leetcode.com/problems/valid-square/">Valid Square (593)</a>, <a href="https://leetcode.com/problems/valid-boomerang/">Valid Boomerang (1037)</a>, <a href="https://leetcode.com/problems/check-if-it-is-a-straight-line/">Check If It Is a Straight Line (1232)</a>: squared distances and cross products.</li>
+<li><a href="https://leetcode.com/problems/rectangle-overlap/">Rectangle Overlap (836)</a>, <a href="https://leetcode.com/problems/rectangle-area/">Rectangle Area (223)</a>: overlap on both axes.</li>
+<li><a href="https://leetcode.com/problems/minimum-area-rectangle/">Minimum Area Rectangle (939)</a>, <a href="https://leetcode.com/problems/minimum-area-rectangle-ii/">Minimum Area Rectangle II (963)</a>, <a href="https://leetcode.com/problems/number-of-boomerangs/">Number of Boomerangs (447)</a>: hashing points and counting.</li>
+<li><a href="https://leetcode.com/problems/erect-the-fence/">Erect the Fence (587)</a> (Hard): convex hull with collinear points. <a href="https://leetcode.com/problems/rectangle-area-ii/">Rectangle Area II (850)</a> (Hard): sweep line.</li>
+<li><a href="https://leetcode.com/problems/largest-triangle-area/">Largest Triangle Area (812)</a>: shoelace / cross product.</li>
+</ul>
+<p><strong>Sources (pages actually opened):</strong></p>
+<ul>
+<li><a href="https://techinterviewhandbook.org/algorithms/math">Tech Interview Handbook: Math cheatsheet</a>: corner cases (division by 0, negatives, floats), overflow checks in typed languages, epsilon comparison, fast exponentiation and halving.</li>
+<li><a href="https://docs.python.org/ro/3/library/math.html">Python <code>math</code> module documentation</a>: <code>gcd</code> (multi-argument since 3.9), <code>lcm</code> (3.9), <code>isqrt</code>/<code>comb</code>/<code>perm</code> (3.8), <code>isclose</code> defaults (<code>rel_tol=1e-09</code>, <code>abs_tol=0.0</code>), <code>fmod</code> vs <code>%</code> sign rules, the 3.15 <code>math.integer</code> soft deprecation note.</li>
+<li><a href="https://llvm.googlesource.com/third_party/cpython/+/refs/heads/main/Objects/longobject.c">CPython <code>Objects/longobject.c</code></a>: schoolbook multiplication below <code>KARATSUBA_CUTOFF = 70</code> digits, Karatsuba above.</li>
+<li><a href="https://neetcode.io/solutions/multiply-strings">NeetCode: Multiply Strings</a> and <a href="https://neetcode.io/solutions/detect-squares">NeetCode: Detect Squares</a>: the approaches summarized in the two 🛑 toggles.</li>
+<li>The modular-inverse form of <code>pow</code> (Python 3.8, bpo-36027) was confirmed from search results; everything else is standard material (Euclid, Fermat, Eratosthenes/Mertens, Floyd, IEEE-754, cross products) and every code block is checked by <code>_pattern_test.py</code>.</li>
+</ul>
+</details></div>
+  </section>
+
+  <nav class="pager" aria-label="Other patterns">
+    <a href="../intervals/"><small>← Previous pattern</small>Intervals</a>
+    <a class="nx" href="../bit-manipulation/"><small>Next pattern →</small>Bit Manipulation</a>
+  </nav>
+</div>
+
+</main>
+<footer class="foot"><div class="wrap">
+  <span>NeetCode Visual Lab · 150 problems · 18 patterns · built from Shashank's study notes</span>
+  <span>Problems are from the <a href="https://neetcode.io/roadmap">NeetCode 150 roadmap</a>. Your progress is saved in this browser only.</span>
+</div></footer>
+<script src="../../assets/site.js"></script>
+</body>
+</html>

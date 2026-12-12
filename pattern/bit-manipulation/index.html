@@ -1,0 +1,1646 @@
+<!DOCTYPE html>
+<html lang="en" data-root="../../" data-up="../../#roadmap">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bit Manipulation · NeetCode Visual Lab</title>
+<meta name="description" content="Bit Manipulation: Numbers are rows of 0s and 1s. Work on them directly. 7 NeetCode problems with step-by-step visual walkthroughs.">
+<meta property="og:title" content="Bit Manipulation · NeetCode Visual Lab">
+<meta property="og:description" content="Bit Manipulation: Numbers are rows of 0s and 1s. Work on them directly. 7 NeetCode problems with step-by-step visual walkthroughs.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#0d0f14">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%236b6ef0'/%3E%3Cpath d='M16 9v6M16 15c0 4-7 3-7 8M16 15c0 4 7 3 7 8' fill='none' stroke='white' stroke-width='2.2' stroke-linecap='round'/%3E%3Ccircle cx='16' cy='8' r='2.6' fill='white'/%3E%3Ccircle cx='9' cy='24' r='2.6' fill='white'/%3E%3Ccircle cx='23' cy='24' r='2.6' fill='white'/%3E%3C/svg%3E">
+<link rel="preload" href="../../assets/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/site.css">
+<script>(function(){var t;try{t=localStorage.getItem("lab-theme")}catch(e){}document.documentElement.dataset.theme=(t==="light"||t==="dark")?t:"dark";})();</script>
+</head>
+<body>
+<a class="sr" href="#main">Skip to content</a>
+<header class="nav"><div class="wrap">
+  <a class="brand" href="../../"><svg width="26" height="26" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#6b6ef0"/><path d="M16 9v6M16 15c0 4-7 3-7 8M16 15c0 4 7 3 7 8" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/><circle cx="16" cy="8" r="2.6" fill="#fff"/><circle cx="9" cy="24" r="2.6" fill="#fff"/><circle cx="23" cy="24" r="2.6" fill="#fff"/></svg><span>NeetCode Visual Lab</span></a>
+  <nav class="nav-links" aria-label="Site">
+    <a href="../../#roadmap">Roadmap</a>
+    <a href="../../patterns/">Patterns</a>
+    <a href="../../lab/">Lab</a>
+  </nav>
+  <div class="nav-right">
+    <button class="search-btn" data-search aria-label="Search problems and patterns"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><span class="lbl">Search problems…</span><kbd>/</kbd></button>
+    <button class="icon-btn" data-theme-toggle aria-label="Switch between dark and light"><svg class="only-dark" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><svg class="only-light" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
+  </div>
+</div></header>
+<main id="main">
+
+<div class="wrap">
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../#roadmap">Roadmap</a><span aria-hidden="true">›</span><span>Bit Manipulation</span></nav>
+  <header class="phero">
+    <div><span class="eyebrow">Pattern 18 of 18 · problems #144–150</span>
+      <h1>Bit Manipulation</h1><p class="lead">Numbers are rows of 0s and 1s. Work on them directly.</p></div>
+    <div class="ring" id="ring" role="img" aria-label="Your progress in this pattern"><div><b>0/7</b><span>solved</span></div></div>
+  </header>
+  <div class="tiles">
+    <section class="tile"><h2>What it is</h2><p>Every integer is stored in binary. The operators AND (&amp;), OR (|), XOR (^) and shifts (&lt;&lt; and &gt;&gt;) let you test, set, flip and count individual bits. A handful of small identities about these operators replace extra memory or slow loops.</p><p>Builds on <a href="../1-d-dp/">1-D Dynamic Programming</a>. Opens the way to <a href="../math-geometry/">Math &amp; Geometry</a>.</p></section>
+    <section class="tile"><h2>Spot it when you see</h2><ul><li>&quot;Without extra space&quot; on numbers</li><li>Count the 1 bits, reverse the bits, find the single one</li><li>Add or compare without + or -</li><li>Powers of two</li></ul></section>
+    <section class="tile"><h2>The key move</h2><p>Write a few small numbers in binary on paper and apply the operator by hand. Most tricks become obvious once you can see the 0s and 1s.</p></section>
+  </div>
+
+  <section class="block" id="problems" style="padding-top:44px">
+    <div class="block-head"><div><span class="eyebrow">Problems</span><h2>7 problems, in roadmap order</h2>
+      <p>Open a problem to read it, try it, and then step through every approach. Solutions stay locked until you type SHOW ME.</p></div></div>
+    <div class="plist"><div class="prow" data-id="144"><span class="dot" aria-hidden="true"></span><span class="num">#144</span>
+<a class="title" href="../../lab/#/p/144">Single Number</a><span class="pill easy">Easy</span>
+<span class="apps">7 approaches</span>
+<span class="links"><a href="https://neetcode.io/problems/single-number" target="_blank" rel="noopener">NeetCode ↗</a><a href="https://leetcode.com/problems/single-number/" target="_blank" rel="noopener">LeetCode ↗</a></span></div><div class="prow" data-id="145"><span class="dot" aria-hidden="true"></span><span class="num">#145</span>
+<a class="title" href="../../lab/#/p/145">Number of 1 Bits</a><span class="pill easy">Easy</span>
+<span class="apps">7 approaches</span>
+<span class="links"><a href="https://neetcode.io/problems/number-of-one-bits" target="_blank" rel="noopener">NeetCode ↗</a><a href="https://leetcode.com/problems/number-of-1-bits/" target="_blank" rel="noopener">LeetCode ↗</a></span></div><div class="prow" data-id="146"><span class="dot" aria-hidden="true"></span><span class="num">#146</span>
+<a class="title" href="../../lab/#/p/146">Counting Bits</a><span class="pill easy">Easy</span>
+<span class="apps">7 approaches</span>
+<span class="links"><a href="https://neetcode.io/problems/counting-bits" target="_blank" rel="noopener">NeetCode ↗</a><a href="https://leetcode.com/problems/counting-bits/" target="_blank" rel="noopener">LeetCode ↗</a></span></div><div class="prow" data-id="147"><span class="dot" aria-hidden="true"></span><span class="num">#147</span>
+<a class="title" href="../../lab/#/p/147">Reverse Bits</a><span class="pill easy">Easy</span>
+<span class="apps">6 approaches</span>
+<span class="links"><a href="https://neetcode.io/problems/reverse-bits" target="_blank" rel="noopener">NeetCode ↗</a><a href="https://leetcode.com/problems/reverse-bits/" target="_blank" rel="noopener">LeetCode ↗</a></span></div><div class="prow" data-id="148"><span class="dot" aria-hidden="true"></span><span class="num">#148</span>
+<a class="title" href="../../lab/#/p/148">Missing Number</a><span class="pill easy">Easy</span>
+<span class="apps">8 approaches</span>
+<span class="links"><a href="https://neetcode.io/problems/missing-number" target="_blank" rel="noopener">NeetCode ↗</a><a href="https://leetcode.com/problems/missing-number/" target="_blank" rel="noopener">LeetCode ↗</a></span></div><div class="prow" data-id="149"><span class="dot" aria-hidden="true"></span><span class="num">#149</span>
+<a class="title" href="../../lab/#/p/149">Sum of Two Integers</a><span class="pill medium">Medium</span>
+<span class="apps">6 approaches</span>
+<span class="links"><a href="https://neetcode.io/problems/sum-of-two-integers" target="_blank" rel="noopener">NeetCode ↗</a><a href="https://leetcode.com/problems/sum-of-two-integers/" target="_blank" rel="noopener">LeetCode ↗</a></span></div><div class="prow" data-id="150"><span class="dot" aria-hidden="true"></span><span class="num">#150</span>
+<a class="title" href="../../lab/#/p/150">Reverse Integer</a><span class="pill medium">Medium</span>
+<span class="apps">5 approaches</span>
+<span class="links"><a href="https://neetcode.io/problems/reverse-integer" target="_blank" rel="noopener">NeetCode ↗</a><a href="https://leetcode.com/problems/reverse-integer/" target="_blank" rel="noopener">LeetCode ↗</a></span></div></div>
+  </section>
+
+  <section class="block playbook" id="playbook" style="padding-top:44px">
+    <div class="block-head"><div><span class="eyebrow">From your notes</span><h2>Interview playbook</h2>
+      <p>The full pattern guide: how to recognise it, the core techniques with Python templates, trade-offs, and the questions interviewers ask. Each part opens when you click it.</p></div></div>
+    <div class="callout"><p>💡 Bit manipulation means working directly on the 0s and 1s inside an integer. It looks like magic at first, but it is a small toolbox: six operators, a handful of one-line tricks that each have a two-line proof, and a few Python-specific rules (Python integers never overflow, negative numbers behave as if they had infinitely many leading 1s, and you simulate 32-bit integers with a mask). This page starts from zero (what binary is), then teaches each tool with a tested template on a problem that is NOT in the 150. Spoilers: some generic templates are, line for line, the answer to one of the seven problems #144 to #150 (or to #68 Subsets in Backtracking). Every such piece sits in a collapsed toggle whose title starts with 🛑 and names the problem. Everything else is safe to read before you start.</p>
+</div>
+    <div class="prose"><details>
+<summary><b>🔍 How to recognize it (signals in the problem statement)</b></summary>
+
+<p><strong>Glossary (terms used on this page):</strong></p>
+<ul>
+<li><strong>Bit</strong>: one binary digit, 0 or 1. <strong>Binary</strong>: writing numbers in base 2, using only bits.</li>
+<li><strong>Bit i</strong> (or &quot;the i-th bit&quot;): the digit worth <code>2^i</code>, counted from the right starting at 0. In <code>1101</code> (13), bit 0 is 1, bit 1 is 0, bit 2 is 1, bit 3 is 1.</li>
+<li><strong>Least significant bit (LSB)</strong>: bit 0, the rightmost. <strong>Most significant bit (MSB)</strong>: the highest 1 bit (or, in a fixed-width number, the leftmost position).</li>
+<li><strong>Set bit</strong>: a bit that is 1. <strong>Clear / unset bit</strong>: a bit that is 0. To <strong>set</strong> a bit means make it 1, to <strong>clear</strong> it means make it 0, to <strong>toggle</strong> (flip) it means change it.</li>
+<li><strong>Mask</strong> (bitmask): an integer used to pick out, set, or clear some bits of another integer, like <code>0b1111</code> to keep the low 4 bits. Also: an integer that stands for a <strong>set</strong> of small numbers (bit i is 1 when i is in the set).</li>
+<li><strong>Popcount</strong> (Hamming weight): how many bits are 1. <strong>Hamming distance</strong>: how many positions differ between two numbers (the popcount of their XOR).</li>
+<li><strong>Bit length</strong>: the number of bits needed to write a non-negative number, without leading zeros: 13 = <code>1101</code> has bit length 4; 0 has bit length 0.</li>
+<li><strong>Fixed width</strong>: a number stored in exactly 8, 16, 32 or 64 bits, like <code>int</code> in C, Java and most CPUs. <strong>Unsigned</strong>: all bits count as value (32-bit range <code>0 .. 2^32 − 1</code>). <strong>Signed</strong>: the top bit means negative (32-bit range <code>−2^31 .. 2^31 − 1</code>).</li>
+<li><strong>Two&#39;s complement</strong>: the way every modern computer stores signed integers: <code>−x</code> is stored as &quot;flip all bits of x, then add 1&quot; (technique 3).</li>
+<li><strong>Overflow</strong>: a fixed-width result that doesn&#39;t fit, so it wraps around (in C/Java <code>2^31 − 1 + 1</code> becomes <code>−2^31</code>). Python integers never overflow (technique 4).</li>
+<li><strong>Sign bit</strong>: the top bit of a signed fixed-width number: 1 means negative.</li>
+<li><strong>Arithmetic right shift</strong>: shift right and fill the new top bits with copies of the sign bit (Python&#39;s <code>&gt;&gt;</code>, Java&#39;s <code>&gt;&gt;</code>). <strong>Logical right shift</strong>: fill with zeros (Java&#39;s <code>&gt;&gt;&gt;</code>; Python has no such operator).</li>
+<li><strong>Truth table</strong>: a table that lists an operator&#39;s output for every combination of input bits.</li>
+<li><strong>XOR</strong> (exclusive or): 1 when the two bits are different. Written <code>^</code> in Python (NOT a power; power is <code>**</code>).</li>
+<li><strong>Bitset</strong>: a big integer (or array of words) used as an array of booleans, one bit per flag.</li>
+<li><strong>Bitmask DP</strong>: dynamic programming whose state includes a mask saying which items are already used (technique 8).</li>
+<li><strong>Submask</strong>: a mask whose 1 bits are a subset of another mask&#39;s 1 bits.</li>
+<li><strong>Gray code</strong>: an order of all n-bit numbers where neighbors differ in exactly one bit (technique 9).</li>
+<li><strong>Endianness</strong>: the order of BYTES in memory (big-endian: most significant byte first). It matters for bytes and files, not for bitwise operators on Python ints.</li>
+<li><strong>Amortized</strong>: averaged over many operations.</li>
+</ul>
+<p><strong>Signals in the problem statement:</strong></p>
+<ul>
+<li>The words <strong>bit, bits, binary, bitwise, XOR, AND, OR, 1 bits, set bits, Hamming, mask, power of two, two&#39;s complement, 32-bit, unsigned, signed, overflow</strong>.</li>
+<li>&quot;<strong>Every element appears twice (or k times) except one</strong>&quot; with &quot;<strong>O(1) extra space</strong>&quot; → look for an operation that makes equal values cancel, or count the 1s at each bit position (techniques 6 and 10). The exact answers for the problems in this pattern are in 🛑 toggles.</li>
+<li>&quot;<strong>Without using + / − / * / ÷</strong>&quot;, or &quot;<strong>without converting to a string</strong>&quot; → bit operators do the arithmetic.</li>
+<li>&quot;<strong>The answer must fit in a 32-bit signed integer</strong>&quot;, &quot;<strong>return 0 if it overflows</strong>&quot;, &quot;<strong>treat the input as an unsigned integer</strong>&quot; → simulate fixed width with a mask (technique 4).</li>
+<li><strong>n ≤ 15 to 20</strong> and &quot;choose a subset&quot;, &quot;visit all&quot;, &quot;assign each ... to exactly one&quot; → enumerate masks or bitmask DP: <code>2^20 ≈ 10^6</code> states is fine, <code>2^30</code> is not (techniques 7 and 8).</li>
+<li>&quot;<strong>Maximum XOR</strong>&quot;, &quot;<strong>XOR of a subarray</strong>&quot;, &quot;<strong>AND / OR of a range</strong>&quot; → think bit by bit from the top bit, prefix XOR, or a binary trie (techniques 6 and 10).</li>
+<li>&quot;<strong>Sequence where neighbors differ by one bit</strong>&quot; → Gray code (technique 9).</li>
+<li>Many booleans for small keys (letters <code>a</code> to <code>z</code>, 9 digits of a Sudoku row, 64 squares of a chessboard) → one int as a set of flags (technique 7).</li>
+</ul>
+<p><strong>Signals it is NOT really a bit problem:</strong> if the numbers are just values to add, compare or sort, bits are only a constant-factor trick. Use them when they make the solution simpler or meet a stated constraint (O(1) space, no <code>+</code>), not to look clever.</p>
+<p><strong>The 30-second check before coding:</strong> (1) can inputs be negative? (2) does the problem promise a fixed width (32 bits, unsigned)? Then mask. (3) is there an &quot;O(1) extra space&quot; demand? (4) how big is n: is <code>2^n</code> affordable? (5) any operator mix (bitwise plus comparison or arithmetic)? Then add parentheses.</p>
+</details>
+
+<details>
+<summary><b>🧰 Core techniques &amp; Python templates</b></summary>
+
+<p>Every Python block on this page is copied verbatim into <code>_pattern_test.py</code> and checked against a slow, obviously correct reference (usually string-based binary with <code>format</code>, or brute force over all small inputs) on thousands of random inputs, including negative numbers where the function allows them.</p>
+<details>
+<summary>1. Binary numbers from zero: place values, bin(), int(s, 2), format()</summary>
+
+<p><strong>Decimal vs binary.</strong> In decimal, <code>413</code> means <code>4·100 + 1·10 + 3·1</code>: each place is worth 10 times the one to its right. In binary each place is worth <strong>2 times</strong> the one to its right, and digits are only 0 or 1:</p>
+<table>
+<thead>
+<tr>
+<th>Bit index i</th>
+<th>4</th>
+<th>3</th>
+<th>2</th>
+<th>1</th>
+<th>0</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Place value <code>2^i</code></td>
+<td>16</td>
+<td>8</td>
+<td>4</td>
+<td>2</td>
+<td>1</td>
+</tr>
+<tr>
+<td>13 in binary</td>
+<td>0</td>
+<td>1</td>
+<td>1</td>
+<td>0</td>
+<td>1</td>
+</tr>
+<tr>
+<td>22 in binary</td>
+<td>1</td>
+<td>0</td>
+<td>1</td>
+<td>1</td>
+<td>0</td>
+</tr>
+</tbody></table>
+<p>13 = 8 + 4 + 1 = <code>1101</code>. 22 = 16 + 4 + 2 = <code>10110</code>.</p>
+<p><strong>Decimal to binary by hand:</strong> divide by 2 again and again; the remainders, read from last to first, are the bits. 13 → 6 rem <strong>1</strong> → 3 rem <strong>0</strong> → 1 rem <strong>1</strong> → 0 rem <strong>1</strong>, so reading upward: <code>1101</code>. In code, &quot;remainder by 2&quot; is <code>n &amp; 1</code> (the last bit) and &quot;divide by 2&quot; is <code>n &gt;&gt; 1</code> (drop the last bit).</p>
+<p><strong>Binary to decimal:</strong> go left to right; double the total and add the next bit (Horner&#39;s rule). <code>1101</code>: 0·2+1 = 1, 1·2+1 = 3, 3·2+0 = 6, 6·2+1 = 13.</p>
+<p><strong>Useful facts:</strong></p>
+<ul>
+<li><code>k</code> bits can hold <code>2^k</code> different values: <code>0 .. 2^k − 1</code>. 8 bits: 0..255. 32 bits: about 4.29 billion.</li>
+<li>The number with <code>k</code> ones, <code>0b111...1</code>, equals <code>2^k − 1</code>. Example: <code>0b1111</code> = 15 = 16 − 1.</li>
+<li>Bit length of <code>n &gt; 0</code> is <code>floor(log2 n) + 1</code>. A number <code>n</code> has about <code>log2 n</code> bits, so &quot;loop over the bits&quot; costs <code>O(log n)</code>, or <code>O(32)</code> = <code>O(1)</code> for 32-bit inputs.</li>
+<li>Shifting left by 1 doubles: <code>5 &lt;&lt; 1</code> = 10. Shifting right by 1 halves and rounds down: <code>5 &gt;&gt; 1</code> = 2.</li>
+<li>Odd numbers end in 1: <code>n &amp; 1 == 1</code> means odd.</li>
+</ul>
+<p><strong>Python&#39;s built-ins:</strong></p>
+<table>
+<thead>
+<tr>
+<th>Expression</th>
+<th>Result</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>0b1101</code></td>
+<td>13</td>
+<td>binary literal; also <code>0o17</code> (octal), <code>0xff</code> (hex); underscores allowed: <code>0b1111_0000</code></td>
+</tr>
+<tr>
+<td><code>bin(13)</code></td>
+<td><code>&#39;0b1101&#39;</code></td>
+<td>string with the <code>0b</code> prefix; <code>bin(13)[2:]</code> drops it</td>
+</tr>
+<tr>
+<td><code>bin(-13)</code></td>
+<td><code>&#39;-0b1101&#39;</code></td>
+<td>a minus sign plus the bits of 13, NOT the two&#39;s complement pattern</td>
+</tr>
+<tr>
+<td><code>int(&#39;1101&#39;, 2)</code></td>
+<td>13</td>
+<td>parse base 2; also accepts <code>&#39;0b1101&#39;</code>, <code>&#39;-1101&#39;</code>, surrounding spaces, and underscores like <code>&#39;1_101&#39;</code></td>
+</tr>
+<tr>
+<td><code>int(&#39;0b1101&#39;, 0)</code></td>
+<td>13</td>
+<td>base 0 means &quot;read the base from the prefix&quot;</td>
+</tr>
+<tr>
+<td><code>format(13, &#39;b&#39;)</code></td>
+<td><code>&#39;1101&#39;</code></td>
+<td>no prefix</td>
+</tr>
+<tr>
+<td><code>format(13, &#39;08b&#39;)</code></td>
+<td><code>&#39;00001101&#39;</code></td>
+<td>zero-padded to width 8</td>
+</tr>
+<tr>
+<td><code>f&#39;{13:#010b}&#39;</code></td>
+<td><code>&#39;0b00001101&#39;</code></td>
+<td><code>#</code> adds the prefix; the width 10 includes it</td>
+</tr>
+<tr>
+<td><code>format(255, &#39;x&#39;)</code>, <code>hex(255)</code></td>
+<td><code>&#39;ff&#39;</code>, <code>&#39;0xff&#39;</code></td>
+<td>hex: each hex digit is exactly 4 bits</td>
+</tr>
+<tr>
+<td><code>(13).bit_length()</code></td>
+<td>4</td>
+<td>bits needed, sign ignored: <code>(-13).bit_length()</code> is 4, <code>(0).bit_length()</code> is 0</td>
+</tr>
+<tr>
+<td><code>(13).bit_count()</code></td>
+<td>3</td>
+<td>popcount of the absolute value, Python 3.10+</td>
+</tr>
+</tbody></table>
+<p><strong>Hand-written conversions</strong> (interviewers sometimes ask for these without built-ins):</p>
+<pre><code><span class="hljs-keyword">def</span> <span class="hljs-title function_">to_binary</span>(<span class="hljs-params">n: <span class="hljs-built_in">int</span></span>) -&gt; <span class="hljs-built_in">str</span>:
+    <span class="hljs-string">&quot;&quot;&quot;Non-negative n -&gt; its binary digits, the same as format(n, &#x27;b&#x27;).
+    Repeatedly take the last bit, then drop it. O(bit length) steps.&quot;&quot;&quot;</span>
+    <span class="hljs-keyword">if</span> n == <span class="hljs-number">0</span>:
+        <span class="hljs-keyword">return</span> <span class="hljs-string">&quot;0&quot;</span>
+    digits = []
+    <span class="hljs-keyword">while</span> n &gt; <span class="hljs-number">0</span>:
+        digits.append(<span class="hljs-built_in">str</span>(n &amp; <span class="hljs-number">1</span>))   <span class="hljs-comment"># last bit: same as n % 2</span>
+        n &gt;&gt;= <span class="hljs-number">1</span>                     <span class="hljs-comment"># drop the last bit: same as n // 2</span>
+    <span class="hljs-keyword">return</span> <span class="hljs-string">&quot;&quot;</span>.join(<span class="hljs-built_in">reversed</span>(digits))
+
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">from_binary</span>(<span class="hljs-params">s: <span class="hljs-built_in">str</span></span>) -&gt; <span class="hljs-built_in">int</span>:
+    <span class="hljs-string">&quot;&quot;&quot;&#x27;1101&#x27; -&gt; 13, the same as int(s, 2) for a plain string of 0s and 1s.
+    Horner&#x27;s rule: shift what we have left by one, then put the next bit in the gap.&quot;&quot;&quot;</span>
+    n = <span class="hljs-number">0</span>
+    <span class="hljs-keyword">for</span> ch <span class="hljs-keyword">in</span> s:
+        n = (n &lt;&lt; <span class="hljs-number">1</span>) | <span class="hljs-built_in">int</span>(ch)
+    <span class="hljs-keyword">return</span> n</code></pre>
+<p><strong>Hex is a shorthand for binary:</strong> each hex digit is exactly 4 bits (<code>f</code> = <code>1111</code>, <code>a</code> = <code>1010</code>, <code>5</code> = <code>0101</code>). So <code>0xFFFFFFFF</code> is 32 ones, <code>0x80000000</code> is a 1 followed by 31 zeros (the 32-bit sign bit), <code>0x55555555</code> is <code>0101...01</code> (every even bit), <code>0xAAAAAAAA</code> is <code>1010...10</code> (every odd bit). You will see these masks a lot.</p>
+</details>
+
+<details>
+<summary>2. The six operators: &amp; | ^ ~ &lt;&lt; &gt;&gt; with truth tables</summary>
+
+<p><strong>AND, OR, XOR work bit by bit</strong>: bit i of the answer depends only on bit i of the two inputs.</p>
+<table>
+<thead>
+<tr>
+<th>a</th>
+<th>b</th>
+<th><code>a &amp; b</code> (AND: both)</th>
+<th><code>a | b</code> (OR: at least one)</th>
+<th><code>a ^ b</code> (XOR: exactly one, &quot;different&quot;)</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr>
+<td>0</td>
+<td>1</td>
+<td>0</td>
+<td>1</td>
+<td>1</td>
+</tr>
+<tr>
+<td>1</td>
+<td>0</td>
+<td>0</td>
+<td>1</td>
+<td>1</td>
+</tr>
+<tr>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+<td>0</td>
+</tr>
+</tbody></table>
+<p><strong>Worked example</strong>, 12 and 10, lined up like long addition:</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>bits</th>
+<th>value</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>12</td>
+<td><code>1100</code></td>
+<td></td>
+</tr>
+<tr>
+<td>10</td>
+<td><code>1010</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>12 &amp; 10</code></td>
+<td><code>1000</code></td>
+<td>8</td>
+</tr>
+<tr>
+<td><code>12 | 10</code></td>
+<td><code>1110</code></td>
+<td>14</td>
+</tr>
+<tr>
+<td><code>12 ^ 10</code></td>
+<td><code>0110</code></td>
+<td>6</td>
+</tr>
+</tbody></table>
+<p><strong>How to think of each one:</strong></p>
+<ul>
+<li><code>&amp;</code> <strong>keeps</strong> bits: <code>x &amp; mask</code> keeps the bits of <code>x</code> where <code>mask</code> has 1 and zeroes the rest. &quot;Is bit i set?&quot; is <code>x &amp; (1 &lt;&lt; i)</code>.</li>
+<li><code>|</code> <strong>turns on</strong> bits: <code>x | mask</code> sets every bit that is 1 in <code>mask</code>, leaves the others.</li>
+<li><code>^</code> <strong>flips</strong> bits: <code>x ^ mask</code> flips every bit that is 1 in <code>mask</code>. Also: <code>a ^ b</code> marks the positions where <code>a</code> and <code>b</code> differ.</li>
+<li><code>~x</code> (NOT, one input) flips <strong>every</strong> bit. For one bit: <code>~0 = 1</code>, <code>~1 = 0</code>. But on a Python int the result is <code>−x − 1</code> (<code>~12</code> is <code>−13</code>), because of two&#39;s complement and infinitely many leading bits (technique 3).</li>
+</ul>
+<p><strong>Shifts:</strong></p>
+<ul>
+<li><code>x &lt;&lt; k</code> moves all bits <code>k</code> places left, filling with 0s: multiplies by <code>2^k</code>. <code>3 &lt;&lt; 2</code> = <code>0b1100</code> = 12. <code>1 &lt;&lt; i</code> is &quot;a number with only bit i set&quot; (<code>2^i</code>).</li>
+<li><code>x &gt;&gt; k</code> moves bits <code>k</code> places right, throwing away the lowest <code>k</code> bits: floor division by <code>2^k</code>. <code>13 &gt;&gt; 2</code> = <code>0b11</code> = 3 (13 / 4 = 3.25, rounded down). For negatives it still rounds DOWN: <code>−13 &gt;&gt; 2</code> = −4, the same as <code>−13 // 4</code> (technique 4).</li>
+<li>A negative shift count raises <code>ValueError: negative shift count</code>. A huge left shift like <code>1 &lt;&lt; 10**9</code> is allowed but builds a 125 MB number.</li>
+</ul>
+<p><strong>Python also has augmented forms:</strong> <code>x &amp;= m</code>, <code>x |= m</code>, <code>x ^= m</code>, <code>x &lt;&lt;= k</code>, <code>x &gt;&gt;= k</code>.</p>
+<p><strong>Operator precedence (highest first)</strong>, from the <a href="https://docs.python.org/3/reference/expressions.html#operator-precedence">Python 3 reference</a> (calls, indexing, attribute access and <code>await</code> bind tighter still; <code>if</code>–<code>else</code>, <code>lambda</code> and <code>:=</code> are looser than <code>or</code>); the full trap list is in 🪤 Classic traps:</p>
+<table>
+<thead>
+<tr>
+<th>Binds</th>
+<th>Operators</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>tightest</td>
+<td><code>**</code></td>
+</tr>
+<tr>
+<td></td>
+<td>unary <code>-x</code>, <code>+x</code>, <code>~x</code></td>
+</tr>
+<tr>
+<td></td>
+<td><code>*</code>, <code>@</code>, <code>/</code>, <code>//</code>, <code>%</code></td>
+</tr>
+<tr>
+<td></td>
+<td><code>+</code>, <code>-</code></td>
+</tr>
+<tr>
+<td></td>
+<td><code>&lt;&lt;</code>, <code>&gt;&gt;</code></td>
+</tr>
+<tr>
+<td></td>
+<td><code>&amp;</code></td>
+</tr>
+<tr>
+<td></td>
+<td><code>^</code></td>
+</tr>
+<tr>
+<td></td>
+<td><code>|</code></td>
+</tr>
+<tr>
+<td></td>
+<td>comparisons <code>==</code>, <code>!=</code>, <code>&lt;</code>, <code>&gt;</code>, <code>&lt;=</code>, <code>&gt;=</code>, <code>in</code>, <code>not in</code>, <code>is</code>, <code>is not</code> (all equal, and they chain)</td>
+</tr>
+<tr>
+<td></td>
+<td><code>not</code></td>
+</tr>
+<tr>
+<td></td>
+<td><code>and</code></td>
+</tr>
+<tr>
+<td>loosest</td>
+<td><code>or</code></td>
+</tr>
+</tbody></table>
+<p>One exception to &quot;top row first&quot;: <code>**</code> binds tighter than a unary operator on its <strong>left</strong> but looser than one on its <strong>right</strong>, so <code>-2 ** 2</code> is <code>-(2 ** 2)</code> = −4, <code>~x ** 2</code> is <code>~(x ** 2)</code>, and <code>2 ** -1</code> is 0.5.</p>
+<p>Two consequences: (1) <code>1 &lt;&lt; n - 1</code> means <code>1 &lt;&lt; (n - 1)</code> because <code>-</code> binds tighter than <code>&lt;&lt;</code>; (2) in Python, <code>x &amp; 1 == 0</code> means <code>(x &amp; 1) == 0</code>, which is what you want, but in C, C++ and Java the same text means <code>x &amp; (1 == 0)</code>. When in doubt, add parentheses: they cost nothing and the interviewer may be a C++ person.</p>
+</details>
+
+<details>
+<summary>3. Negative numbers: two's complement, and why ~x == -x - 1</summary>
+
+<p><strong>Fixed width first (8 bits, like a byte).</strong> Unsigned 8-bit numbers are 0..255. To also store negatives, two&#39;s complement gives the top bit a <strong>negative</strong> weight: the top bit is worth <code>−128</code> instead of <code>+128</code>.</p>
+<table>
+<thead>
+<tr>
+<th>Bits</th>
+<th>Unsigned value</th>
+<th>Signed (two&#39;s complement) value</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>00000000</code></td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr>
+<td><code>00000101</code></td>
+<td>5</td>
+<td>5</td>
+</tr>
+<tr>
+<td><code>01111111</code></td>
+<td>127</td>
+<td>127 (the largest)</td>
+</tr>
+<tr>
+<td><code>10000000</code></td>
+<td>128</td>
+<td>−128 (the smallest)</td>
+</tr>
+<tr>
+<td><code>11111011</code></td>
+<td>251</td>
+<td>−5</td>
+</tr>
+<tr>
+<td><code>11111111</code></td>
+<td>255</td>
+<td>−1</td>
+</tr>
+</tbody></table>
+<p><strong>How to negate:</strong> flip every bit, then add 1. 5 = <code>00000101</code> → flip → <code>11111010</code> → +1 → <code>11111011</code> = −5. Check with the weights: <code>−128 + 64 + 32 + 16 + 8 + 2 + 1 = −5</code>. ✓</p>
+<p><strong>Why it is built this way:</strong> with this encoding, ordinary binary addition (throwing away the carry out of the top bit) gives the right answer for positive and negative numbers alike, so the CPU needs only one adder. <code>5 + (−5)</code>: <code>00000101 + 11111011 = 1 00000000</code>, the carry out is dropped, leaving 0. ✓</p>
+<p><strong>Why <code>~x == −x − 1</code>:</strong> <code>x + ~x</code> has every bit equal to 1 (each position is one 0 and one 1, no carries), and &quot;all ones&quot; is −1 in two&#39;s complement. So <code>~x = −1 − x</code>. That also explains the negation rule: <code>−x = ~x + 1</code>. Examples: <code>~0 = −1</code>, <code>~5 = −6</code>, <code>~−1 = 0</code>.</p>
+<p><strong>Python ints are different: unbounded, with infinite leading bits.</strong> A Python int has no fixed width. Python behaves <strong>as if</strong> every non-negative number had infinitely many leading 0s and every negative number had infinitely many leading 1s:</p>
+<ul>
+<li>5 = <code>...0000101</code></li>
+<li>−5 = <code>...1111011</code> (the 8-bit pattern above, extended forever to the left)</li>
+<li>−1 = <code>...1111111</code></li>
+</ul>
+<p>All bitwise operators (<code>&amp; | ^ ~ &lt;&lt; &gt;&gt;</code>) follow this model exactly. That&#39;s why <code>~5</code> is −6 (flip <code>...0000101</code> → <code>...1111010</code> = −6), and why <code>−5 &amp; 0xFF</code> = <code>0b11111011</code> = 251: the mask cuts the infinite pattern down to 8 bits.</p>
+<p><strong>But <code>bin()</code> does NOT show this pattern:</strong> <code>bin(−5)</code> is <code>&#39;-0b101&#39;</code> (sign plus magnitude), and <code>(−5).bit_length()</code> is 3. To see the two&#39;s complement bits of a negative number, mask it first: <code>format(−5 &amp; 0xFF, &#39;08b&#39;)</code> = <code>&#39;11111011&#39;</code>, <code>format(−5 &amp; 0xFFFFFFFF, &#39;032b&#39;)</code> for 32 bits. <code>int.to_bytes(..., signed=True)</code> and <code>int.from_bytes(..., signed=True)</code> also speak two&#39;s complement: <code>(−5).to_bytes(1, &#39;big&#39;, signed=True)</code> is <code>b&#39;\xfb&#39;</code>.</p>
+</details>
+
+<details>
+<summary>4. Python has no overflow: simulating 32-bit integers, and right shifts on negatives</summary>
+
+<p><strong>No overflow:</strong> <code>2**31 − 1 + 1</code> is just <code>2147483648</code> in Python. Many LeetCode problems are written for C/Java, where ints are 32 bits and wrap around. When a problem says &quot;assume a 32-bit signed integer environment&quot; or &quot;the input is a 32-bit unsigned integer&quot;, you must simulate that width yourself.</p>
+<p><strong>The two conversions</strong> (memorize these; they come up in every fixed-width problem):</p>
+<ul>
+<li><strong>Keep the low 32 bits</strong> (the unsigned value, <code>0 .. 2^32 − 1</code>): <code>x &amp; 0xFFFFFFFF</code>. For a negative <code>x</code> this gives its two&#39;s complement pattern as a non-negative number: <code>−1 &amp; 0xFFFFFFFF</code> = 4294967295.</li>
+<li><strong>Read 32 bits back as signed</strong>: if the sign bit (bit 31) is set, subtract <code>2^32</code>. <code>0xFFFFFFFF</code> → −1; <code>0x80000000</code> → −2147483648.</li>
+</ul>
+<p>Doing arithmetic and then masking reproduces C/Java wrap-around exactly: <code>to_i32(2147483647 + 1)</code> = −2147483648.</p>
+<pre><code>MASK32 = <span class="hljs-number">0xFFFFFFFF</span>          <span class="hljs-comment"># 32 one-bits = 2**32 - 1</span>
+INT32_MAX = <span class="hljs-number">0x7FFFFFFF</span>       <span class="hljs-comment"># 2**31 - 1 =  2147483647</span>
+INT32_MIN = -<span class="hljs-number">0x80000000</span>      <span class="hljs-comment"># -2**31    = -2147483648</span>
+
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">to_u32</span>(<span class="hljs-params">x: <span class="hljs-built_in">int</span></span>) -&gt; <span class="hljs-built_in">int</span>:
+    <span class="hljs-string">&quot;&quot;&quot;Any Python int -&gt; the unsigned value of its low 32 bits (0 .. 2**32 - 1).&quot;&quot;&quot;</span>
+    <span class="hljs-keyword">return</span> x &amp; MASK32
+
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">to_i32</span>(<span class="hljs-params">u: <span class="hljs-built_in">int</span></span>) -&gt; <span class="hljs-built_in">int</span>:
+    <span class="hljs-string">&quot;&quot;&quot;Low 32 bits read as a signed two&#x27;s-complement int (-2**31 .. 2**31 - 1).&quot;&quot;&quot;</span>
+    u &amp;= MASK32
+    <span class="hljs-keyword">return</span> u <span class="hljs-keyword">if</span> u &lt;= INT32_MAX <span class="hljs-keyword">else</span> u - (<span class="hljs-number">1</span> &lt;&lt; <span class="hljs-number">32</span>)   <span class="hljs-comment"># sign bit set -&gt; negative</span>
+
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">to_i32_xor</span>(<span class="hljs-params">u: <span class="hljs-built_in">int</span></span>) -&gt; <span class="hljs-built_in">int</span>:
+    <span class="hljs-string">&quot;&quot;&quot;Same as to_i32, the one-liner you often see: u ^ MASK32 flips the 32 bits,
+    then ~ flips them back AND turns the infinite leading 0s into infinite 1s.&quot;&quot;&quot;</span>
+    u &amp;= MASK32
+    <span class="hljs-keyword">return</span> u <span class="hljs-keyword">if</span> u &lt;= INT32_MAX <span class="hljs-keyword">else</span> ~(u ^ MASK32)
+
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">sign_extend</span>(<span class="hljs-params">u: <span class="hljs-built_in">int</span>, bits: <span class="hljs-built_in">int</span></span>) -&gt; <span class="hljs-built_in">int</span>:
+    <span class="hljs-string">&quot;&quot;&quot;Read the low `bits` bits of u as a signed number (to_i32 is bits=32).&quot;&quot;&quot;</span>
+    u &amp;= (<span class="hljs-number">1</span> &lt;&lt; bits) - <span class="hljs-number">1</span>
+    <span class="hljs-keyword">return</span> u - (<span class="hljs-number">1</span> &lt;&lt; bits) <span class="hljs-keyword">if</span> u &gt;&gt; (bits - <span class="hljs-number">1</span>) <span class="hljs-keyword">else</span> u
+
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">logical_shift_right_32</span>(<span class="hljs-params">x: <span class="hljs-built_in">int</span>, k: <span class="hljs-built_in">int</span></span>) -&gt; <span class="hljs-built_in">int</span>:
+    <span class="hljs-string">&quot;&quot;&quot;Java&#x27;s x &gt;&gt;&gt; k on a 32-bit int: shift in zeros instead of copies of the sign bit.&quot;&quot;&quot;</span>
+    <span class="hljs-keyword">return</span> (x &amp; MASK32) &gt;&gt; k</code></pre>
+<p><strong>Right shift on negatives (arithmetic shift).</strong> In Python <code>x &gt;&gt; k</code> always equals <code>x // 2**k</code> (floor division), for every sign. For negatives that rounds toward minus infinity: <code>−5 &gt;&gt; 1</code> = −3, <code>−1 &gt;&gt; 1</code> = −1 (forever: shifting <code>...1111</code> right gives <code>...1111</code> again). Compare:</p>
+<table>
+<thead>
+<tr>
+<th>Expression</th>
+<th>Value</th>
+<th>Rounds</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>-5 &gt;&gt; 1</code></td>
+<td>−3</td>
+<td>down (floor)</td>
+</tr>
+<tr>
+<td><code>-5 // 2</code></td>
+<td>−3</td>
+<td>down (floor)</td>
+</tr>
+<tr>
+<td><code>int(-5 / 2)</code></td>
+<td>−2</td>
+<td>toward zero, like C/Java&#39;s <code>-5 / 2</code></td>
+</tr>
+<tr>
+<td>Java <code>-5 &gt;&gt; 1</code></td>
+<td>−3</td>
+<td>down (arithmetic shift, same as Python)</td>
+</tr>
+<tr>
+<td>Java <code>-5 &gt;&gt;&gt; 1</code></td>
+<td>2147483645</td>
+<td>logical shift of the 32-bit pattern: <code>logical_shift_right_32(-5, 1)</code></td>
+</tr>
+</tbody></table>
+<p><strong>The consequence that bites:</strong> a loop like <code>while x: ...; x &gt;&gt;= 1</code> never ends for a negative <code>x</code>, because it gets stuck at −1. Mask first (<code>x &amp;= MASK32</code>) when the problem means a 32-bit pattern, or work with <code>abs(x)</code> when it means the magnitude.</p>
+<p><strong>Checking for overflow</strong> (when the problem says &quot;return 0 if the result doesn&#39;t fit in 32 bits&quot;): Python can compute the true result, so just compare it against <code>INT32_MIN</code> and <code>INT32_MAX</code>. If the interviewer adds &quot;pretend you can&#39;t store anything bigger than 32 bits&quot;, check <strong>before</strong> the operation that would overflow, by moving terms across the inequality so nothing big is ever computed. Example: for <code>a + b</code> with <code>b &gt; 0</code>, <code>a + b &gt; INT32_MAX</code> exactly when <code>a &gt; INT32_MAX − b</code>, and <code>INT32_MAX − b</code> itself can&#39;t overflow. One problem in this pattern is built around this idea; its exact check is in the 🛑 #150 toggle.</p>
+</details>
+
+<details>
+<summary>5. Single-bit tricks with proofs: test/set/clear/toggle bit i, lowest set bit, power of two</summary>
+
+<pre><code><span class="hljs-keyword">def</span> <span class="hljs-title function_">test_bit</span>(<span class="hljs-params">x: <span class="hljs-built_in">int</span>, i: <span class="hljs-built_in">int</span></span>) -&gt; <span class="hljs-built_in">bool</span>:
+    <span class="hljs-string">&quot;&quot;&quot;Is bit i of x set? Parses as ((x &gt;&gt; i) &amp; 1) == 1 in Python (C would need parentheses).&quot;&quot;&quot;</span>
+    <span class="hljs-keyword">return</span> (x &gt;&gt; i) &amp; <span class="hljs-number">1</span> == <span class="hljs-number">1</span>
+
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">set_bit</span>(<span class="hljs-params">x: <span class="hljs-built_in">int</span>, i: <span class="hljs-built_in">int</span></span>) -&gt; <span class="hljs-built_in">int</span>:
+    <span class="hljs-keyword">return</span> x | (<span class="hljs-number">1</span> &lt;&lt; i)
+
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">clear_bit</span>(<span class="hljs-params">x: <span class="hljs-built_in">int</span>, i: <span class="hljs-built_in">int</span></span>) -&gt; <span class="hljs-built_in">int</span>:
+    <span class="hljs-keyword">return</span> x &amp; ~(<span class="hljs-number">1</span> &lt;&lt; i)            <span class="hljs-comment"># ~(1 &lt;&lt; i) is all ones except bit i</span>
+
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">toggle_bit</span>(<span class="hljs-params">x: <span class="hljs-built_in">int</span>, i: <span class="hljs-built_in">int</span></span>) -&gt; <span class="hljs-built_in">int</span>:
+    <span class="hljs-keyword">return</span> x ^ (<span class="hljs-number">1</span> &lt;&lt; i)
+
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">assign_bit</span>(<span class="hljs-params">x: <span class="hljs-built_in">int</span>, i: <span class="hljs-built_in">int</span>, b: <span class="hljs-built_in">int</span></span>) -&gt; <span class="hljs-built_in">int</span>:
+    <span class="hljs-string">&quot;&quot;&quot;Make bit i equal to b (0 or 1): clear it, then OR b into place.&quot;&quot;&quot;</span>
+    <span class="hljs-keyword">return</span> (x &amp; ~(<span class="hljs-number">1</span> &lt;&lt; i)) | (b &lt;&lt; i)
+
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">clear_lowest_set_bit</span>(<span class="hljs-params">x: <span class="hljs-built_in">int</span></span>) -&gt; <span class="hljs-built_in">int</span>:
+    <span class="hljs-keyword">return</span> x &amp; (x - <span class="hljs-number">1</span>)
+
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">lowest_set_bit</span>(<span class="hljs-params">x: <span class="hljs-built_in">int</span></span>) -&gt; <span class="hljs-built_in">int</span>:
+    <span class="hljs-string">&quot;&quot;&quot;2**k for the lowest 1 bit k of x (0 when x == 0). Works for negative x too.&quot;&quot;&quot;</span>
+    <span class="hljs-keyword">return</span> x &amp; -x
+
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">trailing_zeros</span>(<span class="hljs-params">x: <span class="hljs-built_in">int</span></span>) -&gt; <span class="hljs-built_in">int</span>:
+    <span class="hljs-string">&quot;&quot;&quot;Index of the lowest 1 bit (the number of trailing zeros). Requires x != 0.&quot;&quot;&quot;</span>
+    <span class="hljs-keyword">return</span> (x &amp; -x).bit_length() - <span class="hljs-number">1</span>
+
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">is_power_of_two</span>(<span class="hljs-params">x: <span class="hljs-built_in">int</span></span>) -&gt; <span class="hljs-built_in">bool</span>:
+    <span class="hljs-string">&quot;&quot;&quot;Exactly one bit set. The x &gt; 0 test matters: 0 and negatives are not powers of two.&quot;&quot;&quot;</span>
+    <span class="hljs-keyword">return</span> x &gt; <span class="hljs-number">0</span> <span class="hljs-keyword">and</span> (x &amp; (x - <span class="hljs-number">1</span>)) == <span class="hljs-number">0</span>
+
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">highest_set_bit</span>(<span class="hljs-params">x: <span class="hljs-built_in">int</span></span>) -&gt; <span class="hljs-built_in">int</span>:
+    <span class="hljs-string">&quot;&quot;&quot;Largest power of two &lt;= x, for x &gt; 0.&quot;&quot;&quot;</span>
+    <span class="hljs-keyword">return</span> <span class="hljs-number">1</span> &lt;&lt; (x.bit_length() - <span class="hljs-number">1</span>)
+
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">low_ones</span>(<span class="hljs-params">k: <span class="hljs-built_in">int</span></span>) -&gt; <span class="hljs-built_in">int</span>:
+    <span class="hljs-string">&quot;&quot;&quot;A mask of k one-bits, 0b11...1 = 2**k - 1. Keep the low k bits of x with x &amp; low_ones(k).&quot;&quot;&quot;</span>
+    <span class="hljs-keyword">return</span> (<span class="hljs-number">1</span> &lt;&lt; k) - <span class="hljs-number">1</span></code></pre>
+<p><strong>Why <code>x &amp; (x − 1)</code> clears the lowest set bit.</strong> Write <code>x</code> as <code>P 1 0…0</code>: some prefix <code>P</code>, then its lowest 1 bit, then <code>k</code> zeros. Subtracting 1 borrows through the zeros: <code>x − 1 = P 0 1…1</code>. AND them: the prefix <code>P</code> survives (<code>P &amp; P = P</code>), the lowest 1 meets a 0, the zeros meet ones. Result: <code>P 0 0…0</code>. Example: <code>x = 12 = 1100</code>, <code>x − 1 = 1011</code>, AND = <code>1000</code> = 8. (It also holds for negative Python ints, which are <code>P 1 0…0</code> with an infinite prefix of mostly 1s.)</p>
+<p><strong>Why <code>x &amp; −x</code> isolates the lowest set bit.</strong> <code>−x = ~x + 1</code>. With <code>x = P 1 0…0</code>, <code>~x = ~P 0 1…1</code>, and adding 1 carries through the ones: <code>−x = ~P 1 0…0</code>. AND with <code>x</code>: <code>P &amp; ~P = 0</code>, the 1 survives, the zeros stay. Result: <code>0…0 1 0…0</code>. Example: <code>12 = …01100</code>, <code>−12 = …10100</code>, AND = <code>00100</code> = 4.</p>
+<p><strong>Why <code>x &gt; 0 and x &amp; (x − 1) == 0</code> tests &quot;power of two&quot;.</strong> Powers of two are exactly the positive numbers with a single 1 bit. Clearing the lowest set bit leaves 0 exactly when there was only one. Without <code>x &gt; 0</code>, 0 passes (<code>0 &amp; −1 = 0</code>). A negative Python int can never pass (it has infinitely many 1 bits, so clearing one leaves others: <code>−8 &amp; −9 = −16</code>), but in C/Java the 32-bit minimum <code>0x80000000</code> has a single 1 bit and would pass, so keep the sign test everywhere. Equivalent: <code>x &gt; 0 and x &amp; −x == x</code>. Also <code>x &gt; 0 and x.bit_count() == 1</code>.</p>
+<p><strong>Walkthrough on x = 44 = <code>101100</code>:</strong></p>
+<table>
+<thead>
+<tr>
+<th>Operation</th>
+<th>Bits</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>x</code></td>
+<td><code>101100</code></td>
+<td>44</td>
+</tr>
+<tr>
+<td><code>test_bit(x, 3)</code></td>
+<td>bit 3 is 1</td>
+<td>True</td>
+</tr>
+<tr>
+<td><code>set_bit(x, 0)</code></td>
+<td><code>101101</code></td>
+<td>45</td>
+</tr>
+<tr>
+<td><code>clear_bit(x, 5)</code></td>
+<td><code>001100</code></td>
+<td>12</td>
+</tr>
+<tr>
+<td><code>toggle_bit(x, 1)</code></td>
+<td><code>101110</code></td>
+<td>46</td>
+</tr>
+<tr>
+<td><code>x &amp; (x - 1)</code></td>
+<td><code>101000</code></td>
+<td>40</td>
+</tr>
+<tr>
+<td><code>x &amp; -x</code></td>
+<td><code>000100</code></td>
+<td>4</td>
+</tr>
+<tr>
+<td><code>trailing_zeros(x)</code></td>
+<td></td>
+<td>2</td>
+</tr>
+<tr>
+<td><code>highest_set_bit(x)</code></td>
+<td><code>100000</code></td>
+<td>32</td>
+</tr>
+</tbody></table>
+<p><strong>More one-liners worth recognizing (all proven the same way):</strong></p>
+<ul>
+<li><code>x | (x + 1)</code> sets the lowest 0 bit. <code>x &amp; (x + 1)</code> clears the trailing 1s.</li>
+<li><code>~x &amp; (x + 1)</code> isolates the lowest 0 bit.</li>
+<li><code>(a ^ b) &lt; 0</code> is True exactly when <code>a</code> and <code>b</code> have opposite signs (the sign &quot;bits&quot; differ).</li>
+<li><code>x &amp; 1</code> is the parity of x (1 = odd), the same as <code>x % 2</code> for every int in Python (both give 0 or 1 for negatives too).</li>
+<li><code>x &lt;&lt; k</code> and <code>x &gt;&gt; k</code> are <code>x * 2**k</code> and <code>x // 2**k</code>. In Python they are NOT meaningfully faster than <code>*</code> and <code>//</code>; write whichever reads better.</li>
+</ul>
+</details>
+
+<details>
+<summary>6. XOR: its properties, prefix XOR, and the XOR swap (and why not to use it)</summary>
+
+<p><strong>The properties</strong> (each one is checked bit by bit with the truth table):</p>
+<ul>
+<li><code>a ^ 0 = a</code> (0 is the identity: XOR with 0 changes nothing).</li>
+<li><code>a ^ a = 0</code> (every number is its own inverse).</li>
+<li>Commutative <code>a ^ b = b ^ a</code> and associative <code>(a ^ b) ^ c = a ^ (b ^ c)</code>: order and grouping don&#39;t matter.</li>
+<li>So XOR undoes itself: if <code>c = a ^ b</code> then <code>c ^ b = a</code> and <code>c ^ a = b</code>. This is how one-time-pad encryption and RAID 5 parity recover lost data.</li>
+<li>XOR is <strong>addition without carry</strong>: bit i of <code>a ^ b</code> is <code>(a_i + b_i) mod 2</code>. The XOR of many numbers has bit i = the parity (even/odd count) of ones at position i.</li>
+<li><code>a ^ b = (a | b) − (a &amp; b)</code>: the bits in either one, minus the bits in both.</li>
+<li>XOR with all ones flips: <code>a ^ 0xFF = ~a &amp; 0xFF</code> for 8 bits.</li>
+<li><code>a ^ b == 0</code> exactly when <code>a == b</code>. <code>(a ^ b).bit_count()</code> is the Hamming distance (LC 461).</li>
+</ul>
+<p><strong>Prefix XOR</strong> (like prefix sums, but XOR is its own inverse, so &quot;subtract&quot; is also XOR). LC 1310 XOR Queries of a Subarray, LC 1442 Count Triplets:</p>
+<pre><code><span class="hljs-keyword">def</span> <span class="hljs-title function_">prefix_xor</span>(<span class="hljs-params">nums: <span class="hljs-built_in">list</span>[<span class="hljs-built_in">int</span>]</span>) -&gt; <span class="hljs-built_in">list</span>[<span class="hljs-built_in">int</span>]:
+    <span class="hljs-string">&quot;&quot;&quot;p[k] = nums[0] ^ ... ^ nums[k-1], with p[0] = 0.
+    XOR of nums[l..r] (inclusive) = p[r + 1] ^ p[l]: the shared prefix cancels out.&quot;&quot;&quot;</span>
+    p = [<span class="hljs-number">0</span>]
+    <span class="hljs-keyword">for</span> x <span class="hljs-keyword">in</span> nums:
+        p.append(p[-<span class="hljs-number">1</span>] ^ x)
+    <span class="hljs-keyword">return</span> p
+
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">range_xor</span>(<span class="hljs-params">p: <span class="hljs-built_in">list</span>[<span class="hljs-built_in">int</span>], l: <span class="hljs-built_in">int</span>, r: <span class="hljs-built_in">int</span></span>) -&gt; <span class="hljs-built_in">int</span>:
+    <span class="hljs-keyword">return</span> p[r + <span class="hljs-number">1</span>] ^ p[l]</code></pre>
+<p><strong>The XOR swap trick:</strong> swaps two values with no temporary variable.</p>
+<pre><code><span class="hljs-keyword">def</span> <span class="hljs-title function_">xor_swap</span>(<span class="hljs-params">a: <span class="hljs-built_in">list</span>[<span class="hljs-built_in">int</span>], i: <span class="hljs-built_in">int</span>, j: <span class="hljs-built_in">int</span></span>) -&gt; <span class="hljs-literal">None</span>:
+    <span class="hljs-string">&quot;&quot;&quot;For reading only. Swaps a[i] and a[j] with three XORs, but if i == j it
+    sets a[i] to 0, because x ^= x is 0.&quot;&quot;&quot;</span>
+    a[i] ^= a[j]    <span class="hljs-comment"># a[i] = x ^ y</span>
+    a[j] ^= a[i]    <span class="hljs-comment"># a[j] = y ^ (x ^ y) = x</span>
+    a[i] ^= a[j]    <span class="hljs-comment"># a[i] = (x ^ y) ^ x = y</span></code></pre>
+<p><strong>Why not to use it:</strong> (1) it breaks when both names refer to the same place (<code>i == j</code> zeroes the value); (2) it&#39;s slower or equal on modern CPUs, which have registers to spare, and it blocks parallel execution because each step depends on the previous one; (3) it only works for integers; (4) it&#39;s harder to read. In Python write <code>a[i], a[j] = a[j], a[i]</code>. Know the trick because interviewers ask &quot;swap without a temp&quot;, and be ready to name its flaws.</p>
+<p>Two direct applications of these properties are whole solutions to problems in this pattern, so they are in the 🛑 toggles below. Open them only after solving.</p>
+<details>
+<summary>🛑 Spoiler for #144 (Single Number): the O(1)-space solution (plus LC 260, which builds on it)</summary>
+
+<blockquote>
+<p>🛑 <b>This function solves #144 Single Number.</b> Solve it first if you want to find it yourself. LC 260 below is a follow-up that builds on the same idea.</p>
+</blockquote>
+<p>XOR all the numbers. By commutativity and associativity you may regroup them so each pair sits together; each pair gives <code>a ^ a = 0</code>, and <code>0 ^ single = single</code>. One pass, <code>O(n)</code> time, <code>O(1)</code> extra space, and it works for negative numbers too (Python&#39;s infinite-bits model is consistent).</p>
+<pre><code><span class="hljs-keyword">from</span> functools <span class="hljs-keyword">import</span> reduce
+<span class="hljs-keyword">from</span> operator <span class="hljs-keyword">import</span> xor
+
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">single_number</span>(<span class="hljs-params">nums: <span class="hljs-built_in">list</span>[<span class="hljs-built_in">int</span>]</span>) -&gt; <span class="hljs-built_in">int</span>:
+    <span class="hljs-string">&quot;&quot;&quot;Every value appears exactly twice except one. XOR cancels the pairs.&quot;&quot;&quot;</span>
+    <span class="hljs-keyword">return</span> reduce(xor, nums, <span class="hljs-number">0</span>)
+
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">single_number_iii</span>(<span class="hljs-params">nums: <span class="hljs-built_in">list</span>[<span class="hljs-built_in">int</span>]</span>) -&gt; <span class="hljs-built_in">list</span>[<span class="hljs-built_in">int</span>]:
+    <span class="hljs-string">&quot;&quot;&quot;LC 260: exactly two values appear once, all others twice. XOR of all = a ^ b != 0.
+    Its lowest set bit is a position where a and b differ: split the numbers by that bit,
+    and each group is a &#x27;one single among pairs&#x27; problem.&quot;&quot;&quot;</span>
+    both = reduce(xor, nums, <span class="hljs-number">0</span>)
+    low = both &amp; -both              <span class="hljs-comment"># a bit that is 1 in exactly one of a, b</span>
+    a = <span class="hljs-number">0</span>
+    <span class="hljs-keyword">for</span> x <span class="hljs-keyword">in</span> nums:
+        <span class="hljs-keyword">if</span> x &amp; low:
+            a ^= x                  <span class="hljs-comment"># pairs in this group cancel, leaving a</span>
+    <span class="hljs-keyword">return</span> [a, both ^ a]</code></pre>
+</details>
+
+<details>
+<summary>🛑 Spoiler for #148 (Missing Number): a bitwise solution, plus a bonus O(1) formula</summary>
+
+<blockquote>
+<p>🛑 <b>These functions solve #148 Missing Number</b> (the XOR approach; the sum formula is another). Solve it first if you want to find it yourself.</p>
+</blockquote>
+<p>XOR every index-range value <code>0..n</code> with every array value: each present number appears twice and cancels, the missing one is left. <code>xor_upto</code> is a bonus: the XOR of <code>0..n</code> follows a cycle of length 4 (<code>n</code>, 1, <code>n + 1</code>, 0), because each aligned block of four numbers <code>4k, 4k+1, 4k+2, 4k+3</code> XORs to 0.</p>
+<pre><code><span class="hljs-keyword">def</span> <span class="hljs-title function_">xor_upto</span>(<span class="hljs-params">n: <span class="hljs-built_in">int</span></span>) -&gt; <span class="hljs-built_in">int</span>:
+    <span class="hljs-string">&quot;&quot;&quot;0 ^ 1 ^ ... ^ n in O(1), n &gt;= 0.&quot;&quot;&quot;</span>
+    <span class="hljs-keyword">return</span> [n, <span class="hljs-number">1</span>, n + <span class="hljs-number">1</span>, <span class="hljs-number">0</span>][n % <span class="hljs-number">4</span>]
+
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">missing_number_xor</span>(<span class="hljs-params">nums: <span class="hljs-built_in">list</span>[<span class="hljs-built_in">int</span>]</span>) -&gt; <span class="hljs-built_in">int</span>:
+    <span class="hljs-string">&quot;&quot;&quot;nums holds n distinct values from 0..n; return the absent one. O(n) time, O(1) space.&quot;&quot;&quot;</span>
+    x = xor_upto(<span class="hljs-built_in">len</span>(nums))
+    <span class="hljs-keyword">for</span> v <span class="hljs-keyword">in</span> nums:
+        x ^= v
+    <span class="hljs-keyword">return</span> x</code></pre>
+</details>
+
+</details>
+
+<details>
+<summary>7. Bitmasks as sets: set operations, iterating bits, all subsets, submasks (3^n), Gosper's hack</summary>
+
+<p><strong>The idea:</strong> a set of small integers <code>{0, ..., n − 1}</code> (n up to about 20 for enumeration, 64 for &quot;one word&quot;, any size in Python) can be stored as one int: bit <code>i</code> is 1 when <code>i</code> is in the set. <code>{0, 2, 3}</code> → <code>0b1101</code> = 13. Sets of letters: bit <code>ord(c) − ord(&#39;a&#39;)</code>.</p>
+<table>
+<thead>
+<tr>
+<th>Set operation</th>
+<th>Mask expression</th>
+<th>Example with A = <code>{0,2,3}</code> = <code>1101</code>, B = <code>{2,4}</code> = <code>10100</code></th>
+</tr>
+</thead>
+<tbody><tr>
+<td>empty set / full set of n</td>
+<td><code>0</code> / <code>(1 &lt;&lt; n) - 1</code></td>
+<td>full set of 5 = <code>11111</code></td>
+</tr>
+<tr>
+<td>add i</td>
+<td><code>A | (1 &lt;&lt; i)</code></td>
+<td>add 1 → <code>1111</code></td>
+</tr>
+<tr>
+<td>remove i</td>
+<td><code>A &amp; ~(1 &lt;&lt; i)</code></td>
+<td>remove 3 → <code>0101</code></td>
+</tr>
+<tr>
+<td>contains i</td>
+<td><code>A &gt;&gt; i &amp; 1</code> (or <code>A &amp; (1 &lt;&lt; i) != 0</code>)</td>
+<td>contains 2 → 1</td>
+</tr>
+<tr>
+<td>union</td>
+<td><code>A | B</code></td>
+<td><code>11101</code> = <code>{0,2,3,4}</code></td>
+</tr>
+<tr>
+<td>intersection</td>
+<td><code>A &amp; B</code></td>
+<td><code>00100</code> = <code>{2}</code></td>
+</tr>
+<tr>
+<td>difference A − B</td>
+<td><code>A &amp; ~B</code></td>
+<td><code>01001</code> = <code>{0,3}</code></td>
+</tr>
+<tr>
+<td>symmetric difference</td>
+<td><code>A ^ B</code></td>
+<td><code>11001</code> = <code>{0,3,4}</code></td>
+</tr>
+<tr>
+<td>complement within n</td>
+<td><code>A ^ full</code></td>
+<td>n = 5: <code>10010</code> = <code>{1,4}</code></td>
+</tr>
+<tr>
+<td>is A a subset of B</td>
+<td><code>A &amp; B == A</code> (or <code>A | B == B</code>)</td>
+<td><code>{2}</code> ⊆ B → True</td>
+</tr>
+<tr>
+<td>size</td>
+<td><code>A.bit_count()</code></td>
+<td>3</td>
+</tr>
+<tr>
+<td>smallest element</td>
+<td><code>(A &amp; -A).bit_length() - 1</code></td>
+<td>0</td>
+</tr>
+</tbody></table>
+<p>Masks are plain ints, so they are hashable (usable as dict keys and in sets), cheap to copy, and compare in one step: that&#39;s why they are perfect DP states.</p>
+<pre><code><span class="hljs-keyword">def</span> <span class="hljs-title function_">mask_from</span>(<span class="hljs-params">items: <span class="hljs-built_in">list</span>[<span class="hljs-built_in">int</span>]</span>) -&gt; <span class="hljs-built_in">int</span>:
+    <span class="hljs-string">&quot;&quot;&quot;{0, 2, 3} -&gt; 0b1101.&quot;&quot;&quot;</span>
+    m = <span class="hljs-number">0</span>
+    <span class="hljs-keyword">for</span> i <span class="hljs-keyword">in</span> items:
+        m |= <span class="hljs-number">1</span> &lt;&lt; i
+    <span class="hljs-keyword">return</span> m
+
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">bits_of</span>(<span class="hljs-params">mask: <span class="hljs-built_in">int</span></span>) -&gt; <span class="hljs-built_in">list</span>[<span class="hljs-built_in">int</span>]:
+    <span class="hljs-string">&quot;&quot;&quot;Indices of the 1 bits of a non-negative mask, lowest first.
+    O(number of 1 bits): each round removes the lowest one.&quot;&quot;&quot;</span>
+    out = []
+    <span class="hljs-keyword">while</span> mask:
+        low = mask &amp; -mask
+        out.append(low.bit_length() - <span class="hljs-number">1</span>)
+        mask ^= low                     <span class="hljs-comment"># remove that bit</span>
+    <span class="hljs-keyword">return</span> out
+
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">submasks</span>(<span class="hljs-params">mask: <span class="hljs-built_in">int</span></span>) -&gt; <span class="hljs-built_in">list</span>[<span class="hljs-built_in">int</span>]:
+    <span class="hljs-string">&quot;&quot;&quot;Every submask of mask, from mask itself down to 0.
+    (sub - 1) &amp; mask jumps to the next smaller number whose bits all lie inside mask.&quot;&quot;&quot;</span>
+    out = []
+    sub = mask
+    <span class="hljs-keyword">while</span> <span class="hljs-literal">True</span>:
+        out.append(sub)
+        <span class="hljs-keyword">if</span> sub == <span class="hljs-number">0</span>:                    <span class="hljs-comment"># 0 is a submask too; stop after it</span>
+            <span class="hljs-keyword">break</span>
+        sub = (sub - <span class="hljs-number">1</span>) &amp; mask
+    <span class="hljs-keyword">return</span> out
+
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">next_same_popcount</span>(<span class="hljs-params">x: <span class="hljs-built_in">int</span></span>) -&gt; <span class="hljs-built_in">int</span>:
+    <span class="hljs-string">&quot;&quot;&quot;Gosper&#x27;s hack: the next larger int with the same number of 1 bits (x &gt; 0).
+    Used to list all k-subsets of n items in increasing order.&quot;&quot;&quot;</span>
+    low = x &amp; -x                        <span class="hljs-comment"># lowest set bit</span>
+    ripple = x + low                    <span class="hljs-comment"># carries into the next block of ones</span>
+    <span class="hljs-keyword">return</span> ripple | (((x ^ ripple) &gt;&gt; <span class="hljs-number">2</span>) // low)   <span class="hljs-comment"># put the leftover ones at the bottom</span></code></pre>
+<p><strong>All subsets of n items with masks:</strong> there is a short, loop-only way to list every subset of n items with masks. It is a full alternative solution to a Backtracking problem, so the idea and the code are in the 🛑 toggle below.</p>
+<p><strong>Why <code>(sub − 1) &amp; mask</code> walks the submasks in decreasing order:</strong> subtracting 1 from <code>sub</code> turns its lowest 1 bit into 0 and every bit below into 1; ANDing with <code>mask</code> keeps only positions allowed by <code>mask</code>. The result is the largest submask smaller than <code>sub</code>. Think of it as counting down in a number system whose digits are only the bits of <code>mask</code>. Each step is <code>O(1)</code>, so listing all submasks of a mask with <code>k</code> set bits costs <code>O(2^k)</code>.</p>
+<p><strong>Why &quot;all submasks of all masks&quot; costs <code>O(3^n)</code>, not <code>O(4^n)</code>:</strong> a pair (mask, sub ⊆ mask) chooses, for each of the n elements, one of 3 states: not in mask; in mask but not in sub; in both. So there are exactly <code>3^n</code> pairs. (Sum over k of <code>C(n, k) · 2^k = (1 + 2)^n</code> by the binomial theorem.) <code>3^15 ≈ 1.4 · 10^7</code> is fine in Python with simple work per pair; <code>3^20 ≈ 3.5 · 10^9</code> is not.</p>
+<p><strong>Iterating the 1 bits of a mask:</strong> use <code>bits_of</code> (<code>O(popcount)</code>), or <code>for i in range(n): if mask &gt;&gt; i &amp; 1</code> (<code>O(n)</code>, simpler).</p>
+<details>
+<summary>🛑 Spoiler for #68 (Subsets, Backtracking pattern): a non-recursive solution with masks</summary>
+
+<blockquote>
+<p>🛑 <b>This function solves #68 Subsets</b> (LC 78) without recursion. Solve it with backtracking first if you haven&#39;t yet.</p>
+</blockquote>
+<p>Every integer <code>mask</code> in <code>range(1 &lt;&lt; n)</code> is one subset (bit i = take item i). That&#39;s <code>2^n</code> subsets; building each costs <code>O(n)</code>, so <code>O(n · 2^n)</code> in total.</p>
+<pre><code><span class="hljs-keyword">def</span> <span class="hljs-title function_">subsets_by_mask</span>(<span class="hljs-params">nums: <span class="hljs-built_in">list</span>[<span class="hljs-built_in">int</span>]</span>) -&gt; <span class="hljs-built_in">list</span>[<span class="hljs-built_in">list</span>[<span class="hljs-built_in">int</span>]]:
+    <span class="hljs-string">&quot;&quot;&quot;All 2^n subsets: mask = 0 .. 2^n - 1, bit i of mask says &#x27;take nums[i]&#x27;. O(n * 2^n).&quot;&quot;&quot;</span>
+    n = <span class="hljs-built_in">len</span>(nums)
+    <span class="hljs-keyword">return</span> [[nums[i] <span class="hljs-keyword">for</span> i <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(n) <span class="hljs-keyword">if</span> mask &gt;&gt; i &amp; <span class="hljs-number">1</span>] <span class="hljs-keyword">for</span> mask <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(<span class="hljs-number">1</span> &lt;&lt; n)]</code></pre>
+<p>The order is different from backtracking&#39;s (by mask value, not lexicographic), which LeetCode accepts. For Subsets II (#71, duplicates), masks would produce duplicate subsets; you&#39;d need to sort and dedupe, so backtracking with skipping is cleaner there.</p>
+</details>
+
+</details>
+
+<details>
+<summary>8. Bitmask DP preview: a mask in the DP state, and sum over subsets</summary>
+
+<p><strong>When:</strong> you must choose an order or an assignment over n ≤ ~20 items, and the future only depends on <strong>which</strong> items are already used (not in what order). Then the state is <code>mask</code> (plus maybe &quot;the last item&quot;), giving <code>2^n</code> or <code>n · 2^n</code> states instead of <code>n!</code> orders. <code>20! ≈ 2.4 · 10^18</code>, while <code>20 · 2^20 ≈ 2 · 10^7</code>.</p>
+<p><strong>Example (not in the 150): the assignment problem.</strong> n workers, n jobs, <code>cost[w][j]</code>; each worker takes exactly one job. Process workers in order 0, 1, 2, ...; if <code>mask</code> is the set of jobs already taken, then the next worker is number <code>popcount(mask)</code>, so the mask alone is the state.</p>
+<pre><code><span class="hljs-keyword">def</span> <span class="hljs-title function_">min_assignment_cost</span>(<span class="hljs-params">cost: <span class="hljs-built_in">list</span>[<span class="hljs-built_in">list</span>[<span class="hljs-built_in">int</span>]]</span>) -&gt; <span class="hljs-built_in">int</span>:
+    <span class="hljs-string">&quot;&quot;&quot;n workers, n jobs, cost[w][j]. Each worker gets exactly one job; minimize the total.
+    dp[mask] = min cost when the jobs in mask went to workers 0 .. popcount(mask) - 1.
+    O(n * 2^n) time, O(2^n) space.&quot;&quot;&quot;</span>
+    n = <span class="hljs-built_in">len</span>(cost)
+    INF = <span class="hljs-built_in">float</span>(<span class="hljs-string">&quot;inf&quot;</span>)
+    dp = [INF] * (<span class="hljs-number">1</span> &lt;&lt; n)
+    dp[<span class="hljs-number">0</span>] = <span class="hljs-number">0</span>
+    <span class="hljs-keyword">for</span> mask <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(<span class="hljs-number">1</span> &lt;&lt; n):              <span class="hljs-comment"># increasing order: every submask comes first</span>
+        <span class="hljs-keyword">if</span> dp[mask] == INF:
+            <span class="hljs-keyword">continue</span>
+        w = mask.bit_count()                <span class="hljs-comment"># the next worker to place</span>
+        <span class="hljs-keyword">if</span> w == n:
+            <span class="hljs-keyword">continue</span>
+        <span class="hljs-keyword">for</span> j <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(n):
+            <span class="hljs-keyword">if</span> <span class="hljs-keyword">not</span> mask &amp; (<span class="hljs-number">1</span> &lt;&lt; j):         <span class="hljs-comment"># job j is still free</span>
+                nxt = mask | (<span class="hljs-number">1</span> &lt;&lt; j)
+                dp[nxt] = <span class="hljs-built_in">min</span>(dp[nxt], dp[mask] + cost[w][j])
+    <span class="hljs-keyword">return</span> dp[(<span class="hljs-number">1</span> &lt;&lt; n) - <span class="hljs-number">1</span>]</code></pre>
+<p><strong>Why increasing <code>mask</code> order works:</strong> <code>nxt = mask | (1 &lt;&lt; j)</code> is always larger than <code>mask</code>, so every state is final before anything reads it. The same shape solves LC 1947 (Maximum Compatibility Score Sum), LC 1879 (Minimum XOR Sum of Two Arrays), LC 698 (Partition to K Equal Sum Subsets, as a DP over masks). Add &quot;the last node&quot; to the state and you get the traveling salesman DP (<code>dp[mask][last]</code>, <code>O(n^2 · 2^n)</code>) and LC 847 (Shortest Path Visiting All Nodes, as BFS over <code>(node, mask)</code>).</p>
+<p><strong>Sum over subsets (SOS DP):</strong> for every mask, add up <code>f[sub]</code> over all its submasks. Directly with submask enumeration that&#39;s <code>O(3^n)</code> (technique 7). The SOS trick handles one bit at a time and gets <code>O(n · 2^n)</code>:</p>
+<pre><code><span class="hljs-keyword">def</span> <span class="hljs-title function_">subset_sums_3n</span>(<span class="hljs-params">f: <span class="hljs-built_in">list</span>[<span class="hljs-built_in">int</span>]</span>) -&gt; <span class="hljs-built_in">list</span>[<span class="hljs-built_in">int</span>]:
+    <span class="hljs-string">&quot;&quot;&quot;g[mask] = sum of f[sub] over every submask sub of mask. O(3^n) in total.&quot;&quot;&quot;</span>
+    g = [<span class="hljs-number">0</span>] * <span class="hljs-built_in">len</span>(f)
+    <span class="hljs-keyword">for</span> mask <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(<span class="hljs-built_in">len</span>(f)):
+        sub = mask
+        <span class="hljs-keyword">while</span> <span class="hljs-literal">True</span>:
+            g[mask] += f[sub]
+            <span class="hljs-keyword">if</span> sub == <span class="hljs-number">0</span>:
+                <span class="hljs-keyword">break</span>
+            sub = (sub - <span class="hljs-number">1</span>) &amp; mask
+    <span class="hljs-keyword">return</span> g
+
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">subset_sums_sos</span>(<span class="hljs-params">f: <span class="hljs-built_in">list</span>[<span class="hljs-built_in">int</span>]</span>) -&gt; <span class="hljs-built_in">list</span>[<span class="hljs-built_in">int</span>]:
+    <span class="hljs-string">&quot;&quot;&quot;The same answer with &#x27;sum over subsets&#x27; DP, O(n * 2^n). len(f) must be a power of two.
+    After processing bits 0..i, g[mask] = sum of f[sub] over subs that may differ from mask
+    only in bits 0..i (and only by having 0 where mask has 1).&quot;&quot;&quot;</span>
+    g = <span class="hljs-built_in">list</span>(f)
+    n = (<span class="hljs-built_in">len</span>(g) - <span class="hljs-number">1</span>).bit_length()
+    <span class="hljs-keyword">for</span> i <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(n):
+        <span class="hljs-keyword">for</span> mask <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(<span class="hljs-built_in">len</span>(g)):
+            <span class="hljs-keyword">if</span> mask &gt;&gt; i &amp; <span class="hljs-number">1</span>:
+                g[mask] += g[mask ^ (<span class="hljs-number">1</span> &lt;&lt; i)]
+    <span class="hljs-keyword">return</span> g</code></pre>
+<p><strong>DP over the bits of a number</strong> is a different, also common, kind of &quot;bit DP&quot;: answers for many numbers reuse each other. Its standard example is the whole solution of #146 Counting Bits, so it&#39;s in the 🛑 toggle.</p>
+<details>
+<summary>🛑 Spoiler for #146 (Counting Bits): the two O(n) recurrences</summary>
+
+<blockquote>
+<p>🛑 <b>These functions solve #146 Counting Bits.</b> Solve it first if you want to find it yourself.</p>
+</blockquote>
+<p><code>i &gt;&gt; 1</code> is <code>i</code> without its last bit, and it&#39;s smaller than <code>i</code>, so its count is already known: add back the last bit <code>i &amp; 1</code>. Or: <code>i &amp; (i − 1)</code> is <code>i</code> without its lowest 1 bit (technique 5), so it has exactly one fewer. Both are <code>O(n)</code> time, <code>O(1)</code> extra space besides the output.</p>
+<pre><code><span class="hljs-keyword">def</span> <span class="hljs-title function_">count_bits_shift</span>(<span class="hljs-params">n: <span class="hljs-built_in">int</span></span>) -&gt; <span class="hljs-built_in">list</span>[<span class="hljs-built_in">int</span>]:
+    ans = [<span class="hljs-number">0</span>] * (n + <span class="hljs-number">1</span>)
+    <span class="hljs-keyword">for</span> i <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(<span class="hljs-number">1</span>, n + <span class="hljs-number">1</span>):
+        ans[i] = ans[i &gt;&gt; <span class="hljs-number">1</span>] + (i &amp; <span class="hljs-number">1</span>)
+    <span class="hljs-keyword">return</span> ans
+
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">count_bits_lowbit</span>(<span class="hljs-params">n: <span class="hljs-built_in">int</span></span>) -&gt; <span class="hljs-built_in">list</span>[<span class="hljs-built_in">int</span>]:
+    ans = [<span class="hljs-number">0</span>] * (n + <span class="hljs-number">1</span>)
+    <span class="hljs-keyword">for</span> i <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(<span class="hljs-number">1</span>, n + <span class="hljs-number">1</span>):
+        ans[i] = ans[i &amp; (i - <span class="hljs-number">1</span>)] + <span class="hljs-number">1</span>
+    <span class="hljs-keyword">return</span> ans</code></pre>
+</details>
+
+</details>
+
+<details>
+<summary>9. Gray code: neighbors differ in one bit</summary>
+
+<p><strong>What:</strong> an ordering of all <code>2^n</code> n-bit numbers where each one differs from the next in exactly one bit, and (for the reflected Gray code) the last differs from the first in one bit too. n = 3: <code>000, 001, 011, 010, 110, 111, 101, 100</code>. Used in rotary encoders (a sensor between two positions can only be off by one step), Karnaugh maps, error-tolerant counters, and LC 89.</p>
+<p><strong>Formula:</strong> the i-th Gray code is <code>i ^ (i &gt;&gt; 1)</code>.</p>
+<pre><code><span class="hljs-keyword">def</span> <span class="hljs-title function_">gray_code</span>(<span class="hljs-params">n: <span class="hljs-built_in">int</span></span>) -&gt; <span class="hljs-built_in">list</span>[<span class="hljs-built_in">int</span>]:
+    <span class="hljs-string">&quot;&quot;&quot;The n-bit reflected Gray code: 2^n values, each differing from the next in one bit.&quot;&quot;&quot;</span>
+    <span class="hljs-keyword">return</span> [i ^ (i &gt;&gt; <span class="hljs-number">1</span>) <span class="hljs-keyword">for</span> i <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(<span class="hljs-number">1</span> &lt;&lt; n)]
+
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">gray_to_binary</span>(<span class="hljs-params">g: <span class="hljs-built_in">int</span></span>) -&gt; <span class="hljs-built_in">int</span>:
+    <span class="hljs-string">&quot;&quot;&quot;Inverse of i -&gt; i ^ (i &gt;&gt; 1): the XOR of g, g &gt;&gt; 1, g &gt;&gt; 2, ...&quot;&quot;&quot;</span>
+    b = <span class="hljs-number">0</span>
+    <span class="hljs-keyword">while</span> g:
+        b ^= g
+        g &gt;&gt;= <span class="hljs-number">1</span>
+    <span class="hljs-keyword">return</span> b</code></pre>
+<p><strong>Proof that neighbors differ in one bit:</strong> bit j of <code>g(i)</code> is <code>b_j ^ b_(j+1)</code> (bit j of i XOR the bit above it). Going from <code>i</code> to <code>i + 1</code> flips the lowest 0 bit (say at position k) to 1 and the ones below it to 0. For <code>j &lt; k − 1</code>, both <code>b_j</code> and <code>b_(j+1)</code> flip from 1 to 0, so their XOR is unchanged. For <code>j = k − 1</code>, <code>b_(k−1)</code> goes 1 → 0 and <code>b_k</code> goes 0 → 1, still XOR 1, unchanged. For <code>j = k</code>, <code>b_k</code> flips and <code>b_(k+1)</code> doesn&#39;t: this bit flips. Above k nothing changes. So exactly one bit (bit k) changes. Wrap-around: <code>g(2^n − 1) = 2^(n−1)</code> (one bit) and <code>g(0) = 0</code>.</p>
+<p><strong>Second construction (reflect and prefix):</strong> the n-bit list is the (n−1)-bit list, followed by the same list reversed with bit n−1 set. That is where the name &quot;reflected&quot; comes from, and it&#39;s the other answer interviewers accept for LC 89.</p>
+</details>
+
+<details>
+<summary>10. Thinking bit by bit: per-bit counting, common prefixes, and greedy maximum XOR</summary>
+
+<p>Many problems become easy if you treat each of the 32 bit positions separately, because <code>&amp;</code>, <code>|</code>, <code>^</code> never mix positions.</p>
+<p><strong>Per-bit counting</strong> (LC 477 Total Hamming Distance, LC 137 Single Number II): for each bit position count how many numbers have a 1 there.</p>
+<pre><code><span class="hljs-keyword">def</span> <span class="hljs-title function_">total_hamming_distance</span>(<span class="hljs-params">nums: <span class="hljs-built_in">list</span>[<span class="hljs-built_in">int</span>]</span>) -&gt; <span class="hljs-built_in">int</span>:
+    <span class="hljs-string">&quot;&quot;&quot;LC 477: sum of Hamming distances over all pairs (values in 0 .. 10^9 &lt; 2^30).
+    At bit b, a pair differs iff one has a 1 and the other a 0: ones * zeros pairs.
+    O(32 * n) instead of O(n^2) pairs.&quot;&quot;&quot;</span>
+    total, n = <span class="hljs-number">0</span>, <span class="hljs-built_in">len</span>(nums)
+    <span class="hljs-keyword">for</span> b <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(<span class="hljs-number">32</span>):
+        ones = <span class="hljs-built_in">sum</span>((x &gt;&gt; b) &amp; <span class="hljs-number">1</span> <span class="hljs-keyword">for</span> x <span class="hljs-keyword">in</span> nums)
+        total += ones * (n - ones)
+    <span class="hljs-keyword">return</span> total
+
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">single_number_ii</span>(<span class="hljs-params">nums: <span class="hljs-built_in">list</span>[<span class="hljs-built_in">int</span>]</span>) -&gt; <span class="hljs-built_in">int</span>:
+    <span class="hljs-string">&quot;&quot;&quot;LC 137: every value appears 3 times except one (32-bit signed values).
+    At every bit, the count of ones is 3k or 3k + 1; the remainder is the single&#x27;s bit.
+    (x &gt;&gt; b) &amp; 1 reads two&#x27;s-complement bits even for negative x (infinite leading 1s),
+    then to_i32 turns the 32-bit pattern back into a signed int.&quot;&quot;&quot;</span>
+    u = <span class="hljs-number">0</span>
+    <span class="hljs-keyword">for</span> b <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(<span class="hljs-number">32</span>):
+        <span class="hljs-keyword">if</span> <span class="hljs-built_in">sum</span>((x &gt;&gt; b) &amp; <span class="hljs-number">1</span> <span class="hljs-keyword">for</span> x <span class="hljs-keyword">in</span> nums) % <span class="hljs-number">3</span>:
+            u |= <span class="hljs-number">1</span> &lt;&lt; b
+    <span class="hljs-keyword">return</span> to_i32(u)</code></pre>
+<p><strong>Common prefix</strong> (LC 201 Bitwise AND of Numbers Range): ANDing every number in <code>[left, right]</code> keeps only the bits where all of them agree. Below the highest bit where <code>left</code> and <code>right</code> differ, the range passes through a number with a 0 there, so everything below is 0. The answer is the common binary prefix:</p>
+<pre><code><span class="hljs-keyword">def</span> <span class="hljs-title function_">range_bitwise_and</span>(<span class="hljs-params">left: <span class="hljs-built_in">int</span>, right: <span class="hljs-built_in">int</span></span>) -&gt; <span class="hljs-built_in">int</span>:
+    <span class="hljs-string">&quot;&quot;&quot;LC 201: left &amp; (left + 1) &amp; ... &amp; right, for 0 &lt;= left &lt;= right.
+    Shift both right until equal; that&#x27;s the common prefix; shift it back.&quot;&quot;&quot;</span>
+    shift = <span class="hljs-number">0</span>
+    <span class="hljs-keyword">while</span> left != right:
+        left &gt;&gt;= <span class="hljs-number">1</span>
+        right &gt;&gt;= <span class="hljs-number">1</span>
+        shift += <span class="hljs-number">1</span>
+    <span class="hljs-keyword">return</span> left &lt;&lt; shift</code></pre>
+<p><strong>Greedy from the top bit</strong> (LC 421 Maximum XOR of Two Numbers): a higher bit is worth more than all lower bits together (<code>2^k &gt; 2^k − 1</code>), so decide bits from the top: keep a bit set in the answer if some pair can achieve the answer-so-far with that bit. Checking a target <code>t</code> uses the XOR inverse: <code>a ^ b = t</code> exactly when <code>a ^ t = b</code>, so look up <code>p ^ t</code> in a set, like Two Sum.</p>
+<pre><code><span class="hljs-keyword">def</span> <span class="hljs-title function_">find_maximum_xor</span>(<span class="hljs-params">nums: <span class="hljs-built_in">list</span>[<span class="hljs-built_in">int</span>]</span>) -&gt; <span class="hljs-built_in">int</span>:
+    <span class="hljs-string">&quot;&quot;&quot;LC 421: max a ^ b over pairs of non-negative ints. O(n * B) with B = bit length.&quot;&quot;&quot;</span>
+    ans = <span class="hljs-number">0</span>
+    <span class="hljs-keyword">for</span> b <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(<span class="hljs-built_in">max</span>(nums).bit_length() - <span class="hljs-number">1</span>, -<span class="hljs-number">1</span>, -<span class="hljs-number">1</span>):
+        ans &lt;&lt;= <span class="hljs-number">1</span>
+        want = ans | <span class="hljs-number">1</span>                          <span class="hljs-comment"># try to set this bit too</span>
+        prefixes = {x &gt;&gt; b <span class="hljs-keyword">for</span> x <span class="hljs-keyword">in</span> nums}       <span class="hljs-comment"># every number cut down to its top bits</span>
+        <span class="hljs-keyword">if</span> <span class="hljs-built_in">any</span>((p ^ want) <span class="hljs-keyword">in</span> prefixes <span class="hljs-keyword">for</span> p <span class="hljs-keyword">in</span> prefixes):
+            ans = want
+    <span class="hljs-keyword">return</span> ans</code></pre>
+<p>The other standard tool for LC 421 is a <strong>binary trie</strong> (a trie whose children are bit 0 and bit 1, top bit first): insert each number, then for each number walk the trie preferring the opposite bit. Same <code>O(n · B)</code>; the trie version also supports &quot;max XOR with x among elements ≤ limit&quot; (LC 1707) with offline sorting.</p>
+</details>
+
+<details>
+<summary>11. Fixed-width problems: reversing bits, adding with bits, reversing digits (all spoilers)</summary>
+
+<p>Three of the seven problems are about simulating C/Java fixed-width integers in Python. The generic tools (masking, <code>to_i32</code>, overflow checks) are in technique 4; how they combine is each problem&#39;s whole solution.</p>
+<details>
+<summary>🛑 Spoiler for #145 (Number of 1 Bits): every way to count set bits</summary>
+
+<blockquote>
+<p>🛑 <b>These functions solve #145 Number of 1 Bits.</b> Solve it first if you want to find it yourself.</p>
+</blockquote>
+<pre><code><span class="hljs-keyword">def</span> <span class="hljs-title function_">popcount_shift</span>(<span class="hljs-params">x: <span class="hljs-built_in">int</span></span>) -&gt; <span class="hljs-built_in">int</span>:
+    <span class="hljs-string">&quot;&quot;&quot;Check every bit: O(bit length). Needs x &gt;= 0 (mask a negative first: x &amp; MASK32).&quot;&quot;&quot;</span>
+    count = <span class="hljs-number">0</span>
+    <span class="hljs-keyword">while</span> x:
+        count += x &amp; <span class="hljs-number">1</span>
+        x &gt;&gt;= <span class="hljs-number">1</span>
+    <span class="hljs-keyword">return</span> count
+
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">popcount_kernighan</span>(<span class="hljs-params">x: <span class="hljs-built_in">int</span></span>) -&gt; <span class="hljs-built_in">int</span>:
+    <span class="hljs-string">&quot;&quot;&quot;Brian Kernighan&#x27;s loop: each x &amp;= x - 1 removes the lowest 1 bit,
+    so it runs once per 1 bit: O(popcount). Needs x &gt;= 0.&quot;&quot;&quot;</span>
+    count = <span class="hljs-number">0</span>
+    <span class="hljs-keyword">while</span> x:
+        x &amp;= x - <span class="hljs-number">1</span>
+        count += <span class="hljs-number">1</span>
+    <span class="hljs-keyword">return</span> count
+
+BYTE_POP = [<span class="hljs-built_in">bin</span>(i).count(<span class="hljs-string">&quot;1&quot;</span>) <span class="hljs-keyword">for</span> i <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(<span class="hljs-number">256</span>)]   <span class="hljs-comment"># precomputed table</span>
+
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">popcount_table</span>(<span class="hljs-params">x: <span class="hljs-built_in">int</span></span>) -&gt; <span class="hljs-built_in">int</span>:
+    <span class="hljs-string">&quot;&quot;&quot;Lookup table: add the counts of each byte. O(bytes), x &gt;= 0.&quot;&quot;&quot;</span>
+    count = <span class="hljs-number">0</span>
+    <span class="hljs-keyword">while</span> x:
+        count += BYTE_POP[x &amp; <span class="hljs-number">0xFF</span>]
+        x &gt;&gt;= <span class="hljs-number">8</span>
+    <span class="hljs-keyword">return</span> count
+
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">popcount_swar32</span>(<span class="hljs-params">x: <span class="hljs-built_in">int</span></span>) -&gt; <span class="hljs-built_in">int</span>:
+    <span class="hljs-string">&quot;&quot;&quot;SWAR (&#x27;SIMD within a register&#x27;) for 32 bits: add neighbor bits in parallel,
+    then 2-bit fields, then 4-bit fields; the final multiply sums the 4 bytes.&quot;&quot;&quot;</span>
+    x &amp;= MASK32
+    x = x - ((x &gt;&gt; <span class="hljs-number">1</span>) &amp; <span class="hljs-number">0x55555555</span>)                   <span class="hljs-comment"># counts per 2-bit field</span>
+    x = (x &amp; <span class="hljs-number">0x33333333</span>) + ((x &gt;&gt; <span class="hljs-number">2</span>) &amp; <span class="hljs-number">0x33333333</span>)    <span class="hljs-comment"># per 4-bit field</span>
+    x = (x + (x &gt;&gt; <span class="hljs-number">4</span>)) &amp; <span class="hljs-number">0x0F0F0F0F</span>                   <span class="hljs-comment"># per byte</span>
+    <span class="hljs-keyword">return</span> ((x * <span class="hljs-number">0x01010101</span>) &amp; MASK32) &gt;&gt; <span class="hljs-number">24</span>          <span class="hljs-comment"># top byte = sum of all bytes</span></code></pre>
+<p><strong>Built-ins:</strong> <code>bin(x).count(&quot;1&quot;)</code> (any Python; <code>O(bits)</code> but in C, and for a negative x it counts the bits of <code>abs(x)</code>), <code>x.bit_count()</code> (Python 3.10+, fastest, also counts <code>abs(x)</code>). In an interview, write a loop first (the interviewer wants to see the bit trick), then mention the built-ins. For a negative 32-bit input, count <code>x &amp; MASK32</code>.</p>
+</details>
+
+<details>
+<summary>🛑 Spoiler for #147 (Reverse Bits): two solutions</summary>
+
+<blockquote>
+<p>🛑 <b>These functions solve #147 Reverse Bits.</b> Solve it first if you want to find it yourself.</p>
+</blockquote>
+<pre><code><span class="hljs-keyword">def</span> <span class="hljs-title function_">reverse_bits_32</span>(<span class="hljs-params">n: <span class="hljs-built_in">int</span></span>) -&gt; <span class="hljs-built_in">int</span>:
+    <span class="hljs-string">&quot;&quot;&quot;Take the last bit of n, push it onto the right of res; 32 times. O(32).&quot;&quot;&quot;</span>
+    res = <span class="hljs-number">0</span>
+    <span class="hljs-keyword">for</span> _ <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(<span class="hljs-number">32</span>):
+        res = (res &lt;&lt; <span class="hljs-number">1</span>) | (n &amp; <span class="hljs-number">1</span>)
+        n &gt;&gt;= <span class="hljs-number">1</span>
+    <span class="hljs-keyword">return</span> res
+
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">reverse_bits_swap</span>(<span class="hljs-params">n: <span class="hljs-built_in">int</span></span>) -&gt; <span class="hljs-built_in">int</span>:
+    <span class="hljs-string">&quot;&quot;&quot;Divide and conquer: swap 16-bit halves, then 8-bit blocks, 4, 2, 1. O(log 32) steps.&quot;&quot;&quot;</span>
+    n = ((n &gt;&gt; <span class="hljs-number">16</span>) | (n &lt;&lt; <span class="hljs-number">16</span>)) &amp; MASK32
+    n = ((n &amp; <span class="hljs-number">0xFF00FF00</span>) &gt;&gt; <span class="hljs-number">8</span>) | ((n &amp; <span class="hljs-number">0x00FF00FF</span>) &lt;&lt; <span class="hljs-number">8</span>)
+    n = ((n &amp; <span class="hljs-number">0xF0F0F0F0</span>) &gt;&gt; <span class="hljs-number">4</span>) | ((n &amp; <span class="hljs-number">0x0F0F0F0F</span>) &lt;&lt; <span class="hljs-number">4</span>)
+    n = ((n &amp; <span class="hljs-number">0xCCCCCCCC</span>) &gt;&gt; <span class="hljs-number">2</span>) | ((n &amp; <span class="hljs-number">0x33333333</span>) &lt;&lt; <span class="hljs-number">2</span>)
+    n = ((n &amp; <span class="hljs-number">0xAAAAAAAA</span>) &gt;&gt; <span class="hljs-number">1</span>) | ((n &amp; <span class="hljs-number">0x55555555</span>) &lt;&lt; <span class="hljs-number">1</span>)
+    <span class="hljs-keyword">return</span> n</code></pre>
+<p>The loop must run exactly 32 times even when <code>n</code> becomes 0 early, because the leading zeros of <code>n</code> become trailing zeros of the answer. If the function is called many times, cache the reversal of each byte (256 entries) and combine 4 lookups.</p>
+</details>
+
+<details>
+<summary>🛑 Spoiler for #149 (Sum of Two Integers): the solution, made to work in 32-bit Python</summary>
+
+<blockquote>
+<p>🛑 <b>This function solves #149 Sum of Two Integers.</b> Solve it first if you want to find it yourself.</p>
+</blockquote>
+<p><code>a + b = (a ^ b) + 2 · (a &amp; b)</code>: XOR is the sum without carries; <code>a &amp; b</code> marks where a carry is produced, and the carry goes one place left. Repeat until there is no carry. In C/Java that&#39;s the whole solution. In Python a negative operand has infinitely many 1 bits, so the carry can travel left forever: mask to 32 bits in every round (the loop then ends within 32 rounds, because the carry&#39;s lowest set bit moves left each round), and convert the 32-bit result back to signed at the end.</p>
+<pre><code><span class="hljs-keyword">def</span> <span class="hljs-title function_">add_without_plus</span>(<span class="hljs-params">a: <span class="hljs-built_in">int</span>, b: <span class="hljs-built_in">int</span></span>) -&gt; <span class="hljs-built_in">int</span>:
+    <span class="hljs-string">&quot;&quot;&quot;a + b for 32-bit signed ints, using only bitwise operators.&quot;&quot;&quot;</span>
+    a, b = a &amp; MASK32, b &amp; MASK32
+    <span class="hljs-keyword">while</span> b:
+        a, b = (a ^ b) &amp; MASK32, ((a &amp; b) &lt;&lt; <span class="hljs-number">1</span>) &amp; MASK32
+    <span class="hljs-keyword">return</span> to_i32(a)</code></pre>
+</details>
+
+<details>
+<summary>🛑 Spoiler for #150 (Reverse Integer): the overflow check before it happens</summary>
+
+<blockquote>
+<p>🛑 <b>This function solves #150 Reverse Integer.</b> Solve it first if you want to find it yourself.</p>
+</blockquote>
+<p>Pop digits from the magnitude with <code>divmod</code> and push them onto the result. Before <code>res * 10 + d</code> (with <code>res, d ≥ 0</code>), check overflow with the &quot;move terms across&quot; idea from technique 4: <code>res * 10 + d &gt; INT32_MAX</code> exactly when <code>res * 10 &gt; INT32_MAX − d</code>, which for integers is exactly <code>res &gt; (INT32_MAX − d) // 10</code> (if <code>res ≤ M // 10</code> then <code>10 · res ≤ M</code>; if <code>res ≥ M // 10 + 1</code> then <code>10 · res &gt; M</code>). Using the positive bound for both signs is enough: a reversed magnitude can never be exactly <code>2^31</code> (that would need the input 8463847412, which is out of range).</p>
+<pre><code><span class="hljs-keyword">def</span> <span class="hljs-title function_">reverse_int32</span>(<span class="hljs-params">x: <span class="hljs-built_in">int</span></span>) -&gt; <span class="hljs-built_in">int</span>:
+    <span class="hljs-string">&quot;&quot;&quot;Reverse the decimal digits of a 32-bit signed int; 0 if the result doesn&#x27;t fit.&quot;&quot;&quot;</span>
+    sign = -<span class="hljs-number">1</span> <span class="hljs-keyword">if</span> x &lt; <span class="hljs-number">0</span> <span class="hljs-keyword">else</span> <span class="hljs-number">1</span>
+    x = <span class="hljs-built_in">abs</span>(x)                      <span class="hljs-comment"># avoid % and // on negatives (they floor in Python)</span>
+    res = <span class="hljs-number">0</span>
+    <span class="hljs-keyword">while</span> x:
+        x, d = <span class="hljs-built_in">divmod</span>(x, <span class="hljs-number">10</span>)
+        <span class="hljs-keyword">if</span> res &gt; (INT32_MAX - d) // <span class="hljs-number">10</span>:   <span class="hljs-comment"># res * 10 + d would exceed 2**31 - 1</span>
+            <span class="hljs-keyword">return</span> <span class="hljs-number">0</span>
+        res = res * <span class="hljs-number">10</span> + d
+    <span class="hljs-keyword">return</span> sign * res</code></pre>
+</details>
+
+</details>
+
+</details>
+
+<details>
+<summary><b>🐍 Python toolkit for this pattern</b></summary>
+
+<p><strong>How Python stores ints (and what it costs):</strong> CPython stores an int as a sign plus an array of 30-bit &quot;digits&quot;. So an operation on a number with <code>B</code> bits costs <code>O(B / 30)</code>. For anything up to 64 bits that&#39;s one to three digits: treat <code>&amp;</code>, <code>|</code>, <code>^</code>, <code>~</code>, <code>&lt;&lt;</code>, <code>&gt;&gt;</code>, <code>+</code>, comparison as <code>O(1)</code>. For a bitset of a million bits it&#39;s about 33,000 digit operations per <code>&amp;</code>, still fast because it runs in C. Ints are immutable: <code>x |= 1</code> builds a new int (fine for small ints, <code>O(B)</code> for a huge bitset).</p>
+<table>
+<thead>
+<tr>
+<th>Tool</th>
+<th>What it does</th>
+<th>Cost</th>
+<th>Gotcha</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>&amp; | ^ ~ &lt;&lt; &gt;&gt;</code></td>
+<td>bitwise operators</td>
+<td><code>O(B/30)</code>; <code>O(1)</code> for ≤ 64 bits</td>
+<td><code>^</code> is XOR, not power; <code>~x</code> is <code>−x − 1</code></td>
+</tr>
+<tr>
+<td><code>bin(x)</code>, <code>format(x, &#39;b&#39;)</code>, <code>f&#39;{x:032b}&#39;</code></td>
+<td>binary string</td>
+<td><code>O(B)</code></td>
+<td>negative → <code>&#39;-0b...&#39;</code> (sign + magnitude); mask first to see two&#39;s complement</td>
+</tr>
+<tr>
+<td><code>int(s, 2)</code>, <code>int(s, 0)</code></td>
+<td>parse binary</td>
+<td><code>O(len(s))</code> (quadratic only for huge non-power-of-two bases; base 2 is linear)</td>
+<td>base 0 requires the <code>0b</code> prefix</td>
+</tr>
+<tr>
+<td><code>x.bit_length()</code></td>
+<td>bits needed, ignoring sign</td>
+<td><code>O(1)</code></td>
+<td>0 → 0; <code>−8</code> → 4</td>
+</tr>
+<tr>
+<td><code>x.bit_count()</code></td>
+<td>popcount of <code>abs(x)</code></td>
+<td><code>O(B/30)</code>, in C</td>
+<td>Python 3.10+; for 32-bit two&#39;s complement use <code>(x &amp; MASK32).bit_count()</code></td>
+</tr>
+<tr>
+<td><code>bin(x).count(&#39;1&#39;)</code></td>
+<td>popcount, older Pythons</td>
+<td><code>O(B)</code> with a string</td>
+<td>about 5x slower than <code>bit_count</code> in a quick benchmark</td>
+</tr>
+<tr>
+<td><code>x.to_bytes(n, &#39;big&#39;, signed=True)</code>, <code>int.from_bytes(b, &#39;big&#39;, signed=True)</code></td>
+<td>ints ↔ bytes, two&#39;s complement</td>
+<td><code>O(n)</code></td>
+<td><code>OverflowError</code> if it doesn&#39;t fit in n bytes</td>
+</tr>
+<tr>
+<td><code>functools.reduce(operator.or_, masks, 0)</code></td>
+<td>combine a list with one operator (here: union of masks)</td>
+<td><code>O(n)</code></td>
+<td>pass the start value (0 for <code>|</code> and <code>^</code>, <code>-1</code> for <code>&amp;</code>) or an empty list raises <code>TypeError</code></td>
+</tr>
+<tr>
+<td><code>operator.and_</code>, <code>operator.or_</code>, <code>operator.xor</code>, <code>operator.inv</code>, <code>operator.lshift</code></td>
+<td>operators as functions</td>
+<td><code>O(1)</code> call</td>
+<td>note the trailing underscore in <code>and_</code>, <code>or_</code></td>
+</tr>
+<tr>
+<td><code>math.log2(x)</code></td>
+<td>float log</td>
+<td><code>O(1)</code></td>
+<td>float rounding: don&#39;t use it to test powers of two for big ints; use <code>bit_length</code></td>
+</tr>
+<tr>
+<td><code>itertools.combinations(range(n), k)</code></td>
+<td>k-subsets as tuples</td>
+<td><code>O(C(n, k) · k)</code></td>
+<td>alternative to Gosper&#39;s hack; usually clearer</td>
+</tr>
+<tr>
+<td><code>enum.IntFlag</code></td>
+<td>named flags combined with <code>|</code></td>
+<td><code>O(1)</code></td>
+<td>real-world flag sets (permissions)</td>
+</tr>
+<tr>
+<td><code>array</code>, <code>bytearray</code></td>
+<td>compact arrays of small ints</td>
+<td><code>O(1)</code> index</td>
+<td>a <code>bytearray</code> of n bytes is a mutable bitset if you index bits by hand</td>
+</tr>
+</tbody></table>
+<p><strong>LeetCode environment:</strong> Python 3 on LeetCode is a recent version, so <code>int.bit_count</code> is available; in an interview say &quot;on Python 3.10+, otherwise <code>bin(x).count(&#39;1&#39;)</code>&quot;.</p>
+<p><strong><code>n &amp; 1</code> vs <code>n % 2</code>, <code>n &gt;&gt; 1</code> vs <code>n // 2</code>:</strong> for Python ints they give the same results for every sign (both floor), and the speed difference is negligible next to interpreter overhead. Pick the one that says what you mean: <code>% 2</code> for &quot;odd or even&quot;, <code>&amp; 1</code> when you are reading bits.</p>
+</details>
+
+<details>
+<summary><b>⚖️ Trade-offs &amp; complexity cheat sheet</b></summary>
+
+<table>
+<thead>
+<tr>
+<th>Task</th>
+<th>Bit approach</th>
+<th>Cost</th>
+<th>Alternative</th>
+<th>When to prefer the alternative</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Test / set / clear / toggle bit i</td>
+<td><code>&gt;&gt; i &amp; 1</code>, <code>| (1 &lt;&lt; i)</code>, <code>&amp; ~(1 &lt;&lt; i)</code>, <code>^ (1 &lt;&lt; i)</code></td>
+<td><code>O(1)</code></td>
+<td>list of booleans</td>
+<td>many flags that change often in a huge bitset (ints are immutable, each change copies)</td>
+</tr>
+<tr>
+<td>Lone value among triples</td>
+<td>per-bit count mod 3, or ones/twos state machine</td>
+<td><code>O(32 n)</code> / <code>O(n)</code> time, <code>O(1)</code> space</td>
+<td>Counter, or <code>(3·sum(set) − sum)/2</code></td>
+<td>when memory doesn&#39;t matter</td>
+</tr>
+<tr>
+<td>All submasks of all masks</td>
+<td><code>sub = (sub − 1) &amp; mask</code></td>
+<td><code>O(3^n)</code></td>
+<td>SOS DP</td>
+<td>when you need sums over submasks for all masks: <code>O(n · 2^n)</code></td>
+</tr>
+<tr>
+<td>Choose an order of n items</td>
+<td>bitmask DP</td>
+<td><code>O(n · 2^n)</code> to <code>O(n^2 · 2^n)</code></td>
+<td>brute force permutations <code>O(n!)</code></td>
+<td>never for n ≥ 11; fine for n ≤ 8</td>
+</tr>
+<tr>
+<td>Max XOR of a pair</td>
+<td>greedy with prefix sets or binary trie</td>
+<td><code>O(n · B)</code></td>
+<td>all pairs <code>O(n^2)</code></td>
+<td>n ≤ ~3000</td>
+</tr>
+<tr>
+<td>AND / OR / XOR of a subarray</td>
+<td>prefix XOR (XOR only); per-bit prefix counts (AND/OR)</td>
+<td><code>O(1)</code> per query after <code>O(n)</code> or <code>O(32 n)</code></td>
+<td>sparse table for AND/OR</td>
+<td>many range queries with AND/OR: sparse table <code>O(1)</code> per query</td>
+</tr>
+<tr>
+<td>32-bit simulation</td>
+<td><code>&amp; MASK32</code>, then <code>to_i32</code></td>
+<td><code>O(1)</code></td>
+<td>Python&#39;s big ints and a final bounds check</td>
+<td>when the problem only asks to detect overflow, not reproduce wrap-around</td>
+</tr>
+<tr>
+<td>Power of two</td>
+<td><code>x &gt; 0 and x &amp; (x − 1) == 0</code></td>
+<td><code>O(1)</code></td>
+<td><code>x.bit_count() == 1</code>, loop dividing by 2</td>
+<td>readability</td>
+</tr>
+</tbody></table>
+<details>
+<summary>🛑 Spoiler for #144 (Single Number), #145 (Number of 1 Bits) and #68 (Subsets): three more cheat-sheet rows</summary>
+
+<blockquote>
+<p>🛑 <b>These rows name the approach for #144 Single Number, #145 Number of 1 Bits and #68 Subsets.</b> Solve them first if you want to find it yourself.</p>
+</blockquote>
+<table>
+<thead>
+<tr>
+<th>Task</th>
+<th>Bit approach</th>
+<th>Cost</th>
+<th>Alternative</th>
+<th>When to prefer the alternative</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Find a lone value among pairs (#144)</td>
+<td>XOR everything</td>
+<td><code>O(n)</code> time, <code>O(1)</code> space</td>
+<td>hash set / Counter</td>
+<td>readability; when values are not ints (strings), or the counts are not pairs</td>
+</tr>
+<tr>
+<td>Count set bits (#145)</td>
+<td><code>bit_count()</code>, Kernighan loop</td>
+<td><code>O(B)</code> / <code>O(popcount)</code></td>
+<td><code>bin().count(&#39;1&#39;)</code></td>
+<td>Python &lt; 3.10</td>
+</tr>
+<tr>
+<td>Enumerate all subsets (#68)</td>
+<td><code>for mask in range(1 &lt;&lt; n)</code></td>
+<td><code>O(n · 2^n)</code></td>
+<td>recursion / backtracking</td>
+<td>when you need pruning (skip whole branches) or ordered output</td>
+</tr>
+</tbody></table>
+<p>The code for each row is in that problem&#39;s 🛑 toggle in 🧰 Core techniques.</p>
+</details>
+
+<p><strong>Size guide for masks over n items:</strong> <code>2^10 ≈ 10^3</code>, <code>2^16 ≈ 6.5 · 10^4</code>, <code>2^20 ≈ 10^6</code> (OK in Python with light work per state), <code>2^25 ≈ 3.4 · 10^7</code> (too slow in pure Python unless the work per state is tiny), <code>n · 2^n</code> at n = 20 is <code>2 · 10^7</code> (borderline but usual), <code>3^n</code> at n = 15 is <code>1.4 · 10^7</code>.</p>
+<p><strong>What &quot;O(1)&quot; really means here:</strong> for a problem fixed at 32 bits, any loop over the bits is <code>O(32) = O(1)</code>. If inputs are arbitrary-size Python ints, say <code>O(B)</code> where B is the bit length, and be precise when asked.</p>
+</details>
+
+<details>
+<summary><b>🎤 Pattern-level interviewer questions</b></summary>
+
+<details>
+<summary>Q: Prove that x &amp; (x − 1) removes the lowest set bit, and use it.</summary>
+
+<p>Write <code>x = P 1 0…0</code> (prefix, lowest 1, then k zeros). Then <code>x − 1 = P 0 1…1</code> (the borrow turns the 1 into 0 and the zeros into ones). AND keeps <code>P</code> and zeroes the rest: <code>P 0 0…0</code>. Uses: test power of two (<code>x &gt; 0 and x &amp; (x − 1) == 0</code>), test &quot;at most one bit set&quot;, and in Fenwick trees <code>i &amp; (i − 1)</code> and <code>i &amp; −i</code> move between nodes. It is also the key of one approach to a problem in this pattern (🛑 #145 toggle). Technique 5.</p>
+</details>
+
+<details>
+<summary>Q: Why does ~5 give −6 in Python? How do I get "flip the low 32 bits" instead?</summary>
+
+<p>Python ints behave as if they had infinitely many leading bits (0s for non-negative, 1s for negative). <code>~</code> flips all of them, including the infinite 0s, so <code>~5</code> = <code>...11111010</code> = −6. In general <code>~x = −x − 1</code> because <code>x + ~x</code> is all ones, which is −1. To flip only the low 32 bits: <code>x ^ 0xFFFFFFFF</code> (or <code>~x &amp; 0xFFFFFFFF</code>), giving an unsigned 32-bit value. Technique 3.</p>
+</details>
+
+<details>
+<summary>Q: Python ints don't overflow. How do you reproduce C/Java 32-bit behavior, including negatives?</summary>
+
+<p>Mask after every operation that could leave 32 bits (<code>&amp; 0xFFFFFFFF</code>), which keeps the exact two&#39;s complement pattern, and convert back to signed at the end: <code>u − 2^32 if u ≥ 2^31 else u</code> (<code>to_i32</code>). Example: <code>to_i32(2147483647 + 1)</code> is −2147483648, just like Java. If the problem only says &quot;return 0 on overflow&quot;, you don&#39;t need wrap-around: compute the true value and compare with <code>INT32_MIN</code> / <code>INT32_MAX</code>. Technique 4.</p>
+</details>
+
+<details>
+<summary>Q: What is the difference between arithmetic and logical right shift? Which does Python have?</summary>
+
+<p>Arithmetic shift fills the new top bits with copies of the sign bit, so it divides by <code>2^k</code> rounding down (<code>−5 &gt;&gt; 1 = −3</code>). Logical shift fills with zeros, which only makes sense for a fixed width (Java&#39;s <code>&gt;&gt;&gt;</code>: <code>−5 &gt;&gt;&gt; 1 = 2147483645</code> for 32-bit ints). Python&#39;s <code>&gt;&gt;</code> is arithmetic and Python has no <code>&gt;&gt;&gt;</code>; to emulate it mask first: <code>(x &amp; 0xFFFFFFFF) &gt;&gt; k</code>. In C, <code>&gt;&gt;</code> on a negative signed int is implementation-defined (arithmetic on every mainstream compiler); C++20 made it officially arithmetic.</p>
+</details>
+
+<details>
+<summary>🛑 Spoiler for #145 (Number of 1 Bits) — Q: How fast is popcount really? What do real systems use?</summary>
+
+<blockquote>
+<p>🛑 <b>This answer lists the approaches to #145 Number of 1 Bits.</b> Solve it first if you want to find them yourself.</p>
+</blockquote>
+<p><code>bin(x).count(&#39;1&#39;)</code> and <code>x.bit_count()</code> are <code>O(B)</code> (bits) but run in C; <code>bit_count</code> avoids building a string. A Kernighan loop is <code>O(popcount)</code> Python steps. A byte lookup table is <code>O(B/8)</code>. The SWAR method counts 32 bits in about 12 operations with no loop. CPUs have a single POPCNT instruction (exposed in C/C++ as <code>__builtin_popcount</code> or <code>std::popcount</code>, Java <code>Integer.bitCount</code>), which is what database bitmap indexes and chess engines rely on. The code for all of these is in the 🛑 #145 toggle (technique 11).</p>
+</details>
+
+<details>
+<summary>Q: Can you swap two integers without a temporary variable? Should you?</summary>
+
+<p>Yes: <code>a ^= b; b ^= a; a ^= b</code> (or <code>a = a + b; b = a − b; a = a − b</code>, which overflows in fixed width). Should you: no. It fails when <code>a</code> and <code>b</code> are the same memory location (the value becomes 0), it&#39;s not faster on modern CPUs (it creates a chain of dependent instructions; compilers swap registers for free), and it&#39;s harder to read. In Python, tuple assignment <code>a, b = b, a</code> is the idiom. Technique 6.</p>
+</details>
+
+<details>
+<summary>Q: When would you use an int as a bitmask instead of a set or a list of booleans?</summary>
+
+<p>When the universe is small and fixed (letters, ≤ 64 items, ≤ 20 items for enumeration) and you need: a hashable, cheap state for DP or BFS (<code>visited[(node, mask)]</code>); fast whole-set operations (union / intersection in one instruction); or compact memory. Prefer a Python <code>set</code> when the universe is large or sparse, when you need to iterate members often, or when readability matters more. For huge dense bitsets in Python, a big int is fast for bulk <code>&amp; | ^</code> but every single-bit update copies it (ints are immutable): use <code>bytearray</code> (or a library like <code>bitarray</code>) for many point updates.</p>
+</details>
+
+<details>
+<summary>Q: Why is enumerating submasks of every mask O(3^n) and not O(4^n)?</summary>
+
+<p>Each element is in one of three states for the pair (mask, sub): not in mask; in mask but not in sub; in both. A fourth state (in sub but not in mask) is impossible. So there are exactly <code>3^n</code> pairs, and the <code>(sub − 1) &amp; mask</code> loop spends <code>O(1)</code> per pair. Equivalently <code>Σ C(n, k) · 2^k = 3^n</code>. If what you compute is a sum over submasks, SOS DP does it in <code>O(n · 2^n)</code>. Techniques 7 and 8.</p>
+</details>
+
+<details>
+<summary>Q: Every number appears three times except one. Do it in O(1) space without per-bit counting.</summary>
+
+<p>Keep two masks: <code>ones</code> holds the bits seen 1 time (mod 3), <code>twos</code> the bits seen 2 times. On each x, bits move 0 → 1 → 2 → 0 like a counter that resets at 3. In Python it works for negatives directly, because every bit position (including the infinite sign bits) follows the same counter.</p>
+<pre><code><span class="hljs-keyword">def</span> <span class="hljs-title function_">single_number_ii_fsm</span>(<span class="hljs-params">nums: <span class="hljs-built_in">list</span>[<span class="hljs-built_in">int</span>]</span>) -&gt; <span class="hljs-built_in">int</span>:
+    <span class="hljs-string">&quot;&quot;&quot;LC 137 with a 2-bit counter per bit position (state machine). O(n) time, O(1) space.&quot;&quot;&quot;</span>
+    ones = twos = <span class="hljs-number">0</span>
+    <span class="hljs-keyword">for</span> x <span class="hljs-keyword">in</span> nums:
+        ones = (ones ^ x) &amp; ~twos       <span class="hljs-comment"># add x to &#x27;seen once&#x27; unless already &#x27;seen twice&#x27;</span>
+        twos = (twos ^ x) &amp; ~ones       <span class="hljs-comment"># add x to &#x27;seen twice&#x27; unless it just went to &#x27;once&#x27;</span>
+    <span class="hljs-keyword">return</span> ones</code></pre>
+<p>The same idea generalizes: for &quot;every value k times except one&quot;, count bits mod k with <code>ceil(log2 k)</code> masks, or just use per-bit counting (technique 10).</p>
+</details>
+
+<details>
+<summary>Q: How do you check whether two ints have opposite signs, or compute abs / min without branches?</summary>
+
+<p>Opposite signs: <code>(a ^ b) &lt; 0</code>, because the XOR&#39;s sign bit is 1 exactly when the sign bits differ. Branch-free tricks exist in C (<code>mask = x &gt;&gt; 31; abs = (x + mask) ^ mask</code>, <code>min = b ^ ((a ^ b) &amp; -(a &lt; b))</code>); they matter in GPU code and constant-time cryptography (no branches means no timing leak), but in Python they&#39;re slower and less clear than <code>abs()</code> and <code>min()</code>. Know them, don&#39;t write them.</p>
+<pre><code><span class="hljs-keyword">def</span> <span class="hljs-title function_">opposite_signs</span>(<span class="hljs-params">a: <span class="hljs-built_in">int</span>, b: <span class="hljs-built_in">int</span></span>) -&gt; <span class="hljs-built_in">bool</span>:
+    <span class="hljs-keyword">return</span> (a ^ b) &lt; <span class="hljs-number">0</span>
+
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">branchless_abs32</span>(<span class="hljs-params">x: <span class="hljs-built_in">int</span></span>) -&gt; <span class="hljs-built_in">int</span>:
+    <span class="hljs-string">&quot;&quot;&quot;C-style abs for a 32-bit signed x: mask is -1 for negative x and 0 otherwise.&quot;&quot;&quot;</span>
+    mask = x &gt;&gt; <span class="hljs-number">31</span>                      <span class="hljs-comment"># arithmetic shift: 0 or -1 (all ones)</span>
+    <span class="hljs-keyword">return</span> (x + mask) ^ mask            <span class="hljs-comment"># negative: (x - 1) ^ -1 = ~(x - 1) = -x</span></code></pre>
+</details>
+
+<details>
+<summary>Q: Extract, clear or overwrite a range of bits i..j. Swap two bits.</summary>
+
+<p>A <strong>window mask</strong> with ones exactly at bits <code>i..j</code> is <code>((1 &lt;&lt; (j − i + 1)) − 1) &lt;&lt; i</code>: <code>j − i + 1</code> ones, moved up to start at bit <code>i</code>. Everything else is technique 5 applied to that mask: AND to keep, AND with its complement to clear, OR to write. To overwrite, <strong>clear first, then OR</strong>: OR alone can only turn bits on, so old 1s would survive. (Classic &quot;insert M into N between bits i and j&quot; question.) To swap bits <code>i</code> and <code>j</code>: if they are equal, nothing changes; if they differ, flipping both swaps them.</p>
+<pre><code><span class="hljs-keyword">def</span> <span class="hljs-title function_">window</span>(<span class="hljs-params">i: <span class="hljs-built_in">int</span>, j: <span class="hljs-built_in">int</span></span>) -&gt; <span class="hljs-built_in">int</span>:
+    <span class="hljs-string">&quot;&quot;&quot;Ones exactly at bits i..j (inclusive, 0 &lt;= i &lt;= j).&quot;&quot;&quot;</span>
+    <span class="hljs-keyword">return</span> ((<span class="hljs-number">1</span> &lt;&lt; (j - i + <span class="hljs-number">1</span>)) - <span class="hljs-number">1</span>) &lt;&lt; i
+
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">get_bits</span>(<span class="hljs-params">x: <span class="hljs-built_in">int</span>, i: <span class="hljs-built_in">int</span>, j: <span class="hljs-built_in">int</span></span>) -&gt; <span class="hljs-built_in">int</span>:
+    <span class="hljs-string">&quot;&quot;&quot;Bits i..j of x, shifted down so they start at bit 0.&quot;&quot;&quot;</span>
+    <span class="hljs-keyword">return</span> (x &gt;&gt; i) &amp; ((<span class="hljs-number">1</span> &lt;&lt; (j - i + <span class="hljs-number">1</span>)) - <span class="hljs-number">1</span>)
+
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">insert_bits</span>(<span class="hljs-params">n: <span class="hljs-built_in">int</span>, m: <span class="hljs-built_in">int</span>, i: <span class="hljs-built_in">int</span>, j: <span class="hljs-built_in">int</span></span>) -&gt; <span class="hljs-built_in">int</span>:
+    <span class="hljs-string">&quot;&quot;&quot;Overwrite bits i..j of n with m (m must fit in j - i + 1 bits).&quot;&quot;&quot;</span>
+    <span class="hljs-keyword">return</span> (n &amp; ~window(i, j)) | (m &lt;&lt; i)    <span class="hljs-comment"># clear the window, then write m into it</span>
+
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">swap_bits</span>(<span class="hljs-params">x: <span class="hljs-built_in">int</span>, i: <span class="hljs-built_in">int</span>, j: <span class="hljs-built_in">int</span></span>) -&gt; <span class="hljs-built_in">int</span>:
+    <span class="hljs-string">&quot;&quot;&quot;Swap bits i and j of x.&quot;&quot;&quot;</span>
+    <span class="hljs-keyword">if</span> ((x &gt;&gt; i) &amp; <span class="hljs-number">1</span>) != ((x &gt;&gt; j) &amp; <span class="hljs-number">1</span>):     <span class="hljs-comment"># different: flipping both swaps them</span>
+        x ^= (<span class="hljs-number">1</span> &lt;&lt; i) | (<span class="hljs-number">1</span> &lt;&lt; j)
+    <span class="hljs-keyword">return</span> x</code></pre>
+<p>Example: <code>insert_bits(0b10000000000, 0b10011, 2, 6)</code> is <code>0b10001001100</code> (bits 2..6 now hold <code>10011</code>).</p>
+</details>
+
+<details>
+<summary>Q: Next power of two, parity of a word, and rotating bits.</summary>
+
+<p>Three short classics that interviewers use as warm-ups:</p>
+<ul>
+<li><strong>Smallest power of two ≥ x</strong> (x ≥ 1): <code>1 &lt;&lt; (x − 1).bit_length()</code>. Why: if x is already a power <code>2^k</code>, then <code>x − 1</code> has exactly k bits, giving <code>2^k</code>; otherwise <code>x − 1</code> has the same bit length k as x, and <code>2^k</code> is the next power above x. In C you&#39;d &quot;smear&quot; the top bit down with <code>x |= x &gt;&gt; 1; x |= x &gt;&gt; 2; ...</code> then add 1.</li>
+<li><strong>Parity</strong> (is the number of 1 bits odd?): fold the word in half with XOR again and again. After <code>x ^= x &gt;&gt; 32</code>, bit 0 holds the XOR of bit 0 and bit 32, and so on, so the parity of all 64 bits equals the parity of the low 32. Six folds leave the answer in bit 0: <code>O(log w)</code> steps for a w-bit word, versus <code>O(w)</code> for a loop. (EPI&#39;s first problem; a byte lookup table is the other fast answer.)</li>
+<li><strong>Rotate</strong> (circular shift): bits pushed out on one side come back on the other. A fixed width is required, so mask to 32 bits. Python has no rotate operator.</li>
+</ul>
+<pre><code><span class="hljs-keyword">def</span> <span class="hljs-title function_">next_power_of_two</span>(<span class="hljs-params">x: <span class="hljs-built_in">int</span></span>) -&gt; <span class="hljs-built_in">int</span>:
+    <span class="hljs-string">&quot;&quot;&quot;Smallest power of two &gt;= x, for x &gt;= 1.&quot;&quot;&quot;</span>
+    <span class="hljs-keyword">return</span> <span class="hljs-number">1</span> &lt;&lt; (x - <span class="hljs-number">1</span>).bit_length()
+
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">parity64</span>(<span class="hljs-params">x: <span class="hljs-built_in">int</span></span>) -&gt; <span class="hljs-built_in">int</span>:
+    <span class="hljs-string">&quot;&quot;&quot;1 if 0 &lt;= x &lt; 2**64 has an odd number of 1 bits, else 0. Folds halves with XOR.&quot;&quot;&quot;</span>
+    <span class="hljs-keyword">for</span> shift <span class="hljs-keyword">in</span> (<span class="hljs-number">32</span>, <span class="hljs-number">16</span>, <span class="hljs-number">8</span>, <span class="hljs-number">4</span>, <span class="hljs-number">2</span>, <span class="hljs-number">1</span>):
+        x ^= x &gt;&gt; shift          <span class="hljs-comment"># bit 0 now holds the parity of twice as many bits</span>
+    <span class="hljs-keyword">return</span> x &amp; <span class="hljs-number">1</span>
+
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">rotate_left_32</span>(<span class="hljs-params">x: <span class="hljs-built_in">int</span>, k: <span class="hljs-built_in">int</span></span>) -&gt; <span class="hljs-built_in">int</span>:
+    <span class="hljs-string">&quot;&quot;&quot;Circular left shift of the 32-bit pattern of x by k places.&quot;&quot;&quot;</span>
+    x &amp;= MASK32
+    k %= <span class="hljs-number">32</span>
+    <span class="hljs-keyword">return</span> ((x &lt;&lt; k) | (x &gt;&gt; (<span class="hljs-number">32</span> - k))) &amp; MASK32</code></pre>
+</details>
+
+<details>
+<summary>Q: Divide two integers without *, / or % (LC 29). What is the one overflow case?</summary>
+
+<p>Do long division in base 2. The quotient&#39;s bit k is 1 exactly when <code>divisor · 2^k</code> still fits into what is left of the dividend, checked from the top bit down (a higher bit is worth more than all lower bits together, the same greedy idea as technique 10). <code>divisor · 2^k</code> is just <code>divisor &lt;&lt; k</code>, so no multiplication is needed. <code>O(32)</code> rounds for 32-bit inputs, versus up to <code>2^31</code> rounds for &quot;subtract the divisor again and again&quot;.</p>
+<p>The overflow: the result is truncated toward zero (like C/Java, <code>−7 / 2 = −3</code>), and the only quotient that doesn&#39;t fit in 32 bits is <code>−2^31 / −1 = 2^31</code>; LeetCode wants <code>2^31 − 1</code> there. Work on absolute values and put the sign back at the end. (In Java, <code>abs(−2^31)</code> overflows, so Java solutions work with negative numbers instead; in Python <code>abs</code> is safe.)</p>
+<pre><code><span class="hljs-keyword">def</span> <span class="hljs-title function_">divide_int32</span>(<span class="hljs-params">dividend: <span class="hljs-built_in">int</span>, divisor: <span class="hljs-built_in">int</span></span>) -&gt; <span class="hljs-built_in">int</span>:
+    <span class="hljs-string">&quot;&quot;&quot;LC 29: dividend / divisor truncated toward zero, without *, / or %. divisor != 0.&quot;&quot;&quot;</span>
+    <span class="hljs-keyword">if</span> dividend == INT32_MIN <span class="hljs-keyword">and</span> divisor == -<span class="hljs-number">1</span>:
+        <span class="hljs-keyword">return</span> INT32_MAX                         <span class="hljs-comment"># 2**31 doesn&#x27;t fit: clamp</span>
+    negative = (dividend &lt; <span class="hljs-number">0</span>) != (divisor &lt; <span class="hljs-number">0</span>)
+    a, b = <span class="hljs-built_in">abs</span>(dividend), <span class="hljs-built_in">abs</span>(divisor)
+    q = <span class="hljs-number">0</span>
+    <span class="hljs-keyword">for</span> k <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(<span class="hljs-number">31</span>, -<span class="hljs-number">1</span>, -<span class="hljs-number">1</span>):                  <span class="hljs-comment"># quotient bits, highest first</span>
+        <span class="hljs-keyword">if</span> (b &lt;&lt; k) &lt;= a:                        <span class="hljs-comment"># divisor * 2**k still fits</span>
+            a -= b &lt;&lt; k
+            q |= <span class="hljs-number">1</span> &lt;&lt; k
+    <span class="hljs-keyword">return</span> -q <span class="hljs-keyword">if</span> negative <span class="hljs-keyword">else</span> q</code></pre>
+</details>
+
+<details>
+<summary>Q: Is n &amp; 1 faster than n % 2 in Python? Should you write n &gt;&gt; 1 instead of n // 2?</summary>
+
+<p>They give identical results for every Python int (both round toward minus infinity for negatives), and the speed difference is a few nanoseconds, lost in interpreter overhead. Write what reads best. In C/Java the story differs for negatives: <code>-5 % 2</code> is −1 and <code>-5 / 2</code> is −2 (truncation), while <code>-5 &amp; 1</code> is 1 and <code>-5 &gt;&gt; 1</code> is −3, so they are NOT interchangeable there.</p>
+</details>
+
+<details>
+<summary>Q: Does endianness affect your bit tricks?</summary>
+
+<p>No. Endianness is the order of bytes when a number is stored in memory or a file. Operators like <code>&amp;</code> and <code>&lt;&lt;</code> work on the value, and &quot;bit 0&quot; always means the least significant bit. It matters when you convert to and from bytes (<code>to_bytes(..., &#39;big&#39;)</code> vs <code>&#39;little&#39;</code>), parse binary file formats, or send numbers over a network (network byte order is big-endian).</p>
+</details>
+
+<details>
+<summary>Q: Where is bit manipulation used in real systems?</summary>
+
+<p>Permission flags (Unix <code>rwx</code> as <code>0o755</code>, <code>enum.IntFlag</code>), feature flags packed in one column, IP subnet masks (<code>ip &amp; mask == network</code>), Bloom filters and bitmap indexes in databases (popcount of ANDed bitmaps), chess bitboards (one 64-bit int per piece type), hashing and checksums (CRC, XOR-shift random generators), compression (bit-level encoders like Huffman), graphics (RGBA packing with shifts and masks), RAID 5 parity (XOR), and cryptography (XOR with a keystream). Fenwick trees use <code>i &amp; −i</code> to walk their structure.</p>
+</details>
+
+<details>
+<summary>Q: Given n ≤ 20 items, how do you decide between backtracking and a bitmask DP?</summary>
+
+<p>If the future only depends on the set of items already used (not the order), and subproblems repeat, bitmask DP turns <code>n!</code> into <code>n · 2^n</code> (or <code>n^2 · 2^n</code>): assignment, TSP, &quot;partition into k groups&quot;. If you need every solution listed, or strong pruning cuts most branches, backtracking is simpler and often fast enough. A quick rule: <code>n ≤ 10</code> → either; <code>10 &lt; n ≤ 20</code> with overlapping states → bitmask DP; <code>n &gt; 25</code> → neither works in Python, look for a different structure (meet in the middle splits into two halves of <code>2^(n/2)</code>).</p>
+</details>
+
+<details>
+<summary>Q: How would you test bit-manipulation code?</summary>
+
+<p>Compare against a string-based reference on random inputs: <code>format(x &amp; MASK32, &#39;032b&#39;)</code> gives the exact bits to count, reverse or compare. Always include 0, 1, −1, <code>2^31 − 1</code>, <code>−2^31</code>, powers of two and their neighbors (<code>2^k − 1</code>, <code>2^k + 1</code>), all ones (<code>0xFFFFFFFF</code>), alternating patterns (<code>0x55555555</code>, <code>0xAAAAAAAA</code>), and the largest shift you use. For masks over n items, brute-force all <code>2^n</code> (or <code>4^n</code> pairs) for n ≤ 6. Watch for infinite loops on negatives (<code>x &gt;&gt;= 1</code> never reaches 0).</p>
+</details>
+
+</details>
+
+<details>
+<summary><b>🪤 Classic traps</b></summary>
+
+<ul>
+<li><strong>Operator precedence (Python vs C/Java).</strong> In Python, comparisons bind <strong>looser</strong> than every bitwise and shift operator, so <code>x &amp; 1 == 0</code> is <code>(x &amp; 1) == 0</code> (correct), and <code>n &amp; (n − 1) == 0</code> is <code>(n &amp; (n − 1)) == 0</code> (correct). In C, C++, Java and JavaScript, <code>==</code> binds tighter than <code>&amp;</code>, so the same text means <code>x &amp; (1 == 0)</code>: always wrong. Many cheat sheets (written for C/Java) say &quot;you must parenthesize&quot;; in Python it&#39;s optional for this case, but parenthesize anyway for readers. Verified with Python&#39;s <code>ast</code> module and the reference docs.</li>
+<li><strong>Python&#39;s chained comparisons.</strong> <code>a == 1 &amp; b == 2</code> parses as <code>a == (1 &amp; b) == 2</code>, a <strong>chained</strong> comparison meaning <code>a == (1 &amp; b) and (1 &amp; b) == 2</code>. Not what anyone intended. Write <code>(a == 1) and (b == 2)</code>, or parenthesize the bitwise parts.</li>
+<li><strong>Arithmetic binds tighter than shifts.</strong> <code>1 &lt;&lt; n - 1</code> is <code>1 &lt;&lt; (n − 1)</code>; <code>x &lt;&lt; 1 + 1</code> is <code>x &lt;&lt; 2</code>; <code>a + b &gt;&gt; 1</code> is <code>(a + b) &gt;&gt; 1</code>. And <code>&amp;</code> is looser than <code>+</code>: <code>x &amp; 1 + 1</code> is <code>x &amp; 2</code>.</li>
+<li><strong><code>^</code> is XOR, not power.</strong> <code>2 ^ 3</code> is 1. Power is <code>2 ** 3</code> or <code>1 &lt;&lt; 3</code>. Also <code>x ** 2 ^ 3</code> is <code>(x ** 2) ^ 3</code>.</li>
+<li><strong><code>**</code> and a unary minus.</strong> <code>-2 ** 2</code> is −4 (it&#39;s <code>-(2 ** 2)</code>), and <code>~x ** 2</code> is <code>~(x ** 2)</code>. Write <code>(-2) ** 2</code> when you mean it.</li>
+<li><strong><code>bool</code> is an <code>int</code>.</strong> <code>True &lt;&lt; 3</code> is 8 and <code>sum(flags)</code> counts the True values; handy, but <code>x &amp; True</code> is <code>x &amp; 1</code>, and comparing a mask with <code>== True</code> is almost always a bug (<code>4 == True</code> is False even though <code>4</code> is truthy).</li>
+<li><strong><code>~</code> is not <code>not</code>, and <code>&amp;</code> is not <code>and</code>.</strong> <code>~1</code> is −2 (truthy!), <code>not 1</code> is False. <code>6 &amp; 3</code> is 2, <code>6 and 3</code> is 3 (<code>and</code> returns an operand, and it short-circuits). For booleans <code>True &amp; False</code> works, but use <code>and</code> for logic. <code>not x &amp; 1</code> means <code>not (x &amp; 1)</code>.</li>
+<li><strong>Infinite loops on negative numbers.</strong> <code>while x: x &gt;&gt;= 1</code> never ends for <code>x &lt; 0</code> (it sticks at −1); Kernighan&#39;s <code>x &amp;= x − 1</code> loop never ends either (a negative number has infinitely many 1 bits). Mask to the intended width first.</li>
+<li><strong><code>bin()</code> of a negative number is not two&#39;s complement.</strong> <code>bin(−5)</code> is <code>&#39;-0b101&#39;</code>, and <code>bin(−5).count(&#39;1&#39;)</code> is 2, not the 31 you&#39;d get for the 32-bit pattern. Use <code>bin(x &amp; 0xFFFFFFFF)</code>.</li>
+<li><strong><code>bit_length</code> and <code>bit_count</code> ignore the sign.</strong> <code>(−8).bit_length()</code> is 4 and <code>(−1).bit_count()</code> is 1.</li>
+<li><strong>Forgetting to convert a 32-bit result back to signed.</strong> After masking, <code>0xFFFFFFFF</code> is 4294967295, not −1. Return <code>to_i32(u)</code> when the answer should be signed.</li>
+<li><strong>Python&#39;s <code>%</code> and <code>//</code> floor toward minus infinity.</strong> <code>−7 // 2</code> is −4 and <code>−7 % 10</code> is 3 (C/Java give −3 and −7). When peeling digits of a possibly negative number, work with <code>abs(x)</code> and reapply the sign.</li>
+<li><strong>Assuming fixed width where there is none.</strong> <code>1 &lt;&lt; 40</code> is fine in Python (no overflow, no undefined behavior), but <code>~0</code> is −1, not <code>0xFFFFFFFF</code>. And in C/Java, <code>1 &lt;&lt; 31</code> on a 32-bit int lands on the sign bit (−2^31 in Java), and <code>1 &lt;&lt; 32</code> is undefined behavior in C but equals <code>1 &lt;&lt; 0</code> in Java (Java masks the shift count to 5 bits): say this if the interviewer is a Java person.</li>
+<li><strong>Shift by a negative count.</strong> <code>x &gt;&gt; -1</code> raises <code>ValueError</code>. A computed shift like <code>n - k</code> must be non-negative.</li>
+<li><strong>XOR swap with the same index.</strong> <code>a[i] ^= a[i]</code> zeros the value. Use tuple assignment.</li>
+<li><strong>The 0 case in power-of-two and lowest-bit tricks.</strong> <code>0 &amp; (0 − 1)</code> is 0, so &quot;is power of two&quot; says yes without the <code>x &gt; 0</code> test; <code>x &amp; −x</code> is 0 for <code>x = 0</code>, and <code>(0).bit_length() − 1</code> is −1.</li>
+<li><strong>Loops that stop too early.</strong> Reversing bits of a fixed width must run exactly 32 times; &quot;while n&quot; stops when the remaining bits are all 0, losing the trailing zeros of the answer.</li>
+<li><strong><code>math.log2</code> for powers of two.</strong> <code>math.log2(2**53 + 1)</code> is exactly 53.0 because of float rounding, so <code>log2(x).is_integer()</code> wrongly says yes. Use the bit tricks.</li>
+<li><strong>Submask loop that misses 0 or never ends.</strong> <code>while sub: ...; sub = (sub − 1) &amp; mask</code> skips the empty submask; <code>while sub &gt;= 0</code> loops forever (<code>(0 − 1) &amp; mask = mask</code>). Use the <code>while True ... if sub == 0: break</code> shape.</li>
+<li><strong><code>int(s, 2)</code> is lenient.</strong> It accepts <code>&#39;0b101&#39;</code>, <code>&#39;-101&#39;</code>, spaces and underscores; if you must validate input, check it yourself.</li>
+</ul>
+</details>
+
+<details>
+<summary><b>🗺️ Problems in this pattern (NeetCode 150) and what each one teaches</b></summary>
+
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Problem</th>
+<th>Difficulty</th>
+<th>What it teaches (no solution)</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>144</td>
+<td><a href="https://leetcode.com/problems/single-number/">Single Number (136)</a></td>
+<td>Easy</td>
+<td>Letting an &quot;O(1) extra space&quot; demand rule out the obvious hash-based answer, and looking for an algebraic property instead (technique 6).</td>
+</tr>
+<tr>
+<td>145</td>
+<td><a href="https://leetcode.com/problems/number-of-1-bits/">Number of 1 Bits (191)</a></td>
+<td>Easy</td>
+<td>Reading the bits of an integer, comparing loops that cost &quot;per bit&quot; vs &quot;per 1 bit&quot;, and what &quot;the input is an unsigned 32-bit integer&quot; means in Python (techniques 1, 4, 5).</td>
+</tr>
+<tr>
+<td>146</td>
+<td><a href="https://leetcode.com/problems/counting-bits/">Counting Bits (338)</a></td>
+<td>Easy</td>
+<td>Answering for a whole range 0..n faster than one number at a time, by reusing earlier answers (technique 8).</td>
+</tr>
+<tr>
+<td>147</td>
+<td><a href="https://leetcode.com/problems/reverse-bits/">Reverse Bits (190)</a></td>
+<td>Easy</td>
+<td>Respecting a fixed width of exactly 32 bits (leading zeros matter) and moving bits between positions with shifts and masks (techniques 1 and 4).</td>
+</tr>
+<tr>
+<td>148</td>
+<td><a href="https://leetcode.com/problems/missing-number/">Missing Number (268)</a></td>
+<td>Easy</td>
+<td>Comparing several valid approaches (sorting, hashing, math, bits) by time, space and overflow risk (technique 6).</td>
+</tr>
+<tr>
+<td>149</td>
+<td><a href="https://leetcode.com/problems/sum-of-two-integers/">Sum of Two Integers (371)</a></td>
+<td>Medium</td>
+<td>Doing arithmetic with only bitwise operators, and making a loop terminate with Python&#39;s unbounded negative numbers (techniques 3, 4, 6).</td>
+</tr>
+<tr>
+<td>150</td>
+<td><a href="https://leetcode.com/problems/reverse-integer/">Reverse Integer (7)</a></td>
+<td>Medium</td>
+<td>Detecting 32-bit overflow when you may not store bigger numbers, and Python&#39;s floor <code>%</code> and <code>//</code> on negatives (technique 4). More digit math than bits.</td>
+</tr>
+</tbody></table>
+<p><strong>Suggested order:</strong> 145 (reading bits), 144 (O(1) space), 148, 146, 147 (fixed width), 149 (the hardest in Python because of negatives), 150.</p>
+</details>
+
+<details>
+<summary><b>➕ Beyond the 150: other problems in this pattern worth knowing</b></summary>
+
+<p><strong>Must-know (from the requested list)</strong></p>
+<ul>
+<li><a href="https://leetcode.com/problems/single-number-ii/">Single Number II (137)</a>: per-bit counting mod 3 (technique 10) or the ones/twos state machine (interviewer questions); negatives need <code>to_i32</code>.</li>
+<li><a href="https://leetcode.com/problems/single-number-iii/">Single Number III (260)</a>: the follow-up to #144; idea and code in the 🛑 #144 toggle (technique 6).</li>
+<li><a href="https://leetcode.com/problems/power-of-two/">Power of Two (231)</a>: <code>x &gt; 0 and x &amp; (x − 1) == 0</code> (technique 5). Follow-ups: <a href="https://leetcode.com/problems/power-of-four/">Power of Four (342)</a> adds <code>x &amp; 0x55555555 != 0</code> (the bit is at an even position).</li>
+<li><a href="https://leetcode.com/problems/hamming-distance/">Hamming Distance (461)</a>: popcount of <code>x ^ y</code>.</li>
+<li><a href="https://leetcode.com/problems/total-hamming-distance/">Total Hamming Distance (477)</a>: per-bit <code>ones · zeros</code> (technique 10).</li>
+<li><a href="https://leetcode.com/problems/bitwise-and-of-numbers-range/">Bitwise AND of Numbers Range (201)</a>: common binary prefix (technique 10).</li>
+<li><a href="https://leetcode.com/problems/maximum-xor-of-two-numbers-in-an-array/">Maximum XOR of Two Numbers in an Array (421)</a>: greedy from the top bit with prefix sets, or a binary trie (technique 10).</li>
+<li><a href="https://leetcode.com/problems/gray-code/">Gray Code (89)</a>: <code>i ^ (i &gt;&gt; 1)</code> or reflect-and-prefix (technique 9).</li>
+<li><a href="https://leetcode.com/problems/subsets/">Subsets (78)</a> via masks: this is #68 itself, solved without recursion (technique 7, 🛑 #68 toggle).</li>
+<li><a href="https://leetcode.com/problems/divide-two-integers/">Divide Two Integers (29)</a> (Medium): long division in base 2 with shifts, plus the one 32-bit overflow case (interviewer questions).</li>
+</ul>
+<p><strong>More practice, by technique</strong></p>
+<ul>
+<li>XOR and prefix XOR: <a href="https://leetcode.com/problems/xor-queries-of-a-subarray/">XOR Queries of a Subarray (1310)</a>, <a href="https://leetcode.com/problems/count-triplets-that-can-form-two-arrays-of-equal-xor/">Count Triplets That Can Form Two Arrays of Equal XOR (1442)</a>, <a href="https://leetcode.com/problems/find-the-original-array-of-prefix-xor/">Find The Original Array of Prefix Xor (2433)</a>, <a href="https://leetcode.com/problems/decode-xored-array/">Decode XORed Array (1720)</a>, <a href="https://leetcode.com/problems/find-the-difference/">Find the Difference (389)</a> (XOR of characters).</li>
+<li>Single bits and widths: <a href="https://leetcode.com/problems/number-complement/">Number Complement (476)</a> (<code>x ^ ((1 &lt;&lt; x.bit_length()) − 1)</code>), <a href="https://leetcode.com/problems/binary-number-with-alternating-bits/">Binary Number with Alternating Bits (693)</a>, <a href="https://leetcode.com/problems/convert-a-number-to-hexadecimal/">Convert a Number to Hexadecimal (405)</a> (two&#39;s complement of negatives with <code>&amp; 0xFFFFFFFF</code>), <a href="https://leetcode.com/problems/minimum-flips-to-make-a-or-b-equal-to-c/">Minimum Flips to Make a OR b Equal to c (1318)</a>, <a href="https://leetcode.com/problems/sort-integers-by-the-number-of-1-bits/">Sort Integers by The Number of 1 Bits (1356)</a>, <a href="https://leetcode.com/problems/add-binary/">Add Binary (67)</a> (string version of the carry loop).</li>
+<li>Masks as sets: <a href="https://leetcode.com/problems/maximum-product-of-word-lengths/">Maximum Product of Word Lengths (318)</a> (a 26-bit letter mask per word), <a href="https://leetcode.com/problems/number-of-valid-words-for-each-puzzle/">Number of Valid Words for Each Puzzle (1178)</a> (Hard, submask enumeration), <a href="https://leetcode.com/problems/find-the-longest-substring-containing-vowels-in-even-counts/">Find the Longest Substring Containing Vowels in Even Counts (1371)</a> (parity mask + first occurrence).</li>
+<li>Bitmask DP: <a href="https://leetcode.com/problems/partition-to-k-equal-sum-subsets/">Partition to K Equal Sum Subsets (698)</a>, <a href="https://leetcode.com/problems/shortest-path-visiting-all-nodes/">Shortest Path Visiting All Nodes (847)</a> (Hard, BFS over <code>(node, mask)</code>), <a href="https://leetcode.com/problems/maximum-compatibility-score-sum/">Maximum Compatibility Score Sum (1947)</a> and <a href="https://leetcode.com/problems/minimum-xor-sum-of-two-arrays/">Minimum XOR Sum of Two Arrays (1879)</a> (Hard, the assignment DP of technique 8), <a href="https://leetcode.com/problems/find-the-shortest-superstring/">Find the Shortest Superstring (943)</a> (Hard, TSP DP).</li>
+<li>Binary trie: <a href="https://leetcode.com/problems/maximum-xor-with-an-element-from-array/">Maximum XOR With an Element From Array (1707)</a> (Hard, offline queries).</li>
+</ul>
+<p><strong>Sources (pages actually opened):</strong></p>
+<ul>
+<li><a href="https://techinterviewhandbook.org/algorithms/binary/">Tech Interview Handbook: Binary cheatsheet</a>: the technique table (test / set / clear / toggle bit k, multiply and divide by <code>2^k</code>, power-of-two tests, XOR swap), corner cases (overflow, negatives) and its recommended problems, which are exactly #144 to #149. Its test expression <code>num &amp; (1 &lt;&lt; k) != 0</code> is correct in Python but wrong in C/Java without parentheses (see 🪤).</li>
+<li><a href="https://note.nkmk.me/en/python-int-bit-count/">note.nkmk.me: Count the number of 1 bits in Python, int.bit_count</a>: <code>bit_count</code> added in 3.10, counts the absolute value for negatives, about 22 ns vs 121 ns for <code>bin().count(&#39;1&#39;)</code> in one benchmark.</li>
+<li><a href="https://docs.python.org/3/reference/expressions.html#operator-precedence">Python 3 Language Reference: Expressions, operator precedence and comparisons</a>: the precedence table used in technique 2; &quot;unlike C, all comparison operations in Python have the same priority, which is lower than that of any arithmetic, shifting or bitwise operation&quot;; comparisons chain; <code>**</code> vs unary operators (<code>-1**2</code> is −1). Every precedence claim on this page is also checked with Python&#39;s <code>ast</code> module in <code>_pattern_test.py</code>.</li>
+<li><a href="https://www.techiedelight.com/bit-manipulation-interview-questions">Techie Delight: Bit Manipulation interview questions</a>: the list of classic interview tasks used to find gaps (bit ranges and swapping two bits, next power of two, parity, circular shift, division without <code>/</code>).</li>
+<li>Everything else is from standard material (Hacker&#39;s Delight by Henry S. Warren for SWAR popcount, bit reversal and Gosper&#39;s hack; CPython&#39;s integer implementation; competitive-programming notes on submask enumeration and SOS DP), and every code block was checked by the tests in <code>_pattern_test.py</code>.</li>
+</ul>
+</details></div>
+  </section>
+
+  <nav class="pager" aria-label="Other patterns">
+    <a href="../math-geometry/"><small>← Previous pattern</small>Math &amp; Geometry</a>
+    
+  </nav>
+</div>
+
+</main>
+<footer class="foot"><div class="wrap">
+  <span>NeetCode Visual Lab · 150 problems · 18 patterns · built from Shashank's study notes</span>
+  <span>Problems are from the <a href="https://neetcode.io/roadmap">NeetCode 150 roadmap</a>. Your progress is saved in this browser only.</span>
+</div></footer>
+<script src="../../assets/site.js"></script>
+</body>
+</html>

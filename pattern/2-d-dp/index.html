@@ -1,0 +1,1681 @@
+<!DOCTYPE html>
+<html lang="en" data-root="../../" data-up="../../#roadmap">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2-D Dynamic Programming · NeetCode Visual Lab</title>
+<meta name="description" content="2-D Dynamic Programming: Two things change, so the table has rows and columns. 11 NeetCode problems with step-by-step visual walkthroughs.">
+<meta property="og:title" content="2-D Dynamic Programming · NeetCode Visual Lab">
+<meta property="og:description" content="2-D Dynamic Programming: Two things change, so the table has rows and columns. 11 NeetCode problems with step-by-step visual walkthroughs.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#0d0f14">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%236b6ef0'/%3E%3Cpath d='M16 9v6M16 15c0 4-7 3-7 8M16 15c0 4 7 3 7 8' fill='none' stroke='white' stroke-width='2.2' stroke-linecap='round'/%3E%3Ccircle cx='16' cy='8' r='2.6' fill='white'/%3E%3Ccircle cx='9' cy='24' r='2.6' fill='white'/%3E%3Ccircle cx='23' cy='24' r='2.6' fill='white'/%3E%3C/svg%3E">
+<link rel="preload" href="../../assets/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/site.css">
+<script>(function(){var t;try{t=localStorage.getItem("lab-theme")}catch(e){}document.documentElement.dataset.theme=(t==="light"||t==="dark")?t:"dark";})();</script>
+</head>
+<body>
+<a class="sr" href="#main">Skip to content</a>
+<header class="nav"><div class="wrap">
+  <a class="brand" href="../../"><svg width="26" height="26" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#6b6ef0"/><path d="M16 9v6M16 15c0 4-7 3-7 8M16 15c0 4 7 3 7 8" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/><circle cx="16" cy="8" r="2.6" fill="#fff"/><circle cx="9" cy="24" r="2.6" fill="#fff"/><circle cx="23" cy="24" r="2.6" fill="#fff"/></svg><span>NeetCode Visual Lab</span></a>
+  <nav class="nav-links" aria-label="Site">
+    <a href="../../#roadmap">Roadmap</a>
+    <a href="../../patterns/">Patterns</a>
+    <a href="../../lab/">Lab</a>
+  </nav>
+  <div class="nav-right">
+    <button class="search-btn" data-search aria-label="Search problems and patterns"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><span class="lbl">Search problems…</span><kbd>/</kbd></button>
+    <button class="icon-btn" data-theme-toggle aria-label="Switch between dark and light"><svg class="only-dark" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><svg class="only-light" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
+  </div>
+</div></header>
+<main id="main">
+
+<div class="wrap">
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../#roadmap">Roadmap</a><span aria-hidden="true">›</span><span>2-D Dynamic Programming</span></nav>
+  <header class="phero">
+    <div><span class="eyebrow">Pattern 14 of 18 · problems #111–121</span>
+      <h1>2-D Dynamic Programming</h1><p class="lead">Two things change, so the table has rows and columns.</p></div>
+    <div class="ring" id="ring" role="img" aria-label="Your progress in this pattern"><div><b>0/11</b><span>solved</span></div></div>
+  </header>
+  <div class="tiles">
+    <section class="tile"><h2>What it is</h2><p>Some sub-questions need two numbers to describe them: a position in each of two strings, a row and a column in a grid, an index and a remaining amount. The table becomes a grid, and each cell is filled from a few neighbouring cells.</p><p>Builds on <a href="../graphs/">Graphs</a> and <a href="../1-d-dp/">1-D Dynamic Programming</a>. Opens the way to <a href="../math-geometry/">Math &amp; Geometry</a>.</p></section>
+    <section class="tile"><h2>Spot it when you see</h2><ul><li>Two strings compared: common subsequence, edit distance, interleaving</li><li>Paths through a grid</li><li>An index plus a budget, capacity or state</li><li>1-D DP where one number is not enough to describe the situation</li></ul></section>
+    <section class="tile"><h2>The key move</h2><p>Define dp[i][j] in words. Find which neighbours (left, up, diagonal) it depends on, and fill the grid in an order where those are ready.</p></section>
+  </div>
+
+  <section class="block" id="problems" style="padding-top:44px">
+    <div class="block-head"><div><span class="eyebrow">Problems</span><h2>11 problems, in roadmap order</h2>
+      <p>Open a problem to read it, try it, and then step through every approach. Solutions stay locked until you type SHOW ME.</p></div></div>
+    <div class="plist"><div class="prow" data-id="111"><span class="dot" aria-hidden="true"></span><span class="num">#111</span>
+<a class="title" href="../../lab/#/p/111">Unique Paths</a><span class="pill medium">Medium</span>
+<span class="apps">7 approaches</span>
+<span class="links"><a href="https://neetcode.io/problems/count-paths" target="_blank" rel="noopener">NeetCode ↗</a><a href="https://leetcode.com/problems/unique-paths/" target="_blank" rel="noopener">LeetCode ↗</a></span></div><div class="prow" data-id="112"><span class="dot" aria-hidden="true"></span><span class="num">#112</span>
+<a class="title" href="../../lab/#/p/112">Longest Common Subsequence</a><span class="pill medium">Medium</span>
+<span class="apps">6 approaches</span>
+<span class="links"><a href="https://neetcode.io/problems/longest-common-subsequence" target="_blank" rel="noopener">NeetCode ↗</a><a href="https://leetcode.com/problems/longest-common-subsequence/" target="_blank" rel="noopener">LeetCode ↗</a></span></div><div class="prow" data-id="113"><span class="dot" aria-hidden="true"></span><span class="num">#113</span>
+<a class="title" href="../../lab/#/p/113">Best Time to Buy And Sell Stock With Cooldown</a><span class="pill medium">Medium</span>
+<span class="apps">7 approaches</span>
+<span class="links"><a href="https://neetcode.io/problems/buy-and-sell-crypto-with-cooldown" target="_blank" rel="noopener">NeetCode ↗</a><a href="https://leetcode.com/problems/best-time-to-buy-and-sell-stock-with-cooldown/" target="_blank" rel="noopener">LeetCode ↗</a></span></div><div class="prow" data-id="114"><span class="dot" aria-hidden="true"></span><span class="num">#114</span>
+<a class="title" href="../../lab/#/p/114">Coin Change II</a><span class="pill medium">Medium</span>
+<span class="apps">6 approaches</span>
+<span class="links"><a href="https://neetcode.io/problems/coin-change-ii" target="_blank" rel="noopener">NeetCode ↗</a><a href="https://leetcode.com/problems/coin-change-ii/" target="_blank" rel="noopener">LeetCode ↗</a></span></div><div class="prow" data-id="115"><span class="dot" aria-hidden="true"></span><span class="num">#115</span>
+<a class="title" href="../../lab/#/p/115">Target Sum</a><span class="pill medium">Medium</span>
+<span class="apps">6 approaches</span>
+<span class="links"><a href="https://neetcode.io/problems/target-sum" target="_blank" rel="noopener">NeetCode ↗</a><a href="https://leetcode.com/problems/target-sum/" target="_blank" rel="noopener">LeetCode ↗</a></span></div><div class="prow" data-id="116"><span class="dot" aria-hidden="true"></span><span class="num">#116</span>
+<a class="title" href="../../lab/#/p/116">Interleaving String</a><span class="pill medium">Medium</span>
+<span class="apps">7 approaches</span>
+<span class="links"><a href="https://neetcode.io/problems/interleaving-string" target="_blank" rel="noopener">NeetCode ↗</a><a href="https://leetcode.com/problems/interleaving-string/" target="_blank" rel="noopener">LeetCode ↗</a></span></div><div class="prow" data-id="117"><span class="dot" aria-hidden="true"></span><span class="num">#117</span>
+<a class="title" href="../../lab/#/p/117">Longest Increasing Path In a Matrix</a><span class="pill hard">Hard</span>
+<span class="apps">5 approaches</span>
+<span class="links"><a href="https://neetcode.io/problems/longest-increasing-path-in-matrix" target="_blank" rel="noopener">NeetCode ↗</a><a href="https://leetcode.com/problems/longest-increasing-path-in-a-matrix/" target="_blank" rel="noopener">LeetCode ↗</a></span></div><div class="prow" data-id="118"><span class="dot" aria-hidden="true"></span><span class="num">#118</span>
+<a class="title" href="../../lab/#/p/118">Distinct Subsequences</a><span class="pill hard">Hard</span>
+<span class="apps">5 approaches</span>
+<span class="links"><a href="https://neetcode.io/problems/count-subsequences" target="_blank" rel="noopener">NeetCode ↗</a><a href="https://leetcode.com/problems/distinct-subsequences/" target="_blank" rel="noopener">LeetCode ↗</a></span></div><div class="prow" data-id="119"><span class="dot" aria-hidden="true"></span><span class="num">#119</span>
+<a class="title" href="../../lab/#/p/119">Edit Distance</a><span class="pill medium">Medium</span>
+<span class="apps">6 approaches</span>
+<span class="links"><a href="https://neetcode.io/problems/edit-distance" target="_blank" rel="noopener">NeetCode ↗</a><a href="https://leetcode.com/problems/edit-distance/" target="_blank" rel="noopener">LeetCode ↗</a></span></div><div class="prow" data-id="120"><span class="dot" aria-hidden="true"></span><span class="num">#120</span>
+<a class="title" href="../../lab/#/p/120">Burst Balloons</a><span class="pill hard">Hard</span>
+<span class="apps">4 approaches</span>
+<span class="links"><a href="https://neetcode.io/problems/burst-balloons" target="_blank" rel="noopener">NeetCode ↗</a><a href="https://leetcode.com/problems/burst-balloons/" target="_blank" rel="noopener">LeetCode ↗</a></span></div><div class="prow" data-id="121"><span class="dot" aria-hidden="true"></span><span class="num">#121</span>
+<a class="title" href="../../lab/#/p/121">Regular Expression Matching</a><span class="pill hard">Hard</span>
+<span class="apps">6 approaches</span>
+<span class="links"><a href="https://neetcode.io/problems/regular-expression-matching" target="_blank" rel="noopener">NeetCode ↗</a><a href="https://leetcode.com/problems/regular-expression-matching/" target="_blank" rel="noopener">LeetCode ↗</a></span></div></div>
+  </section>
+
+  <section class="block playbook" id="playbook" style="padding-top:44px">
+    <div class="block-head"><div><span class="eyebrow">From your notes</span><h2>Interview playbook</h2>
+      <p>The full pattern guide: how to recognise it, the core techniques with Python templates, trade-offs, and the questions interviewers ask. Each part opens when you click it.</p></div></div>
+    <div class="callout"><p>💡 This page builds on the 1-D DP playbook (13-1-d-dp/_pattern.md). The basics live there and are not repeated here: what DP is, the 5-step recipe (technique 2), memoization vs tabulation vs rolling variables and the recursion-depth measurements (technique 3), states × work complexity counting (technique 4), the knapsack loop-direction rules (technique 7) and greedy counterexamples (technique 13). Re-read those first if any of them feel shaky. 2-D DP is the same recipe with a state of two (or three) numbers, so this page is about what changes: choosing the second dimension, the shapes of the big families, the order you fill the table, how to shrink it, and how to read answers back out of it. Spoilers: several generic templates are, line for line, the answer to one of the 11 problems (#111 to #121). Every such piece of code sits in a collapsed toggle whose title starts with 🛑 and names the problem: counting grid paths (#111), a one-table summary of the two-string recurrences (#112, #116, #118, #119), longest common subsequence (#112), counting subsets for a sign assignment (#115), memoized DFS on an increasing grid (#117), edit distance (#119), the &quot;last balloon&quot; idea (#120), and wildcard matching (close to #121). Everything else uses problems that are NOT in the 150 and is safe to read before you start.</p>
+</div>
+    <div class="prose"><details>
+<summary><b>🔍 How to recognize it (signals in the problem statement)</b></summary>
+
+<p><strong>Glossary (new terms on this page; the 1-D page defines state, recurrence, memo, tabulation):</strong></p>
+<ul>
+<li><strong>2-D DP</strong>: the state is two numbers, so the answers live in a table <code>dp[i][j]</code> (a list of lists in Python). <strong>3-D DP</strong>: three numbers, <code>dp[i][j][k]</code>.</li>
+<li><strong>Dimension</strong>: one number in the state. Each dimension multiplies the number of states (and usually the time) by its range.</li>
+<li><strong>Prefix pair</strong>: the state &quot;<code>a[:i]</code> and <code>b[:j]</code>&quot;, the first <code>i</code> characters of one string and the first <code>j</code> of the other. The workhorse of two-string DP.</li>
+<li><strong>Interval (range) state</strong>: <code>dp[i][j]</code> = the answer for the piece <code>a[i..j]</code> (both ends included, or half-open, say which).</li>
+<li><strong>Dependency</strong>: cell X <strong>depends on</strong> cell Y if X&#39;s formula reads Y. Drawing these as arrows shows a legal fill order.</li>
+<li><strong>Fill order (iteration order)</strong>: the order of the loops that fill the table. Legal when every cell is filled after every cell it depends on.</li>
+<li><strong>Rolling rows</strong>: keeping only the one or two rows of the table that the next row still needs.</li>
+<li><strong>Diagonal cell</strong>: <code>dp[i - 1][j - 1]</code>, the cell up and to the left.</li>
+<li><strong>State machine DP</strong>: per position, a few named states (&quot;holding a share&quot;, &quot;resting&quot;) with rules for moving between them; the second dimension is the state name.</li>
+<li><strong>DAG</strong> (directed acyclic graph): arrows with no cycle. Every DP is a DAG of states; on a grid with &quot;strictly increasing&quot; moves the grid itself is a DAG.</li>
+<li><strong>Topological order</strong>: an order of a DAG&#39;s vertices where every arrow goes forward. A legal fill order is exactly a topological order of the dependency arrows.</li>
+<li><strong>Reconstruction</strong>: rebuilding the actual choices (the path, the common string, the edit operations) from a filled table, not just the number.</li>
+</ul>
+<p><strong>Why a second dimension? One question decides it:</strong> &quot;after I have processed some of the input, what else must I remember to finish optimally?&quot; If the honest answer is &quot;only where I am in one sequence&quot;, it&#39;s 1-D. If it is two things, it&#39;s 2-D:</p>
+<table>
+<thead>
+<tr>
+<th>What the future depends on</th>
+<th>State</th>
+<th>Family</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Where I am in a grid (row and column)</td>
+<td><code>(r, c)</code></td>
+<td>Grid paths</td>
+</tr>
+<tr>
+<td>How far I am in string A <strong>and</strong> in string B</td>
+<td><code>(i, j)</code></td>
+<td>Two sequences</td>
+</tr>
+<tr>
+<td>Which items I&#39;ve considered <strong>and</strong> how much capacity is left</td>
+<td><code>(i, cap)</code></td>
+<td>Knapsack</td>
+</tr>
+<tr>
+<td>Which contiguous piece <code>[i, j]</code> is still unsolved</td>
+<td><code>(i, j)</code></td>
+<td>Interval DP</td>
+</tr>
+<tr>
+<td>Which day it is <strong>and</strong> my status (holding, resting, transactions used)</td>
+<td><code>(day, status)</code></td>
+<td>State machine</td>
+</tr>
+<tr>
+<td>Where I am <strong>and</strong> how many moves or operations are left</td>
+<td><code>(r, c, k)</code> or <code>(i, k)</code></td>
+<td>Budgeted DP (often 3-D)</td>
+</tr>
+<tr>
+<td>How far I am in the text <strong>and</strong> in the pattern</td>
+<td><code>(i, j)</code></td>
+<td>Pattern matching</td>
+</tr>
+</tbody></table>
+<p><strong>Signals in the statement:</strong></p>
+<ul>
+<li><strong>Two strings or two arrays</strong> compared with each other: &quot;common&quot;, &quot;subsequence of both&quot;, &quot;transform one into the other&quot;, &quot;minimum deletions / insertions to make equal&quot;, &quot;interleave&quot;, &quot;match a pattern&quot;. Almost always a prefix-pair table <code>(len(a) + 1) × (len(b) + 1)</code>.</li>
+<li><strong>A grid</strong> with moves only <strong>right/down</strong> (or any moves that can never come back): count paths, cheapest path, largest square. Moves in all four directions are fine too <strong>if</strong> a rule (strictly increasing values, a step budget) makes cycles impossible.</li>
+<li><strong>Items with a capacity or a target</strong> (&quot;at most <code>W</code>&quot;, &quot;exactly <code>T</code>&quot;, &quot;with at most <code>m</code> zeros and <code>n</code> ones&quot;). The 1-D page shows the knapsack table; here the table is the main object.</li>
+<li><strong>&quot;Merge&quot;, &quot;burst&quot;, &quot;cut&quot;, &quot;remove&quot;, &quot;multiply in some order&quot;, &quot;triangulate&quot;, &quot;the cost depends on neighbors&quot;</strong> on a sequence, and <code>n ≤ 500</code>: interval DP, <code>O(n³)</code>.</li>
+<li><strong>&quot;At most k transactions / k operations / exactly k groups&quot;</strong>: add <code>k</code> as a dimension.</li>
+<li><strong>Cooldown, fee, holding, a mode or color that constrains the next step</strong>: state machine.</li>
+<li><strong>Constraints</strong>: two lengths up to 1000 each means <code>10^6</code> cells, the classic <code>O(m · n)</code> two-string budget. <code>n ≤ 200</code> to <code>500</code> often means <code>O(n³)</code> interval DP. A grid up to <code>200 × 200</code> with &quot;all four directions&quot; and a monotone rule means memoized DFS.</li>
+</ul>
+<p><strong>Signals it is NOT (plain) 2-D DP:</strong></p>
+<ul>
+<li>Moves in all four directions with <strong>no</strong> rule that forbids cycles (shortest path in a maze, minimum effort path): that is a graph problem (BFS, Dijkstra; Advanced Graphs pattern), because the &quot;dependencies&quot; have cycles.</li>
+<li>The state would need a <strong>set</strong> of used things (which cells visited, which people assigned): bitmask DP, only for about 20 elements.</li>
+<li>The second number has a huge range (a capacity of <code>10^9</code>): you can&#39;t index a table by it; look for a different state (DP over values instead of weights, or a dict of reachable states only).</li>
+<li>Two strings, but you only need <strong>exact</strong> matches of one in the other: string algorithms (KMP, rolling hash) are <code>O(m + n)</code>, not <code>O(m · n)</code>.</li>
+</ul>
+<p><strong>The 10-second mental check:</strong> &quot;If I knew the answer for every pair of smaller prefixes (or every smaller cell, or every shorter interval), could I get this one with a few choices?&quot; Then name the two indices in one sentence, and draw the arrows.</p>
+</details>
+
+<details>
+<summary><b>🧰 Core techniques &amp; Python templates</b></summary>
+
+<p>Every Python block on this page is copied verbatim into <code>_pattern_test.py</code> and checked against brute force (all paths, all subsequences, all orders, all subsets) on thousands of small random inputs.</p>
+<details>
+<summary>1. The shared imports and the table-creation pitfall</summary>
+
+<p>All blocks on this page share these imports. The second function is the most common Python bug in 2-D DP:</p>
+<pre><code><span class="hljs-keyword">import</span> random
+<span class="hljs-keyword">import</span> sys
+<span class="hljs-keyword">from</span> functools <span class="hljs-keyword">import</span> cache
+<span class="hljs-keyword">from</span> itertools <span class="hljs-keyword">import</span> accumulate
+<span class="hljs-keyword">from</span> math <span class="hljs-keyword">import</span> comb
+<span class="hljs-keyword">from</span> typing <span class="hljs-keyword">import</span> <span class="hljs-type">Sequence</span>
+
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">make_table</span>(<span class="hljs-params">rows: <span class="hljs-built_in">int</span>, cols: <span class="hljs-built_in">int</span>, fill=<span class="hljs-number">0</span></span>) -&gt; <span class="hljs-built_in">list</span>[<span class="hljs-built_in">list</span>]:
+    <span class="hljs-string">&quot;&quot;&quot;A rows x cols table where every row is its OWN list. O(rows * cols).&quot;&quot;&quot;</span>
+    <span class="hljs-keyword">return</span> [[fill] * cols <span class="hljs-keyword">for</span> _ <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(rows)]
+
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">aliasing_demo</span>() -&gt; <span class="hljs-built_in">tuple</span>[<span class="hljs-built_in">list</span>[<span class="hljs-built_in">list</span>[<span class="hljs-built_in">int</span>]], <span class="hljs-built_in">list</span>[<span class="hljs-built_in">list</span>[<span class="hljs-built_in">int</span>]]]:
+    <span class="hljs-string">&quot;&quot;&quot;Why [[0] * cols] * rows is wrong: the outer * copies the REFERENCE, so all rows are one list.&quot;&quot;&quot;</span>
+    bad = [[<span class="hljs-number">0</span>] * <span class="hljs-number">3</span>] * <span class="hljs-number">2</span>           <span class="hljs-comment"># two references to the same row object</span>
+    good = make_table(<span class="hljs-number">2</span>, <span class="hljs-number">3</span>)
+    bad[<span class="hljs-number">0</span>][<span class="hljs-number">0</span>] = <span class="hljs-number">7</span>                 <span class="hljs-comment"># also &quot;changes&quot; bad[1][0]: it&#x27;s the same list</span>
+    good[<span class="hljs-number">0</span>][<span class="hljs-number">0</span>] = <span class="hljs-number">7</span>
+    <span class="hljs-keyword">return</span> bad, good              <span class="hljs-comment"># bad == [[7, 0, 0], [7, 0, 0]], good == [[7, 0, 0], [0, 0, 0]]</span></code></pre>
+<p><strong>Why the inner <code>[0] * cols</code> is fine but the outer <code>* rows</code> is not:</strong> <code>*</code> on a list repeats references. Repeating a reference to the immutable int <code>0</code> is harmless (you replace it, you never change it). Repeating a reference to a row list means every &quot;row&quot; is the same object. <code>bad[0] is bad[1]</code> is <code>True</code>. The bug is silent: no error, just wrong numbers. Same trap with <code>[[]] * n</code> and <code>dict.fromkeys(keys, [])</code>.</p>
+<p><strong>3-D tables:</strong> <code>[[[0] * K for _ in range(n)] for _ in range(m)]</code>. Only the innermost level may use <code>*</code>.</p>
+</details>
+
+<details>
+<summary>2. Dependency arrows and fill order (draw this before coding)</summary>
+
+<p>Write the recurrence, then draw, for one cell X, the cells it reads. A fill order is legal when every arrow points to a cell already filled. Five shapes cover almost everything:</p>
+<pre><code>(a) Grid / two sequences: X reads up (U), left (L), diagonal (D)
+
+        D   U          fill: rows top to bottom, each row left to right
+          \ |          (column by column, or anti-diagonal by anti-diagonal, also work)
+        L - X
+
+(b) Knapsack: X = dp[i][c] reads row i-1 only, straight up (B) and up-left by w (A)
+
+  row i-1:   . . A . . . B .        A = dp[i-1][c-w],  B = dp[i-1][c]
+                  \      |
+  row i:     . . . . . . X .        fill: row by row; inside a 2-D row any order works
+                                    (in ONE row: downward for 0/1, upward for unbounded)
+
+(c) Interval: X = dp[i][j] reads its own row to the left (dp[i][k], k &lt; j)
+              and its own column below (dp[k][j], k &gt; i)
+
+   i\j  0 1 2 3 4
+   0    . . . . X  &lt;- the answer dp[0][n-1] is the LAST cell filled
+   1      . . . ^
+   2        . . |       fill by LENGTH (j - i = 1, 2, 3, ...)
+   3          . |       or i from n-1 DOWN to 0, and j from i+1 UP to n-1
+   4            .       (only the upper triangle i &lt;= j is used)
+
+(d) State machine: each status on day t reads statuses on day t-1
+
+   day t-1:  [hold]   [free]
+               |    \ /   |
+   day t:    [hold]   [free]       fill: day by day
+
+(e) Reversed grid (dungeon-style): X reads right (R) and down (W)
+
+        X - R          fill: rows bottom to top, each row right to left
+        |
+        W</code></pre>
+<p><strong>Reading the pictures:</strong></p>
+<ul>
+<li>(a) Cell <code>(i, j)</code> reads <code>(i - 1, j)</code>, <code>(i, j - 1)</code>, <code>(i - 1, j - 1)</code>. Row-major order (rows top to bottom, each row left to right) works; so does column-major; so does anti-diagonal order (all cells with the same <code>i + j</code>, useful for parallel code).</li>
+<li>(b) Row <code>i</code> reads only row <code>i - 1</code>. Any order inside a row is legal in the 2-D table; when you squash it to one row, the direction suddenly matters (1-D page, technique 7).</li>
+<li>(c) Interval <code>[i, j]</code> reads shorter intervals inside it. Row-major is <strong>illegal</strong> here (it would read <code>dp[k][j]</code> for <code>k &gt; i</code> before those rows exist). Legal: by increasing length, or rows from the bottom up with <code>j</code> increasing.</li>
+<li>(d) Each day reads only the previous day: a few variables, updated together.</li>
+<li>(e) When the answer at a cell depends on the <strong>future</strong> (what lies to the right and below), fill from the end backwards. Getting the direction right is often the whole problem (technique 3, Dungeon Game).</li>
+</ul>
+<p><strong>Top-down picks the order for you.</strong> If the arrows are messy (interval DP, DFS on a grid with a monotone rule), memoized recursion is the safest first draft. Section 🐍 shows its cost in Python.</p>
+</details>
+
+<details>
+<summary>3. Family A: grid path DP (min/max cost, count, largest shape)</summary>
+
+<p><strong>Shape:</strong> <code>dp[r][c]</code> = the answer for paths that end at cell <code>(r, c)</code> (or start there, for the reversed version). Moves only right and down, so <code>(r, c)</code> is reached from <code>(r - 1, c)</code> or <code>(r, c - 1)</code>. Combine with <code>min</code> (cheapest), <code>max</code> (most valuable), <code>+</code> (count).</p>
+<p><strong>Example not in the 150: Minimum Path Sum (LC 64).</strong> Non-negative numbers in an <code>m × n</code> grid; go from top-left to bottom-right moving only right or down; minimize the sum of the cells visited.</p>
+<pre><code><span class="hljs-keyword">def</span> <span class="hljs-title function_">min_path_sum</span>(<span class="hljs-params">grid: <span class="hljs-built_in">list</span>[<span class="hljs-built_in">list</span>[<span class="hljs-built_in">int</span>]]</span>) -&gt; <span class="hljs-built_in">int</span>:
+    <span class="hljs-string">&quot;&quot;&quot;LC 64. dp[r][c] = cheapest path sum from (0, 0) to (r, c), moving right/down.
+    O(m * n) time and space.&quot;&quot;&quot;</span>
+    m, n = <span class="hljs-built_in">len</span>(grid), <span class="hljs-built_in">len</span>(grid[<span class="hljs-number">0</span>])
+    dp = [[<span class="hljs-number">0</span>] * n <span class="hljs-keyword">for</span> _ <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(m)]
+    <span class="hljs-keyword">for</span> r <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(m):
+        <span class="hljs-keyword">for</span> c <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(n):
+            <span class="hljs-keyword">if</span> r == <span class="hljs-number">0</span> <span class="hljs-keyword">and</span> c == <span class="hljs-number">0</span>:
+                dp[r][c] = grid[<span class="hljs-number">0</span>][<span class="hljs-number">0</span>]
+            <span class="hljs-keyword">elif</span> r == <span class="hljs-number">0</span>:
+                dp[r][c] = dp[r][c - <span class="hljs-number">1</span>] + grid[r][c]          <span class="hljs-comment"># first row: only from the left</span>
+            <span class="hljs-keyword">elif</span> c == <span class="hljs-number">0</span>:
+                dp[r][c] = dp[r - <span class="hljs-number">1</span>][c] + grid[r][c]          <span class="hljs-comment"># first column: only from above</span>
+            <span class="hljs-keyword">else</span>:
+                dp[r][c] = <span class="hljs-built_in">min</span>(dp[r - <span class="hljs-number">1</span>][c], dp[r][c - <span class="hljs-number">1</span>]) + grid[r][c]
+    <span class="hljs-keyword">return</span> dp[m - <span class="hljs-number">1</span>][n - <span class="hljs-number">1</span>]
+
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">min_path_sum_one_row</span>(<span class="hljs-params">grid: <span class="hljs-built_in">list</span>[<span class="hljs-built_in">list</span>[<span class="hljs-built_in">int</span>]]</span>) -&gt; <span class="hljs-built_in">int</span>:
+    <span class="hljs-string">&quot;&quot;&quot;Same answer, O(n) space. While row r is being filled, row[c] still holds dp[r-1][c]
+    (the cell ABOVE) until it is overwritten, and row[c-1] already holds dp[r][c-1] (LEFT).&quot;&quot;&quot;</span>
+    INF = <span class="hljs-built_in">float</span>(<span class="hljs-string">&quot;inf&quot;</span>)
+    n = <span class="hljs-built_in">len</span>(grid[<span class="hljs-number">0</span>])
+    row = [INF] * n
+    row[<span class="hljs-number">0</span>] = <span class="hljs-number">0</span>                                    <span class="hljs-comment"># a virtual 0 &quot;above&quot; the start cell</span>
+    <span class="hljs-keyword">for</span> r <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(<span class="hljs-built_in">len</span>(grid)):
+        <span class="hljs-keyword">for</span> c <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(n):
+            left = row[c - <span class="hljs-number">1</span>] <span class="hljs-keyword">if</span> c &gt; <span class="hljs-number">0</span> <span class="hljs-keyword">else</span> INF
+            row[c] = <span class="hljs-built_in">min</span>(row[c], left) + grid[r][c]   <span class="hljs-comment"># min(above, left) + this cell</span>
+    <span class="hljs-keyword">return</span> row[-<span class="hljs-number">1</span>]</code></pre>
+<p><strong>Walkthrough</strong> on <code>[[1, 3, 1], [1, 5, 1], [4, 2, 1]]</code> (answer 7, the path 1 → 3 → 1 → 1 → 1):</p>
+<table>
+<thead>
+<tr>
+<th>r \ c</th>
+<th>0</th>
+<th>1</th>
+<th>2</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>0</td>
+<td>1</td>
+<td>1 + 3 = 4</td>
+<td>4 + 1 = 5</td>
+</tr>
+<tr>
+<td>1</td>
+<td>1 + 1 = 2</td>
+<td>min(4, 2) + 5 = 7</td>
+<td>min(5, 7) + 1 = 6</td>
+</tr>
+<tr>
+<td>2</td>
+<td>2 + 4 = 6</td>
+<td>min(7, 6) + 2 = 8</td>
+<td>min(6, 8) + 1 = <strong>7</strong></td>
+</tr>
+</tbody></table>
+<p>With one row, the list after each grid row is <code>[1, 4, 5]</code>, then <code>[2, 7, 6]</code>, then <code>[6, 8, 7]</code>: exactly the table&#39;s rows, one at a time.</p>
+<p><strong>Padding instead of special cases:</strong> add an extra row and column of &quot;impossible&quot; values (infinity for a min, 0 for a count) so the first row and column need no <code>if</code>. Used in several templates below.</p>
+<p><strong>Direction matters: Dungeon Game (LC 174, Hard, not in the 150).</strong> A knight walks right/down from top-left to bottom-right; each cell adds or removes health; health must stay at least 1 at every moment. Find the least starting health. Filling forward fails: at a cell you would need to know <strong>two</strong> numbers about the path so far (current health and the lowest point so far), and the best path for one is not the best for the other. Filling <strong>backward</strong> needs one number: &quot;the least health I need when I step onto this cell to survive the rest&quot;.</p>
+<pre><code><span class="hljs-keyword">def</span> <span class="hljs-title function_">calculate_minimum_hp</span>(<span class="hljs-params">dungeon: <span class="hljs-built_in">list</span>[<span class="hljs-built_in">list</span>[<span class="hljs-built_in">int</span>]]</span>) -&gt; <span class="hljs-built_in">int</span>:
+    <span class="hljs-string">&quot;&quot;&quot;LC 174. need[r][c] = least health when ENTERING (r, c) to reach the end alive (health &gt;= 1).
+    It depends on the cells to the right and below, so fill from the bottom-right corner.
+    O(m * n) time and space.&quot;&quot;&quot;</span>
+    m, n = <span class="hljs-built_in">len</span>(dungeon), <span class="hljs-built_in">len</span>(dungeon[<span class="hljs-number">0</span>])
+    INF = <span class="hljs-built_in">float</span>(<span class="hljs-string">&quot;inf&quot;</span>)
+    need = [[INF] * (n + <span class="hljs-number">1</span>) <span class="hljs-keyword">for</span> _ <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(m + <span class="hljs-number">1</span>)]   <span class="hljs-comment"># padding: an &quot;impossible&quot; row and column</span>
+    need[m][n - <span class="hljs-number">1</span>] = need[m - <span class="hljs-number">1</span>][n] = <span class="hljs-number">1</span>               <span class="hljs-comment"># after the last cell you just need to be alive</span>
+    <span class="hljs-keyword">for</span> r <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(m - <span class="hljs-number">1</span>, -<span class="hljs-number">1</span>, -<span class="hljs-number">1</span>):
+        <span class="hljs-keyword">for</span> c <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(n - <span class="hljs-number">1</span>, -<span class="hljs-number">1</span>, -<span class="hljs-number">1</span>):
+            cheaper_next = <span class="hljs-built_in">min</span>(need[r + <span class="hljs-number">1</span>][c], need[r][c + <span class="hljs-number">1</span>])
+            need[r][c] = <span class="hljs-built_in">max</span>(<span class="hljs-number">1</span>, cheaper_next - dungeon[r][c])   <span class="hljs-comment"># a big potion can&#x27;t push below 1</span>
+    <span class="hljs-keyword">return</span> need[<span class="hljs-number">0</span>][<span class="hljs-number">0</span>]</code></pre>
+<p><strong>The lesson to say out loud:</strong> &quot;If going forward needs more than one number per cell, try defining the state from the end.&quot; Same idea as suffix states on the 1-D page.</p>
+<details>
+<summary>🛑 Spoiler for #111 (Unique Paths): counting grid paths</summary>
+
+<blockquote>
+<p>🛑 <b>These functions solve #111 Unique Paths</b> (pass a grid with no walls, or use the formula). The first one is LC 63 Unique Paths II. Solve #111 first if you want to find it yourself.</p>
+</blockquote>
+<p><strong>Idea:</strong> every path into <code>(r, c)</code> arrives from above or from the left, and those two groups don&#39;t overlap, so the counts add. A wall cell has 0 paths.</p>
+<pre><code><span class="hljs-keyword">def</span> <span class="hljs-title function_">count_paths_with_walls</span>(<span class="hljs-params">grid: <span class="hljs-built_in">list</span>[<span class="hljs-built_in">list</span>[<span class="hljs-built_in">int</span>]]</span>) -&gt; <span class="hljs-built_in">int</span>:
+    <span class="hljs-string">&quot;&quot;&quot;LC 63. grid[r][c] == 1 is a wall. Number of right/down paths from top-left to
+    bottom-right. O(m * n) time, O(n) space.&quot;&quot;&quot;</span>
+    n = <span class="hljs-built_in">len</span>(grid[<span class="hljs-number">0</span>])
+    ways = [<span class="hljs-number">0</span>] * n
+    ways[<span class="hljs-number">0</span>] = <span class="hljs-number">1</span>                                   <span class="hljs-comment"># one way to &quot;be&quot; at the start (if it&#x27;s not a wall)</span>
+    <span class="hljs-keyword">for</span> row <span class="hljs-keyword">in</span> grid:
+        <span class="hljs-keyword">for</span> c <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(n):
+            <span class="hljs-keyword">if</span> row[c] == <span class="hljs-number">1</span>:
+                ways[c] = <span class="hljs-number">0</span>                       <span class="hljs-comment"># nobody passes through a wall</span>
+            <span class="hljs-keyword">elif</span> c &gt; <span class="hljs-number">0</span>:
+                ways[c] += ways[c - <span class="hljs-number">1</span>]            <span class="hljs-comment"># old ways[c] = from above, ways[c-1] = from the left</span>
+    <span class="hljs-keyword">return</span> ways[-<span class="hljs-number">1</span>]
+
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">count_paths_formula</span>(<span class="hljs-params">m: <span class="hljs-built_in">int</span>, n: <span class="hljs-built_in">int</span></span>) -&gt; <span class="hljs-built_in">int</span>:
+    <span class="hljs-string">&quot;&quot;&quot;No walls: every path is m-1 downs and n-1 rights in some order. C(m+n-2, m-1).
+    math.comb is exact (Python ints) and takes O(min(m, n)) multiplications.&quot;&quot;&quot;</span>
+    <span class="hljs-keyword">return</span> comb(m + n - <span class="hljs-number">2</span>, m - <span class="hljs-number">1</span>)</code></pre>
+</details>
+
+</details>
+
+<details>
+<summary>4. Space optimization: full table → two rows → one row → one row plus a diagonal variable</summary>
+
+<p><strong>Step 1, two rows.</strong> If row <code>i</code> reads only row <code>i - 1</code>, keep <code>prev</code> and <code>cur</code>; at the end of each row, <code>prev = cur</code> (then make a new <code>cur</code>, or swap the two lists). Space <code>O(n)</code> instead of <code>O(m · n)</code>. Always correct; the safest optimization.</p>
+<p><strong>Step 2, one row.</strong> Overwrite in place. Before cell <code>j</code> is written, <code>row[j]</code> holds the old value (row <code>i - 1</code>, &quot;above&quot;) and <code>row[j - 1]</code> holds the new value (row <code>i</code>, &quot;left&quot;) when you go left to right. That is exactly what grid DP needs (technique 3).</p>
+<p><strong>Step 3, the diagonal.</strong> If the cell also reads the up-left cell <code>dp[i - 1][j - 1]</code>, one row going left to right has already overwritten it. Fix: save it in a variable <code>diag</code> before overwriting <code>row[j]</code>.</p>
+<p><strong>Example not in the 150: Maximal Square (LC 221).</strong> In a 0/1 matrix, find the area of the largest square of 1s. <code>dp[r][c]</code> = side of the largest all-1 square whose <strong>bottom-right</strong> corner is <code>(r, c)</code>. It is <code>1 + min(above, left, diagonal)</code> when the cell is 1: the square can grow only as far as all three neighbors allow.</p>
+<pre><code><span class="hljs-keyword">def</span> <span class="hljs-title function_">maximal_square</span>(<span class="hljs-params">matrix: <span class="hljs-built_in">list</span>[<span class="hljs-built_in">list</span>[<span class="hljs-built_in">str</span>]]</span>) -&gt; <span class="hljs-built_in">int</span>:
+    <span class="hljs-string">&quot;&quot;&quot;LC 221. dp[r][c] = side of the biggest all-&#x27;1&#x27; square with bottom-right corner at cell
+    (r-1, c-1) of the matrix (dp is padded with a zero row and column). O(m * n) time and space.&quot;&quot;&quot;</span>
+    m, n = <span class="hljs-built_in">len</span>(matrix), <span class="hljs-built_in">len</span>(matrix[<span class="hljs-number">0</span>])
+    dp = [[<span class="hljs-number">0</span>] * (n + <span class="hljs-number">1</span>) <span class="hljs-keyword">for</span> _ <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(m + <span class="hljs-number">1</span>)]
+    best = <span class="hljs-number">0</span>
+    <span class="hljs-keyword">for</span> r <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(<span class="hljs-number">1</span>, m + <span class="hljs-number">1</span>):
+        <span class="hljs-keyword">for</span> c <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(<span class="hljs-number">1</span>, n + <span class="hljs-number">1</span>):
+            <span class="hljs-keyword">if</span> matrix[r - <span class="hljs-number">1</span>][c - <span class="hljs-number">1</span>] == <span class="hljs-string">&quot;1&quot;</span>:
+                dp[r][c] = <span class="hljs-number">1</span> + <span class="hljs-built_in">min</span>(dp[r - <span class="hljs-number">1</span>][c], dp[r][c - <span class="hljs-number">1</span>], dp[r - <span class="hljs-number">1</span>][c - <span class="hljs-number">1</span>])
+                best = <span class="hljs-built_in">max</span>(best, dp[r][c])
+    <span class="hljs-keyword">return</span> best * best
+
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">maximal_square_one_row</span>(<span class="hljs-params">matrix: <span class="hljs-built_in">list</span>[<span class="hljs-built_in">list</span>[<span class="hljs-built_in">str</span>]]</span>) -&gt; <span class="hljs-built_in">int</span>:
+    <span class="hljs-string">&quot;&quot;&quot;Same, O(n) space: one row plus the saved diagonal.&quot;&quot;&quot;</span>
+    n = <span class="hljs-built_in">len</span>(matrix[<span class="hljs-number">0</span>])
+    row = [<span class="hljs-number">0</span>] * (n + <span class="hljs-number">1</span>)              <span class="hljs-comment"># row[c]: dp[r-1][c] before it is overwritten, dp[r][c] after</span>
+    best = <span class="hljs-number">0</span>
+    <span class="hljs-keyword">for</span> r <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(<span class="hljs-number">1</span>, <span class="hljs-built_in">len</span>(matrix) + <span class="hljs-number">1</span>):
+        diag = <span class="hljs-number">0</span>                     <span class="hljs-comment"># dp[r-1][0] is padding: 0</span>
+        <span class="hljs-keyword">for</span> c <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(<span class="hljs-number">1</span>, n + <span class="hljs-number">1</span>):
+            above = row[c]           <span class="hljs-comment"># dp[r-1][c], about to be overwritten</span>
+            <span class="hljs-keyword">if</span> matrix[r - <span class="hljs-number">1</span>][c - <span class="hljs-number">1</span>] == <span class="hljs-string">&quot;1&quot;</span>:
+                row[c] = <span class="hljs-number">1</span> + <span class="hljs-built_in">min</span>(above, row[c - <span class="hljs-number">1</span>], diag)   <span class="hljs-comment"># above, left (new), diagonal (saved)</span>
+                best = <span class="hljs-built_in">max</span>(best, row[c])
+            <span class="hljs-keyword">else</span>:
+                row[c] = <span class="hljs-number">0</span>
+            diag = above             <span class="hljs-comment"># for the next column, this old value is the diagonal</span>
+    <span class="hljs-keyword">return</span> best * best</code></pre>
+<p><strong>Alternative to the diagonal variable: reverse the loop.</strong> If a cell reads only <code>dp[i - 1][j - 1]</code> and <code>dp[i - 1][j]</code> (above and diagonal, both from the old row) but not the new left cell, go <strong>right to left</strong>: <code>row[j - 1]</code> is still old when <code>row[j]</code> reads it. Technique 5 uses this for longest common substring. If a cell needs the <strong>new</strong> left value <strong>and</strong> the <strong>old</strong> diagonal, use the variable.</p>
+<p><strong>When you can NOT roll the table:</strong></p>
+<table>
+<thead>
+<tr>
+<th>Situation</th>
+<th>Why</th>
+<th>What to do</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Interval DP (<code>dp[i][j]</code> reads whole row <code>i</code> and whole column <code>j</code>)</td>
+<td>Any earlier interval may be needed later</td>
+<td>Keep <code>O(n²)</code></td>
+</tr>
+<tr>
+<td>You must rebuild the answer (the path, the string, the edits)</td>
+<td>Rolling throws away the cells you&#39;d walk back through</td>
+<td>Keep the table, or store compact choice bits, or Hirschberg (name-drop: divide and conquer gives <code>O(n)</code> space for two-string reconstruction at about twice the time)</td>
+</tr>
+<tr>
+<td>A row reads a row more than one step back (<code>dp[i - 2]</code>)</td>
+<td>Two rows aren&#39;t enough</td>
+<td>Keep <code>k + 1</code> rows for a look-back of <code>k</code></td>
+</tr>
+<tr>
+<td>Memoized DFS on a grid (technique 9)</td>
+<td>No row order exists; cells are visited in data order</td>
+<td>Keep the <code>m × n</code> memo</td>
+</tr>
+<tr>
+<td>Dependencies go both ways inside one row (a cell reads the new left <strong>and</strong> the new right)</td>
+<td>No in-place order works</td>
+<td>Two rows, or rethink the state</td>
+</tr>
+</tbody></table>
+<p><strong>Which dimension to keep:</strong> roll over the <strong>longer</strong> dimension and keep the shorter one as the row: <code>O(min(m, n))</code> space. For two strings, swap them first if <code>len(b) &gt; len(a)</code> (only when the problem is symmetric in the two strings).</p>
+<p><strong>Interview order:</strong> write the full table first, test it, then say &quot;each row only reads the previous row, so I can keep one row plus a diagonal variable&quot; and optimize if asked. Rolling first makes bugs hard to see.</p>
+</details>
+
+<details>
+<summary>5. Family B: two sequences (prefix-pair DP)</summary>
+
+<p><strong>Shape:</strong> <code>dp[i][j]</code> = the answer for the prefixes <code>a[:i]</code> and <code>b[:j]</code>. Table size <code>(m + 1) × (n + 1)</code>: row 0 and column 0 are the <strong>empty prefix</strong> base cases, which removes most off-by-one bugs. The recurrence looks at the <strong>last characters</strong> <code>a[i - 1]</code> and <code>b[j - 1]</code>, and has three possible moves:</p>
+<ul>
+<li><strong>Diagonal</strong> <code>(i - 1, j - 1)</code>: use both last characters together (they match, or one is replaced by the other).</li>
+<li><strong>Up</strong> <code>(i - 1, j)</code>: deal with <code>a[i - 1]</code> alone (delete it, skip it, it goes unmatched).</li>
+<li><strong>Left</strong> <code>(i, j - 1)</code>: deal with <code>b[j - 1]</code> alone.</li>
+</ul>
+<p>Every member of the family is &quot;which of these three moves are allowed, at what price, combined how&quot;. The base row and column answer &quot;one string is empty&quot;: usually 0 (nothing in common), or <code>i</code> / <code>j</code> (delete everything), or True/False (does an empty text match this pattern).</p>
+<p><strong>Subsequence vs substring changes the state&#39;s meaning:</strong></p>
+<ul>
+<li><strong>Subsequence</strong> (gaps allowed): <code>dp[i][j]</code> = best over all of <code>a[:i]</code> and <code>b[:j]</code>. A mismatch still carries a value forward (from up or left). The answer is <code>dp[m][n]</code>.</li>
+<li><strong>Substring / subarray</strong> (contiguous): <code>dp[i][j]</code> = best piece <strong>ending exactly at</strong> <code>a[i - 1]</code> and <code>b[j - 1]</code>. A mismatch resets the cell to 0. The answer is the <strong>maximum over all cells</strong>, not <code>dp[m][n]</code>.</li>
+</ul>
+<p><strong>Example not in the 150: Maximum Length of Repeated Subarray (LC 718), i.e. longest common substring.</strong></p>
+<pre><code><span class="hljs-keyword">def</span> <span class="hljs-title function_">longest_common_substring</span>(<span class="hljs-params">a: <span class="hljs-type">Sequence</span>, b: <span class="hljs-type">Sequence</span></span>) -&gt; <span class="hljs-built_in">int</span>:
+    <span class="hljs-string">&quot;&quot;&quot;LC 718 (arrays) / longest common substring (strings). dp[i][j] = length of the longest
+    common piece ENDING at a[i-1] and b[j-1]. A mismatch resets to 0. O(m * n) time and space.&quot;&quot;&quot;</span>
+    m, n = <span class="hljs-built_in">len</span>(a), <span class="hljs-built_in">len</span>(b)
+    dp = [[<span class="hljs-number">0</span>] * (n + <span class="hljs-number">1</span>) <span class="hljs-keyword">for</span> _ <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(m + <span class="hljs-number">1</span>)]
+    best = <span class="hljs-number">0</span>
+    <span class="hljs-keyword">for</span> i <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(<span class="hljs-number">1</span>, m + <span class="hljs-number">1</span>):
+        <span class="hljs-keyword">for</span> j <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(<span class="hljs-number">1</span>, n + <span class="hljs-number">1</span>):
+            <span class="hljs-keyword">if</span> a[i - <span class="hljs-number">1</span>] == b[j - <span class="hljs-number">1</span>]:
+                dp[i][j] = dp[i - <span class="hljs-number">1</span>][j - <span class="hljs-number">1</span>] + <span class="hljs-number">1</span>          <span class="hljs-comment"># extend the common piece ending one step earlier</span>
+                best = <span class="hljs-built_in">max</span>(best, dp[i][j])               <span class="hljs-comment"># the answer can end anywhere</span>
+    <span class="hljs-keyword">return</span> best
+
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">longest_common_substring_one_row</span>(<span class="hljs-params">a: <span class="hljs-type">Sequence</span>, b: <span class="hljs-type">Sequence</span></span>) -&gt; <span class="hljs-built_in">int</span>:
+    <span class="hljs-string">&quot;&quot;&quot;Same, O(n) space. Only the diagonal is read, so go RIGHT TO LEFT: row[j-1] is still the
+    previous row&#x27;s value when row[j] reads it.&quot;&quot;&quot;</span>
+    n = <span class="hljs-built_in">len</span>(b)
+    row = [<span class="hljs-number">0</span>] * (n + <span class="hljs-number">1</span>)
+    best = <span class="hljs-number">0</span>
+    <span class="hljs-keyword">for</span> i <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(<span class="hljs-number">1</span>, <span class="hljs-built_in">len</span>(a) + <span class="hljs-number">1</span>):
+        <span class="hljs-keyword">for</span> j <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(n, <span class="hljs-number">0</span>, -<span class="hljs-number">1</span>):
+            <span class="hljs-keyword">if</span> a[i - <span class="hljs-number">1</span>] == b[j - <span class="hljs-number">1</span>]:
+                row[j] = row[j - <span class="hljs-number">1</span>] + <span class="hljs-number">1</span>
+                best = <span class="hljs-built_in">max</span>(best, row[j])
+            <span class="hljs-keyword">else</span>:
+                row[j] = <span class="hljs-number">0</span>                               <span class="hljs-comment"># must reset: the old value is stale</span>
+    <span class="hljs-keyword">return</span> best</code></pre>
+<p><strong>Table</strong> for <code>a = &quot;abcab&quot;</code>, <code>b = &quot;cabd&quot;</code> (answer 3, &quot;cab&quot;); only nonzero cells shown:</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>&quot;&quot;</th>
+<th>c</th>
+<th>a</th>
+<th>b</th>
+<th>d</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>&quot;&quot;</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr>
+<td>a</td>
+<td>0</td>
+<td></td>
+<td>1</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>b</td>
+<td>0</td>
+<td></td>
+<td></td>
+<td>2</td>
+<td></td>
+</tr>
+<tr>
+<td>c</td>
+<td>0</td>
+<td>1</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>a</td>
+<td>0</td>
+<td></td>
+<td>2</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>b</td>
+<td>0</td>
+<td></td>
+<td></td>
+<td><strong>3</strong></td>
+<td></td>
+</tr>
+</tbody></table>
+<p>To return the substring itself, remember the <code>i</code> where <code>best</code> was set: the answer is <code>a[i - best:i]</code>.</p>
+<p><strong>The family at a glance:</strong> the moves for each member are in the 🛑 toggle below, because several rows are the core recurrence of a problem in the 150.</p>
+<details>
+<summary>🛑 Spoilers for #112, #116, #118, #119, #121: the moves of every two-string problem in one table</summary>
+
+<blockquote>
+<p>🛑 <b>This table gives the recurrence of #112 LCS, #116 Interleaving String, #118 Distinct Subsequences and #119 Edit Distance in one line each.</b> Open it only after solving them.</p>
+</blockquote>
+<table>
+<thead>
+<tr>
+<th>Problem</th>
+<th>Allowed moves</th>
+<th>Combine</th>
+<th>Base row/column</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Longest common subsequence</td>
+<td>diagonal if equal (+1); else up or left</td>
+<td><code>max</code></td>
+<td>0</td>
+</tr>
+<tr>
+<td>Longest common substring (above)</td>
+<td>diagonal if equal (+1); else reset to 0</td>
+<td><code>max</code> over all cells</td>
+<td>0</td>
+</tr>
+<tr>
+<td>Edit distance</td>
+<td>diagonal (free if equal, +1 replace), up (+1 delete), left (+1 insert)</td>
+<td><code>min</code></td>
+<td><code>i</code> and <code>j</code></td>
+</tr>
+<tr>
+<td>Min ASCII delete sum (LC 712)</td>
+<td>diagonal if equal (free); up / left cost the deleted character</td>
+<td><code>min</code></td>
+<td>running sums</td>
+</tr>
+<tr>
+<td>Shortest common supersequence length</td>
+<td><code>m + n - LCS</code></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Distinct subsequences (count <code>b</code> inside <code>a</code>)</td>
+<td>diagonal if equal; up always</td>
+<td><code>+</code></td>
+<td>column 0 is 1</td>
+</tr>
+<tr>
+<td>Interleaving (is <code>c</code> a mix of <code>a</code> and <code>b</code>)</td>
+<td>up if <code>a[i - 1]</code> is the next char of <code>c</code>, left if <code>b[j - 1]</code> is</td>
+<td><code>or</code></td>
+<td>prefix checks</td>
+</tr>
+<tr>
+<td>Pattern matching (<code>?</code>, <code>*</code>, <code>.</code>)</td>
+<td>technique 10</td>
+<td><code>or</code></td>
+<td>empty text vs pattern</td>
+</tr>
+</tbody></table>
+<p>Every row keeps the same table shape, <code>(m + 1) × (n + 1)</code> with an empty-prefix row and column; only the moves, the combine and the base change.</p>
+</details>
+
+<details>
+<summary>🛑 Close to #112 (LCS) and #119 (Edit Distance): Minimum ASCII Delete Sum (LC 712)</summary>
+
+<blockquote>
+<p>🛑 <b>This uses the same three moves as #112 Longest Common Subsequence and #119 Edit Distance.</b> With small changes it becomes either one. Solve those first if you want to find the recurrences yourself.</p>
+</blockquote>
+<p><strong>Problem:</strong> delete characters from both strings so they become equal; minimize the total ASCII code of the deleted characters.</p>
+<pre><code><span class="hljs-keyword">def</span> <span class="hljs-title function_">minimum_delete_sum</span>(<span class="hljs-params">s1: <span class="hljs-built_in">str</span>, s2: <span class="hljs-built_in">str</span></span>) -&gt; <span class="hljs-built_in">int</span>:
+    <span class="hljs-string">&quot;&quot;&quot;LC 712. dp[i][j] = cheapest deletions making s1[:i] and s2[:j] equal. O(m * n).&quot;&quot;&quot;</span>
+    m, n = <span class="hljs-built_in">len</span>(s1), <span class="hljs-built_in">len</span>(s2)
+    dp = [[<span class="hljs-number">0</span>] * (n + <span class="hljs-number">1</span>) <span class="hljs-keyword">for</span> _ <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(m + <span class="hljs-number">1</span>)]
+    <span class="hljs-keyword">for</span> i <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(<span class="hljs-number">1</span>, m + <span class="hljs-number">1</span>):
+        dp[i][<span class="hljs-number">0</span>] = dp[i - <span class="hljs-number">1</span>][<span class="hljs-number">0</span>] + <span class="hljs-built_in">ord</span>(s1[i - <span class="hljs-number">1</span>])          <span class="hljs-comment"># s2 empty: delete all of s1[:i]</span>
+    <span class="hljs-keyword">for</span> j <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(<span class="hljs-number">1</span>, n + <span class="hljs-number">1</span>):
+        dp[<span class="hljs-number">0</span>][j] = dp[<span class="hljs-number">0</span>][j - <span class="hljs-number">1</span>] + <span class="hljs-built_in">ord</span>(s2[j - <span class="hljs-number">1</span>])          <span class="hljs-comment"># s1 empty: delete all of s2[:j]</span>
+    <span class="hljs-keyword">for</span> i <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(<span class="hljs-number">1</span>, m + <span class="hljs-number">1</span>):
+        <span class="hljs-keyword">for</span> j <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(<span class="hljs-number">1</span>, n + <span class="hljs-number">1</span>):
+            <span class="hljs-keyword">if</span> s1[i - <span class="hljs-number">1</span>] == s2[j - <span class="hljs-number">1</span>]:
+                dp[i][j] = dp[i - <span class="hljs-number">1</span>][j - <span class="hljs-number">1</span>]               <span class="hljs-comment"># keep both last characters: free</span>
+            <span class="hljs-keyword">else</span>:
+                dp[i][j] = <span class="hljs-built_in">min</span>(dp[i - <span class="hljs-number">1</span>][j] + <span class="hljs-built_in">ord</span>(s1[i - <span class="hljs-number">1</span>]),   <span class="hljs-comment"># delete s1&#x27;s last character</span>
+                               dp[i][j - <span class="hljs-number">1</span>] + <span class="hljs-built_in">ord</span>(s2[j - <span class="hljs-number">1</span>]))   <span class="hljs-comment"># delete s2&#x27;s last character</span>
+    <span class="hljs-keyword">return</span> dp[m][n]</code></pre>
+</details>
+
+<details>
+<summary>🛑 Spoiler for #112 (Longest Common Subsequence): length and the subsequence itself</summary>
+
+<blockquote>
+<p>🛑 <b>This toggle contains the complete solution to #112 Longest Common Subsequence</b>, plus how to rebuild the subsequence. Solve it first if you want to find it yourself.</p>
+</blockquote>
+<p><strong>Idea:</strong> if the last characters are equal, some longest common subsequence uses them both (exchange argument): <code>dp[i - 1][j - 1] + 1</code>. Otherwise at least one of them is unused: <code>max(dp[i - 1][j], dp[i][j - 1])</code>.</p>
+<pre><code><span class="hljs-keyword">def</span> <span class="hljs-title function_">lcs_with_string</span>(<span class="hljs-params">a: <span class="hljs-built_in">str</span>, b: <span class="hljs-built_in">str</span></span>) -&gt; <span class="hljs-built_in">tuple</span>[<span class="hljs-built_in">int</span>, <span class="hljs-built_in">str</span>]:
+    <span class="hljs-string">&quot;&quot;&quot;LC 1143 length, plus one longest common subsequence rebuilt from the table. O(m * n).&quot;&quot;&quot;</span>
+    m, n = <span class="hljs-built_in">len</span>(a), <span class="hljs-built_in">len</span>(b)
+    dp = [[<span class="hljs-number">0</span>] * (n + <span class="hljs-number">1</span>) <span class="hljs-keyword">for</span> _ <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(m + <span class="hljs-number">1</span>)]
+    <span class="hljs-keyword">for</span> i <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(<span class="hljs-number">1</span>, m + <span class="hljs-number">1</span>):
+        <span class="hljs-keyword">for</span> j <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(<span class="hljs-number">1</span>, n + <span class="hljs-number">1</span>):
+            <span class="hljs-keyword">if</span> a[i - <span class="hljs-number">1</span>] == b[j - <span class="hljs-number">1</span>]:
+                dp[i][j] = dp[i - <span class="hljs-number">1</span>][j - <span class="hljs-number">1</span>] + <span class="hljs-number">1</span>
+            <span class="hljs-keyword">else</span>:
+                dp[i][j] = <span class="hljs-built_in">max</span>(dp[i - <span class="hljs-number">1</span>][j], dp[i][j - <span class="hljs-number">1</span>])
+    out, i, j = [], m, n                          <span class="hljs-comment"># walk back from the answer cell</span>
+    <span class="hljs-keyword">while</span> i <span class="hljs-keyword">and</span> j:
+        <span class="hljs-keyword">if</span> a[i - <span class="hljs-number">1</span>] == b[j - <span class="hljs-number">1</span>]:
+            out.append(a[i - <span class="hljs-number">1</span>])                  <span class="hljs-comment"># this pair was used: go diagonal</span>
+            i, j = i - <span class="hljs-number">1</span>, j - <span class="hljs-number">1</span>
+        <span class="hljs-keyword">elif</span> dp[i - <span class="hljs-number">1</span>][j] &gt;= dp[i][j - <span class="hljs-number">1</span>]:
+            i -= <span class="hljs-number">1</span>                                <span class="hljs-comment"># the value came from above</span>
+        <span class="hljs-keyword">else</span>:
+            j -= <span class="hljs-number">1</span>                                <span class="hljs-comment"># the value came from the left</span>
+    <span class="hljs-keyword">return</span> dp[m][n], <span class="hljs-string">&quot;&quot;</span>.join(<span class="hljs-built_in">reversed</span>(out))</code></pre>
+<p>One row works too (it reads the diagonal, so it needs the <code>diag</code> variable from technique 4). Shortest common supersequence (LC 1092) = merge the two strings along this same walk-back.</p>
+</details>
+
+<details>
+<summary>🛑 Spoiler for #119 (Edit Distance): the classic, in one row</summary>
+
+<blockquote>
+<p>🛑 <b>This function is the complete solution to #119 Edit Distance.</b> Solve it first if you want to find it yourself.</p>
+</blockquote>
+<pre><code><span class="hljs-keyword">def</span> <span class="hljs-title function_">edit_distance</span>(<span class="hljs-params">a: <span class="hljs-built_in">str</span>, b: <span class="hljs-built_in">str</span></span>) -&gt; <span class="hljs-built_in">int</span>:
+    <span class="hljs-string">&quot;&quot;&quot;LC 72 (Levenshtein distance). One row plus the saved diagonal. O(m * n) time, O(n) space.&quot;&quot;&quot;</span>
+    n = <span class="hljs-built_in">len</span>(b)
+    row = <span class="hljs-built_in">list</span>(<span class="hljs-built_in">range</span>(n + <span class="hljs-number">1</span>))                      <span class="hljs-comment"># dp[0][j] = j: insert all of b[:j]</span>
+    <span class="hljs-keyword">for</span> i <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(<span class="hljs-number">1</span>, <span class="hljs-built_in">len</span>(a) + <span class="hljs-number">1</span>):
+        diag, row[<span class="hljs-number">0</span>] = row[<span class="hljs-number">0</span>], i                  <span class="hljs-comment"># dp[i][0] = i: delete all of a[:i]</span>
+        <span class="hljs-keyword">for</span> j <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(<span class="hljs-number">1</span>, n + <span class="hljs-number">1</span>):
+            above = row[j]
+            <span class="hljs-keyword">if</span> a[i - <span class="hljs-number">1</span>] == b[j - <span class="hljs-number">1</span>]:
+                row[j] = diag                     <span class="hljs-comment"># last characters equal: no operation</span>
+            <span class="hljs-keyword">else</span>:
+                row[j] = <span class="hljs-number">1</span> + <span class="hljs-built_in">min</span>(diag,            <span class="hljs-comment"># replace a[i-1] by b[j-1]</span>
+                                 above,           <span class="hljs-comment"># delete a[i-1]</span>
+                                 row[j - <span class="hljs-number">1</span>])      <span class="hljs-comment"># insert b[j-1]</span>
+            diag = above
+    <span class="hljs-keyword">return</span> row[n]</code></pre>
+</details>
+
+</details>
+
+<details>
+<summary>6. Family C: knapsack as a 2-D table, and when it collapses to 1-D</summary>
+
+<p>The 0/1 and unbounded knapsack, the loop-direction rule and the combinations-vs-permutations rule are on the 1-D page (technique 7, with code in its 🛑 toggles). What&#39;s new here is seeing the dimensions:</p>
+<ul>
+<li><strong>Full state:</strong> <code>(item index i, capacity c)</code>. <code>dp[i][c]</code> reads only row <code>i - 1</code> (0/1) or rows <code>i - 1</code> and <code>i</code> (unbounded).</li>
+<li><strong>It collapses to 1-D</strong> because row <code>i</code> needs only row <code>i - 1</code>: the item index can be &quot;forgotten&quot; by overwriting one row, <strong>if</strong> the loop direction keeps the old values alive while they are still needed (downward for 0/1, upward for unbounded).</li>
+<li><strong>It does NOT collapse</strong> when you need to rebuild which items were taken (keep the table), or when a row needs older rows.</li>
+<li><strong>Two capacities = 3-D state, collapses to 2-D.</strong> Every capacity loop goes downward for 0/1.</li>
+</ul>
+<p><strong>Example not in the 150: Ones and Zeroes (LC 474).</strong> Binary strings; pick the largest number of them using at most <code>m</code> zeros and <code>n</code> ones in total.</p>
+<pre><code><span class="hljs-keyword">def</span> <span class="hljs-title function_">find_max_form</span>(<span class="hljs-params">strs: <span class="hljs-built_in">list</span>[<span class="hljs-built_in">str</span>], m: <span class="hljs-built_in">int</span>, n: <span class="hljs-built_in">int</span></span>) -&gt; <span class="hljs-built_in">int</span>:
+    <span class="hljs-string">&quot;&quot;&quot;LC 474. Full state: (item, zeros left, ones left) = 3-D, O(len(strs) * m * n) cells.
+    Each string is used at most once and only the previous item layer is read, so the item
+    index collapses away: a 2-D table with BOTH capacity loops going downward.&quot;&quot;&quot;</span>
+    dp = [[<span class="hljs-number">0</span>] * (n + <span class="hljs-number">1</span>) <span class="hljs-keyword">for</span> _ <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(m + <span class="hljs-number">1</span>)]    <span class="hljs-comment"># dp[z][o] = most strings within z zeros, o ones</span>
+    <span class="hljs-keyword">for</span> s <span class="hljs-keyword">in</span> strs:
+        zeros = s.count(<span class="hljs-string">&quot;0&quot;</span>)
+        ones = <span class="hljs-built_in">len</span>(s) - zeros
+        <span class="hljs-keyword">for</span> z <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(m, zeros - <span class="hljs-number">1</span>, -<span class="hljs-number">1</span>):         <span class="hljs-comment"># downward: this string not used twice</span>
+            <span class="hljs-keyword">for</span> o <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(n, ones - <span class="hljs-number">1</span>, -<span class="hljs-number">1</span>):
+                dp[z][o] = <span class="hljs-built_in">max</span>(dp[z][o], dp[z - zeros][o - ones] + <span class="hljs-number">1</span>)
+    <span class="hljs-keyword">return</span> dp[m][n]</code></pre>
+<p><strong>Counting versions</strong> (number of subsets with a given sum, number of coin combinations) use <code>+</code> instead of <code>max</code> and base <code>dp[0] = 1</code>. Coin Change II (#114) is in a 🛑 toggle on the 1-D page.</p>
+<p><strong>Negative sums:</strong> a sum that can go negative can&#39;t be a list index. Options: shift by an offset (index <code>s + total</code>), or keep a <code>dict</code> from sum to count (only reachable sums are stored), or transform the problem algebraically so the target is non-negative.</p>
+<details>
+<summary>🛑 Spoiler for #115 (Target Sum): counting subsets with a given sum</summary>
+
+<blockquote>
+<p>🛑 <b>The second function is the complete solution to #115 Target Sum</b> (the first counts subsets with a given sum). Solve #115 first if you want to find it yourself.</p>
+</blockquote>
+<p><strong>Idea:</strong> the numbers with a plus sign sum to <code>P</code>, the ones with a minus sign to <code>N</code>. <code>P - N = target</code> and <code>P + N = total</code>, so <code>P = (total + target) / 2</code>: count subsets summing to that.</p>
+<pre><code><span class="hljs-keyword">def</span> <span class="hljs-title function_">count_subsets_with_sum</span>(<span class="hljs-params">nums: <span class="hljs-built_in">list</span>[<span class="hljs-built_in">int</span>], target: <span class="hljs-built_in">int</span></span>) -&gt; <span class="hljs-built_in">int</span>:
+    <span class="hljs-string">&quot;&quot;&quot;Number of subsets (chosen by index) of non-negative nums that sum to target.
+    0/1 knapsack counting: O(len(nums) * target) time, O(target) space.&quot;&quot;&quot;</span>
+    <span class="hljs-keyword">if</span> target &lt; <span class="hljs-number">0</span>:
+        <span class="hljs-keyword">return</span> <span class="hljs-number">0</span>
+    ways = [<span class="hljs-number">0</span>] * (target + <span class="hljs-number">1</span>)
+    ways[<span class="hljs-number">0</span>] = <span class="hljs-number">1</span>                                   <span class="hljs-comment"># the empty subset</span>
+    <span class="hljs-keyword">for</span> x <span class="hljs-keyword">in</span> nums:
+        <span class="hljs-keyword">for</span> t <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(target, x - <span class="hljs-number">1</span>, -<span class="hljs-number">1</span>):        <span class="hljs-comment"># downward: each number at most once</span>
+            ways[t] += ways[t - x]                <span class="hljs-comment"># a 0 doubles every count: in or out</span>
+    <span class="hljs-keyword">return</span> ways[target]
+
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">count_sign_assignments</span>(<span class="hljs-params">nums: <span class="hljs-built_in">list</span>[<span class="hljs-built_in">int</span>], target: <span class="hljs-built_in">int</span></span>) -&gt; <span class="hljs-built_in">int</span>:
+    <span class="hljs-string">&quot;&quot;&quot;Ways to put + or - before every number so the result is target.&quot;&quot;&quot;</span>
+    total = <span class="hljs-built_in">sum</span>(nums)
+    <span class="hljs-keyword">if</span> <span class="hljs-built_in">abs</span>(target) &gt; total <span class="hljs-keyword">or</span> (total + target) % <span class="hljs-number">2</span>:
+        <span class="hljs-keyword">return</span> <span class="hljs-number">0</span>
+    <span class="hljs-keyword">return</span> count_subsets_with_sum(nums, (total + target) // <span class="hljs-number">2</span>)</code></pre>
+<p>The direct alternative is a dict DP over <code>(index, running sum)</code>, <code>O(n · total)</code>, no algebra needed: a good first answer in an interview.</p>
+</details>
+
+</details>
+
+<details>
+<summary>7. Family D: interval DP ("which action splits [i, j]?"), filled by length</summary>
+
+<p><strong>Shape:</strong> <code>dp[i][j]</code> = the answer for the contiguous piece from <code>i</code> to <code>j</code>. The recurrence picks one <strong>split point</strong> <code>k</code> inside the piece, so that the two sides become <strong>independent</strong> subproblems: <code>dp[i][j] = best over k of (dp[i][k] ⊕ dp[k][j] ⊕ cost(i, k, j))</code>. <code>O(n²)</code> intervals × <code>O(n)</code> split points = <code>O(n³)</code> time, <code>O(n²)</code> space.</p>
+<p><strong>The art is choosing which action is &quot;the split&quot;.</strong> Try &quot;the first action&quot; and &quot;the last action&quot; inside the interval, and keep the one where the two sides don&#39;t affect each other:</p>
+<ul>
+<li><strong>Matrix chain:</strong> the <strong>last</strong> multiplication splits the chain into a left product and a right product, computed independently.</li>
+<li><strong>Polygon triangulation:</strong> the edge <code>(i, j)</code> belongs to exactly one triangle <code>(i, k, j)</code>; that triangle splits the polygon into two smaller polygons.</li>
+<li><strong>Cutting a stick:</strong> the <strong>first</strong> cut in a piece splits it into two pieces that never interact again. (Thinking of it as &quot;the last merge&quot; gives the same recurrence.)</li>
+</ul>
+<p>Sometimes neither &quot;first&quot; nor the obvious split makes the sides independent; finding the action that does is the heart of one of the 11 problems, explained in the 🛑 toggle at the end of this technique.</p>
+<p><strong>Fill order:</strong> <code>dp[i][j]</code> reads shorter intervals inside <code>[i, j]</code>. Two legal orders:</p>
+<ol>
+<li><strong>By length:</strong> <code>for length in 2..n: for i ...: j = i + length - 1</code>. Easiest to reason about.</li>
+<li><strong><code>i</code> downward, <code>j</code> upward:</strong> <code>for i in range(n - 1, -1, -1): for j in range(i + 1, n)</code>. <code>dp[i][k]</code> (same row, smaller <code>j</code>) and <code>dp[k][j]</code> (a lower row, already done) are ready.</li>
+</ol>
+<p>Plain row-major (<code>i</code> upward) is wrong: it reads rows below that are still empty.</p>
+<p><strong>Example not in the 150: Matrix Chain Multiplication</strong> (the canonical interval DP, in every algorithms course). Multiplying a <code>p × q</code> matrix by a <code>q × r</code> matrix costs <code>p · q · r</code> scalar multiplications; the order of the multiplications changes the total cost, not the result.</p>
+<pre><code><span class="hljs-keyword">def</span> <span class="hljs-title function_">matrix_chain_order</span>(<span class="hljs-params">dims: <span class="hljs-built_in">list</span>[<span class="hljs-built_in">int</span>]</span>) -&gt; <span class="hljs-built_in">tuple</span>[<span class="hljs-built_in">int</span>, <span class="hljs-built_in">str</span>]:
+    <span class="hljs-string">&quot;&quot;&quot;Matrix i has shape dims[i] x dims[i+1] (n = len(dims) - 1 matrices). Fewest scalar
+    multiplications for the whole product, and one best parenthesization.
+    cost[i][j] = best for matrices i..j; k = where the LAST multiplication splits them.
+    O(n^3) time, O(n^2) space.&quot;&quot;&quot;</span>
+    n = <span class="hljs-built_in">len</span>(dims) - <span class="hljs-number">1</span>
+    cost = [[<span class="hljs-number">0</span>] * n <span class="hljs-keyword">for</span> _ <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(n)]            <span class="hljs-comment"># cost[i][i] = 0: a single matrix</span>
+    split = [[<span class="hljs-number">0</span>] * n <span class="hljs-keyword">for</span> _ <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(n)]           <span class="hljs-comment"># the best k, kept for reconstruction</span>
+    <span class="hljs-keyword">for</span> length <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(<span class="hljs-number">2</span>, n + <span class="hljs-number">1</span>):                <span class="hljs-comment"># fill by interval length: short ones first</span>
+        <span class="hljs-keyword">for</span> i <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(n - length + <span class="hljs-number">1</span>):
+            j = i + length - <span class="hljs-number">1</span>
+            cost[i][j] = <span class="hljs-built_in">float</span>(<span class="hljs-string">&quot;inf&quot;</span>)
+            <span class="hljs-keyword">for</span> k <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(i, j):                 <span class="hljs-comment"># last step: (i..k) times (k+1..j)</span>
+                c = cost[i][k] + cost[k + <span class="hljs-number">1</span>][j] + dims[i] * dims[k + <span class="hljs-number">1</span>] * dims[j + <span class="hljs-number">1</span>]
+                <span class="hljs-keyword">if</span> c &lt; cost[i][j]:
+                    cost[i][j], split[i][j] = c, k
+
+    <span class="hljs-keyword">def</span> <span class="hljs-title function_">show</span>(<span class="hljs-params">i: <span class="hljs-built_in">int</span>, j: <span class="hljs-built_in">int</span></span>) -&gt; <span class="hljs-built_in">str</span>:              <span class="hljs-comment"># rebuild the order from the split table</span>
+        <span class="hljs-keyword">if</span> i == j:
+            <span class="hljs-keyword">return</span> <span class="hljs-string">f&quot;M<span class="hljs-subst">{i}</span>&quot;</span>
+        k = split[i][j]
+        <span class="hljs-keyword">return</span> <span class="hljs-string">f&quot;(<span class="hljs-subst">{show(i, k)}</span> x <span class="hljs-subst">{show(k + <span class="hljs-number">1</span>, j)}</span>)&quot;</span>
+
+    <span class="hljs-keyword">return</span> cost[<span class="hljs-number">0</span>][n - <span class="hljs-number">1</span>], show(<span class="hljs-number">0</span>, n - <span class="hljs-number">1</span>)</code></pre>
+<p><strong>Walkthrough</strong> with <code>dims = [10, 30, 5, 60]</code> (matrices 10×30, 30×5, 5×60):</p>
+<ul>
+<li>Length 2: <code>cost[0][1] = 10 · 30 · 5 = 1500</code>, <code>cost[1][2] = 30 · 5 · 60 = 9000</code>.</li>
+<li>Length 3, <code>[0, 2]</code>: split <code>k = 0</code> gives <code>0 + 9000 + 10 · 30 · 60 = 27000</code>; split <code>k = 1</code> gives <code>1500 + 0 + 10 · 5 · 60 = 4500</code>. Best <strong>4500</strong>, order <code>((M0 x M1) x M2)</code>.</li>
+</ul>
+<p><strong>Example not in the 150: Minimum Score Triangulation of Polygon (LC 1039),</strong> filled with order 2:</p>
+<pre><code><span class="hljs-keyword">def</span> <span class="hljs-title function_">min_score_triangulation</span>(<span class="hljs-params">values: <span class="hljs-built_in">list</span>[<span class="hljs-built_in">int</span>]</span>) -&gt; <span class="hljs-built_in">int</span>:
+    <span class="hljs-string">&quot;&quot;&quot;LC 1039. Convex polygon, vertex values in order; each triangle costs the product of its
+    three values. dp[i][j] = best for the sub-polygon i, i+1, ..., j (closed by edge i-j).
+    Edge i-j is in exactly one triangle (i, k, j). Fill i downward, j upward. O(n^3).&quot;&quot;&quot;</span>
+    n = <span class="hljs-built_in">len</span>(values)
+    dp = [[<span class="hljs-number">0</span>] * n <span class="hljs-keyword">for</span> _ <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(n)]              <span class="hljs-comment"># j - i &lt; 2: no triangle, cost 0</span>
+    <span class="hljs-keyword">for</span> i <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(n - <span class="hljs-number">3</span>, -<span class="hljs-number">1</span>, -<span class="hljs-number">1</span>):
+        <span class="hljs-keyword">for</span> j <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(i + <span class="hljs-number">2</span>, n):
+            dp[i][j] = <span class="hljs-built_in">min</span>(dp[i][k] + values[i] * values[k] * values[j] + dp[k][j]
+                           <span class="hljs-keyword">for</span> k <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(i + <span class="hljs-number">1</span>, j))
+    <span class="hljs-keyword">return</span> dp[<span class="hljs-number">0</span>][n - <span class="hljs-number">1</span>]</code></pre>
+<p><strong>Example not in the 150: Minimum Cost to Cut a Stick (LC 1547).</strong> A stick of length <code>n</code>, cut positions <code>cuts</code>; each cut costs the current length of the piece being cut. The trick: index the DP by <strong>cut positions</strong>, not by stick length (<code>n</code> can be <code>10^6</code>, but there are at most 100 cuts).</p>
+<pre><code><span class="hljs-keyword">def</span> <span class="hljs-title function_">min_cost_cut_stick</span>(<span class="hljs-params">n: <span class="hljs-built_in">int</span>, cuts: <span class="hljs-built_in">list</span>[<span class="hljs-built_in">int</span>]</span>) -&gt; <span class="hljs-built_in">int</span>:
+    <span class="hljs-string">&quot;&quot;&quot;LC 1547. p = [0] + sorted(cuts) + [n]; dp[i][j] = cheapest way to make every cut strictly
+    between p[i] and p[j]. The first cut k there costs p[j] - p[i] and splits the piece into two
+    independent pieces. O(c^3) time, O(c^2) space for c cuts.&quot;&quot;&quot;</span>
+    p = [<span class="hljs-number">0</span>] + <span class="hljs-built_in">sorted</span>(cuts) + [n]
+    m = <span class="hljs-built_in">len</span>(p)
+    dp = [[<span class="hljs-number">0</span>] * m <span class="hljs-keyword">for</span> _ <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(m)]              <span class="hljs-comment"># j = i + 1: no cut inside, cost 0</span>
+    <span class="hljs-keyword">for</span> length <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(<span class="hljs-number">2</span>, m):                    <span class="hljs-comment"># length = j - i</span>
+        <span class="hljs-keyword">for</span> i <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(m - length):
+            j = i + length
+            dp[i][j] = p[j] - p[i] + <span class="hljs-built_in">min</span>(dp[i][k] + dp[k][j] <span class="hljs-keyword">for</span> k <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(i + <span class="hljs-number">1</span>, j))
+    <span class="hljs-keyword">return</span> dp[<span class="hljs-number">0</span>][m - <span class="hljs-number">1</span>]</code></pre>
+<p><strong>Sentinels at both ends</strong> (<code>0</code> and <code>n</code> here) are typical: they give every interval fixed boundaries.</p>
+<p><strong>Name-drop for very hard follow-ups:</strong> some interval DPs (optimal binary search tree, some merge-cost problems) satisfy a &quot;quadrangle inequality&quot; that lets Knuth&#39;s optimization cut <code>O(n³)</code> to <code>O(n²)</code> by limiting <code>k</code> to <code>split[i][j - 1] ≤ k ≤ split[i + 1][j]</code>. Not expected in interviews.</p>
+<details>
+<summary>🛑 Close to #120 (Burst Balloons): why "last" beats "first" when an action changes the neighbors</summary>
+
+<blockquote>
+<p>🛑 <b>This is the key insight of #120 Burst Balloons.</b> Read it only after you&#39;ve tried #120.</p>
+</blockquote>
+<p>When removing an element makes its two neighbors adjacent, the cost of later removals depends on what was removed before. If you choose the element removed <strong>first</strong> in <code>[i, j]</code>, the left and right sides become neighbors of each other afterwards, so they are not independent. If you choose the element <code>k</code> removed <strong>last</strong> among the elements strictly between the fixed boundaries <code>i</code> and <code>j</code>, then while everything else in <code>(i, k)</code> and <code>(k, j)</code> is being removed, <code>k</code> is still standing: it acts as a wall. The two sides only ever see their own boundaries (<code>i</code> and <code>k</code>, or <code>k</code> and <code>j</code>), so they are independent, and when <code>k</code> finally goes its neighbors are exactly <code>i</code> and <code>j</code>. Add sentinel elements at both ends so every interval has boundaries.</p>
+</details>
+
+</details>
+
+<details>
+<summary>8. Family E: state machine DP (stock problems and friends)</summary>
+
+<p><strong>Shape:</strong> per position (day), a small set of named states; each state on day <code>t</code> is computed from the states on day <code>t - 1</code> through allowed transitions. The table is <code>n × (number of states)</code>, and because each day reads only the previous day, it rolls to a few variables. The work is in drawing the machine.</p>
+<p><strong>How to build one:</strong></p>
+<ol>
+<li>List the statuses you can be in at the end of a day (&quot;holding a share&quot;, &quot;not holding&quot;, &quot;transactions used = j&quot;, &quot;last color used&quot;).</li>
+<li>For each status, list how you can arrive there from yesterday&#39;s statuses, and the cash change (buy: <code>-price</code>, sell: <code>+price</code>, rest: 0).</li>
+<li><code>new[s] = max over arrivals of (old[source] + cash change)</code>. Base: before day 0, &quot;not holding&quot; is 0 and &quot;holding&quot; is impossible (minus infinity).</li>
+<li>Answer: the best &quot;not holding&quot; status at the end.</li>
+</ol>
+<p><strong>Example not in the 150: Best Time to Buy and Sell Stock IV (LC 188)</strong> (k = 2 is LC 123). At most <code>k</code> buy-sell pairs, one share at a time.</p>
+<pre><code>            buy (-p)                         status after day t, for each j = 1..k:
+  free[j-1] --------&gt; hold[j]                hold[j] = max(hold[j], free[j-1] - p)
+                         |                    free[j] = max(free[j], hold[j] + p)
+                         | sell (+p)
+                         v
+                      free[j]       (every status may also "rest": stay the same)</code></pre>
+<pre><code><span class="hljs-keyword">def</span> <span class="hljs-title function_">max_profit_k_transactions</span>(<span class="hljs-params">k: <span class="hljs-built_in">int</span>, prices: <span class="hljs-built_in">list</span>[<span class="hljs-built_in">int</span>]</span>) -&gt; <span class="hljs-built_in">int</span>:
+    <span class="hljs-string">&quot;&quot;&quot;LC 188. hold[j] = best cash while holding the share bought in transaction j;
+    free[j] = best cash after finishing j transactions and holding nothing.
+    O(n * k) time, O(k) space.&quot;&quot;&quot;</span>
+    <span class="hljs-keyword">if</span> <span class="hljs-keyword">not</span> prices <span class="hljs-keyword">or</span> k == <span class="hljs-number">0</span>:
+        <span class="hljs-keyword">return</span> <span class="hljs-number">0</span>
+    <span class="hljs-keyword">if</span> <span class="hljs-number">2</span> * k &gt;= <span class="hljs-built_in">len</span>(prices):                      <span class="hljs-comment"># k can&#x27;t bind: take every price rise</span>
+        <span class="hljs-keyword">return</span> <span class="hljs-built_in">sum</span>(<span class="hljs-built_in">max</span>(<span class="hljs-number">0</span>, b - a) <span class="hljs-keyword">for</span> a, b <span class="hljs-keyword">in</span> <span class="hljs-built_in">zip</span>(prices, prices[<span class="hljs-number">1</span>:]))
+    NEG = <span class="hljs-built_in">float</span>(<span class="hljs-string">&quot;-inf&quot;</span>)
+    hold = [NEG] * (k + <span class="hljs-number">1</span>)                        <span class="hljs-comment"># holding before any day: impossible</span>
+    free = [<span class="hljs-number">0</span>] * (k + <span class="hljs-number">1</span>)
+    <span class="hljs-keyword">for</span> p <span class="hljs-keyword">in</span> prices:
+        <span class="hljs-keyword">for</span> j <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(<span class="hljs-number">1</span>, k + <span class="hljs-number">1</span>):
+            hold[j] = <span class="hljs-built_in">max</span>(hold[j], free[j - <span class="hljs-number">1</span>] - p)   <span class="hljs-comment"># keep holding, or buy today</span>
+            free[j] = <span class="hljs-built_in">max</span>(free[j], hold[j] + p)       <span class="hljs-comment"># keep resting, or sell today</span>
+    <span class="hljs-keyword">return</span> <span class="hljs-built_in">max</span>(free)</code></pre>
+<p><strong>Why updating in place on the same day is safe here:</strong> <code>hold[j]</code> may read a <code>free[j - 1]</code> updated today (sell then buy on the same day) and <code>free[j]</code> may read a <code>hold[j]</code> updated today (buy and sell on the same day, profit 0). Both are equivalent to doing nothing, so they never create fake profit. In machines with a <strong>cooldown</strong> or a lag, that is no longer true: compute all of today&#39;s values from <strong>yesterday&#39;s</strong> copies (tuple assignment or temporaries).</p>
+<p><strong>Why <code>2k ≥ n</code> short-circuits:</strong> in <code>n</code> days you can complete at most <code>n // 2</code> transactions, so a larger <code>k</code> is the unlimited case, which is &quot;sum of all positive day-to-day differences&quot;. Without this, <code>k = 10^9</code> would allocate a giant list.</p>
+<p><strong>Other machines worth knowing:</strong> transaction fee (LC 714, two states, subtract the fee on sell), Paint House (LC 256, state = last color), Count Vowels Permutation (LC 1220), and &quot;at most one deletion&quot; problems (LC 1186, state = used it or not).</p>
+</details>
+
+<details>
+<summary>9. Family F: DP on a DAG: memoized DFS on grids and budgeted walks</summary>
+
+<p><strong>When the table has no simple row order</strong> (moves in all four directions, but some rule forbids cycles), write the recursion over cells and memoize it. The rule that forbids cycles is what makes it DP:</p>
+<ul>
+<li><strong>Strictly increasing (or decreasing) values</strong> along the path: you can never come back to a cell, because values only go up. The grid is a DAG.</li>
+<li><strong>A step budget</strong> in the state: <code>(r, c, moves_left)</code>. Even if the walk revisits cells, <code>moves_left</code> strictly drops, so the <strong>states</strong> form a DAG. That&#39;s a 3-D state.</li>
+</ul>
+<p>Without such a rule (a plain maze), memoized DFS is <strong>wrong</strong>: a cell&#39;s answer would depend on a cell that is still being computed. Use BFS or Dijkstra.</p>
+<p><strong>Example not in the 150: Out of Boundary Paths (LC 576).</strong> An <code>m × n</code> grid, a ball at <code>(start_row, start_col)</code>; each move goes up, down, left or right; count the move sequences of at most <code>max_move</code> moves that push the ball out of the grid, modulo <code>10^9 + 7</code>.</p>
+<pre><code><span class="hljs-keyword">def</span> <span class="hljs-title function_">find_paths</span>(<span class="hljs-params">m: <span class="hljs-built_in">int</span>, n: <span class="hljs-built_in">int</span>, max_move: <span class="hljs-built_in">int</span>, start_row: <span class="hljs-built_in">int</span>, start_col: <span class="hljs-built_in">int</span></span>) -&gt; <span class="hljs-built_in">int</span>:
+    <span class="hljs-string">&quot;&quot;&quot;LC 576, top-down. State = (row, col, moves left): O(m * n * max_move) states,
+    4 moves each. Recursion depth is at most max_move (&lt;= 50 on LeetCode).&quot;&quot;&quot;</span>
+    MOD = <span class="hljs-number">10</span>**<span class="hljs-number">9</span> + <span class="hljs-number">7</span>
+
+<span class="hljs-meta">    @cache</span>
+    <span class="hljs-keyword">def</span> <span class="hljs-title function_">ways</span>(<span class="hljs-params">r: <span class="hljs-built_in">int</span>, c: <span class="hljs-built_in">int</span>, left: <span class="hljs-built_in">int</span></span>) -&gt; <span class="hljs-built_in">int</span>:
+        <span class="hljs-keyword">if</span> r &lt; <span class="hljs-number">0</span> <span class="hljs-keyword">or</span> r &gt;= m <span class="hljs-keyword">or</span> c &lt; <span class="hljs-number">0</span> <span class="hljs-keyword">or</span> c &gt;= n:
+            <span class="hljs-keyword">return</span> <span class="hljs-number">1</span>                              <span class="hljs-comment"># the ball just left the grid: one sequence</span>
+        <span class="hljs-keyword">if</span> left == <span class="hljs-number">0</span>:
+            <span class="hljs-keyword">return</span> <span class="hljs-number">0</span>
+        <span class="hljs-keyword">return</span> (ways(r + <span class="hljs-number">1</span>, c, left - <span class="hljs-number">1</span>) + ways(r - <span class="hljs-number">1</span>, c, left - <span class="hljs-number">1</span>)
+                + ways(r, c + <span class="hljs-number">1</span>, left - <span class="hljs-number">1</span>) + ways(r, c - <span class="hljs-number">1</span>, left - <span class="hljs-number">1</span>)) % MOD
+
+    <span class="hljs-keyword">return</span> ways(start_row, start_col, max_move)
+
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">find_paths_bottom_up</span>(<span class="hljs-params">m: <span class="hljs-built_in">int</span>, n: <span class="hljs-built_in">int</span>, max_move: <span class="hljs-built_in">int</span>, start_row: <span class="hljs-built_in">int</span>, start_col: <span class="hljs-built_in">int</span></span>) -&gt; <span class="hljs-built_in">int</span>:
+    <span class="hljs-string">&quot;&quot;&quot;Same count, bottom-up over the number of moves made. Layer t only reads layer t-1, so the
+    3-D table collapses to two m x n grids. cur[r][c] = ways to stand on (r, c) after t moves.&quot;&quot;&quot;</span>
+    MOD = <span class="hljs-number">10</span>**<span class="hljs-number">9</span> + <span class="hljs-number">7</span>
+    cur = [[<span class="hljs-number">0</span>] * n <span class="hljs-keyword">for</span> _ <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(m)]
+    cur[start_row][start_col] = <span class="hljs-number">1</span>
+    out = <span class="hljs-number">0</span>
+    <span class="hljs-keyword">for</span> _ <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(max_move):
+        nxt = [[<span class="hljs-number">0</span>] * n <span class="hljs-keyword">for</span> _ <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(m)]
+        <span class="hljs-keyword">for</span> r <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(m):
+            <span class="hljs-keyword">for</span> c <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(n):
+                w = cur[r][c]
+                <span class="hljs-keyword">if</span> w:
+                    <span class="hljs-keyword">for</span> nr, nc <span class="hljs-keyword">in</span> ((r + <span class="hljs-number">1</span>, c), (r - <span class="hljs-number">1</span>, c), (r, c + <span class="hljs-number">1</span>), (r, c - <span class="hljs-number">1</span>)):
+                        <span class="hljs-keyword">if</span> <span class="hljs-number">0</span> &lt;= nr &lt; m <span class="hljs-keyword">and</span> <span class="hljs-number">0</span> &lt;= nc &lt; n:
+                            nxt[nr][nc] = (nxt[nr][nc] + w) % MOD
+                        <span class="hljs-keyword">else</span>:
+                            out = (out + w) % MOD     <span class="hljs-comment"># these w walks exit on this move</span>
+        cur = nxt
+    <span class="hljs-keyword">return</span> out</code></pre>
+<p><strong>Top-down &quot;pull&quot; vs bottom-up &quot;push&quot;:</strong> the memo version <strong>pulls</strong> (&quot;my answer = sum of my successors&#39; answers&quot;); the layered version <strong>pushes</strong> (&quot;send my count to my neighbors&quot;). Both are fine; push is natural when you simulate forward in time.</p>
+<p><strong>Bottom-up without recursion for monotone grids:</strong> sort the cells by value; process them so every cell&#39;s successors are done first. Sorting the cells by the value that orders the DAG <strong>is</strong> a topological order. <code>O(mn log(mn))</code> time, no recursion-depth risk (a memoized DFS on a <code>200 × 200</code> grid can recurse 40 000 deep, past Python&#39;s limit).</p>
+<details>
+<summary>🛑 Close to #117 (Longest Increasing Path in a Matrix): counting increasing paths (LC 2328)</summary>
+
+<blockquote>
+<p>🛑 <b>Change the &quot;+&quot; to a &quot;max&quot; and this is the solution to #117 Longest Increasing Path in a Matrix.</b> Solve #117 first if you want to find it yourself.</p>
+</blockquote>
+<p><strong>Problem (LC 2328):</strong> count all strictly increasing paths (4-directional, length at least 1) in a grid, modulo <code>10^9 + 7</code>.</p>
+<pre><code><span class="hljs-keyword">def</span> <span class="hljs-title function_">count_increasing_paths</span>(<span class="hljs-params">grid: <span class="hljs-built_in">list</span>[<span class="hljs-built_in">list</span>[<span class="hljs-built_in">int</span>]]</span>) -&gt; <span class="hljs-built_in">int</span>:
+    <span class="hljs-string">&quot;&quot;&quot;LC 2328, memoized DFS. paths(r, c) = 1 + sum of paths(neighbor) over bigger neighbors.
+    The strict increase makes the moves a DAG, so the memo is safe. O(m * n) time and space;
+    the recursion can be m * n deep, so raise the limit or use the sorted version.&quot;&quot;&quot;</span>
+    MOD = <span class="hljs-number">10</span>**<span class="hljs-number">9</span> + <span class="hljs-number">7</span>
+    m, n = <span class="hljs-built_in">len</span>(grid), <span class="hljs-built_in">len</span>(grid[<span class="hljs-number">0</span>])
+    memo = [[-<span class="hljs-number">1</span>] * n <span class="hljs-keyword">for</span> _ <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(m)]           <span class="hljs-comment"># -1 = not computed yet</span>
+
+    <span class="hljs-keyword">def</span> <span class="hljs-title function_">paths</span>(<span class="hljs-params">r: <span class="hljs-built_in">int</span>, c: <span class="hljs-built_in">int</span></span>) -&gt; <span class="hljs-built_in">int</span>:
+        <span class="hljs-keyword">if</span> memo[r][c] != -<span class="hljs-number">1</span>:
+            <span class="hljs-keyword">return</span> memo[r][c]
+        total = <span class="hljs-number">1</span>                                 <span class="hljs-comment"># the path that is just this cell</span>
+        <span class="hljs-keyword">for</span> nr, nc <span class="hljs-keyword">in</span> ((r + <span class="hljs-number">1</span>, c), (r - <span class="hljs-number">1</span>, c), (r, c + <span class="hljs-number">1</span>), (r, c - <span class="hljs-number">1</span>)):
+            <span class="hljs-keyword">if</span> <span class="hljs-number">0</span> &lt;= nr &lt; m <span class="hljs-keyword">and</span> <span class="hljs-number">0</span> &lt;= nc &lt; n <span class="hljs-keyword">and</span> grid[nr][nc] &gt; grid[r][c]:
+                total += paths(nr, nc)
+        memo[r][c] = total % MOD
+        <span class="hljs-keyword">return</span> memo[r][c]
+
+    <span class="hljs-keyword">return</span> <span class="hljs-built_in">sum</span>(paths(r, c) <span class="hljs-keyword">for</span> r <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(m) <span class="hljs-keyword">for</span> c <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(n)) % MOD
+
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">count_increasing_paths_sorted</span>(<span class="hljs-params">grid: <span class="hljs-built_in">list</span>[<span class="hljs-built_in">list</span>[<span class="hljs-built_in">int</span>]]</span>) -&gt; <span class="hljs-built_in">int</span>:
+    <span class="hljs-string">&quot;&quot;&quot;Same count, no recursion: biggest values first, so every bigger neighbor is finished
+    before the cell that reads it (a topological order). O(mn log(mn)).&quot;&quot;&quot;</span>
+    MOD = <span class="hljs-number">10</span>**<span class="hljs-number">9</span> + <span class="hljs-number">7</span>
+    m, n = <span class="hljs-built_in">len</span>(grid), <span class="hljs-built_in">len</span>(grid[<span class="hljs-number">0</span>])
+    paths = [[<span class="hljs-number">1</span>] * n <span class="hljs-keyword">for</span> _ <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(m)]
+    <span class="hljs-keyword">for</span> v, r, c <span class="hljs-keyword">in</span> <span class="hljs-built_in">sorted</span>(((grid[r][c], r, c) <span class="hljs-keyword">for</span> r <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(m) <span class="hljs-keyword">for</span> c <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(n)), reverse=<span class="hljs-literal">True</span>):
+        <span class="hljs-keyword">for</span> nr, nc <span class="hljs-keyword">in</span> ((r + <span class="hljs-number">1</span>, c), (r - <span class="hljs-number">1</span>, c), (r, c + <span class="hljs-number">1</span>), (r, c - <span class="hljs-number">1</span>)):
+            <span class="hljs-keyword">if</span> <span class="hljs-number">0</span> &lt;= nr &lt; m <span class="hljs-keyword">and</span> <span class="hljs-number">0</span> &lt;= nc &lt; n <span class="hljs-keyword">and</span> grid[nr][nc] &gt; v:
+                paths[r][c] += paths[nr][nc]
+        paths[r][c] %= MOD
+    <span class="hljs-keyword">return</span> <span class="hljs-built_in">sum</span>(<span class="hljs-built_in">map</span>(<span class="hljs-built_in">sum</span>, paths)) % MOD</code></pre>
+</details>
+
+</details>
+
+<details>
+<summary>10. Family G: string pattern matching (text × pattern)</summary>
+
+<p><strong>Shape:</strong> a prefix-pair table, <code>ok[i][j]</code> = &quot;does the text prefix <code>s[:i]</code> match the pattern prefix <code>p[:j]</code>?&quot;, combined with <code>or</code>. A literal or single-character wildcard moves diagonally. A <strong>star</strong> is the interesting part: it can match <strong>nothing</strong> (skip the star: move left in the pattern) or <strong>one more character</strong> (stay on the star, consume one text character: move up). That &quot;stay on the star&quot; move is what lets one star absorb any number of characters without a loop.</p>
+<p><strong>Base cases decide most bugs:</strong> <code>ok[0][0] = True</code> (empty matches empty). <code>ok[i][0] = False</code> for <code>i &gt; 0</code> (a non-empty text can&#39;t match an empty pattern). <code>ok[0][j]</code> is True only if <code>p[:j]</code> can match nothing (all stars, or whatever the problem&#39;s &quot;can be empty&quot; rule is).</p>
+<p><strong>Two flavors to keep apart:</strong></p>
+<ul>
+<li><strong>Glob style</strong> (wildcards in file names): <code>?</code> = one character, <code>*</code> = any sequence on its own.</li>
+<li><strong>Regex style</strong>: <code>.</code> = one character, <code>x*</code> = zero or more copies of the <strong>preceding</strong> element. The star belongs to the character before it, so the pattern is read in pairs. This is #121, and it is meaningfully harder.</li>
+</ul>
+<details>
+<summary>🛑 Close to #121 (Regular Expression Matching): Wildcard Matching (LC 44)</summary>
+
+<blockquote>
+<p>🛑 <b>The table and the star&#39;s two moves are the same skeleton #121 Regular Expression Matching uses</b>, with a different star rule. Solve #121 first if you want to find it yourself.</p>
+</blockquote>
+<pre><code><span class="hljs-keyword">def</span> <span class="hljs-title function_">wildcard_match</span>(<span class="hljs-params">s: <span class="hljs-built_in">str</span>, p: <span class="hljs-built_in">str</span></span>) -&gt; <span class="hljs-built_in">bool</span>:
+    <span class="hljs-string">&quot;&quot;&quot;LC 44. &#x27;?&#x27; matches one character, &#x27;*&#x27; any sequence (even empty); all of s must match.
+    ok[i][j] = does s[:i] match p[:j]? O(m * n) time and space.&quot;&quot;&quot;</span>
+    m, n = <span class="hljs-built_in">len</span>(s), <span class="hljs-built_in">len</span>(p)
+    ok = [[<span class="hljs-literal">False</span>] * (n + <span class="hljs-number">1</span>) <span class="hljs-keyword">for</span> _ <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(m + <span class="hljs-number">1</span>)]
+    ok[<span class="hljs-number">0</span>][<span class="hljs-number">0</span>] = <span class="hljs-literal">True</span>
+    <span class="hljs-keyword">for</span> j <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(<span class="hljs-number">1</span>, n + <span class="hljs-number">1</span>):                     <span class="hljs-comment"># empty text: only a prefix of stars matches</span>
+        ok[<span class="hljs-number">0</span>][j] = ok[<span class="hljs-number">0</span>][j - <span class="hljs-number">1</span>] <span class="hljs-keyword">and</span> p[j - <span class="hljs-number">1</span>] == <span class="hljs-string">&quot;*&quot;</span>
+    <span class="hljs-keyword">for</span> i <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(<span class="hljs-number">1</span>, m + <span class="hljs-number">1</span>):
+        <span class="hljs-keyword">for</span> j <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(<span class="hljs-number">1</span>, n + <span class="hljs-number">1</span>):
+            <span class="hljs-keyword">if</span> p[j - <span class="hljs-number">1</span>] == <span class="hljs-string">&quot;*&quot;</span>:
+                ok[i][j] = ok[i][j - <span class="hljs-number">1</span>] <span class="hljs-keyword">or</span> ok[i - <span class="hljs-number">1</span>][j]   <span class="hljs-comment"># star matches nothing, or one more char</span>
+            <span class="hljs-keyword">else</span>:
+                ok[i][j] = ok[i - <span class="hljs-number">1</span>][j - <span class="hljs-number">1</span>] <span class="hljs-keyword">and</span> p[j - <span class="hljs-number">1</span>] <span class="hljs-keyword">in</span> (s[i - <span class="hljs-number">1</span>], <span class="hljs-string">&quot;?&quot;</span>)
+    <span class="hljs-keyword">return</span> ok[m][n]</code></pre>
+<p>Top-down version: <code>match(i, j)</code> with <code>@cache</code>, the same three cases. A greedy two-pointer solution with backtracking to the last star also exists for LC 44 (<code>O(m · n)</code> worst case, <code>O(1)</code> space), but not for #121.</p>
+</details>
+
+</details>
+
+<details>
+<summary>11. Reconstruction: reading the choices back out of the table</summary>
+
+<p>The 1-D page (technique 12) gives the three methods: parent pointers, re-deriving from the table, re-walking a memo. On a 2-D table the walk-back is a path from the answer cell to a base cell:</p>
+<ol>
+<li>Start at the answer cell (<code>dp[m][n]</code>, <code>dp[0][n - 1]</code>, or the cell where the max was found).</li>
+<li>At each cell, ask which neighbor produced its value (recompute the candidates and pick one that matches), record the choice, move there.</li>
+<li>Stop at a base cell; reverse the recorded choices.</li>
+</ol>
+<p><strong>Example: the route of a minimum path sum.</strong></p>
+<pre><code><span class="hljs-keyword">def</span> <span class="hljs-title function_">min_path_with_route</span>(<span class="hljs-params">grid: <span class="hljs-built_in">list</span>[<span class="hljs-built_in">list</span>[<span class="hljs-built_in">int</span>]]</span>) -&gt; <span class="hljs-built_in">tuple</span>[<span class="hljs-built_in">int</span>, <span class="hljs-built_in">list</span>[<span class="hljs-built_in">tuple</span>[<span class="hljs-built_in">int</span>, <span class="hljs-built_in">int</span>]]]:
+    <span class="hljs-string">&quot;&quot;&quot;LC 64 plus the cells of one cheapest path. Padded table: dp[r+1][c+1] is cell (r, c).
+    O(m * n) time and space (the table must be kept for the walk back).&quot;&quot;&quot;</span>
+    m, n = <span class="hljs-built_in">len</span>(grid), <span class="hljs-built_in">len</span>(grid[<span class="hljs-number">0</span>])
+    INF = <span class="hljs-built_in">float</span>(<span class="hljs-string">&quot;inf&quot;</span>)
+    dp = [[INF] * (n + <span class="hljs-number">1</span>) <span class="hljs-keyword">for</span> _ <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(m + <span class="hljs-number">1</span>)]
+    dp[<span class="hljs-number">0</span>][<span class="hljs-number">1</span>] = <span class="hljs-number">0</span>                                  <span class="hljs-comment"># a virtual 0 above the start cell</span>
+    <span class="hljs-keyword">for</span> r <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(<span class="hljs-number">1</span>, m + <span class="hljs-number">1</span>):
+        <span class="hljs-keyword">for</span> c <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(<span class="hljs-number">1</span>, n + <span class="hljs-number">1</span>):
+            dp[r][c] = <span class="hljs-built_in">min</span>(dp[r - <span class="hljs-number">1</span>][c], dp[r][c - <span class="hljs-number">1</span>]) + grid[r - <span class="hljs-number">1</span>][c - <span class="hljs-number">1</span>]
+    route, r, c = [], m, n
+    <span class="hljs-keyword">while</span> (r, c) != (<span class="hljs-number">1</span>, <span class="hljs-number">1</span>):
+        route.append((r - <span class="hljs-number">1</span>, c - <span class="hljs-number">1</span>))
+        <span class="hljs-keyword">if</span> dp[r - <span class="hljs-number">1</span>][c] &lt;= dp[r][c - <span class="hljs-number">1</span>]:          <span class="hljs-comment"># the value came from above</span>
+            r -= <span class="hljs-number">1</span>
+        <span class="hljs-keyword">else</span>:                                     <span class="hljs-comment"># ... or from the left</span>
+            c -= <span class="hljs-number">1</span>
+    route.append((<span class="hljs-number">0</span>, <span class="hljs-number">0</span>))
+    <span class="hljs-keyword">return</span> dp[m][n], route[::-<span class="hljs-number">1</span>]</code></pre>
+<p><strong>Other shapes:</strong> in interval DP, store the best split <code>k</code> and rebuild recursively (<code>matrix_chain_order</code> above). In knapsack, compare <code>dp[i][c]</code> with <code>dp[i - 1][c]</code> (1-D page, technique 12). In two-string DP, the walk is diagonal on a match, up or left otherwise (the #112 toggle). Ties: any neighbor that reproduces the value gives a valid optimal answer; if the problem wants the lexicographically smallest one, break ties on purpose and say so.</p>
+<p><strong>Space:</strong> rolling rows destroys the walk-back. Either keep the table, or keep one choice per cell in a compact form (a <code>bytearray</code> of directions is 1 byte per cell instead of an 8-byte pointer), or use Hirschberg&#39;s divide and conquer for two strings.</p>
+</details>
+
+<details>
+<summary>12. Counting vs optimization vs feasibility (same table, different combine)</summary>
+
+<p>The state, the moves and the fill order stay the same; only three things change:</p>
+<table>
+<thead>
+<tr>
+<th>Question</th>
+<th>Combine over choices</th>
+<th>Base (start)</th>
+<th>&quot;Impossible&quot; cell</th>
+<th>Typical extra</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>How many ways?</td>
+<td><code>+</code></td>
+<td>1</td>
+<td>0</td>
+<td><code>% (10^9 + 7)</code> after every addition</td>
+</tr>
+<tr>
+<td>Minimum cost?</td>
+<td><code>min</code> plus the step&#39;s cost</td>
+<td>0 or the start&#39;s cost</td>
+<td><code>inf</code> (or a big integer)</td>
+<td>return -1 if still <code>inf</code></td>
+</tr>
+<tr>
+<td>Maximum value?</td>
+<td><code>max</code> plus the step&#39;s value</td>
+<td>0</td>
+<td><code>-inf</code></td>
+<td></td>
+</tr>
+<tr>
+<td>Is it possible?</td>
+<td><code>or</code></td>
+<td>True</td>
+<td>False</td>
+<td>early exit when the answer cell turns True</td>
+</tr>
+</tbody></table>
+<p><strong>Combining two questions: &quot;how many cheapest paths?&quot;</strong> Keep a pair per cell: the best cost and the number of ways to achieve it. When two neighbors tie, add their counts; otherwise take the count of the better one.</p>
+<pre><code><span class="hljs-keyword">def</span> <span class="hljs-title function_">cheapest_paths_count</span>(<span class="hljs-params">grid: <span class="hljs-built_in">list</span>[<span class="hljs-built_in">list</span>[<span class="hljs-built_in">int</span>]]</span>) -&gt; <span class="hljs-built_in">tuple</span>[<span class="hljs-built_in">int</span>, <span class="hljs-built_in">int</span>]:
+    <span class="hljs-string">&quot;&quot;&quot;Right/down paths: the minimum path sum AND how many paths achieve it. O(m * n).&quot;&quot;&quot;</span>
+    m, n = <span class="hljs-built_in">len</span>(grid), <span class="hljs-built_in">len</span>(grid[<span class="hljs-number">0</span>])
+    best = [[<span class="hljs-number">0</span>] * n <span class="hljs-keyword">for</span> _ <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(m)]
+    count = [[<span class="hljs-number">0</span>] * n <span class="hljs-keyword">for</span> _ <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(m)]
+    <span class="hljs-keyword">for</span> r <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(m):
+        <span class="hljs-keyword">for</span> c <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(n):
+            <span class="hljs-keyword">if</span> r == <span class="hljs-number">0</span> <span class="hljs-keyword">and</span> c == <span class="hljs-number">0</span>:
+                best[<span class="hljs-number">0</span>][<span class="hljs-number">0</span>], count[<span class="hljs-number">0</span>][<span class="hljs-number">0</span>] = grid[<span class="hljs-number">0</span>][<span class="hljs-number">0</span>], <span class="hljs-number">1</span>
+                <span class="hljs-keyword">continue</span>
+            options = []
+            <span class="hljs-keyword">if</span> r &gt; <span class="hljs-number">0</span>:
+                options.append((best[r - <span class="hljs-number">1</span>][c], count[r - <span class="hljs-number">1</span>][c]))
+            <span class="hljs-keyword">if</span> c &gt; <span class="hljs-number">0</span>:
+                options.append((best[r][c - <span class="hljs-number">1</span>], count[r][c - <span class="hljs-number">1</span>]))
+            low = <span class="hljs-built_in">min</span>(cost <span class="hljs-keyword">for</span> cost, _ <span class="hljs-keyword">in</span> options)
+            best[r][c] = low + grid[r][c]
+            count[r][c] = <span class="hljs-built_in">sum</span>(ways <span class="hljs-keyword">for</span> cost, ways <span class="hljs-keyword">in</span> options <span class="hljs-keyword">if</span> cost == low)   <span class="hljs-comment"># ties add up</span>
+    <span class="hljs-keyword">return</span> best[m - <span class="hljs-number">1</span>][n - <span class="hljs-number">1</span>], count[m - <span class="hljs-number">1</span>][n - <span class="hljs-number">1</span>]</code></pre>
+<p><strong>Never take a modulo of something you later compare</strong> (the cost here); only of counts.</p>
+</details>
+
+<details>
+<summary>13. Complexity for 2-D and 3-D states</summary>
+
+<p>Time = number of states × work per state (1-D page, technique 4). Space = cells stored. What changes with more dimensions is how fast the product grows:</p>
+<table>
+<thead>
+<tr>
+<th>Family</th>
+<th>States</th>
+<th>Work per state</th>
+<th>Time</th>
+<th>Space, full</th>
+<th>Space, rolled</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Grid <code>m × n</code>, right/down</td>
+<td><code>m · n</code></td>
+<td><code>O(1)</code></td>
+<td><code>O(m · n)</code></td>
+<td><code>O(m · n)</code></td>
+<td><code>O(min(m, n))</code></td>
+</tr>
+<tr>
+<td>Two sequences <code>m</code>, <code>n</code></td>
+<td><code>(m + 1)(n + 1)</code></td>
+<td><code>O(1)</code></td>
+<td><code>O(m · n)</code></td>
+<td><code>O(m · n)</code></td>
+<td><code>O(min(m, n))</code></td>
+</tr>
+<tr>
+<td>Knapsack, <code>n</code> items × capacity <code>W</code></td>
+<td><code>n · W</code></td>
+<td><code>O(1)</code></td>
+<td><code>O(n · W)</code></td>
+<td><code>O(n · W)</code></td>
+<td><code>O(W)</code></td>
+</tr>
+<tr>
+<td>Knapsack with two capacities</td>
+<td><code>n · A · B</code></td>
+<td><code>O(1)</code></td>
+<td><code>O(n · A · B)</code></td>
+<td></td>
+<td><code>O(A · B)</code></td>
+</tr>
+<tr>
+<td>Interval DP</td>
+<td><code>n² / 2</code></td>
+<td><code>O(n)</code> split points</td>
+<td><code>O(n³)</code></td>
+<td><code>O(n²)</code></td>
+<td>can&#39;t roll</td>
+</tr>
+<tr>
+<td>State machine, <code>n</code> days × <code>s</code> states</td>
+<td><code>n · s</code></td>
+<td><code>O(1)</code> per transition</td>
+<td><code>O(n · s)</code></td>
+<td></td>
+<td><code>O(s)</code></td>
+</tr>
+<tr>
+<td>Stock with <code>k</code> transactions</td>
+<td><code>n · k · 2</code></td>
+<td><code>O(1)</code></td>
+<td><code>O(n · k)</code></td>
+<td></td>
+<td><code>O(k)</code></td>
+</tr>
+<tr>
+<td>Grid walk with a step budget <code>K</code></td>
+<td><code>m · n · K</code></td>
+<td>4 moves</td>
+<td><code>O(m · n · K)</code></td>
+<td></td>
+<td><code>O(m · n)</code></td>
+</tr>
+<tr>
+<td>Memoized DFS on an increasing grid</td>
+<td><code>m · n</code></td>
+<td>4 neighbors</td>
+<td><code>O(m · n)</code></td>
+<td><code>O(m · n)</code> + recursion</td>
+<td>can&#39;t roll</td>
+</tr>
+</tbody></table>
+<p><strong>Size budget in Python (rough, depends on the machine and Python version):</strong> a simple 2-D table fills at roughly <code>5 · 10^6</code> to <code>10^7</code> cells per second. Measured here on CPython 3.13: <code>10^6</code> cells (two strings of 1000) took about 0.1 to 0.2 s, comfortable; <code>10^7</code> cells took about 1.4 s, borderline (one big test is fine, many big tests may time out); <code>10^8</code> is out. Interval DP with <code>n = 500</code> is <code>n³ / 6 ≈ 2 · 10^7</code> inner steps, about 2 s here (borderline; <code>n = 300</code> took about 0.4 s). A 3-D table of <code>100 × 100 × 100 = 10^6</code> cells is fine; <code>1000³</code> is not, ever.</p>
+<p><strong>Memory:</strong> a list of lists with <code>10^6</code> cells is about 8 MB of pointers (8 bytes per cell) plus about 56 bytes per row list. Ints from -5 to 256 are shared cached objects, so a <code>1000 × 1000</code> table of zeros measured about 8 MB with <code>tracemalloc</code>. Bigger values are separate 28-byte int objects, so the filled minimum-path-sum table (most sums above 256) peaked at about 40 MB. An <code>@cache</code> over the same <code>10^6</code> states peaked at about 154 MB (a dict entry, a key tuple and its contents per state). Numbers vary a little by Python version.</p>
+<p><strong>Count the inner loop exactly when it matters:</strong> interval DP&#39;s split loop runs <code>sum over lengths L of (n - L + 1)(L - 1) ≈ n³ / 6</code> times, so &quot;<code>O(n³)</code> with constant 1/6&quot;.</p>
+</details>
+
+</details>
+
+<details>
+<summary><b>🐍 Python toolkit for this pattern</b></summary>
+
+<p><strong>Creating tables:</strong></p>
+<table>
+<thead>
+<tr>
+<th>Code</th>
+<th>Cost</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>[[0] * n for _ in range(m)]</code></td>
+<td><code>O(m · n)</code></td>
+<td>correct 2-D table, each row its own list</td>
+</tr>
+<tr>
+<td><code>[[0] * n] * m</code></td>
+<td><code>O(n + m)</code></td>
+<td><strong>wrong</strong>: <code>m</code> references to one row (technique 1)</td>
+</tr>
+<tr>
+<td><code>[[[0] * K for _ in range(n)] for _ in range(m)]</code></td>
+<td><code>O(m · n · K)</code></td>
+<td>correct 3-D table</td>
+</tr>
+<tr>
+<td><code>[[float(&quot;inf&quot;)] * (n + 1) for _ in range(m + 1)]</code></td>
+<td><code>O(m · n)</code></td>
+<td>padded table with &quot;impossible&quot; border</td>
+</tr>
+<tr>
+<td><code>[row[:] for row in dp]</code> or <code>[list(r) for r in dp]</code></td>
+<td><code>O(m · n)</code></td>
+<td>copying a table; <code>dp.copy()</code> or <code>dp[:]</code> copies only the outer list (rows still shared)</td>
+</tr>
+<tr>
+<td><code>copy.deepcopy(dp)</code></td>
+<td><code>O(m · n)</code>, slow</td>
+<td>works, but much slower than the comprehension</td>
+</tr>
+<tr>
+<td><code>bytearray(m * n)</code></td>
+<td><code>O(m · n)</code>, 1 byte per cell</td>
+<td>flat table of small values (0 to 255), e.g. reconstruction directions; index <code>r * n + c</code></td>
+</tr>
+</tbody></table>
+<p><strong>Speed tips that matter for 10^6 cells</strong> (single runs on CPython 3.13 here; your times will differ with the machine and version, the ratios matter more. <code>1000 × 1000</code> minimum path sum: the plain table <code>min_path_sum</code> took about 0.13 to 0.19 s, a one-row version with local names and <code>if</code>-based min about 0.11 s, <code>@cache</code> top-down about 0.8 s (with the limit raised, since the recursion is about 2000 calls deep), and a hand-written dict memo about 0.9 s. At <code>2000 × 2000</code> the <code>@cache</code> version raised <code>RecursionError</code> on 3.12 and 3.13 even with the limit raised to <code>10**6</code>, because a path is about 4000 calls deep, past <code>@cache</code>&#39;s C-level limit of about 3 300):</p>
+<ul>
+<li><strong>Bottom-up beats top-down by 4x to 8x</strong> on dense tables: no function call, no tuple key, no hashing per state. Use memoization for sparse or awkward state spaces, not for a full <code>10^6</code> grid.</li>
+<li><strong>Cache row references:</strong> inside the inner loop, <code>dp[i - 1][j]</code> does two list lookups. Write <code>prev, cur = dp[i - 1], dp[i]</code> before the <code>j</code> loop, then <code>prev[j]</code>, <code>cur[j - 1]</code>.</li>
+<li><strong>Local variables are faster than globals and attributes:</strong> inside a function, names are array slots; globals and <code>self.x</code> are dict lookups. Copy what the inner loop uses into locals (<code>ai = a[i - 1]</code> outside the <code>j</code> loop).</li>
+<li><strong>Avoid calling <code>min</code> / <code>max</code> on two values in the hottest loop:</strong> <code>x if x &lt; y else y</code> skips a function call, noticeably faster for that line. Use it only when profiling says so; readability first in an interview.</li>
+<li><strong>Loop over values, not indices, when you can:</strong> <code>for x, y in zip(a, b)</code> or <code>for c, v in enumerate(row)</code>.</li>
+<li><strong>Initialize rows with <code>itertools.accumulate</code></strong> for running-sum borders (<code>list(accumulate(grid[0]))</code>).</li>
+<li><strong><code>@cache</code> on <code>10^6</code> states</strong> costs about 150 bytes per state and recursion that can be thousands of calls deep (<code>@cache</code> on 3.12+ stops near depth 3 300 whatever the limit; see the 1-D page, technique 3). If you must recurse deep, use <code>sys.setrecursionlimit</code> with a dict memo, or convert to a table.</li>
+<li><strong>Strings:</strong> compare characters by indexing (<code>a[i - 1] == b[j - 1]</code>), never by slicing (<code>a[:i]</code> copies).</li>
+</ul>
+<p><strong>functools:</strong></p>
+<table>
+<thead>
+<tr>
+<th>Tool</th>
+<th>Cost</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>@cache</code></td>
+<td><code>O(1)</code> average per lookup plus hashing the argument tuple</td>
+<td>multi-argument keys are tuples: <code>(r, c, k)</code> hashing costs grow with the number of arguments</td>
+</tr>
+<tr>
+<td><code>f.cache_info()</code></td>
+<td><code>O(1)</code></td>
+<td><code>misses</code> = number of distinct states computed: check your state count</td>
+</tr>
+<tr>
+<td><code>f.cache_clear()</code></td>
+<td><code>O(size)</code></td>
+<td>between test cases if the function reads outside data</td>
+</tr>
+</tbody></table>
+<p><strong>math:</strong></p>
+<ul>
+<li><code>math.comb(n, k)</code>: exact binomial coefficient, Python ints; counting lattice paths without walls has a closed form (the #111 toggle).</li>
+<li><code>math.inf</code> / <code>float(&quot;inf&quot;)</code>: &quot;impossible&quot; in min tables. The result becomes a float if inf ever mixes in (<code>inf + 1</code>), and returning <code>inf</code> instead of -1 is a classic wrong answer.</li>
+</ul>
+<p><strong>Numbers:</strong> Python ints never overflow, so a counting table without a modulo grows to huge integers (grid path counts for <code>100 × 100</code> have 59 digits) and each addition costs <code>O(digits)</code>. If the problem says modulo <code>10^9 + 7</code>, apply it after every addition.</p>
+<p><strong>sys:</strong> <code>sys.getrecursionlimit()</code> is 1000 by default (and <code>@cache</code> on 3.11 reaches only about 500 at the default limit, and can crash the interpreter when the limit is raised and it recurses very deep; 1-D page, technique 3). A memoized DFS on a grid can recurse <code>m · n</code> deep (40 000 on <code>200 × 200</code>). A grid path memo recurses <code>m + n</code> deep. Know your depth before choosing top-down.</p>
+</details>
+
+<details>
+<summary><b>⚖️ Trade-offs &amp; complexity cheat sheet</b></summary>
+
+<p><strong>Choosing the implementation:</strong></p>
+<ul>
+<li>Dense table, clear row order (grids, two strings, knapsack): <strong>bottom-up</strong>, then roll rows if asked.</li>
+<li>Messy order (interval DP, DFS on a monotone grid, budgeted walks) or only a few states reachable: <strong>top-down first</strong>, mention the bottom-up order.</li>
+<li>Need the actual path / string / choices: <strong>keep the full table</strong> (or compact choice bits).</li>
+<li>Memory-bound (<code>m · n</code> around <code>10^8</code>): roll to <code>O(min(m, n))</code>, and give up reconstruction or use Hirschberg.</li>
+</ul>
+<p><strong>Templates on this page:</strong></p>
+<table>
+<thead>
+<tr>
+<th>Technique</th>
+<th>Time</th>
+<th>Extra space</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Minimum path sum, table / one row</td>
+<td><code>O(m · n)</code></td>
+<td><code>O(m · n)</code> / <code>O(n)</code></td>
+</tr>
+<tr>
+<td>Dungeon Game (backward grid)</td>
+<td><code>O(m · n)</code></td>
+<td><code>O(m · n)</code> (rolls to <code>O(n)</code>)</td>
+</tr>
+<tr>
+<td>Maximal square, table / one row + diagonal</td>
+<td><code>O(m · n)</code></td>
+<td><code>O(m · n)</code> / <code>O(n)</code></td>
+</tr>
+<tr>
+<td>Longest common substring, table / one row right-to-left</td>
+<td><code>O(m · n)</code></td>
+<td><code>O(m · n)</code> / <code>O(n)</code></td>
+</tr>
+<tr>
+<td>Min ASCII delete sum, LCS, edit distance</td>
+<td><code>O(m · n)</code></td>
+<td><code>O(m · n)</code>, rolls to <code>O(n)</code></td>
+</tr>
+<tr>
+<td>Ones and Zeroes (3-D collapsed to 2-D)</td>
+<td><code>O(len · m · n)</code></td>
+<td><code>O(m · n)</code></td>
+</tr>
+<tr>
+<td>Counting subsets with sum <code>T</code></td>
+<td><code>O(n · T)</code></td>
+<td><code>O(T)</code></td>
+</tr>
+<tr>
+<td>Matrix chain, triangulation, cutting a stick</td>
+<td><code>O(n³)</code></td>
+<td><code>O(n²)</code></td>
+</tr>
+<tr>
+<td>Stock with <code>k</code> transactions</td>
+<td><code>O(n · k)</code></td>
+<td><code>O(k)</code></td>
+</tr>
+<tr>
+<td>Out of boundary paths (3-D)</td>
+<td><code>O(m · n · K)</code></td>
+<td><code>O(m · n · K)</code> memo / <code>O(m · n)</code> layered</td>
+</tr>
+<tr>
+<td>Counting increasing paths</td>
+<td><code>O(m · n)</code> memo, <code>O(mn log mn)</code> sorted</td>
+<td><code>O(m · n)</code></td>
+</tr>
+<tr>
+<td>Wildcard matching</td>
+<td><code>O(m · n)</code></td>
+<td><code>O(m · n)</code>, rolls to <code>O(n)</code></td>
+</tr>
+<tr>
+<td>Cheapest path count (cost, count) pairs</td>
+<td><code>O(m · n)</code></td>
+<td><code>O(m · n)</code></td>
+</tr>
+<tr>
+<td>Predict the Winner (game DP, score difference)</td>
+<td><code>O(n²)</code></td>
+<td><code>O(n²)</code>, rolls to <code>O(n)</code></td>
+</tr>
+</tbody></table>
+<p><strong>Input sizes (Python):</strong> two sequences up to <code>10^3</code> each (<code>10^6</code> cells) → <code>O(m · n)</code> table; interval DP up to <code>n ≈ 300</code> to <code>500</code> → <code>O(n³)</code>; grid up to <code>200 × 200</code> with 4-directional monotone moves → memoized DFS <code>O(m · n)</code>; step budget <code>K ≤ 50</code> on a <code>50 × 50</code> grid → <code>1.25 · 10^5</code> states, trivial.</p>
+<p><strong>Say the complexity out loud like this:</strong> &quot;The state is <code>(i, j)</code>, <code>i</code> up to <code>m</code> and <code>j</code> up to <code>n</code>, so <code>(m + 1)(n + 1)</code> states; each tries three moves in <code>O(1)</code>, so <code>O(m · n)</code> time. Each row only reads the previous row and the diagonal, so space rolls from <code>O(m · n)</code> to <code>O(n)</code>, but then I can&#39;t rebuild the alignment.&quot;</p>
+</details>
+
+<details>
+<summary><b>🎤 Pattern-level interviewer questions</b></summary>
+
+<details>
+<summary>Q: How do you know a problem needs a 2-D state rather than 1-D?</summary>
+
+<p>Ask what the future depends on. If finishing optimally needs two independent facts about where you are (a position in each of two strings, a row and a column, an item index and a remaining capacity, both ends of an unsolved piece, a day and a status), the state is 2-D. A test: try a 1-D state and find two situations with the same 1-D state but different best futures. If you can, the state is missing information. Keep the state as small as possible: each extra dimension multiplies time and memory by its range.</p>
+</details>
+
+<details>
+<summary>Q: Draw the dependencies of your recurrence and tell me a valid fill order.</summary>
+
+<p>Draw cell <code>(i, j)</code> and arrows to every cell its formula reads. Any order that fills a cell after all of its arrows&#39; targets is valid (a topological order). Up/left/diagonal → rows top to bottom, each left to right (or columns, or anti-diagonals). Right/down → the reverse. Interval DP reads shorter intervals inside → by increasing length, or <code>i</code> from high to low with <code>j</code> increasing. Row-major order is wrong for interval DP, a common bug.</p>
+</details>
+
+<details>
+<summary>Q: Reduce the space of your 2-D DP. How far can you go, and what do you lose?</summary>
+
+<p>If row <code>i</code> reads only row <code>i - 1</code>: two rows, <code>O(n)</code>. If it reads above and left: one row, overwrite left to right. If it also reads the up-left diagonal: one row plus a saved <code>diag</code> variable, updated each step; or loop right to left if the cell doesn&#39;t need the new left value. Keep the shorter dimension as the row: <code>O(min(m, n))</code>. You lose reconstruction (the walk back needs the old cells); Hirschberg recovers it in linear space for two-string problems at about twice the time. Interval DP can&#39;t be rolled: any shorter interval may be read later.</p>
+</details>
+
+<details>
+<summary>Q: Why does the 1-D knapsack loop downward, but the 2-D table doesn't care?</summary>
+
+<p>In the 2-D table, the row index says which items are available, so <code>dp[i - 1][c - w]</code> always means &quot;without item <code>i</code>&quot;, whatever order the capacities are filled in. In one row, the same list holds both rows: cells not yet updated this pass are still &quot;without item <code>i</code>&quot;. Reading <code>c - w</code> (a smaller index) is safe only if it hasn&#39;t been updated yet, which means going downward. Upward lets the item be reused: correct for unbounded knapsack, wrong for 0/1. (1-D page, technique 7 traces it.)</p>
+</details>
+
+<details>
+<summary>Q: Your answer is a number. Now return the actual path / common string / list of edits.</summary>
+
+<p>Keep the full table. Start at the answer cell and repeatedly step to the neighbor that produced its value (recompute the candidates, pick one that matches), recording the choice, until a base cell; reverse. Or store the choice per cell while filling (a direction code), which avoids recomputing. Same <code>O(m · n)</code> time; memory stays <code>O(m · n)</code>. For interval DP, store the best split <code>k</code> per interval and rebuild recursively. If the interviewer also wants <code>O(n)</code> memory: Hirschberg&#39;s algorithm (divide the first string in half, find where the optimal path crosses the middle row using a forward and a backward pass, recurse).</p>
+</details>
+
+<details>
+<summary>Q: Top-down or bottom-up for a 2-D DP in Python?</summary>
+
+<p>Same complexity. Bottom-up is several times faster in CPython on dense tables (single runs here: about 0.15 s vs about 0.8 s for <code>10^6</code> grid states; machine dependent), uses far less memory (a dict entry and tuple key per state), and has no recursion depth problem. Top-down is easier to get right when the fill order is messy (interval DP, monotone DFS) and computes only reachable states. I&#39;d draft top-down if the order is unclear, then convert, and I&#39;d always note the recursion depth: <code>m + n</code> for grid paths, <code>m · n</code> for DFS on a grid.</p>
+</details>
+
+<details>
+<summary>Q: The two strings have length 10^5 each. Your O(m · n) DP is 10^10. What now?</summary>
+
+<p>No general <code>O(m · n)</code> escape exists for LCS or edit distance: under a standard complexity assumption (SETH), no algorithm is strongly subquadratic. Practical options: (1) if the answer is known to be small (distance at most <code>d</code>), only cells with <code>|i - j| ≤ d</code> matter: banded DP in <code>O((m + n) · d)</code>; (2) Myers&#39; <code>O((m + n) · D)</code> diff algorithm (<code>D</code> = number of insertions and deletions needed), fast when the strings are similar (that&#39;s what <code>diff</code> and git use); (3) bit-parallel LCS (process 64 columns per machine word); (4) for longest common <strong>substring</strong> (contiguous), a suffix automaton (or suffix array) gives about <code>O(m + n)</code>, and binary search on the length plus rolling hash gives <code>O((m + n) log n)</code> expected. Name the right one for the variant.</p>
+</details>
+
+<details>
+<summary>Q: In interval DP, how do you choose the split action (first or last)?</summary>
+
+<p>Pick the action that makes the two sides <strong>independent</strong> subproblems with a known cost for the action itself. Matrix chain uses the last multiplication (left and right products are computed separately); cutting a stick can use the first cut, because a cut never changes the other pieces. Test a candidate split by asking &quot;does anything done on the left change the cost of anything on the right?&quot; If yes, try the other choice. (One of the 11 problems hinges on exactly this choice; its explanation sits in the 🛑 toggle at the end of technique 7.)</p>
+</details>
+
+<details>
+<summary>Q: Can you do memoized DFS on any grid? When is it safe?</summary>
+
+<p>Only if the dependencies form a DAG. For example, a strictly increasing rule means you can never return to a cell (values only go up), so there is no cycle and each cell&#39;s answer depends only on cells with larger values, computed first. On a grid where you can move freely, a cell&#39;s answer would depend on itself through a cycle: memoization returns half-computed values. Then you need BFS / Dijkstra, or add a dimension that strictly decreases (a step budget) so the <strong>states</strong> form a DAG.</p>
+</details>
+
+<details>
+<summary>Q: The DP has three dimensions. Is that too slow, and can you remove one?</summary>
+
+<p>Multiply the ranges: <code>50 × 50 × 50</code> is fine, <code>1000 × 1000 × 1000</code> never is. Ways to drop a dimension: (1) <strong>roll</strong> it if layers only read the previous layer (step count in budgeted walks, the item index in knapsack): memory drops, time doesn&#39;t; (2) <strong>derive</strong> it from the others (if <code>i + j + k</code> is constant, like two walkers moving in lockstep in Cherry Pickup, one index is redundant); (3) notice the dimension doesn&#39;t bind (stock with <code>k ≥ n / 2</code> transactions is unlimited).</p>
+</details>
+
+<details>
+<summary>Q: Count the ways, find the minimum, decide if possible: what changes in the table?</summary>
+
+<p>Only the combine and the base values: <code>+</code> with base 1 and impossible 0 for counting; <code>min</code> plus cost with impossible <code>inf</code> for minimizing; <code>or</code> with base True for feasibility. If asked for &quot;the number of optimal solutions&quot;, keep a (best, count) pair per cell; on ties add counts. Modulo only applies to counts, never to values you compare.</p>
+</details>
+
+<details>
+<summary>Q: How would you parallelize a 2-D DP, or run it on data that doesn't fit in memory?</summary>
+
+<p>Cells on the same anti-diagonal (<code>i + j</code> constant) don&#39;t depend on each other in up/left/diagonal DPs, so a wavefront sweep processes each anti-diagonal in parallel (GPUs and sequence-alignment tools do this). Interval DP parallelizes by length: all intervals of one length are independent. For memory, roll rows and stream the longer input; checkpoint every <code>√m</code>-th row if you&#39;ll need to reconstruct later, and recompute the pieces between checkpoints.</p>
+</details>
+
+<details>
+<summary>Q: Why do the tables have size (m + 1) × (n + 1) instead of m × n?</summary>
+
+<p>Index by <strong>prefix length</strong>, not by last index: <code>dp[i][j]</code> is about <code>a[:i]</code> and <code>b[:j]</code>, so <code>i = 0</code> means &quot;empty prefix&quot;. The empty-prefix row and column hold the base cases (&quot;one string is empty&quot;), and the recurrence then needs no special case for the first character. The price is remembering that <code>dp[i][j]</code> looks at <code>a[i - 1]</code> and <code>b[j - 1]</code>. With an <code>m × n</code> table you must write separate code for the first row and column, which is where off-by-one bugs live.</p>
+</details>
+
+<details>
+<summary>Q: Two players take turns, both play optimally. How do you DP a game?</summary>
+
+<p>Store <strong>one number per state from the point of view of the player about to move</strong>: the best &quot;my total minus your total&quot; they can force from here (the <strong>score difference</strong>, also called minimax). Then you never need a &quot;whose turn&quot; dimension: after I move, the opponent faces the smaller state and gets their best difference <code>d</code>, so my result for that move is <code>my gain - d</code>. Take the max over my moves. On a row of numbers where each player takes from either end, the state is the interval <code>[i, j]</code> still on the table: interval DP. Example not in the 150, Predict the Winner (LC 486):</p>
+<pre><code><span class="hljs-keyword">def</span> <span class="hljs-title function_">predict_the_winner</span>(<span class="hljs-params">nums: <span class="hljs-built_in">list</span>[<span class="hljs-built_in">int</span>]</span>) -&gt; <span class="hljs-built_in">bool</span>:
+    <span class="hljs-string">&quot;&quot;&quot;LC 486. Players alternately take nums[i] or nums[j] from the ends of what is left.
+    diff[i][j] = best (mover&#x27;s total - other player&#x27;s total) on nums[i..j].
+    O(n^2) time and space; fill i downward, j upward.&quot;&quot;&quot;</span>
+    n = <span class="hljs-built_in">len</span>(nums)
+    diff = [[<span class="hljs-number">0</span>] * n <span class="hljs-keyword">for</span> _ <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(n)]
+    <span class="hljs-keyword">for</span> i <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(n - <span class="hljs-number">1</span>, -<span class="hljs-number">1</span>, -<span class="hljs-number">1</span>):
+        diff[i][i] = nums[i]                                 <span class="hljs-comment"># one number left: take it</span>
+        <span class="hljs-keyword">for</span> j <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(i + <span class="hljs-number">1</span>, n):
+            diff[i][j] = <span class="hljs-built_in">max</span>(nums[i] - diff[i + <span class="hljs-number">1</span>][j],       <span class="hljs-comment"># take the left end; the opponent moves next</span>
+                             nums[j] - diff[i][j - <span class="hljs-number">1</span>])       <span class="hljs-comment"># take the right end</span>
+    <span class="hljs-keyword">return</span> diff[<span class="hljs-number">0</span>][n - <span class="hljs-number">1</span>] &gt;= <span class="hljs-number">0</span>                               <span class="hljs-comment"># a tie counts as a win for player 1</span></code></pre>
+<p><strong>Why one number is enough:</strong> the game is zero-sum (what I gain, you lose), so &quot;maximize my total&quot; and &quot;maximize my total minus yours&quot; pick the same moves, and the difference is the same function for both players. Stone Game (LC 877) and Stone Game II/III use the same idea. Trap: storing &quot;player 1&#39;s best total&quot; and alternating <code>max</code>/<code>min</code> by turn also works, but needs a turn dimension or careful sums; the difference form is shorter and harder to get wrong.</p>
+</details>
+
+<details>
+<summary>Q: Where do 2-D DPs show up in real systems?</summary>
+
+<p>Edit distance: spell checkers, fuzzy search, DNA read alignment (Needleman–Wunsch for global alignment, Smith–Waterman for local alignment, which is the &quot;reset to 0&quot; substring idea with scores). LCS: diff tools and version control (Myers&#39; algorithm). Speech recognition and time-series matching: dynamic time warping, a grid DP. Parsing context-free grammars: the CYK algorithm, interval DP. Query optimizers: join ordering is a matrix-chain-like DP over subsets.</p>
+</details>
+
+</details>
+
+<details>
+<summary><b>🪤 Classic traps</b></summary>
+
+<ul>
+<li><strong><code>[[0] * n] * m</code></strong> → every row is the same list; one write changes a whole column. Use a comprehension (technique 1).</li>
+<li><strong>Row-major order for interval DP</strong> → reads rows that aren&#39;t filled yet. Fill by length, or <code>i</code> downward with <code>j</code> upward.</li>
+<li><strong>Substring vs subsequence</strong> → for contiguous pieces, a mismatch resets to 0 and the answer is the max over all cells, not <code>dp[m][n]</code>.</li>
+<li><strong>Mixing up <code>dp[i][j]</code> and <code>a[i]</code></strong> → with prefix-length indexing, the characters are <code>a[i - 1]</code> and <code>b[j - 1]</code>. Write it in a comment at the top of the loop.</li>
+<li><strong>Swapping <code>m</code> and <code>n</code></strong> → <code>[[0] * (n + 1) for _ in range(m + 1)]</code> is <code>m + 1</code> rows of <code>n + 1</code> columns; <code>dp[i][j]</code> with <code>i</code> over rows. Test with a non-square input (<code>m ≠ n</code>) to catch it.</li>
+<li><strong>Forgetting the base row or column</strong> → a &quot;delete everything&quot; DP needs the costs of emptying each prefix; a counting grid needs the first row and column (or padding); a pattern table needs <code>ok[0][j]</code> for leading stars.</li>
+<li><strong>Overwriting the diagonal in a one-row version</strong> → save it in <code>diag</code> before writing <code>row[j]</code>, and reset <code>diag</code> at the start of each row from the old <code>row[0]</code>.</li>
+<li><strong>Forgetting to reset a cell in the one-row version</strong> → in the substring DP, a mismatch must write 0; otherwise the stale value from the previous row survives.</li>
+<li><strong>Wrong direction for a one-row 0/1 knapsack</strong> → upward reuses items. Two capacities: both loops downward.</li>
+<li><strong>Rolling, then being asked for the path</strong> → keep the full table when reconstruction is or may be required; say so up front.</li>
+<li><strong>Forward DP when the constraint is about the future</strong> (Dungeon Game) → if one number per cell isn&#39;t enough going forward, define the state from the end.</li>
+<li><strong>Memoized DFS where cycles are possible</strong> → only safe on a DAG (strictly monotone moves, or a strictly decreasing budget in the state).</li>
+<li><strong>Recursion depth on grids</strong> → a monotone DFS can go <code>m · n</code> deep; <code>@cache</code> on 3.12+ fails near depth 3 300 even with a raised limit. Use the sorted (topological) order or a table.</li>
+<li><strong><code>@cache</code> on 10^6 states</strong> → slow (several times a table) and memory-hungry (about 150 MB). Use a table for dense state spaces.</li>
+<li><strong>Same-day updates in a state machine with a lag</strong> → with cooldown-like rules, compute today&#39;s values from yesterday&#39;s copies, not from already-updated ones.</li>
+<li><strong>Huge <code>k</code> in &quot;at most k transactions&quot;</strong> → allocate <code>O(k)</code> only after clamping: <code>k ≥ n / 2</code> means unlimited.</li>
+<li><strong>Modulo inside min/max</strong> → modulo is for counts only.</li>
+<li><strong>Indexing a table by a huge value</strong> (stick length <code>10^6</code>, capacity <code>10^9</code>) → index by the few interesting positions (cut indices) or keep a dict of reachable values.</li>
+<li><strong>Interval DP without sentinels</strong> → add boundary elements (like <code>0</code> and <code>n</code> for a stick) so every interval has defined neighbors.</li>
+<li><strong>A vague cell meaning</strong> → most wrong DPs come from the state, not the loops. Write one sentence before coding: &quot;<code>dp[i][j]</code> = the best ... for <code>a[:i]</code> and <code>b[:j]</code>&quot;, and say whether it means &quot;ending exactly at&quot; or &quot;anywhere within&quot; (that one word decides substring vs subsequence).</li>
+<li><strong><code>@cache</code> on a function that takes a list or a grid</strong> → <code>TypeError: unhashable type: &#39;list&#39;</code>. Keep the grid outside (a closure) and pass only indices; convert to a tuple only if the argument really changes.</li>
+<li><strong>Game DP with a separate table per player</strong> → store the score difference for the player about to move (the Predict the Winner question above); no turn dimension needed.</li>
+<li><strong>Optimizing first</strong> → write the clear full table, test it on a small example by hand, then roll it.</li>
+</ul>
+</details>
+
+<details>
+<summary><b>🗺️ Problems in this pattern (NeetCode 150) and what each one teaches</b></summary>
+
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Problem</th>
+<th>Difficulty</th>
+<th>What it teaches (no solution)</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>111</td>
+<td><a href="https://leetcode.com/problems/unique-paths/">Unique Paths (62)</a></td>
+<td>Medium</td>
+<td>The basic grid table, base row and column, rolling to one row, and a closed-form alternative.</td>
+</tr>
+<tr>
+<td>112</td>
+<td><a href="https://leetcode.com/problems/longest-common-subsequence/">Longest Common Subsequence (1143)</a></td>
+<td>Medium</td>
+<td>The prefix-pair table for two strings; the template behind most of this pattern.</td>
+</tr>
+<tr>
+<td>113</td>
+<td><a href="https://leetcode.com/problems/best-time-to-buy-and-sell-stock-with-cooldown/">Best Time to Buy And Sell Stock With Cooldown (309)</a></td>
+<td>Medium</td>
+<td>Modeling a rule in the statement as named states and transitions.</td>
+</tr>
+<tr>
+<td>114</td>
+<td><a href="https://leetcode.com/problems/coin-change-ii/">Coin Change II (518)</a></td>
+<td>Medium</td>
+<td>Counting combinations, not permutations; the item × amount table and its 1-D collapse.</td>
+</tr>
+<tr>
+<td>115</td>
+<td><a href="https://leetcode.com/problems/target-sum/">Target Sum (494)</a></td>
+<td>Medium</td>
+<td>Sums that can be negative as a state; a direct DP versus an algebraic reframing.</td>
+</tr>
+<tr>
+<td>116</td>
+<td><a href="https://leetcode.com/problems/interleaving-string/">Interleaving String (97)</a></td>
+<td>Medium</td>
+<td>A True/False table over two strings, checked against a third string; choosing the smallest state that is enough.</td>
+</tr>
+<tr>
+<td>117</td>
+<td><a href="https://leetcode.com/problems/longest-increasing-path-in-a-matrix/">Longest Increasing Path In a Matrix (329)</a></td>
+<td>Hard</td>
+<td>Grids meet DP: when a search over a grid can reuse answers, and why it is safe.</td>
+</tr>
+<tr>
+<td>118</td>
+<td><a href="https://leetcode.com/problems/distinct-subsequences/">Distinct Subsequences (115)</a></td>
+<td>Hard</td>
+<td>Counting with a two-string table; the base column that makes counting work.</td>
+</tr>
+<tr>
+<td>119</td>
+<td><a href="https://leetcode.com/problems/edit-distance/">Edit Distance (72)</a></td>
+<td>Medium</td>
+<td>Three operations as three moves in the table; the one-row diagonal trick.</td>
+</tr>
+<tr>
+<td>120</td>
+<td><a href="https://leetcode.com/problems/burst-balloons/">Burst Balloons (312)</a></td>
+<td>Hard</td>
+<td>Interval DP and choosing the split action so the two sides are independent.</td>
+</tr>
+<tr>
+<td>121</td>
+<td><a href="https://leetcode.com/problems/regular-expression-matching/">Regular Expression Matching (10)</a></td>
+<td>Hard</td>
+<td>Pattern matching tables, a star that binds to the previous character, and careful base cases.</td>
+</tr>
+</tbody></table>
+<p><strong>Suggested order:</strong> 111 (grid basics), 112 (two strings), 119 (three moves), 118 and 116 (counting and feasibility on two strings), 114 and 115 (knapsack tables), 113 (state machine), 117 (DFS on a DAG), 121 (pattern matching), 120 (interval DP).</p>
+<p><strong>DP elsewhere in the 150:</strong> the 1-D pattern (#99 to #110) introduces everything here with one index; #103 and #104 (palindromes) have an interval-DP solution. #59 Binary Tree Maximum Path Sum (Trees) is DP on a tree. #80 Number of Islands and other Graphs problems are grids <strong>without</strong> DP (no overlapping subproblems, just a traversal).</p>
+</details>
+
+<details>
+<summary><b>➕ Beyond the 150: other problems in this pattern worth knowing</b></summary>
+
+<p><strong>Grid paths</strong></p>
+<ul>
+<li><a href="https://leetcode.com/problems/minimum-path-sum/">Minimum Path Sum (64)</a>: technique 3.</li>
+<li><a href="https://leetcode.com/problems/unique-paths-ii/">Unique Paths II (63)</a>: walls in the grid (in the #111 toggle).</li>
+<li><a href="https://leetcode.com/problems/triangle/">Triangle (120)</a>: grid DP on a triangle; bottom-up with one row is cleanest.</li>
+<li><a href="https://leetcode.com/problems/minimum-falling-path-sum/">Minimum Falling Path Sum (931)</a>: three parents per cell instead of two.</li>
+<li><a href="https://leetcode.com/problems/maximal-square/">Maximal Square (221)</a>: technique 4, the diagonal variable.</li>
+<li><a href="https://leetcode.com/problems/dungeon-game/">Dungeon Game (174)</a> (Hard): technique 3, backward fill.</li>
+<li><a href="https://leetcode.com/problems/cherry-pickup/">Cherry Pickup (741)</a> (Hard): two walkers at once, 3-D state with one index derived from the others.</li>
+</ul>
+<p><strong>Two sequences</strong></p>
+<ul>
+<li><a href="https://leetcode.com/problems/maximum-length-of-repeated-subarray/">Maximum Length of Repeated Subarray (718)</a>: technique 5.</li>
+<li><a href="https://leetcode.com/problems/delete-operation-for-two-strings/">Delete Operation for Two Strings (583)</a>: <code>m + n - 2 · LCS</code>.</li>
+<li><a href="https://leetcode.com/problems/minimum-ascii-delete-sum-for-two-strings/">Minimum ASCII Delete Sum for Two Strings (712)</a>: weighted deletions.</li>
+<li><a href="https://leetcode.com/problems/shortest-common-supersequence/">Shortest Common Supersequence (1092)</a> (Hard): LCS table plus reconstruction.</li>
+<li><a href="https://leetcode.com/problems/uncrossed-lines/">Uncrossed Lines (1035)</a>: LCS in disguise.</li>
+<li><a href="https://leetcode.com/problems/longest-palindromic-subsequence/">Longest Palindromic Subsequence (516)</a>: a string against its reverse, or interval DP.</li>
+<li><a href="https://leetcode.com/problems/one-edit-distance/">One Edit Distance (161)</a> (premium): don&#39;t build a table, a linear scan suffices.</li>
+</ul>
+<p><strong>Knapsack tables</strong></p>
+<ul>
+<li><a href="https://leetcode.com/problems/ones-and-zeroes/">Ones and Zeroes (474)</a>: technique 6, two capacities.</li>
+<li><a href="https://leetcode.com/problems/last-stone-weight-ii/">Last Stone Weight II (1049)</a>: subset sum closest to half.</li>
+<li><a href="https://leetcode.com/problems/profitable-schemes/">Profitable Schemes (879)</a> (Hard): 3-D counting with a capped dimension (&quot;profit at least P&quot;).</li>
+<li><a href="https://leetcode.com/problems/number-of-dice-rolls-with-target-sum/">Number of Dice Rolls With Target Sum (1155)</a>: dice × sum counting, modulo.</li>
+</ul>
+<p><strong>Interval DP</strong></p>
+<ul>
+<li><a href="https://leetcode.com/problems/minimum-score-triangulation-of-polygon/">Minimum Score Triangulation of Polygon (1039)</a>: technique 7.</li>
+<li><a href="https://leetcode.com/problems/minimum-cost-to-cut-a-stick/">Minimum Cost to Cut a Stick (1547)</a> (Hard): technique 7.</li>
+<li><a href="https://leetcode.com/problems/minimum-cost-tree-from-leaf-values/">Minimum Cost Tree From Leaf Values (1130)</a>: interval DP, and a monotonic-stack <code>O(n)</code> solution.</li>
+<li><a href="https://leetcode.com/problems/stone-game/">Stone Game (877)</a> and <a href="https://leetcode.com/problems/predict-the-winner/">Predict the Winner (486)</a>: game DP on intervals (score difference; code in the interviewer questions).</li>
+<li><a href="https://leetcode.com/problems/strange-printer/">Strange Printer (664)</a> (Hard), <a href="https://leetcode.com/problems/remove-boxes/">Remove Boxes (546)</a> (Hard, needs a third dimension).</li>
+<li><a href="https://leetcode.com/problems/palindrome-partitioning-ii/">Palindrome Partitioning II (132)</a> (Hard): palindrome table plus a 1-D cut DP.</li>
+</ul>
+<p><strong>State machines</strong></p>
+<ul>
+<li><a href="https://leetcode.com/problems/best-time-to-buy-and-sell-stock-iii/">Best Time to Buy and Sell Stock III (123)</a> (Hard) and <a href="https://leetcode.com/problems/best-time-to-buy-and-sell-stock-iv/">IV (188)</a> (Hard): technique 8.</li>
+<li><a href="https://leetcode.com/problems/best-time-to-buy-and-sell-stock-with-transaction-fee/">Best Time to Buy and Sell Stock with Transaction Fee (714)</a>: two states.</li>
+<li><a href="https://leetcode.com/problems/paint-house-ii/">Paint House II (265)</a> (Hard, premium): <code>k</code> colors, <code>O(n · k)</code> with the best-and-second-best trick.</li>
+</ul>
+<p><strong>DAGs, budgets and 3-D states</strong></p>
+<ul>
+<li><a href="https://leetcode.com/problems/out-of-boundary-paths/">Out of Boundary Paths (576)</a>: technique 9.</li>
+<li><a href="https://leetcode.com/problems/knight-probability-in-chessboard/">Knight Probability in Chessboard (688)</a>: the same with probabilities.</li>
+<li><a href="https://leetcode.com/problems/number-of-increasing-paths-in-a-grid/">Number of Increasing Paths in a Grid (2328)</a> (Hard): in the #117 toggle.</li>
+<li><a href="https://leetcode.com/problems/cheapest-flights-within-k-stops/">Cheapest Flights Within K Stops (787)</a> (#98 in the 150, Advanced Graphs): Bellman-Ford as a DP over &quot;edges used&quot;.</li>
+</ul>
+<p><strong>Pattern matching</strong></p>
+<ul>
+<li><a href="https://leetcode.com/problems/wildcard-matching/">Wildcard Matching (44)</a> (Hard): technique 10.</li>
+<li><a href="https://leetcode.com/problems/is-subsequence/">Is Subsequence (392)</a> (Easy): two pointers; the DP version answers the &quot;many queries&quot; follow-up with a next-occurrence table.</li>
+</ul>
+<p><strong>Sources:</strong></p>
+<ul>
+<li><a href="https://www.techinterview.org/post/3233464842/two-dimensional-dp-interview-patterns/">techinterview.org: 2D Dynamic Programming Interview Patterns: LCS, Edit Distance, Knapsack, Grid Paths</a>: recognition signals (two strings, right/down grids, capacity, split points), rolling to one or two rows, traps (longest common substring is the max over cells, loop order for counting coins, edit distance base cases).</li>
+<li><a href="https://www.techinterview.org/post/3233467020/dp-intervals-patterns/">techinterview.org: Dynamic Programming on Intervals Interview Patterns</a>: fill by increasing length, choosing the split action, matrix chain as the canonical example, LC 312, 664, 1547, 1278 with their complexities.</li>
+<li>1-D DP playbook in this folder (13-1-d-dp/_pattern.md) for the recipe, recursion-depth measurements and knapsack rules referenced here.</li>
+<li><a href="https://www.techinterview.org/post/3233476950/which-dp-pattern-a-problem-wants/?format=md">techinterview.org: How to tell which dynamic programming pattern a problem wants</a>: &quot;the hardest step is defining what one cell means&quot;, the families and their recognition rules.</li>
+<li>Measured on CPython 3.13 in this environment (re-measured in review; single runs, machine dependent): <code>1000 × 1000</code> minimum path sum, plain table 0.13 to 0.19 s, tuned one row 0.11 s, <code>@cache</code> about 0.8 s, dict memo about 0.9 s; <code>10^7</code> cells about 1.4 s; triangulation interval DP <code>n = 500</code> about 2 s; <code>@cache</code> raises <code>RecursionError</code> at <code>2000 × 2000</code> with the limit at <code>10**6</code> (3.12 and 3.13); <code>tracemalloc</code> peaks about 8 MB for a table of zeros, about 40 MB for the filled table, about 154 MB for the memo.</li>
+<li>Own expertise for the rest (dependency diagrams, the diagonal variable, Hirschberg, banded and bit-parallel LCS, the SETH lower bound, Knuth&#39;s optimization, state-machine update-order rules). Every code block is verified in <code>_pattern_test.py</code>.</li>
+</ul>
+</details></div>
+  </section>
+
+  <nav class="pager" aria-label="Other patterns">
+    <a href="../1-d-dp/"><small>← Previous pattern</small>1-D Dynamic Programming</a>
+    <a class="nx" href="../greedy/"><small>Next pattern →</small>Greedy</a>
+  </nav>
+</div>
+
+</main>
+<footer class="foot"><div class="wrap">
+  <span>NeetCode Visual Lab · 150 problems · 18 patterns · built from Shashank's study notes</span>
+  <span>Problems are from the <a href="https://neetcode.io/roadmap">NeetCode 150 roadmap</a>. Your progress is saved in this browser only.</span>
+</div></footer>
+<script src="../../assets/site.js"></script>
+</body>
+</html>
