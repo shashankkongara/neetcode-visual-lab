@@ -2,7 +2,7 @@
 import { loadPyodide } from "./pyodide/pyodide.mjs";
 
 const ready = (async () => {
-  const py = await loadPyodide({ indexURL: new URL("./pyodide/", import.meta.url).href });
+  const py = await loadPyodide({ indexURL: new URL("./pyodide/", import.meta.url).href, env: { PYTHONHASHSEED: "0" } })   // sets keep one order, like the ready-made steps;
   const zip = await (await fetch(new URL("./lab.zip", import.meta.url))).arrayBuffer();
   py.unpackArchive(zip, "zip", { extractDir: "/" });
   py.runPython(`

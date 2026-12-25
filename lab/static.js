@@ -50,6 +50,7 @@
   let slugOf = {};
   document.addEventListener("keydown", (e) => {
     if (e.key !== "Escape" || e.defaultPrevented || /^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName || "")) return;
+    if (document.body.classList.contains("focus")) return;   // app.js: Esc leaves focus mode first
     const scrim = document.getElementById("sideScrim");
     if (scrim && !scrim.hidden) { scrim.click(); return; }
     const m = location.hash.match(/#\/p\/(\d+)/), slug = m && slugOf[+m[1]];
