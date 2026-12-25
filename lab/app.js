@@ -11,10 +11,12 @@
 
   // ---------- tiny markdown (bold, code, lists, tables, paragraphs) ----------
   function inline(s) {
-    // `code` first, so * and _ inside code stay as they are
-    const html = String(s == null ? "" : s).split(/(`[^`]+`)/).map((part) => (/^`[^`]+`$/.test(part) ? `<code>${esc(part.slice(1, -1))}</code>`
-      : esc(part).replace(/\*\*(.+?)\*\*/g, "<b>$1</b>").replace(/(^|[\s(])\*(\S[^*]*?\S|\S)\*(?=[\s).,:;!?]|$)/g, "$1<i>$2</i>")
-        .replace(/(^|[\s(])_(\S[^_]*?\S|\S)_(?=[\s).,:;!?]|$)/g, "$1<i>$2</i>"))).join("");
+    // `code` is set aside first, so * and _ inside code stay as they are and **bold with `code` in it** works
+    const codes = [];
+    let html = String(s == null ? "" : s).replace(/`([^`]+)`/g, (m, c) => { codes.push(c); return "\u0002" + (codes.length - 1) + "\u0003"; });
+    html = esc(html).replace(/\*\*(.+?)\*\*/g, "<b>$1</b>").replace(/(^|[\s(])\*(\S[^*]*?\S|\S)\*(?=[\s).,:;!?]|$)/g, "$1<i>$2</i>")
+      .replace(/(^|[\s(])_(\S[^_]*?\S|\S)_(?=[\s).,:;!?]|$)/g, "$1<i>$2</i>")
+      .replace(/\u0002(\d+)\u0003/g, (m, k) => `<code>${esc(codes[+k])}</code>`);
     return html.replace(/\[([^\]]+)\]\((https?:[^)\s]+)\)/g, '<a href="$2" target="_blank" rel="noopener">$1</a>');
   }
   // Markdown from the notes: paragraphs, bullet / numbered lists (one level of nesting),
@@ -217,6 +219,7 @@
     if (!S.prob || S.prob.id !== pid) {
       S.prob = await api("/api/problem/" + pid);
       S.custom = ""; S.num = null; S.scen = null; S.openCode = {};
+      setFocus(false);
       renderPage();
       window.scrollTo(0, 0);
     }
@@ -225,7 +228,7 @@
     S.num = m && m[2] ? +m[2] : (S.num && S.prob.approaches.some((a) => a.num === S.num) ? S.num : S.prob.approaches[0].num);
     S.scen = m && m[3] ? m[3] : (S.scen || S.prob.scenarios[0].id);
     if (S.scen !== "mine" && !S.prob.scenarios.some((x) => x.id === S.scen)) S.scen = S.prob.scenarios[0].id;
-    renderTabs(); renderInputs(); renderLock(); load(); renderPattern(); markLadder();
+    renderStepper(); renderPattern(); markLadder();
   }
 
   // Everything above the stepper, the stepper's frame and the sections after it.
@@ -234,17 +237,26 @@
     renderProblem(); renderPath(); renderUnderstand(); renderTry(); renderLadder(); renderMistakes();
     $("#stepBody").hidden = !p.ready;
     $("#soon").hidden = p.ready;
-    $("#stepperSub").hidden = !p.ready;
-    $("#legend").hidden = !p.ready;   // the colour key explains the step-through pictures only
+    if (!p.ready) $("#stepperSub").hidden = true;
     if (!p.ready) { renderSoon(); $("#pattern").hidden = true; window.labState = S; }
-    else $("#pattern").hidden = false;
     spy();
   }
 
+  // Section 4. While the problem is locked it shows one small card and nothing else: approach names, costs,
+  // pictures and even the scenario names give the solutions away, so they are not loaded either.
+  function renderStepper() {
+    const open = unlocked();
+    $("#stepBody").classList.toggle("locked", !open);
+    $("#stepperSub").hidden = !open;
+    renderLock();
+    window.labState = S;   // read by the dev tests (dev/stability.py)
+    if (!open) { stop(); S.trace = null; setFocus(false); return; }
+    renderTabs(); renderInputs(); load();
+  }
   function unlockNow() {
     localStorage.setItem("lab-showme-" + S.prob.id, "1");
-    if (S.prob.ready) { renderLock(); renderPattern(); }
-    renderPath(); renderUnderstand(); renderLadder(); renderMistakes(); markLadder(); spy();
+    if (S.prob.ready) { renderStepper(); renderPattern(); }
+    renderPath(); renderUnderstand(); renderTry(); renderLadder(); renderMistakes(); markLadder(); spy();
   }
 
   // On the website "Mark as solved" is a tick you give yourself: it never opens the solutions. Only SHOW ME
@@ -291,7 +303,7 @@
         <span class="pill">#${p.id} of NeetCode 150</span>${p.lc ? `<span class="pill">LeetCode ${p.lc}</span>` : ""}<span class="pill">${esc(p.pattern || "")}</span>
         ${p.ready ? `<span class="pill ok">step-through ready</span>` : `<span class="pill soonpill">step-through coming soon</span>`}</div>`;
     const sb = $("#solvedBtn");
-    if (sb) sb.onclick = () => { p.solved = site.setSolved(p.id, !p.solved); sideProgress(); renderPage(); if (p.ready) { renderLock(); renderPattern(); markLadder(); } $("#solvedBtn").focus(); };
+    if (sb) sb.onclick = () => { p.solved = site.setSolved(p.id, !p.solved); sideProgress(); renderPage(); if (p.ready) { renderStepper(); renderPattern(); markLadder(); } $("#solvedBtn").focus(); };
   }
 
   // ---------- learning path: 1 Understand → 2 Try → 3 SHOW ME → 4 Step through → 5 Mistakes ----------
@@ -346,9 +358,9 @@
     const ex = p.learn.example_pic;
     // a design problem: show each call's result right after the call, not as a separate list
     const opsRes = ex && ex.args.length === 1 && ex.args[0].kind === "ops" && ex.out.ok && Array.isArray(ex.out.value) &&
-      ex.out.value.length === ex.args[0].value[0].length ? ex.out.value : null;
+      ex.out.value.length === ex.args[0].value[0].length ? ex.out.rets : null;
     const pic = ex ? `<div class="expic">
-        <div class="exside"><div class="exlab">input${opsRes ? " → what each call returns" : ""}</div>${ex.args.map((a) => `<div class="exarg">${opsRes ? "" : `<span class="exname">${esc(a.name)}</span>`}${exDraw(a.kind, a.value, opsRes)}</div>`).join("")}</div>
+        <div class="exside"><div class="exlab">input${opsRes ? " → what each call returns" : ""}</div>${ex.args.map((a) => `<div class="exarg">${opsRes ? "" : `<span class="exname">${esc(a.name)}</span>`}${exDraw(a.kind, a.kind === "ops" ? a : a.value, opsRes)}</div>`).join("")}</div>
         <div class="exarrow" aria-hidden="true">→</div>
         ${opsRes ? "" : `<div class="exside"><div class="exlab">output</div><div class="exarg">${ex.out.ok ? exDraw(outKind(ex.out), ex.out.value) : `<span>${inline(ex.out.text)}</span>`}</div></div>`}
       </div>${ex.why ? `<p class="exwhy"><b>Why:</b> ${inline(ex.why)}</p>` : ""}` : "";
@@ -417,7 +429,7 @@
         case "intervals": return exIntervals(v);
         case "pairs": case "edges": return `<div class="exwords">${v.map((e) => `<span class="exword">${esc("[" + e.map(fmtv).join(", ") + "]")}</span>`).join("") || '<span class="muted small">[] (none)</span>'}</div>`;
         case "graph": return exGraph(v);
-        case "ops": return `<div class="exwords">${v[0].map((name, i) => `<span class="exword op">${esc(name)}(${(v[1][i] || []).map(fmtv).map(esc).join(", ")})${res && i && res[i] !== null ? ` <b class="opres">→ ${esc(fmtv(res[i]))}</b>` : ""}</span>`).join("")}</div>`;
+        case "ops": return `<div class="exwords">${(v.calls || []).map((t, i) => `<span class="exword op">${esc(t)}${res && i && res[i] !== "None" ? ` <b class="opres">→ ${esc(res[i])}</b>` : ""}</span>`).join("")}</div>`;
         default: return `<code>${esc(JSON.stringify(v))}</code>`;
       }
     } catch (e) { return `<code>${esc(JSON.stringify(v))}</code>`; }
@@ -444,9 +456,10 @@
       `<div class="muted small">Small mark under each value = its <code>random</code> pointer: the position (0, 1, 2…) of the node it points at, or ∅ for None.</div>`;
   }
   function exGrid(v) {
+    const bits = v.every((r) => r.every((x) => x === "0" || x === "1" || x === "#" || x === "."));   // a map: mark its land / walls
     if (!v.length) return '<span class="muted small">[] (empty)</span>';
     if (v.length > 12 || v[0].length > 14) return `<code class="exin">${esc(JSON.stringify(v))}</code>`;
-    return `<table class="exgrid">${v.map((r) => `<tr>${r.map((x) => `<td class="${x === "1" || x === "#" ? "on" : ""}">${esc(typeof x === "string" ? x : fmtv(x))}</td>`).join("")}</tr>`).join("")}</table>`;
+    return `<table class="exgrid">${v.map((r) => `<tr>${r.map((x) => `<td class="${bits && (x === "1" || x === "#") ? "on" : ""}">${esc(typeof x === "string" ? x : fmtv(x))}</td>`).join("")}</tr>`).join("")}</table>`;
   }
   function exIntervals(v) {
     if (!v.length) return '<span class="muted small">[] (none)</span>';
@@ -468,20 +481,39 @@
     return window.Viz.treeSvg(window.Viz.levelTree(level), { ghosts: false, small: true });
   }
 
-  // ---------- 2. Try it yourself ----------
+  // ---------- 2. Try it yourself + the hint ladder ----------
+  // Four hints per problem, opened one at a time and only in order: a guiding question, the pattern and why it
+  // fits, the approach in plain English, then pseudocode. How many are open is remembered in this browser.
+  const HINT_NAMES = ["A question to think about", "The pattern, and why it fits", "The approach in plain English", "Pseudocode"];
+  const hintsOpen = () => Math.max(0, Math.min(4, +localStorage.getItem("lab-hints-" + S.prob.id) || 0));
+  // pseudocode: a line that wraps on a phone continues under its own start, not at the left edge
+  const hang = (html) => html.replace(/(<pre[^>]*><code[^>]*>)([\s\S]*?)<\/code><\/pre>/g, (m, open, t) => `${open}${t.replace(/\n$/, "").split("\n").map((l) => {
+    const n = l.length - l.trimStart().length; return `<span class="pl" style="padding-left:${n + 2}ch">${l.trimStart() || " "}</span>`; }).join("")}</code></pre>`);
+  function renderHints() {
+    const H = S.prob.hints || [], k = Math.min(hintsOpen(), H.length);
+    if (!H.length) return "";
+    return `<div class="hints"><div class="hhead"><h3 class="first">Stuck? One hint at a time</h3>${k ? `<button class="btn tiny" id="hintReset">Hide the hints again</button>` : ""}</div>
+      ${k ? "" : `<p class="hask">First say out loud what you have tried so far, even if it is slow or half finished. Then open hint 1.</p>`}
+      <ol class="hlist">${H.map((h, i) => i < k
+        ? `<li class="hint open"><span class="hn">${i + 1}</span><div><div class="hname">${HINT_NAMES[i]}</div><div class="htext">${hang(md(h))}</div></div></li>`
+        : `<li class="hint${i === k ? " next" : ""}"><span class="hn">${i + 1}</span><div class="hname">${HINT_NAMES[i]}</div>${i === k ? `<button class="btn" id="hintNext">Show hint ${i + 1}</button>` : `<span class="muted small">after hint ${i}</span>`}</li>`).join("")}</ol>
+      ${k >= 3 ? `<p class="hagain"><b>You needed hint ${k}, and that is fine.</b> Solve this one again tomorrow without any help, so it sticks.</p>` : ""}</div>`;
+  }
   function renderTry() {
-    const p = S.prob;
-    const n = p.learn.ladder.length;
+    const p = S.prob, n = p.learn.ladder.length, has = (p.hints || []).length > 0;
     $("#try").innerHTML = secHead(2, "Try it yourself") + `
       <div class="trygrid">
         <div class="trybtns">${linkBtns(p.links, "bigbtn")}
-          <span class="status ${p.solved ? "done" : "todo"}" title="From progress.json">${p.solved ? "✓ Solved" : "○ Not solved yet"}</span></div>
+          <span class="status ${p.solved ? "done" : "todo"}">${p.solved ? "✓ Solved" : "○ Not solved yet"}</span></div>
         <ul class="trytips">
           <li>Say the slowest correct idea out loud first, then look for the repeated work it does.</li>
-          <li>Stuck? Type <kbd>hint</kbd> in your tutor chat: you get the next hint only, never the answer.</li>
+          ${has ? "" : `<li>Stuck? Type <kbd>hint</kbd> in your tutor chat: you get the next hint only, never the answer.</li>`}
           <li>Solved it, or still stuck after the hints? Press <b>SHOW ME</b> below to open the ${n} approach${n === 1 ? "" : "es"} in your notes.</li>
         </ul>
-      </div>`;
+      </div>${renderHints()}`;
+    const set = (v) => { try { v ? localStorage.setItem("lab-hints-" + p.id, String(v)) : localStorage.removeItem("lab-hints-" + p.id); } catch (e) { /* private mode */ } renderTry(); };
+    if ($("#hintNext")) $("#hintNext").onclick = () => { set(hintsOpen() + 1); ($("#hintNext") || $("#hintReset")).focus({ preventScroll: true }); };
+    if ($("#hintReset")) $("#hintReset").onclick = () => set(0);
   }
 
   // ---------- 3. SHOW ME gate + approach ladder ----------
@@ -572,16 +604,41 @@
     wireEdges($("#mistakes"));
   }
 
+  // a cost the notes give in words ("set O(1), get O(n)"), with the space from the at-a-glance table when it is missing
+  function cxText(a) {
+    const r = S.prob.learn.ladder.find((x) => x.num === a.num), sp = r && r.cols.find(([h]) => /space/i.test(h));
+    return a.complexity + (sp && !/space|memory/i.test(a.complexity) && sp[1].length < 40 ? (a.complexity ? " · " : "") + stripMd(sp[1]) + " space" : "");
+  }
   function renderTabs() {
     $("#tabs").innerHTML = S.prob.approaches.map((a) =>
       `<button class="tab" role="tab" aria-selected="${a.num === S.num}" data-n="${a.num}">
-        <span class="t">${a.num}. ${a.star ? "⭐ " : ""}${esc(a.title)}</span><span class="c">${a.cx_split === false ? esc(a.complexity) : `${esc(a.time)} time · ${esc(a.space)} space`}</span></button>`).join("");
+        <span class="t">${a.num}. ${a.star ? "⭐ " : ""}${esc(a.title)}</span><span class="c">${a.cx_split === false ? esc(cxText(a)) : `${esc(a.time)} time · ${esc(a.space)} space`}</span></button>`).join("");
     const selTab = $("#tabs").querySelector('[aria-selected="true"]');
     if (selTab && $("#tabs").scrollWidth > $("#tabs").clientWidth) $("#tabs").scrollLeft = selTab.offsetLeft - $("#tabs").offsetLeft - 8;
     $("#tabs").querySelectorAll(".tab").forEach((b) => (b.onclick = () => { location.hash = `#/p/${S.prob.id}/a/${b.dataset.n}/s/${S.scen}`; }));
     const a = S.prob.approaches.find((x) => x.num === S.num);
-    $("#approachMeta").innerHTML = `${a.cx_split === false ? `<span class="badge">${esc(a.complexity)}</span>` : `<span class="badge">time ${esc(a.time)}</span><span class="badge">space ${esc(a.space)}</span>`}
-      <span class="badge">picture: ${esc(a.visual)}</span><span class="muted small">Counting: ${a.counters.map((c) => esc(c.label)).join(", ")}</span>`;
+    $("#approachMeta").innerHTML = `<span><b>Picture:</b> ${inline(a.visual)}</span><span><b>What we count:</b> ${a.counters.map((c) => inline(c.label)).join(", ")}</span>`;
+    renderFocusBar();
+  }
+
+  // ---------- focus mode: only the step-through, on the whole screen ----------
+  function setFocus(on) {
+    if (on === document.body.classList.contains("focus")) return;
+    document.body.classList.toggle("focus", on);
+    $("#focusBar").hidden = !on;
+    drawControls();
+    if (S.trace && !S.trace.refused) lockSizes();   // panels re-measure for the new width
+    if (on) window.scrollTo(0, 0); else $("#stepper").scrollIntoView({ block: "start" });
+  }
+  function renderFocusBar() {
+    const p = S.prob, opt = (v, t, on) => `<option value="${esc(v)}"${on ? " selected" : ""}>${esc(t)}</option>`;
+    $("#focusBar").innerHTML = `<b>${p.id}. ${esc(p.title.replace(/^\d+\.\s*/, ""))}</b>
+      <label>Approach <select id="fApp">${p.approaches.map((a) => opt(a.num, `${a.num}. ${a.star ? "⭐ " : ""}${a.title}`, a.num === S.num)).join("")}</select></label>
+      <label>Input <select id="fScen">${p.scenarios.map((x) => opt(x.id, x.label, x.id === S.scen)).join("")}${S.scen === "mine" ? opt("mine", "My input", true) : ""}</select></label>
+      <button class="btn" id="fExit" title="Back to the whole page (Esc or F)">✕ Exit focus</button>`;
+    $("#fApp").onchange = (e) => { location.hash = `#/p/${p.id}/a/${e.target.value}/s/${S.scen}`; e.target.blur(); };
+    $("#fScen").onchange = (e) => { location.hash = `#/p/${p.id}/a/${S.num}/s/${e.target.value}`; e.target.blur(); };
+    $("#fExit").onclick = () => setFocus(false);
   }
 
   function renderInputs() {
@@ -598,15 +655,13 @@
   }
 
   function renderLock() {
-    const L = $("#lock");
-    if (unlocked()) { L.hidden = true; $("#stage").removeAttribute("aria-hidden"); $("#stage").inert = false; $("#controls").inert = false; return; }
-    L.hidden = false; $("#stage").setAttribute("aria-hidden", "true"); $("#stage").inert = true; $("#controls").inert = true;
-    L.innerHTML = `<div class="box"><div class="big">🔒</div><h2>You're still practicing this one</h2>
-      <p>Try it yourself on <a href="${S.prob.links.NeetCode}" target="_blank" rel="noopener">NeetCode</a> or
-      <a href="${S.prob.links.LeetCode}" target="_blank" rel="noopener">LeetCode</a> first. When you're ready to see every approach worked out, press SHOW ME.</p>
-      <button class="btn primary" id="showme">SHOW ME</button>
-      <p class="muted small">${window.labSite ? "This opens all approaches for this problem and remembers it in this browser." : 'This opens all approaches for this problem and remembers it. Problems you mark "done" open by themselves.'}</p></div>`;
-    $("#showme").onclick = unlockNow;
+    const L = $("#lock"), open = unlocked();
+    L.hidden = open;
+    if (open) { L.innerHTML = ""; return; }
+    L.innerHTML = `<div class="gate-ico" aria-hidden="true">🔒</div>
+      <div><p><b>The step-through opens with SHOW ME.</b> Try the problem yourself first, on ${S.prob.links.NeetCode ? `<a href="${esc(S.prob.links.NeetCode)}" target="_blank" rel="noopener">NeetCode</a> or ` : ""}<a href="${esc(S.prob.links.LeetCode)}" target="_blank" rel="noopener">LeetCode</a>. Stuck? Open a <a href="#try" id="lockHint">hint</a>.</p>
+      <p class="muted small">Then you can watch every approach run line by line, with pictures, on ready-made inputs or your own.</p></div>`;
+    $("#lockHint").onclick = (e) => { e.preventDefault(); goTo("try"); };
   }
 
   // ---------- stepping ----------
@@ -647,6 +702,7 @@
   }
   function keys(e) {
     if (/INPUT|SELECT|TEXTAREA/.test(e.target.tagName)) return;
+    if (e.key === "Escape" && document.body.classList.contains("focus")) { setFocus(false); return; }
     if (e.key === "[") { sideSet(document.body.classList.contains("side-closed")); return; }
     if (e.key === " " && /BUTTON|A|SUMMARY/.test(e.target.tagName)) return; // let Space press the focused button
     if (!S.trace || !unlocked()) return;
@@ -654,24 +710,74 @@
     else if (e.key === "ArrowLeft") { e.preventDefault(); go(-1); }
     else if (e.key === " ") { e.preventDefault(); play(); }
     else if (e.key.toLowerCase() === "l") setMode(S.mode === "teach" ? "line" : "teach");
-    else if (e.key.toLowerCase() === "r") jump(0);
+    else if (e.key.toLowerCase() === "r") { stop(); jump(0); }
+    else if (e.key === "End") { e.preventDefault(); stop(); jump(1e9); }
+    else if (e.key.toLowerCase() === "f" && !e.metaKey && !e.ctrlKey && !e.altKey) setFocus(!document.body.classList.contains("focus"));
   }
 
   // ---------- drawing ----------
+  // Where the comment of a Python line starts (a # outside quotes), or -1.
+  function commentAt(t) {
+    let q = "";
+    for (let i = 0; i < t.length; i++) {
+      const ch = t[i];
+      if (q) { if (ch === "\\") i++; else if (ch === q) q = ""; }
+      else if (ch === "'" || ch === '"') q = ch;
+      else if (ch === "#") return i;
+    }
+    return -1;
+  }
+  // Code first, readable at any width. The notes line comments up far to the right and line long calls up
+  // under their bracket, which wraps badly in a narrow panel. So each line is laid out for the real number
+  // of characters that fit:
+  //   it fits as written        -> as written
+  //   code and comment fit      -> the comment moves closer (two spaces)
+  //   the comment is too much   -> the comment goes on its own line under the code
+  //   a deep continuation line  -> its indent shrinks to four more than the line it continues
+  // Only spaces change, never the code; line numbers stay the ones Python reports.
   function renderCode() {
-    const lines = S.trace.code.replace(/\n$/, "").split("\n");
-    // the line's own indent is kept apart, so a wrapped line continues under its code (hanging indent)
+    const box = $("#code"), lines = S.trace.code.replace(/\n$/, "").split("\n");
+    const cols = S.codeCols = codeCols();
+    let base = 0, cut = null;      // the indent of the last line that started a statement; the shift in force
+    let open = 0;                  // brackets still open from the lines before
     $("#code").innerHTML = lines.map((l, i) => {
-      const ind = l.match(/^\s*/)[0], rest = l.slice(ind.length);
-      return `<div class="ln${/^#/.test(rest) ? " cmtline" : ""}" data-l="${i + 1}"><span class="no">${i + 1}</span><span class="arrow"></span><span class="lc"><span class="ind">${ind}</span><span class="tx">${hl(rest) || " "}</span></span></div>`;
+      const rest = l.trim(), k = commentAt(rest), src = k < 0 ? rest : rest.slice(0, k).trimEnd(), cmt = k < 0 ? "" : rest.slice(k);
+      let ind = l.length - l.trimStart().length;
+      if (open > 0) {              // a continuation line
+        if (ind + src.length > cols && ind > base + 4) cut = Math.max(cut || 0, ind - base - 4);
+        if (cut) ind = Math.max(base + 4, ind - cut);
+      } else { base = ind; cut = null; }
+      const bare = src.replace(/(["'])(?:\\.|(?!\1).)*\1/g, "");
+      open = Math.max(0, open + (bare.match(/[([{]/g) || []).length - (bare.match(/[)\]}]/g) || []).length);
+      const whole = l.trimEnd().length <= cols && !cut ? rest : null;
+      let tx, under = "";
+      if (!src) tx = hl(rest) || " ";
+      else if (whole !== null || !cmt) tx = hl(rest);
+      else if (ind + src.length + 2 + cmt.length <= cols) tx = hl(src + "  " + cmt);
+      else { tx = hl(src); under = `<span class="under">${hl(cmt)}</span>`; }
+      return `<div class="ln${!src && rest ? " cmtline" : ""}" data-l="${i + 1}"><span class="no">${i + 1}</span><span class="arrow"></span><span class="lc"><span class="ind">${" ".repeat(ind)}</span><span class="tx">${keepTogether(tx)}${under}</span></span></div>`;
     }).join("") +
-      `<div class="code-legend"><span>▶ just ran</span><span style="color:var(--no)">▷ runs next</span><span style="color:var(--loop)">⋯ running inside (opened up)</span></div>`;
+      `<div class="code-legend"><span><i>▶</i> just ran</span><span class="lnx"><i>▷</i> runs next</span><span class="lin"><i>⋯</i> still running inside</span></div>`;
+    box.scrollLeft = 0;
+  }
+  // `-> int:`, a parameter with its type and a cell like dp[i - 1][j] never split over two lines
+  const keepTogether = (h) => h.replace(/-&gt; ?[\w[\]., |]*:?|\b[A-Za-z_]\w*(?:\[(?:[^\[\]<>]|<span class="num">\d+<\/span>){0,24}\])+[,:)]*/g, (m) => `<span class="nb">${m}</span>`)
+    .replace(/([(\s])(\w+: [A-Za-z]\w*[,)]?)(?=[\s:,)]|$)/g, (m, a, b) => (/class="kw">def</.test(h) ? `${a}<span class="nb">${b}</span>` : m));
+  function codeCols() {
+    const probe = document.createElement("div");
+    probe.className = "ln"; probe.innerHTML = '<span class="no">1</span><span class="arrow"></span><span class="lc"><span class="tx"><span></span></span></span>';
+    $("#code").appendChild(probe);
+    const t = probe.querySelector(".tx > span"); t.textContent = "0".repeat(40);
+    const ch = t.getBoundingClientRect().width / 40 || 8, w = probe.querySelector(".lc").getBoundingClientRect().width;
+    probe.remove();
+    return Math.max(24, Math.floor(w / ch) - 1);
   }
 
   // The step card, condition, variables and counters as HTML, so lockSizes can measure every
   // step's version of them without drawing the page step by step.
-  const kickerHTML = (st, k, n) => `<div class="kicker">${S.mode === "teach" ? "Big step" : "Python line"} ${k + 1} of ${n}
-        ${st.virtual ? `<span class="virtual-tag">${esc(st.virtual)}</span>` : ""}</div>`;
+  const kickerHTML = (st, k, n) => `<div class="kicker"><span>${S.mode === "teach" ? "Big step" : "Python line"} ${k + 1} of ${n}</span>${st.virtual ? `<span class="virtual-tag">${esc(st.virtual)}</span>` : ""}</div>`;
+  // on a phone the code is below the fold, so the card also shows the line that just ran (one line, never taller)
+  const nowLine = (st) => `<div class="nowline" aria-hidden="true">${st.real || st.line ? `<b>${st.real ? "▶" : "⋯"} ${st.line}</b> ${hl(String((S.trace.code.split("\n")[st.line - 1] || st.code || "").trim()))}` : "&nbsp;"}</div>`;
   function cardParts(st, k, n, hide) {
     const T = S.trace;
     const title = st.title || st.ltitle || (st.real ? `Line ${st.line} ran` : "");
@@ -679,16 +785,16 @@
     const used = new Set();          // glossary words already underlined on this card
     const last = k === n - 1;
     const P = {
-      kicker: kickerHTML(st, k, n),
+      kicker: kickerHTML(st, k, n), line: nowLine(st),
       title: `<div class="title sslot" data-slot="title">${esc(title)}</div>`,
     };
     if (hide) {
-      P.what = `<div class="row sslot" data-slot="what"><span class="lab what">guess</span><span>Python is checking <code>${esc(st.cond.expr)}</code>, which is <code>${esc(st.cond.filled)}</code>. Will it be True or False?</span></div>`;
-      P.why = `<div class="row sslot" data-slot="why"><span class="lab why"></span><span class="predict"><button class="btn" data-g="1">True</button><button class="btn" data-g="0">False</button></span></div>`;
+      P.what = `<div class="row sslot" data-slot="what"><span class="lab what">your guess</span><span>Python is checking <code>${esc(st.cond.expr)}</code>, which is <code>${esc(st.cond.filled)}</code>. Will it be True or False?</span></div>`;
+      P.why = `<div class="row sslot" data-slot="why"><span class="lab why">pick one</span><span class="predict"><button class="btn" data-g="1">True</button><button class="btn" data-g="0">False</button></span></div>`;
       P.next = `<div class="row sslot" data-slot="next"><span class="lab next"></span><span></span></div>`;
       return P;
     }
-    P.what = `<div class="row sslot" data-slot="what"><span class="lab what">what</span><span>${gloss(inline(st.what || ""), used)}</span></div>`;
+    P.what = `<div class="row sslot" data-slot="what"><span class="lab what">what happens</span><span>${gloss(inline(st.what || ""), used)}</span></div>`;
     P.why = `<div class="row sslot" data-slot="why"><span class="lab why">why</span><span>${st.why ? gloss(inline(st.why), used) : '<span class="muted">—</span>'}</span></div>`;
     const nx = nextText(st, title);
     P.next = last && T.draw ? `<div class="row sslot" data-slot="next"><span class="lab next done">done</span><span class="wrapup">${wrapUp(T)}${ans}</span></div>`
@@ -698,9 +804,13 @@
   const SLOTS = ["title", "what", "why", "next"];
   function cardHTML(st, k, n, hide) {
     const P = cardParts(st, k, n, hide);
-    return P.kicker + SLOTS.map((x) => P[x]).join("");
+    return P.kicker + P.title + P.line + P.what + P.why + P.next;
   }
   function condHTML(st, hide) {
+    if (st.cond && !hide && st.cond.result === null) {     // inside all(... for ...): the if is not decided yet
+      return `<span class="lbl">The ${esc(st.code.split(" ")[0])} is still being checked</span>
+      <span>${esc(st.cond.expr)}</span><span class="muted small" style="font-family:var(--font)">Python goes through the items one at a time. The answer comes when it is done.</span>`;
+    }
     return st.cond && !hide ? `<span class="lbl">Why the ${esc(st.code.split(" ")[0])} went this way</span>
       <span>${esc(st.cond.expr)}</span><span>→ ${esc(st.cond.filled)}</span>
       <span>→ <span class="verdict ${st.cond.result ? "true" : "false"}">${st.cond.result ? "✓ True" : "✗ False"}</span>
@@ -714,7 +824,7 @@
     const inner = st.frame && st.frame !== "containsDuplicate" && st.frame.startsWith("<");
     const where = T.kit ? (st.op ? "(the object's fields between calls)" : st.call ? "(the new call's inputs)" : st.frame && st.frame.startsWith("<") ? "(inside a generator)" : st.frame ? `(inside ${st.frame}${st.depth > 1 ? ", call depth " + st.depth : ""})` : "")
       : st.real ? (inner ? "(inside the generator in any(...))" : "") : "(the line is still running)";
-    return `<h4>Variables right now ${esc(where)}</h4>` + (names.length ? names.map((n) => {
+    return `<h4>Variables right now <span class="where">${esc(where)}</span></h4>` + (names.length ? names.map((n) => {
       const changed = st.real && (st.changed || []).includes(n);
       // the old value (struck through) only when both fit on the line; a long list would show only the old one
       const old = changed && prev && n in prev && (val(prev[n]) + val(st.vars[n])).length <= 40 ? `<span class="old">${esc(val(prev[n]))}</span>` : "";
@@ -746,9 +856,10 @@
     $("#stepcard").querySelectorAll(".sslot").forEach((el) => { const h = (S.slotH || {})[el.dataset.slot]; if (h) el.style.minHeight = h + "px"; });
     $("#stepcard").querySelectorAll("[data-g]").forEach((b) => (b.onclick = () => {
       const g = b.dataset.g === "1";
-      S.answered[S.pos] = g === st.cond.result ? "✓ You predicted it." : "✗ Not quite. Read the why above.";
+      S.answered[S.pos] = g === st.cond.result ? "✓ You predicted it." : "✗ Not quite. Read the why.";
       draw();
     }));
+    showLine();
     // picture
     if (T.draw) Window_render(st.viz, k > 0 ? T.steps[v[k - 1]].viz : null);
     else $("#viz").innerHTML = `<p class="muted">${T.kit ? `This input is too big to draw (size ${T.n}), so the lab shows the counts only. Try size ${S.prob.input.draw_max} or less to see the picture.` : `This input has ${T.n} items: too many to draw, so the lab shows the counts only. Try ${S.prob.input.draw_max} items or fewer to see the picture.`}</p>`;
@@ -757,6 +868,13 @@
     $("#counters").innerHTML = countersHTML(st);
     drawHistory();
     drawControls();
+  }
+  // long code scrolls inside its box: bring the line that ran back into view (never the page)
+  function showLine() {
+    const box = $("#code"), l = box.querySelector(".ln.ran") || box.querySelector(".ln.nxt");
+    if (!l || box.scrollHeight <= box.clientHeight + 4) return;
+    const top = l.offsetTop, end = top + l.offsetHeight, foot = 40;
+    if (top < box.scrollTop + 24 || end > box.scrollTop + box.clientHeight - foot) box.scrollTop = Math.max(0, top - box.clientHeight * 0.4);
   }
   // The NEXT row: its label already says "next", so drop a leading "Next:", and never repeat the title.
   const normT = (t) => String(t || "").toLowerCase().replace(/[`*.:!\s]+/g, " ").trim();
@@ -768,7 +886,7 @@
     // start with a capital, unless the text starts with a variable or code (res[4], i, max_len)
     const w = (t.match(/^[A-Za-z_]\w*/) || [""])[0];
     // (a leading identifier followed by an operator, bracket, dot, comma or colon is code: `i = 0`, `lo += 1`, `res[4]`)
-    if (w && /^[a-z]/.test(w) && !(st.vars && w in st.vars) && !/[_\d]/.test(w) && !/^\s*([-+*\/%&|^<>=!]|:=|[[.(,:)])/.test(t.slice(w.length)))
+    if (w && /^[a-z]/.test(w) && !(st.vars && w in st.vars) && !/[_\d]/.test(w) && !new RegExp("\\b" + w + "\\(").test(S.trace.code) && !/^\s*([-+*\/%&|^<>=!]|:=|[[.(,:)])/.test(t.slice(w.length)))
       t = t.charAt(0).toUpperCase() + t.slice(1);
     if (normT(t) === normT(title) || normT(t) === normT(st.what)) t = "";
     return t;
@@ -796,23 +914,20 @@
   }
   const short = (t, n) => (t.length > n ? t.slice(0, n - 1) + "…" : t);
   function wrapUp(T) {
-    const a = S.prob.approaches.find((x) => x.num === T.num) || {};
-    const D = T.done || {};
-    const last = T.steps[T.steps.length - 1] || { counters: {} };
-    const work = T.counters.filter((d) => d.work).reduce((s, d) => s + (last.counters[d.key] || 0), 0);
-    const parts = T.counters.filter((d) => d.work && last.counters[d.key]).map((d) => `${last.counters[d.key]} ${esc(d.one && last.counters[d.key] === 1 ? d.one : d.label)}`);   // review P6: "1 call", not "1 calls"
+    const D = T.done || {}, R = T.roundtrip;
     const ok = T.correct === true || T.correct === false ? T.correct : JSON.stringify(T.result) === JSON.stringify(T.expected);
-    const t = (a.time || "").replace(/\s+(average|amortized|expected).*/, "");
-    const why = "why" in D ? D.why : (BIGO.find(([re]) => re.test(t)) || [null, ""])[1];
-    const R = T.roundtrip;
     const mark = D.check === false ? "" : R ? (ok ? ' <span class="okmark">✓ the same as the input</span>' : ' <span class="badmark">✗ not the same as the input</span>')
       : ok ? ' <span class="okmark">✓ correct</span>' : ' <span class="badmark">✗ not the right answer</span>';
-    const said = R ? `<code>${esc(R.first)}</code> gave <code>${esc(short(py(R.mid), 120))}</code>, then <code>${esc(R.then)}</code> gave back <code>${esc(short(py(T.result), 160))}</code>${mark}. `
-      : `it returned <code>${esc(short(py(T.result), 200))}</code>${mark}. `;
-    return `<b>What just happened:</b> ${said}` +
-      // no work at all (e.g. the formulas already pinned the answer): name the counter, "0 pile divisions", not a bare "0" (review P4)
-      `Work: ${parts.length ? parts.join(", ") : (T.counters.find((d) => d.work) ? `${work} ${esc(T.counters.find((d) => d.work).label)}` : work)} for ${S.prob.input.size_text ? esc(S.prob.input.size_text.replace("{n}", T.n).replace("{s}", T.n === 1 ? "" : "s")) : `an input of size ${T.n}`}. ` +   // review P10: "an input of 2 digits", not "size 0" for one number
-      `“${esc(a.title || "This approach")}” is ${a.cx_split === false ? esc(a.complexity) : `${esc(a.time)} time, ${esc(a.space)} space`}${why ? `: ${inline(why)}` : ""}.`;
+    return R ? `<code>${esc(R.then)}</code> gave back <code>${esc(short(py(T.result), 56))}</code>${mark}.`
+      : `The answer: <code>${esc(short(T.result_text || py(T.result), 56))}</code>${mark}.`;
+  }
+  // One sentence on how the work grows, the same on every step of a run.
+  function costHTML(T) {
+    const a = S.prob.approaches.find((x) => x.num === T.num) || {}, D = T.done || {};
+    const t = (a.time || "").replace(/\s+(average|amortized|expected).*/, "");
+    const why = "why" in D ? D.why : (BIGO.find(([re]) => re.test(t)) || [null, ""])[1];
+    const cost = a.cx_split === false ? esc(cxText(a)) : `${esc(a.time)} time, ${esc(a.space)} space`;
+    return `<p class="cost"><b>${cost}</b>${why ? `: ${inline(why)}.` : ""}</p>`.replace(/\.\.<\/p>/, ".</p>");
   }
   // Underline the first mention of a glossary word in the step text; hover/tap shows its meaning.
   function gloss(html, used) {
@@ -820,13 +935,18 @@
     used = used || new Set();
     Object.keys(G).sort((a, b) => b.length - a.length).forEach((term) => {
       if (used.has(term.toLowerCase())) return;   // only the first use on the card is underlined
+      if (/^`.+`$/.test(term)) {                    // "`need`": the variable, never the English word
+        const c = `<code>${esc(term.slice(1, -1))}</code>`;
+        if (html.includes(c)) { used.add(term.toLowerCase()); html = html.replace(c, `<abbr class="g" tabindex="0" data-tip="${esc(G[term])}">${c}</abbr>`); }
+        return;
+      }
       // review P10: an all-capitals term (AND, OR, XOR) matches only in capitals, so the English "and" / "or" is not underlined
-      const re = new RegExp("(^|[^\\w>`])(" + term.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + ")(?![\\w<])", /^[A-Z]{2,5}$/.test(term) ? "" : "i");
+      const re = new RegExp("(^|[^\\w>`])(" + term.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + ")(?![\\w<])", /^([A-Z]{2,5}|Counter|Timsort|OrderedDict)$/.test(term) ? "" : "i");
       if (/<code>/.test(html) && html.split(/<\/?code>/).filter((_, i) => i % 2 === 0).every((part) => !re.test(part))) return;
       let done = false;
       html = html.split(/(<code>.*?<\/code>|<[^>]+>)/).map((part) => {
         if (done || part.startsWith("<")) return part;
-        return part.replace(re, (m, pre, word) => { done = true; used.add(term.toLowerCase()); return `${pre}<abbr class="g" tabindex="0" title="${esc(G[term])}">${word}</abbr>`; });
+        return part.replace(re, (m, pre, word) => { done = true; used.add(term.toLowerCase()); return `${pre}<abbr class="g" tabindex="0" data-tip="${esc(G[term])}">${word}</abbr>`; });
       }).join("");
     });
     return html;
@@ -844,9 +964,12 @@
     LOCKED.forEach((q) => ($(q).style.minHeight = ""));
     S.slotH = {}; S.compH = null;
     $("#viz").innerHTML = "";
+    if (S.codeCols !== codeCols()) renderCode();
     const W = {}, vz = $("#viz"), cs = getComputedStyle(vz);
     LOCKED.forEach((q) => (W[q] = $(q).getBoundingClientRect().width));
-    S.vizAvail = Math.floor(vz.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight));
+    // (the exact width: clientWidth rounds 617.5 up, and then two parts that "just fit" broke onto two lines)
+    const edge = (k) => parseFloat(cs[k]) || 0;
+    S.vizAvail = Math.floor(vz.getBoundingClientRect().width - edge("paddingLeft") - edge("paddingRight") - edge("borderLeftWidth") - edge("borderRightWidth"));
     // the hidden measuring area (inside the stage, so it inherits the same fonts)
     const host = document.createElement("div");
     host.className = "measure-host";
@@ -882,7 +1005,7 @@
     const panelEls = [["#cond", "cond", conds], ["#vars", "vars", vars], ["#counters", "counters", ctrs]]
       .map(([q, cls, list]) => [q, uniq(list).map((h) => box(cls, q, h))]);
     // 2. every version of each picture part, each drawn once into one hidden picture panel
-    const compEls = {}, sets = new Set();
+    const compEls = {}, besides = {}, sets = new Set();
     if (T.draw) {
       // (a tree says what changed since the step before, so it is drawn after each step that can
       // come before it: the previous step in either mode)
@@ -901,10 +1024,7 @@
           const el = holder.firstElementChild;
           if (!el) return;
           el.removeAttribute("data-key");
-          if (c.beside) {   // measured at the width it will really have: half the line when two fit, else the whole line
-            const half = Math.floor((S.vizAvail - 40) / 2);
-            el.style.flex = "0 0 auto"; el.style.width = (half >= 215 ? half : S.vizAvail) + "px";
-          }
+          if (c.beside) { el.style.flex = "0 0 auto"; el.style.width = "max-content"; (besides[key] = besides[key] || []).push(el); }
           vbox.appendChild(el);
           (compEls[key] = compEls[key] || []).push(el);
         });
@@ -913,6 +1033,31 @@
       T.steps.forEach((st) => one(st, null));
       [modes.teach, modes.line].forEach((v) => v.forEach((i, k) => { if (k) one(T.steps[i], T.steps[v[k - 1]].viz); }));
     }
+    // parts that may share a line. Two neighbours do when both fit in half of it, or when their widths together fit;
+    // else each has the whole line. S.bw = the width each one gets (px).
+    const half = Math.floor((S.vizAvail - 40) / 2), nat = {};
+    Object.entries(besides).forEach(([key, els]) => {
+      nat[key] = Math.ceil(Math.max(...els.map((el) => {
+        const small = el.querySelectorAll(".comp-label, .tchange, .arr-note, .ctleg, .ctnote");      // words wrap: they do not decide
+        small.forEach((t) => (t.style.display = "none"));
+        const w = el.getBoundingClientRect().width;
+        small.forEach((t) => (t.style.display = ""));
+        return w;
+      })));
+    });
+    S.bw = {};
+    const order = []; T.steps.forEach((st) => (st.viz || []).forEach((c, j) => { const key = c.type + ":" + (c.id || j); if (!order.includes(key)) order.push(key); }));
+    for (let k = 0; k < order.length; k++) {
+      const p = order[k], q = order[k + 1];
+      if (nat[p] == null) continue;
+      // (two drawings may shrink by up to 4 %, rather than miss one line by a few pixels)
+      const give = [p, q].every((x) => x && /^(tree|graph|heap):/.test(x)) ? 0.04 * (nat[p] + nat[q]) : 0;
+      if (q != null && nat[q] != null && half >= 160 && nat[p] + nat[q] + 40 <= S.vizAvail + give) {
+        const both = nat[p] <= half && nat[q] <= half, free = S.vizAvail - 40 - nat[p] - nat[q];
+        S.bw[p] = both ? half : Math.floor(nat[p] + free * nat[p] / (nat[p] + nat[q])); S.bw[q] = S.vizAvail - 40 - S.bw[p]; k++;
+      } else S.bw[p] = nat[p] <= half && half >= 215 ? half : S.vizAvail;
+    }
+    Object.entries(besides).forEach(([key, els]) => els.forEach((el) => (el.style.width = S.bw[key] + "px")));
     // one layout for all of it: read every size
     const H = (el) => Math.ceil(el.getBoundingClientRect().height);
     const slotMax = {};
@@ -922,15 +1067,14 @@
       compCls[key] = els[0].className;
       els.forEach((el) => {
         const r = el.getBoundingClientRect(), m = compMax[key] || [0, 0];
-        compMax[key] = [Math.max(m[0], Math.ceil(r.width)), Math.max(m[1], Math.ceil(r.height))];
+        compMax[key] = [Math.max(m[0], r.width), Math.max(m[1], Math.ceil(r.height))];   // (the exact width: a picture that scales would grow with a rounded one)
       });
     });
     const max = {};
     panelEls.forEach(([q, els]) => (max[q] = Math.max(0, ...els.map(H))));
     // 3. with the rows and picture parts at their biggest: the step card and picture panel heights
-    const empty = { title: '<div class="title sslot"></div>' };
-    const cardEls = [...kickers].map((kick) => box("stepcard", "#stepcard", kick + SLOTS.map((x) =>
-      (empty[x] || '<div class="row sslot"></div>').replace('sslot"', `sslot" style="min-height:${slotMax[x] || 0}px"`)).join("")));
+    const blank = (x) => `<div class="${x === "title" ? "title" : "row"} sslot" data-slot="${x}" style="min-height:${slotMax[x] || 0}px"></div>`;
+    const cardEls = [...kickers].map((kick) => box("stepcard", "#stepcard", kick + blank("title") + '<div class="nowline">&nbsp;</div>' + blank("what") + blank("why") + blank("next")));
     const setEls = [...sets].map((ks) => {
       const d = box("viz", "#viz");
       ks.split("\u0002").filter(Boolean).forEach((key) => {
@@ -938,7 +1082,7 @@
         if (!m) return;
         const p = document.createElement("div");
         p.className = compCls[key];
-        if (!p.classList.contains("beside")) p.style.minWidth = m[0] + "px";
+        if (!p.classList.contains("beside")) p.style.minWidth = m[0] + "px"; else p.style.flex = `0 0 ${S.bw[key]}px`;
         p.style.minHeight = m[1] + "px"; p.style.padding = "0";
         d.appendChild(p);
       });
@@ -963,6 +1107,7 @@
       const m = S.compH && S.compH[el.dataset.key];
       el.style.minWidth = m && !el.classList.contains("beside") ? m[0] + "px" : "";   // a beside part shares the line: its width is the line's job
       el.style.minHeight = m ? m[1] + "px" : "";
+      if (el.classList.contains("beside")) el.style.flex = S.bw && S.bw[el.dataset.key] ? `0 0 ${S.bw[el.dataset.key]}px` : "";
     });
   }
 
@@ -979,13 +1124,13 @@
     const marks = Array.isArray(r) ? r : [["n", r.n], ["n log n", r.nlogn], ["n(n−1)/2", r.pairs], ["n²", r.n2]];
     const top = Math.max(...marks.map((m) => m[1]), work, 1);
     const pct = (x) => Math.min(100, (x / top) * 100);
-    return `<h4>Work counter: what this approach actually did</h4>` +
-      defs.map((d) => `<div class="ctr"><span>${esc(d.one && (c[d.key] || 0) === 1 ? d.one : d.label)}</span><b>${c[d.key] || 0}</b></div>`).join("") +
-      `<div class="ctr" style="margin-top:4px"><span><b>total work so far</b></span><b>${work}</b></div>
+    return `<h4>Work so far</h4>` +
+      defs.map((d) => `<div class="ctr"><span>${inline(d.one && (c[d.key] || 0) === 1 ? d.one : d.label)}</span><b>${c[d.key] || 0}</b></div>`).join("") +
+      `<div class="ctr" style="margin-top:4px"><span><b>total work</b></span><b>${work}</b></div>
        <div class="meter" aria-label="work compared with ${esc(marks.map((m) => m[0]).join(", "))}"><div class="fill" style="width:${pct(work)}%"></div>
        ${marks.filter((x, i, a) => x[1] > 0 && a.findIndex((y) => y[1] === x[1]) === i)
         .sort((p, q) => p[1] - q[1])   // left to right, so the two label rows alternate between neighbours
-        .map(([l, x]) => `<div class="ref" style="left:${pct(x)}%"><span style="${pct(x) > 82 ? "transform:translateX(-100%)" : pct(x) < 8 ? "transform:none" : ""}">${esc(l)}=${x}</span></div>`).join("")}</div>`;
+        .map(([l, x]) => `<div class="ref" style="left:${pct(x)}%"><span style="${pct(x) > 82 ? "transform:translateX(-100%)" : pct(x) < 8 ? "transform:none" : ""}">${esc(l)}=${x}</span></div>`).join("")}</div>` + costHTML(T);
   }
 
   function drawHistory() {
@@ -1017,24 +1162,28 @@
   function drawControls() {
     const C = $("#controls");
     if (!C.dataset.built) {
-      C.innerHTML = `<div class="ctl-row">
+      C.innerHTML = `<div class="ctitle" id="cTitle" aria-hidden="true"></div><div class="ctl-row">
         <button class="btn" id="cRestart" title="Restart (R)" aria-label="Restart">⏮</button>
         <button class="btn" id="cBack" title="Back (←)">◀ Back</button>
         <button class="btn next" id="cNext" title="Next (→)">Next ▶</button>
         <button class="btn" id="cPlay" title="Play / pause (Space)">▶ Play</button>
+        <button class="btn" id="cEnd" title="Jump to the end (End)" aria-label="Jump to the end">⏭</button>
         <div class="timeline"><input type="range" id="cTime" min="0" value="0" aria-label="Timeline"></div>
         <span class="stepno" id="cNo"></span>
         <span class="seg" role="group" aria-label="Step size" title="Big steps: one step per idea, with explanations. Every line: one step per Python line, like a debugger. (L)"><button data-m="teach">Big steps</button><button data-m="line">Every line</button></span>
-        <label class="small opt">speed <select id="cSpeed" style="width:auto">${[0.5, 1, 2, 4].map((x) => `<option ${x === 1 ? "selected" : ""} value="${x}">${x}×</option>`).join("")}</select></label>
+        <label class="small opt" title="How fast Play goes"><span class="sr">Play speed</span><select id="cSpeed">${[0.5, 1, 2, 4].map((x) => `<option ${x === 1 ? "selected" : ""} value="${x}">${x}×</option>`).join("")}</select></label>
         <label class="small opt" title="Before each step, guess what happens next"><input type="checkbox" id="cPredict"> Predict</label>
-        <span class="keys" title="Keyboard: ← → step · Space play · L big steps / every line · R restart"><kbd>←</kbd><kbd>→</kbd> <kbd>Space</kbd> <kbd>L</kbd> <kbd>R</kbd></span>
+        <button class="btn opt" id="cFocus" title="Only the step-through, on the whole screen (F)"></button>
+        <span class="keys" title="Keyboard: ← → step · Space play · L big steps / every line · R restart · F focus"><kbd>←</kbd><kbd>→</kbd> <kbd>Space</kbd> <kbd>L</kbd> <kbd>F</kbd></span>
       </div>`;
       C.dataset.built = "1";
       $("#cRestart").onclick = () => { stop(); jump(0); };
       $("#cBack").onclick = () => { stop(); go(-1); };
       $("#cNext").onclick = () => { stop(); go(1); };
       $("#cPlay").onclick = play;
-      $("#cTime").oninput = (e) => { stop(); jump(+e.target.value); };
+      $("#cEnd").onclick = () => { stop(); jump(1e9); };
+      $("#cFocus").onclick = () => setFocus(!document.body.classList.contains("focus"));
+      $("#cTime").oninput = (e) => { const k = +e.target.value; stop(); jump(k); };   // read it first: stop() redraws the slider
       $("#cSpeed").onchange = (e) => { S.speed = +e.target.value; if (S.playing) { stop(); play(); } };
       $("#cPredict").onchange = (e) => { S.predict = e.target.checked; localStorage.setItem("lab-predict", S.predict ? "1" : "0"); draw(); };
       C.querySelectorAll("[data-m]").forEach((b) => (b.onclick = () => setMode(b.dataset.m)));
@@ -1043,12 +1192,16 @@
     const nxt = S.trace && v[k + 1] !== undefined ? S.trace.steps[v[k + 1]] : null;
     const atEnd = k >= v.length - 1;
     $("#cBack").disabled = k <= 0;
-    $("#cNext").disabled = atEnd;
+    $("#cNext").disabled = $("#cEnd").disabled = atEnd;
+    $("#cFocus").innerHTML = document.body.classList.contains("focus") ? "✕ Exit focus" : '⛶<span class="ft"> Focus</span>';
     $("#cNext").textContent = atEnd ? "Done ✓" : "Next ▶";
     $("#cNext").title = atEnd ? "End of run" : "Next (→)" + (S.mode === "teach" && nxt && nxt.title ? ": " + nxt.title : "");
     $("#cPlay").textContent = S.playing ? "⏸ Pause" : "▶ Play";
     $("#cTime").max = Math.max(0, v.length - 1); $("#cTime").value = Math.max(0, k);
+    const cur = S.trace && S.trace.steps && S.trace.steps[S.pos];      // phone: this step's title stays in sight while you look at the picture
+    $("#cTitle").textContent = cur ? cur.title || cur.ltitle || (cur.real ? `Line ${cur.line} ran` : "") : "";
     $("#cNo").textContent = (k + 1) + " / " + v.length;
+    $("#cNo").style.width = 2 * String(v.length).length + 3.5 + "ch";   // room for the longest one, so the slider keeps its size
     $("#cPredict").checked = S.predict;
     C.querySelectorAll("[data-m]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.m === S.mode)));
   }
@@ -1076,21 +1229,39 @@
   }
 
   function renderPattern() {
-    const c = S.prob.pattern_card;
-    $("#pattern").innerHTML = `<h2>Pattern card</h2>` + (!unlocked() ? `<p class="muted">🔒 Opens with SHOW ME (it gives away the trick).</p>` :
-      `<div class="pcard">${[["Pattern", c.pattern], ["How to recognise it", c.recognize], ["Key trick", c.trick], ["Complexity", c.complexity]].map(([k, v]) => `<div class="ptile"><div class="pk">${k}</div><div>${inline(v)}</div></div>`).join("")}</div>`);
+    const c = S.prob.pattern_card, open = unlocked();
+    $("#pattern").hidden = !open;      // it gives the trick away (the gate above says so)
+    $("#pattern").innerHTML = !open ? "" : `<h2>Pattern card</h2>
+      <div class="pcard">${[["Pattern", c.pattern], ["How to recognise it", c.recognize], ["Key trick", c.trick], ["Complexity", c.complexity]].map(([k, v]) => `<div class="ptile"><div class="pk">${k}</div><div>${inline(v)}</div></div>`).join("")}</div>`;
   }
 
   function legend() {
-    $("#legend").innerHTML = `<h2>Colour key</h2><div class="items">
-      <span><i class="role-dot" style="background:var(--input)"></i>input data</span>
-      <span><i class="role-dot" style="background:var(--ptr)"></i>pointers (▲ solid = first, △ = second)</span>
-      <span><i class="role-dot" style="background:var(--loop)"></i>loop ranges and work</span>
-      <span><i class="role-dot" style="background:var(--mem)"></i>working memory (sets, counts, flags)</span>
-      <span><i class="role-dot" style="background:var(--codehl);border:1px solid var(--line)"></i>Python line that just ran</span>
-      <span><span class="verdict true">✓ True</span></span><span><span class="verdict false">✗ False</span></span>
-      <span><i class="gcell skipped" style="display:inline-block;width:18px;height:14px"></i>skipped work</span></div>`;
+    const dot = (c, t) => `<span><i class="role-dot" style="background:var(--${c})"></i>${t}</span>`;
+    $("#legend").innerHTML = `<b>Colours mean the same everywhere:</b>${dot("input", "the input")}${dot("ptr", "where we are now (▲ pointers)")}${dot("mem", "working memory")}${dot("loop", "loops, and cells being read")}${dot("yes", "good: a match, or an answer")}${dot("no", "a problem, or rejected")}<span><i class="sw sw-stripe" style="--c:var(--skip)"></i>skipped or thrown away</span>`;
   }
+
+  // ---------- word meanings (dotted underline): hover, keyboard focus or tap ----------
+  (function () {
+    const tip = document.createElement("div");
+    tip.id = "tip"; tip.className = "tip"; tip.hidden = true; tip.setAttribute("role", "tooltip");
+    document.body.appendChild(tip);
+    let on = null;
+    const show = (el) => {
+      on = el; tip.textContent = el.dataset.tip; tip.hidden = false;
+      const r = el.getBoundingClientRect(), t = tip.getBoundingClientRect(), W = document.documentElement.clientWidth;
+      tip.style.left = Math.max(8, Math.min(W - t.width - 8, r.left)) + "px";
+      tip.style.top = (r.bottom + 6 + t.height > innerHeight ? r.top - t.height - 6 : r.bottom + 6) + "px";
+    };
+    const hide = () => { on = null; tip.hidden = true; };
+    const of = (e) => e.target.closest && e.target.closest("[data-tip]");
+    document.addEventListener("pointerover", (e) => { const a = of(e); if (a && e.pointerType !== "touch") show(a); });
+    document.addEventListener("pointerout", (e) => { if (of(e) && e.pointerType !== "touch") hide(); });
+    document.addEventListener("focusin", (e) => { const a = of(e); if (a) show(a); });
+    document.addEventListener("focusout", hide);
+    document.addEventListener("click", (e) => { const a = of(e); if (a) show(a); else if (on) hide(); });
+    document.addEventListener("keydown", hide);
+    window.addEventListener("scroll", hide, { passive: true });
+  })();
 
   boot().catch((e) => { document.body.insertAdjacentHTML("afterbegin", `<p class="refused">The lab couldn't start: ${esc(e.message)}</p>`); });
 })();
